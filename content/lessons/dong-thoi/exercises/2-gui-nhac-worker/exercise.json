@@ -1,0 +1,10 @@
+{
+  "title": "Worker pool gửi nhắc giờ, hủy được",
+  "kind": "go", "file": "pool.go", "lang": "go", "level": 3,
+  "prompt": "Viết `SendAll(ctx, phones, workers, send)`. `workers` luôn từ 1 trở lên.\n\n- Mỗi số được gửi đúng một lần.\n- Lúc nhiều nhất có đúng `workers` lần `send` chạy cùng lúc.\n- Trả số tin gửi **thành công**, và mọi lỗi gộp bằng `errors.Join`.\n- Chỉ trả về khi mọi `send` đã bắt đầu đều đã xong.\n- `ctx` bị hủy thì **không bắt đầu** `send` nào nữa. Lỗi trả về phải thỏa `errors.Is(err, context.Canceled)`.\n\nBản nháp gửi lần lượt. Nhớ: biến đếm và slice lỗi là dữ liệu dùng chung. Máy này không có `-race`, nên test có thể không bắt được mọi chỗ quên khóa. Hãy tự đọc lại.",
+  "hints": [
+    "Tạo `jobs := make(chan string)`, `workers` goroutine cùng `for p := range jobs`. Gửi hết việc rồi `close(jobs)` và `wg.Wait()`.",
+    "Khi đưa việc, dùng `select` giữa `jobs <- p` và `<-ctx.Done()`. Dùng nhãn `feed:` trước `for` và `break feed` để thoát vòng lặp, không chỉ thoát `select`.",
+    "Trong worker: `if ctx.Err() != nil { continue }` trước khi gọi `send`. Khóa mutex khi `sent++` và `append(errs, err)`. Cuối cùng nếu `ctx.Err() != nil` thì thêm nó vào `errs`."
+  ]
+}

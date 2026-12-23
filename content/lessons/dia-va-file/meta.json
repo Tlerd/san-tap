@@ -1,0 +1,20 @@
+{
+  "summary": "Ghi file xong chưa phải là an toàn: page cache, fsync, SSD và nhật ký ghi trước (WAL) giúp database sống sót qua mất điện.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được dữ liệu đang ở đâu sau mỗi bước ghi và mất điện thì mất gì.",
+    "Bạn giải thích được vì sao database ghi nhật ký trước rồi mới sửa file dữ liệu.",
+    "Bạn viết được một kho đặt sân khôi phục đúng sau khi mất điện giữa lúc ghi."
+  ],
+  "sources": [
+    { "title": "Write amplification trên SSD", "url": "https://en.wikipedia.org/wiki/Write_amplification", "kind": "docs" },
+    { "title": "PostgreSQL: Database Page Layout (trang 8 KB)", "url": "https://www.postgresql.org/docs/current/storage-page-layout.html", "kind": "docs" },
+    { "title": "Linux man page: write(2)", "url": "https://man7.org/linux/man-pages/man2/write.2.html", "kind": "docs" },
+    { "title": "Linux man page: fsync(2)", "url": "https://man7.org/linux/man-pages/man2/fsync.2.html", "kind": "docs" },
+    { "title": "PostgreSQL: Write-Ahead Logging", "url": "https://www.postgresql.org/docs/current/wal-intro.html", "kind": "docs" },
+    { "title": "PostgreSQL: Reliability", "url": "https://www.postgresql.org/docs/current/wal-reliability.html", "kind": "docs" },
+    { "title": "PostgreSQL: fsync, synchronous_commit, full_page_writes", "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html", "kind": "docs" },
+    { "title": "Latency Numbers Every Programmer Should Know (bảng cỡ độ lớn, khoảng 2012)", "url": "https://gist.github.com/jboner/2841832", "kind": "docs" },
+    { "title": "db-local.mjs", "url": "scripts/db-local.mjs", "kind": "monsport" },
+    { "title": "Known issues của MONSPORT", "url": "docs/en/van-hanh/2026/11/2026-11-02-known-issues.md", "kind": "monsport" }
+  ]
+}

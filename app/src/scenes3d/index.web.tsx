@@ -64,7 +64,7 @@ export const Scene3D: React.ComponentType<SceneProps> = (p) => {
   }, [id]);
 
   if (!textOf(id)) return <Txt tone="red">{`Chưa có cảnh 3D tên "${id}".`}</Txt>;
-  if (failed) return <Fallback id={id} note={failed} />;
+  if (failed) return <Fallback {...p} note={failed} />;
   if (!ready || ready.id !== id)
     return (
       <View style={{ height: p.height ?? (id === 'tower' ? 560 : 420), alignItems: 'center', justifyContent: 'center', backgroundColor: c.paper }}>

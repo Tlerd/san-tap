@@ -1,0 +1,10 @@
+{
+  "title": "Vào trận: không bao giờ quá chỗ, không bắt người khác chờ tin nhắn",
+  "kind": "go", "file": "match.go", "lang": "go", "level": 2,
+  "prompt": "Server chạy một bản. `Roster` là database giả, **chậm có chủ đích**. `notify` gửi tin nhắn và có thể rất chậm.\n\nViết `Match.Join(id)`:\n\n- Người đã ở trong trận nhận `ErrJoined`, kể cả khi trận đã đầy.\n- Trận đủ `capacity` người thì người mới nhận `ErrFull`.\n- 50 người cùng xin vào trận 4 chỗ: đúng 4 người được.\n- Vào thành công thì gọi `notify(id)` đúng một lần. Lỗi thì không gọi.\n- Tin nhắn của một người đang kẹt **không được** làm người khác không vào được trận.\n\nBạn được thêm field vào `Match`. Giữ chữ ký của `NewMatch` và `Join`.",
+  "hints": [
+    "Đọc danh sách, kiểm tra, rồi `Add` phải nằm trong cùng một lần khóa.",
+    "Viết `add(id) error` làm phần cần khóa, có `defer mu.Unlock()`. `Join` gọi `add`, rồi mới `notify`.",
+    "`if slices.Contains(players, id) { return ErrJoined }` đặt **trước** `if len(players) >= m.capacity`."
+  ]
+}

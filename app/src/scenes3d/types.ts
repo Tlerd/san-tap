@@ -9,6 +9,8 @@ export type Built<S> = {
   update: (s: S, first: boolean) => void;
   parts: Record<string, THREE.Object3D>;
   view: View;
+  /** Góc nhìn cả cảnh khi nó đổi theo trạng thái. */
+  homeView?: (s: S) => View;
   /** Góc nhìn riêng khi soi một bộ phận. */
   views?: Record<string, View>;
   /** Điểm gói tin đi qua, mặc định là đỉnh của bộ phận. */

@@ -88,6 +88,18 @@ Hệ quả quan trọng:
 
 Process bị tắt kiểu này không kịp chạy code dọn dẹp. Request đang dở trả lỗi. Bạn không bắt được bằng `if err != nil`.
 
+## Một lượt đặt sân dùng bộ nhớ ra sao
+
+| Dữ liệu | Thường nằm ở đâu | Khi nào được dọn |
+|---|---|---|
+| Giờ bắt đầu, giờ kết thúc đã đọc | Thanh ghi hoặc stack | Hàm trả về |
+| Body JSON, object `Booking` còn chuyển tiếp | Heap | GC, sau khi không còn ai giữ |
+| Bộ đệm của kết nối mạng | RAM của kernel và process | Đọc xong hoặc đóng kết nối |
+| Trang database của sân đó | Cache của database trong RAM | Database tự thay khi cần chỗ |
+| Booking đã commit | SSD | Chỉ khi bị xóa |
+
+Cột giữa là "thường", không phải luật. Compiler quyết định stack hay heap theo từng chương trình.
+
 :::key
 RAM nhanh hơn SSD cỡ nghìn lần, nhưng có trần. Đừng kéo cả bảng vào bộ nhớ. Đọc theo từng phần, và để database làm phép cộng.
 :::

@@ -1,0 +1,10 @@
+{
+  "title": "Nhắc giờ chơi: trình tự cố định, từng bước thay được",
+  "kind": "go", "file": "remind.go", "lang": "go", "level": 3,
+  "prompt": "**1. `Remind(fetch, compose, sender)`** giữ trình tự cho mọi kênh:\n\n- Gọi `fetch`. Nếu lỗi, trả `0` và lỗi đó.\n- Chỉ nhắc đơn có `Status == \"CONFIRMED\"` và khách **không** tắt tin (`OptOut` sai). Nơi gọi không được quyền bỏ luật này.\n- Soạn tin bằng `compose`, gửi bằng `sender`.\n- Gửi một người lỗi thì **vẫn gửi tiếp** người sau. Cuối cùng trả số tin gửi được và mọi lỗi gộp lại (`errors.Join`), để `errors.Is` còn nhận ra.\n\n**2. `Logged`** bọc một `Sender` bất kỳ. Mỗi lần gửi, nó ghi một dòng vào `Lines()`: `\"<số> ok\"` hoặc `\"<số> lỗi\"`, và trả nguyên lỗi của bộ gửi bên trong.\n\nBản nháp đang **nhúng** `Sender`. Hãy xem vì sao như vậy chưa ghi được dòng nào.",
+  "hints": [
+    "Method được đẩy lên từ `Sender` nhúng không đi qua code của `Logged`. `Logged` phải tự khai method `Send`.",
+    "Trong `Logged.Send` (receiver `*Logged`): gọi `l.next.Send`, rồi `append` một dòng tùy theo `err`, rồi `return err`.",
+    "Trong `Remind`: `var errs []error`, gặp lỗi thì `errs = append(errs, err)` rồi `continue`. Cuối hàm `return sent, errors.Join(errs...)`."
+  ]
+}

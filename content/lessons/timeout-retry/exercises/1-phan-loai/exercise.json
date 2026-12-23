@@ -1,0 +1,10 @@
+{
+  "title": "Kết cục là gì, và có được gửi lại không",
+  "kind": "go", "file": "classify.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Classify(status, err, repeatable)`. Nó trả trạng thái của **lần thử này** và có nên thử lại không. `repeatable` là `true` khi thao tác lặp được an toàn (đọc, hoặc có idempotency key).\n\nKhi `err != nil` thì bỏ qua `status`:\n\n| `err` | `State` | `retry` |\n|---|---|---|\n| `ErrNotSent` (chưa gửi được gì) | `Failed` | `true` |\n| `context.Canceled` (người gọi bỏ cuộc) | `Unknown` | `false` |\n| lỗi khác, kể cả timeout | `Unknown` | `repeatable` |\n\nKhi `err == nil`:\n\n| `status` | `State` | `retry` |\n|---|---|---|\n| 2xx | `Succeeded` | `false` |\n| 429, 503 (nhà cung cấp **này** cam kết chưa xử lý) | `Failed` | `true` |\n| 500, 502, 504 | `Unknown` | `repeatable` |\n| 4xx còn lại | `Failed` | `false` |\n\nLỗi có thể đã bị bọc bằng `%w`.",
+  "hints": [
+    "Xử lý nhánh `err != nil` trước, dùng `errors.Is`.",
+    "Với status, dùng `switch` và đặt các mã cụ thể (429, 503) **trước** nhánh 4xx chung.",
+    "`default` của nhánh `err != nil` là `return Unknown, repeatable`. Đừng gộp timeout vào `Failed`."
+  ]
+}

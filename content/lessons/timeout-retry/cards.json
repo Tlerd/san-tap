@@ -1,0 +1,7 @@
+[
+  { "front": "Ba kết cục của một lời gọi có tác dụng phụ?", "back": "Thành công, thất bại (có bằng chứng chưa làm), và **chưa biết**." },
+  { "front": "Timeout có hủy việc ở máy bên kia không?", "back": "Không. Nó chỉ là bạn ngừng chờ." },
+  { "front": "Full jitter là gì?", "back": "Chờ một số ngẫu nhiên từ 0 tới mức backoff, để các client không gửi lại cùng lúc." },
+  { "front": "Retry budget chặn điều gì mà số lần thử tối đa không chặn được?", "back": "Tổng retry của **mọi** request khi tất cả cùng lỗi, ví dụ tối đa 10% số request mới." },
+  { "front": "Vì sao chỉ retry ở một tầng?", "back": "Số lần thử **nhân** với nhau qua các tầng: 3 × 3 × 3 = 27." }
+]

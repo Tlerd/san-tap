@@ -1,0 +1,18 @@
+{
+  "summary": "Client tạo một khóa cho mỗi ý định, server giữ chỗ khóa đó trước khi trừ tiền và trả lại đúng kết quả cũ khi gặp lại.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao request ID không nhận ra được một lần gửi lại.",
+    "Bạn xử lý đúng bốn trường hợp: khóa mới, đang xử lý, đã xong, cùng khóa khác nội dung.",
+    "Bạn giữ chỗ khóa bằng ràng buộc duy nhất trong database và biết khi nào được hết hạn."
+  ],
+  "sources": [
+    { "title": "Stripe API: Idempotent requests", "url": "https://docs.stripe.com/api/idempotent_requests", "kind": "docs" },
+    { "title": "IETF draft: The Idempotency-Key HTTP Header Field", "url": "https://datatracker.ietf.org/doc/draft-ietf-httpapi-idempotency-key-header/", "kind": "docs" },
+    { "title": "RFC 9110: HTTP Semantics (9.2.2 Idempotent Methods)", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2", "kind": "docs" },
+    { "title": "PostgreSQL: INSERT ON CONFLICT", "url": "https://www.postgresql.org/docs/current/sql-insert.html", "kind": "docs" },
+    { "title": "SQLite: UPSERT", "url": "https://www.sqlite.org/lang_upsert.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "Idempotency keys: retry without charging twice", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-05", "kind": "200lab" },
+    { "title": "Correct payment state under gateway timeouts and duplicate webhooks", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-15", "kind": "200lab" }
+  ]
+}

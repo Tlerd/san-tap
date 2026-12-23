@@ -1,0 +1,10 @@
+{
+  "title": "Trả tiền đúng một lần dù request tới nhiều lần",
+  "kind": "go", "file": "pay.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Pay(customer, key, req)`. `s.charge(key, amount)` gọi cổng thanh toán. Bản ghi khóa nằm trong bộ nhớ, đóng vai bảng `idempotency`.\n\n| Tình huống | `Reply.Status` |\n|---|---|\n| `key` rỗng | 400 |\n| lần đầu, cổng trả `nil` | 201, `Body` là `\"paid\"` |\n| lần đầu, cổng trả `ErrDeclined` | 402, `Body` là `\"declined\"` |\n| lần đầu, lỗi khác (không biết kết quả) | 202, `Body` là `\"pending\"` |\n| khóa đang xử lý, hoặc còn dở vì không biết kết quả | 409 |\n| khóa đã xong | đúng `Reply` đã lưu |\n| cùng khóa, khác `req` | 422 |\n\nThêm nữa:\n\n- Phạm vi khóa là `(customer, key)`.\n- Khóa **đã xong** sống đúng `ttl` kể từ lúc xong, hết hạn thì coi như khóa mới. Khóa còn dở không bao giờ tự hết hạn.\n- Không giữ mutex trong lúc gọi `charge`.",
+  "hints": [
+    "Lưu `map[string]*record`, khóa map ghép từ customer và key. `record` có `req`, `done`, `reply`, `doneAt`.",
+    "Trong một lần giữ mutex: tìm record, xử lý 422 trước, rồi 409 hoặc trả reply cũ; chưa có thì **chèn** record `done: false`. Mở mutex rồi mới gọi `charge`.",
+    "Kết quả chưa biết thì để nguyên `done: false`. Kiểm tra hết hạn: `rec.done && !s.now().Before(rec.doneAt.Add(s.ttl))`."
+  ]
+}

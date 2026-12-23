@@ -1,0 +1,47 @@
+{
+  "schema": "CREATE TABLE idempotency (customer_id INTEGER NOT NULL, key TEXT NOT NULL, fingerprint TEXT NOT NULL, status TEXT NOT NULL, response TEXT, expires_at INTEGER NOT NULL, PRIMARY KEY (customer_id, key));",
+  "cases": [
+    {
+      "name": "khóa mới được chèn",
+      "seed": "",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "khóa đã xong còn hạn thì giữ nguyên",
+      "seed": "INSERT INTO idempotency VALUES (7,'k1','f-old','completed','201',2000);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "khóa đang xử lý thì giữ nguyên",
+      "seed": "INSERT INTO idempotency VALUES (7,'k1','f-old','in_progress',NULL,2000);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "khóa đang xử lý quá hạn vẫn giữ nguyên",
+      "seed": "INSERT INTO idempotency VALUES (7,'k1','f-old','in_progress',NULL,500);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "khóa đã xong hết hạn được dùng lại",
+      "seed": "INSERT INTO idempotency VALUES (7,'k1','f-old','completed','201',999);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "hết hạn đúng lúc này cũng tính là hết hạn",
+      "seed": "INSERT INTO idempotency VALUES (7,'k1','f-old','completed','201',1000);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    },
+    {
+      "name": "khách khác và khóa khác không bị đụng",
+      "seed": "INSERT INTO idempotency VALUES (8,'k1','f-8','completed','201',500), (7,'k2','f-2','completed','201',500);",
+      "after": "SELECT customer_id, key, fingerprint, status, response, expires_at FROM idempotency ORDER BY customer_id, key",
+      "ordered": true
+    }
+  ]
+}

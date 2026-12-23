@@ -70,6 +70,18 @@ Vài từ cần biết ngay:
 
 Thử nghĩ về một yêu cầu đặt sân. Bạn viết luật "không trùng giờ" trong một file `.go`. Compiler đổi nó thành lệnh máy. Khi khách bấm "Đặt", CPU của server chạy đúng những lệnh đó. Nếu luật viết sai, lệnh máy sai y như vậy. Máy không đoán ý bạn.
 
+## Tự chạy trên máy bạn
+
+Đọc xong phần này, hãy mở terminal và làm thật:
+
+1. Tạo một thư mục trống tên `chao-san`, rồi đi vào đó.
+2. Gõ `go mod init chao-san`. Lệnh này tạo file `go.mod`, tức "chứng minh thư" của dự án.
+3. Tạo file `main.go` và gõ lại chương trình ở phần Làm theo. Đừng dán.
+4. Gõ `go run .`. Dấu chấm nghĩa là "package ở thư mục này".
+5. Cố tình xóa một dấu `}` rồi chạy lại, và đọc lỗi.
+
+Bước 5 quan trọng nhất. Gặp lỗi khi bạn biết rõ nguyên nhân giúp bạn nhận ra nó lần sau.
+
 ## Đọc một lỗi
 
 Có ba loại "sai", và chúng xuất hiện ở ba thời điểm khác nhau:

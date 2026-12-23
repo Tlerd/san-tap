@@ -1,0 +1,18 @@
+{
+  "summary": "Chọn REST, gRPC, GraphQL hay webhook theo người dùng nó, và nhận webhook sao cho giả mạo, gửi trễ hay gửi lặp đều vô hại.",
+  "goals": [
+    "Sau bài này bạn chọn được kiểu giao tiếp cho từng bên gọi và nói được cái giá phải trả.",
+    "Bạn biết vì sao số field của protobuf không được dùng lại, và vì sao mỗi lời gọi cần deadline.",
+    "Bạn viết được bên nhận webhook kiểm tra chữ ký, chống phát lại và chống xử lý hai lần."
+  ],
+  "sources": [
+    { "title": "Protocol Buffers: Language Guide (proto3)", "url": "https://protobuf.dev/programming-guides/proto3/", "kind": "docs" },
+    { "title": "gRPC: Deadlines", "url": "https://grpc.io/docs/guides/deadlines/", "kind": "docs" },
+    { "title": "GraphQL: Performance", "url": "https://graphql.org/learn/performance/", "kind": "docs" },
+    { "title": "Standard Webhooks: Specification", "url": "https://github.com/standard-webhooks/standard-webhooks/blob/main/spec/standard-webhooks.md", "kind": "docs" },
+    { "title": "Stripe: Receive events in your webhook endpoint", "url": "https://docs.stripe.com/webhooks", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "Designing the contract for outbound webhooks", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-17", "kind": "200lab" },
+    { "title": "Choose REST, gRPC or GraphQL per consumer", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-23", "kind": "200lab" }
+  ]
+}

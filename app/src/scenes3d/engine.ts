@@ -16,7 +16,7 @@ function palette(c: Colors, dark: boolean): Record<Paint, string> {
 }
 
 export type LabelTone = 'plain' | 'mark' | 'court' | 'red' | 'ink' | 'muted';
-type Label = { id: string; el: HTMLDivElement; at: THREE.Object3D | THREE.Vector3; dy: number; prio: number; w: number; h: number; on: boolean; part?: string; text: string; tone: LabelTone; alarm: LabelTone | null };
+type Label = { id: string; el: HTMLDivElement; at: THREE.Object3D | THREE.Vector3; dy: number; prio: number; w: number; h: number; on: boolean; part?: string; owner?: THREE.Object3D; text: string; tone: LabelTone; alarm: LabelTone | null };
 type Tween = { obj: THREE.Object3D | null; key: string; t: number; dur: number; step: (k: number) => void; done?: () => void };
 export type Pose = { x?: number; y?: number; z?: number; s?: number; ry?: number };
 export type BoxOpt = { r?: number; x?: number; y?: number; z?: number; parent?: THREE.Object3D; alpha?: number; shadow?: boolean };
@@ -588,7 +588,7 @@ export class Engine {
   }
 
   // ---------- nhãn HTML ----------
-  label(id: string, text: string | null, at?: THREE.Object3D | THREE.Vector3, o: { dy?: number; tone?: LabelTone; prio?: number; part?: string } = {}) {
+  label(id: string, text: string | null, at?: THREE.Object3D | THREE.Vector3, o: { dy?: number; tone?: LabelTone; prio?: number; part?: string; owner?: THREE.Object3D } = {}) {
     let l = this.labels.get(id);
     if (text === null) {
       if (l) {
@@ -610,6 +610,7 @@ export class Engine {
     l.dy = o.dy ?? l.dy;
     l.prio = o.prio ?? l.prio;
     l.part = o.part ?? l.part;
+    l.owner = o.owner ?? l.owner;
     l.tone = o.tone ?? l.tone;
     this.paintLabel(l);
     if (l.text !== text) {
@@ -671,18 +672,19 @@ export class Engine {
     const list = [...this.labels.values()].sort((a, b) => b.prio - a.prio);
     for (const l of list) {
       let pos: { x: number; y: number } | null = null;
-      if (l.on && l.text) {
+      let shown = l.on && !!l.text;
+      // Vật bị ẩn thì nhãn của nó cũng ẩn.
+      for (let q: THREE.Object3D | null = l.owner ?? ((l.at as THREE.Object3D).isObject3D ? (l.at as THREE.Object3D) : null); q; q = q.parent) if (!q.visible) shown = false;
+      if (shown) {
         if ((l.at as THREE.Object3D).isObject3D) {
           const o = l.at as THREE.Object3D;
-          let shown = true;
-          for (let q: THREE.Object3D | null = o; q; q = q.parent) if (!q.visible) shown = false;
-          if (shown) pos = this.project(o.getWorldPosition(tmp).add(V(0, l.dy, 0)));
+          pos = this.project(o.getWorldPosition(tmp).add(V(0, l.dy, 0)));
         } else pos = this.project(tmp.copy(l.at as THREE.Vector3).add(V(0, l.dy, 0)));
       }
       let done = false;
-      if (pos && pos.x > -10 && pos.x < this.width + 10 && pos.y > -4 && pos.y < this.height + 24) {
+      if (pos && pos.x > -40 && pos.x < this.width + 40 && pos.y > -4 && pos.y < this.height + 24) {
         const x = THREE.MathUtils.clamp(pos.x - l.w / 2, 3, Math.max(3, this.width - l.w - 3));
-        for (const dy of [0, -l.h - 2, l.h + 2, -2 * l.h - 4]) {
+        for (const dy of [0, -l.h - 3, l.h + 3, -2 * l.h - 6, 2 * l.h + 6]) {
           const y = THREE.MathUtils.clamp(pos.y - l.h - 3 + dy, 3, Math.max(3, this.height - l.h - 3));
           if (taken.some((r) => x < r[2] + 2 && x + l.w + 2 > r[0] && y < r[3] + 1 && y + l.h + 1 > r[1])) continue;
           taken.push([x, y, x + l.w, y + l.h]);

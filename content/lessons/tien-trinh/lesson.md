@@ -69,6 +69,19 @@ Một máy chạy nhiều process cùng dùng mạng. **Cổng** (port) là số
 
 Theo một request đặt sân: gói tới cổng 8080, kernel thấy process nào đang nghe cổng đó, rồi Go tạo một goroutine cho kết nối. Goroutine đọc request, gọi database qua một socket khác, chờ, rồi ghi trả lời.
 
+## Đời của một goroutine đặt sân
+
+1. **Sinh ra**: server nhận kết nối mới và chạy `go` để phục vụ nó.
+2. **Đang chạy**: một thread giữ P, đọc request và kiểm tra giờ.
+3. **Đang chờ**: nó gửi SQL qua socket. Chưa có trả lời nên nó rời thread.
+4. **Sẵn sàng**: netpoller báo có dữ liệu, nó vào hàng đợi của một P.
+5. **Chạy tiếp**: có thể trên thread khác lúc trước. Stack đi theo nó.
+6. **Kết thúc**: hàm trả về, stack được thu lại.
+
+Bạn chỉ viết các dòng code tuần tự. Sáu trạng thái này do runtime lo. Vì một goroutine có thể đổi thread, đừng giả định nó ở yên một chỗ.
+
+Một goroutine chạy vòng tính rất lâu cũng không giữ bàn mãi. Runtime có thể tạm ngắt nó để goroutine khác được chạy.
+
 :::key
 Process cách ly bộ nhớ. Thread chung bộ nhớ. Goroutine là thread nhẹ do Go tự xếp, nên chờ IO rất rẻ. Chung bộ nhớ thì phải khóa.
 :::

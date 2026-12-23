@@ -1,0 +1,21 @@
+{
+  "summary": "Ghép cả chặng: một cú bấm Đặt sân đi từ màn hình điện thoại qua sóng, router, datacenter, card mạng, kernel, app, database rồi quay về.",
+  "goals": [
+    "Sau bài này bạn kể được từng chặng phần cứng và phần mềm của một yêu cầu đặt sân, cả chiều đi lẫn chiều về.",
+    "Bạn chỉ ra được chặng nào chiếm nhiều thời gian trong một tình huống cụ thể.",
+    "Bạn mô phỏng được việc request xếp hàng chờ kết nối database."
+  ],
+  "sources": [
+    { "title": "React Native: Threading Model", "url": "https://reactnative.dev/architecture/threading-model", "kind": "docs" },
+    { "title": "React Native: Render, Commit, and Mount", "url": "https://reactnative.dev/architecture/render-pipeline", "kind": "docs" },
+    { "title": "React Native: Using Hermes", "url": "https://reactnative.dev/docs/hermes", "kind": "docs" },
+    { "title": "High Performance Browser Networking: Mobile Networks", "url": "https://hpbn.co/mobile-networks/", "kind": "book" },
+    { "title": "RFC 3022: Network Address Translator", "url": "https://www.rfc-editor.org/rfc/rfc3022.html", "kind": "docs" },
+    { "title": "Linux kernel: NAPI", "url": "https://docs.kernel.org/networking/napi.html", "kind": "docs" },
+    { "title": "PostgreSQL: Write-Ahead Logging", "url": "https://www.postgresql.org/docs/current/wal-intro.html", "kind": "docs" },
+    { "title": "Cloud SQL: Connect from Cloud Run", "url": "https://docs.cloud.google.com/sql/docs/postgres/connect-run", "kind": "docs" },
+    { "title": "Android: Slow rendering", "url": "https://developer.android.com/topic/performance/vitals/render", "kind": "docs" },
+    { "title": "bookings.controller.ts", "url": "apps/api/src/modules/bookings/bookings.controller.ts", "kind": "monsport" },
+    { "title": "prisma.service.ts", "url": "apps/api/src/modules/database/prisma.service.ts", "kind": "monsport" }
+  ]
+}

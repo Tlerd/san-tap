@@ -1,0 +1,15 @@
+{
+  "summary": "Năm nguyên tắc SOLID qua một hàm đặt sân: mỗi cái giúp một loại thay đổi lan ít hơn, và khi nào dùng là quá tay.",
+  "goals": [
+    "Sau bài này bạn nói được mỗi chữ trong SOLID chặn loại thay đổi lan nào.",
+    "Bạn tách được hàm đặt sân thành giá, lưu và báo tin, ghép bằng interface nhỏ.",
+    "Bạn nhận ra bản cài đặt đúng chữ ký nhưng phá lời hứa, và lúc nào tách là thừa."
+  ],
+  "sources": [
+    { "title": "Robert C. Martin: The Single Responsibility Principle", "url": "https://blog.cleancoder.com/uncle-bob/2014/05/08/SingleReponsibilityPrinciple.html", "kind": "docs" },
+    { "title": "Robert C. Martin: The Open Closed Principle", "url": "https://blog.cleancoder.com/uncle-bob/2014/05/12/TheOpenClosedPrinciple.html", "kind": "docs" },
+    { "title": "Liskov, Wing: A behavioral notion of subtyping (1994)", "url": "https://dl.acm.org/doi/10.1145/197320.197383", "kind": "paper" },
+    { "title": "Effective Go: Interfaces and other types", "url": "https://go.dev/doc/effective_go#interfaces_and_types", "kind": "docs" },
+    { "title": "owner-bookings.service.ts", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" }
+  ]
+}

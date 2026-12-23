@@ -1,0 +1,7 @@
+[
+  { "front": "Single Responsibility nói gì?", "back": "Mỗi đơn vị code có **một lý do để đổi**." },
+  { "front": "Liskov Substitution đòi gì mà trình biên dịch không kiểm tra?", "back": "Bản thay thế phải giữ **lời hứa về hành vi**, không chỉ đúng chữ ký." },
+  { "front": "Interface nên khai báo ở phía nào trong Go?", "back": "Phía **người dùng** nó, chỉ gồm method họ gọi." },
+  { "front": "Dependency injection khác Dependency Inversion thế nào?", "back": "Injection là đưa phụ thuộc từ ngoài vào. Inversion là phụ thuộc vào **interface**, không vào chi tiết." },
+  { "front": "Dấu hiệu nên tách một hàm?", "back": "Hai lý do thay đổi khác nhau bị buộc chung, hoặc không test nổi vì dính database hay mạng." }
+]

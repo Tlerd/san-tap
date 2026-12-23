@@ -96,10 +96,10 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       const box = e.boxOf(o);
       const origin = o.getWorldPosition(V());
       const spot = b.labelAt?.[p.id];
-      if (spot) e.label(`part:${p.id}`, p.label.trim(), spot, { prio: 1, part: p.id });
+      if (spot) e.label(`part:${p.id}`, p.label.trim(), spot, { prio: 1, part: p.id, owner: o });
       else e.label(`part:${p.id}`, p.label.trim(), o, { dy: box.isEmpty() ? 0 : box.max.y - origin.y, prio: 1, part: p.id });
     }
-    e.look(b.home?.(now.current) ?? all, b.view, 0);
+    e.look(b.home?.(now.current) ?? all, b.homeView?.(now.current) ?? b.view, 0);
     e.onPick = (pid) => {
       if (!pid) return;
       if (live.current.tab === 'act' && def.pick) {
@@ -149,7 +149,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
         box.expandByVector(V(Math.max(sz.x * 0.12, (min - sz.x) / 2), 0, Math.max(sz.z * 0.12, (min - sz.z) / 2)));
         box.max.y += Math.max(sz.y * 0.15, min * 0.08);
         e.look(box, (ids.length === 1 && b.views?.[ids[0]]) || b.view, dur);
-      } else e.look(home, b.view, dur);
+      } else e.look(home, b.homeView?.(now.current) ?? b.view, dur);
       if (step?.path) {
         const pts = step.path.map((i) => b.anchors?.[i]?.clone() ?? top(e, b.parts[i]));
         const span = pts.slice(1).reduce((a, p, i) => a + p.distanceTo(pts[i]), 0);

@@ -94,7 +94,7 @@ Khai báo mà không gán, Go điền sẵn **zero value** (giá trị mặc đ�
 | `int` | `0` | được |
 | `string` | `""` | được |
 | `bool` | `false` | được |
-| con trỏ, hàm, interface (học ở bài Interface) | `nil` | gọi vào thì panic |
+| con trỏ, hàm, interface (học ở bài Interface) | `nil` | dùng khi chưa gán thường gây panic |
 | slice `[]T` | `nil` | đọc độ dài và `append` được |
 | map `map[K]V` | `nil` | đọc được, **ghi thì panic** |
 | struct | mọi field đều zero | tùy bạn thiết kế |

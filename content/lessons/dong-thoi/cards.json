@@ -1,0 +1,8 @@
+[
+  { "front": "Data race khác race condition thế nào?", "back": "Data race: truy cập chung không đồng bộ, có ghi. Race condition: kết quả tùy thứ tự chạy." },
+  { "front": "Check-then-act phải bảo vệ ra sao?", "back": "Kiểm tra và ghi trong **cùng một** lần khóa." },
+  { "front": "Ai đóng channel, và đóng để làm gì?", "back": "**Bên gửi** đóng, để báo hết việc cho vòng `range`." },
+  { "front": "`cancel()` của context có dừng được goroutine không?", "back": "Không. Nó chỉ phát tín hiệu, code phải tự kiểm tra." },
+  { "front": "Worker pool giải quyết gì?", "back": "Giới hạn số việc chạy cùng lúc bằng số goroutine cố định." },
+  { "front": "Không có `-race` thì test race thế nào?", "back": "Mở rộng khoảng hở (repo giả chậm, channel chặn) rồi chạy nhiều goroutine." }
+]

@@ -27,7 +27,8 @@ export const scene = defineScene<S>({
       e.box(w, H - 0.03, d, colors[i], { parent: g, r: 0.1 });
       parts[l.id] = g;
       anchors[l.id] = V(-w * 0.12, yOf(i) + H + 0.12, d / 2 - 0.2);
-      labelAt[l.id] = V(w / 2 - 0.25, yOf(i) + H * 0.55, d / 2);
+      // Màn hẹp: nhãn so le hai góc để không đè nhau.
+      labelAt[l.id] = V(e.narrow && i % 2 ? 0.35 - w / 2 : w / 2 - 0.25, yOf(i) + H * 0.55, d / 2);
     });
     anchors.register = V(0, yOf(0) + H + 0.15, 0);
 
@@ -47,13 +48,13 @@ export const scene = defineScene<S>({
       parts,
       anchors,
       labelAt,
-      view: { az: 30, el: 26 },
+      view: { az: e.narrow ? 38 : 30, el: e.narrow ? 32 : 26 },
       minFocus: 3.2,
       home: (s) => (s.view === 'levels' ? new THREE.Box3(V(-4.4, 0, -3.4), V(4.8, 8 * H + 0.2, 3.4)) : new THREE.Box3(V(-5, 0, -3.4), V(3.8, 0.6, 3.4))),
       update(s) {
         tower.visible = s.view === 'levels';
         lines.visible = !tower.visible;
-        LEVELS.forEach((l) => e.flag(l.id, `${parts[l.id] ? l.name : ''}, ${l.label}`));
+        LEVELS.forEach((l) => e.flag(l.id, `${e.narrow && l.id === 'dc' ? 'Datacenter' : e.narrow && l.id === 'wan' ? 'Lục địa khác' : l.name}, ${l.label}`));
         if (s.reads !== reads && tower.visible) {
           reads = s.reads;
           const i = LEVELS.findIndex((l) => l.id === s.level);

@@ -1,0 +1,10 @@
+{
+  "title": "Zombie tỉnh dậy và bị từ chối",
+  "kind": "go", "file": "lease.go", "lang": "go", "level": 2,
+  "prompt": "`Store` giữ một lease và bảng hóa đơn trong cùng một chỗ, giống một database. Đồng hồ là `s.now`, nên test tự chỉnh giờ.\n\n- `Claim(worker, ttl)`: thành công khi chưa ai giữ hoặc hạn đã tới (`now >= expires`). Mỗi lần thành công trả token **mới**, lớn hơn trước.\n- `Renew(token, ttl)`: gia hạn khi token là token hiện tại và hạn chưa tới. Ngược lại trả `ErrStale`.\n- `Write(token, orderIDs)`: nếu token không còn là token hiện tại thì trả `ErrStale` và **không ghi dòng nào**. Ngược lại ghi mỗi đơn một hóa đơn, bỏ qua đơn đã có.\n\nMọi hàm phải an toàn khi nhiều goroutine gọi cùng lúc.",
+  "hints": [
+    "Một mutex cho cả `Store`, giữ suốt từng hàm. Nhờ vậy kiểm tra token và ghi là một bước.",
+    "`Claim`: `if s.now().Before(s.expires) { return 0, false }`, rồi `s.token++`.",
+    "`Write`: so `token != s.token` trước vòng lặp. `if _, ok := s.invoices[id]; !ok { s.invoices[id] = token }`."
+  ]
+}

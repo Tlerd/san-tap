@@ -1,0 +1,8 @@
+[
+  { "front": "Dual write là gì?", "back": "Cần ghi vào hai hệ thống không chung transaction. Crash ở giữa để chúng lệch nhau." },
+  { "front": "Outbox giải quyết dual write bằng cách nào?", "back": "Ghi **ý định gửi** vào database trong cùng transaction với dữ liệu; relay gửi sau." },
+  { "front": "Vì sao outbox chỉ cho at-least-once?", "back": "Relay có thể chết sau khi gửi mà trước khi đánh dấu, rồi gửi lại." },
+  { "front": "Inbox phải thỏa điều kiện gì để chống cộng hai lần?", "back": "Ghi `event_id` trong **cùng transaction** với tác dụng, khóa duy nhất." },
+  { "front": "Hai số tối thiểu cần theo dõi trên outbox?", "back": "Tuổi dòng `pending` cũ nhất và số dòng `failed`." },
+  { "front": "Đánh dấu trước khi gửi cho bảo đảm gì?", "back": "At-most-once: không trùng, nhưng có thể mất." }
+]

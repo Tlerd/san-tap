@@ -84,6 +84,18 @@ Quay lại buổi tối thứ sáu. 100 lần đăng nhập, mỗi lần 50 ms t
 
 **Interpreter** (trình thông dịch) đọc chương trình và làm từng bước ngay lúc chạy, không tạo trước file lệnh máy. JavaScript trên server thường chạy bằng bộ máy có **JIT**: thông dịch trước, rồi biên dịch đoạn chạy nhiều ngay lúc chạy. App React Native dùng bộ máy Hermes, có thể biên dịch sẵn JavaScript thành bytecode lúc build. **Bytecode** là lệnh cho một máy ảo bên trong, chưa phải lệnh máy của chip.
 
+## Theo một lượt đặt sân qua CPU
+
+Khi khách bấm "Đặt sân", nhân CPU của server làm những việc này:
+
+1. Chạy lệnh đọc request từ bộ đệm mạng.
+2. Chạy lệnh đổi chuỗi JSON thành các giá trị: mã sân, giờ bắt đầu, giờ kết thúc.
+3. So sánh giờ và nhảy sang nhánh báo lỗi nếu giờ sai.
+4. Gửi câu SQL, rồi **rời đi làm việc khác** trong lúc chờ.
+5. Có trả lời thì quay lại, tạo JSON kết quả và gửi.
+
+Bốn việc trên CPU thường rất ngắn. Việc số 4 chiếm phần lớn đồng hồ, nhưng gần như không tốn CPU.
+
 :::key
 CPU chỉ chạy những lệnh rất nhỏ, lần lượt trên từng nhân. Trước khi "thêm CPU", hãy hỏi: request đang **tính** hay đang **chờ**?
 :::

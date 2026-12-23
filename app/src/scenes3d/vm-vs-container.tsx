@@ -86,6 +86,7 @@ export const scene = defineScene<S>({
       labelAt: { 'hw-vm': V(-5.6, 0.02, 2.3), 'hw-ct': V(2.2, 0.02, 2.3), hypervisor: V(-2.2, 0.55, 2.3), kernel: V(5.6, 0.6, 2.3), runtime: V(5.6, 1.8, -1.85), guest: V(-5.9, 1.65, 2), 'vm-app': V(-5.9, 2.95, 1), 'ct-app': V(1.6, 2.35, 1.5) },
       view: e.narrow ? { az: 0, el: 30 } : { az: 0, el: 24 },
       minFocus: 3.4,
+      quiet: e.narrow ? ['hw-vm', 'hw-ct', 'vm-app', 'runtime'] : [],
       update(s, now) {
         // Máy ảo mọc chậm, container mọc nhanh: cùng một ý với thời gian khởi động.
         vms.sync(range(s.vm), (i) => i, vmAt, { from: (i) => vmAt(i), dur: 2600, first: now });

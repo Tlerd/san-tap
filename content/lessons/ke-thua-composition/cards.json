@@ -1,0 +1,7 @@
+[
+  { "front": "Embedding khác kế thừa ở điểm cốt lõi nào?", "back": "Method bên trong **không** gọi ngược ra method bên ngoài (không có virtual dispatch)." },
+  { "front": "Struct nhúng `Reminder` có phải là một `Reminder` không?", "back": "Không. Muốn thay thế được thì dùng **interface**." },
+  { "front": "Fragile base class là gì?", "back": "Sửa lớp cha làm lớp con hỏng, vì lớp con dựa vào trình tự bên trong của cha." },
+  { "front": "Bước bắt buộc trong một trình tự nên nằm ở đâu?", "back": "**Bên trong** hàm khung, không giao cho nơi gọi." },
+  { "front": "Khi nào dùng field có tên thay vì nhúng?", "back": "Khi không muốn đẩy mọi method lên ngoài: tự viết method **ủy quyền**." }
+]

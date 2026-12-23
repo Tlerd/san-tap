@@ -5,7 +5,7 @@ export type Level = { id: LevelId; name: string; ns: number };
 export const LEVELS: Level[] = [
   { id: 'l1', name: 'Cache L1', ns: 1 },
   { id: 'l2', name: 'Cache L2', ns: 4 },
-  { id: 'l3', name: 'Cache L3', ns: 30 },
+  { id: 'l3', name: 'Cache L3', ns: 15 },
   { id: 'ram', name: 'RAM', ns: 100 },
   { id: 'ssd', name: 'Đọc ngẫu nhiên SSD', ns: 100_000 },
   { id: 'dc', name: 'Đi-về trong cùng trung tâm dữ liệu', ns: 500_000 },

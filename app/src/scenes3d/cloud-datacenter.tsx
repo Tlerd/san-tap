@@ -1,6 +1,6 @@
 import React from 'react';
 import { Btn, Row, Segmented, Slider } from '../ui';
-import { Keyed, Many, THREE, V } from './engine';
+import { Keyed, Many, THREE, V, type Paint } from './engine';
 import { LOAD, instancesPerZone, serving, simulate, totals, type Scaling } from './logic/cloud';
 import { defineScene } from './types';
 
@@ -61,7 +61,6 @@ export const scene = defineScene<S>({
     const cpu = e.group({ parent: server, x: 0.12, y: 0.03, z: -0.2, part: 'cpu' });
     e.box(0.2, 0.02, 0.2, 'board', { parent: cpu, r: 0.004 });
     e.box(0.15, 0.03, 0.15, 'white', { parent: cpu, y: 0.02, r: 0.008 });
-    e.decal('CPU', 0.055, 'ink', { parent: cpu, y: 0.052, flat: true });
     const vm = e.group({ parent: server, y: 0.03, z: 0.16, part: 'vm' });
     e.box(0.5, 0.02, 0.26, 'ink', { parent: vm, r: 0.004 });
     for (const x of [-0.16, 0, 0.16]) {
@@ -84,12 +83,15 @@ export const scene = defineScene<S>({
     const lost = new Many(e, e.boxGeo(0.4, 1, 0.5, 0.03), 24, { parent: scale });
     const cold = new Many(e, e.boxGeo(0.4, 1, 0.5, 0.03), 24, { parent: scale });
     e.box(12.9, 0.12, 1.9, 'base', { parent: scale, y: -0.02, r: 0.04 });
+    // Cột cao 0 thì thu cả bề rộng, để không còn miếng dẹt nằm lại.
+    const bar = (m: Many, h: number, y: number, tall: number, p: Paint) => m.set(h, BX(h), y + tall / 2, 0, p, tall > 0 ? 1 : 0.0001, Math.max(0.0001, tall));
     const caps = Array.from({ length: 24 }, (_, h) => e.box(0.51, 1, 1.2, 'court', { parent: scale, x: BX(h), alpha: 0.24, r: 0.001 }));
 
     return {
       parts,
       view: e.narrow ? { az: 14, el: 44 } : { az: 16, el: 34 },
       views: { cpu: { az: 16, el: 55 }, vm: { az: 16, el: 40 }, server: { az: 20, el: 48 } },
+      homeView: (s) => (s.view === 'scale' ? { az: 0, el: 20 } : e.narrow ? { az: 14, el: 44 } : { az: 16, el: 34 }),
       minFocus: 0.32,
       quiet: ['rack', 'server', 'vm', 'cpu'],
       labelAt: { region: V(6.2, 0.2, 3.6), 'az-0': V(ZX[0] - 0.9, 0.3, 3.3), 'az-1': V(ZX[1] - 0.9, 0.3, 3.3), 'az-2': V(ZX[2] - 0.9, 0.3, 3.3) },
@@ -105,7 +107,7 @@ export const scene = defineScene<S>({
         let w = 0;
         ZX.forEach((x, i) => {
           slabs[i].material = e.mat(s.down === i ? 'redSoft' : 'base');
-          if (i > 0) for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) wins.set(w++, x - 1.04 + c * 0.52, 0.75 + r * 0.55, 0.71, s.down === i ? 'chip' : 'markSoft');
+          if (i > 0) for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) wins.set(w++, x - 1.04 + c * 0.52, 0.75 + r * 0.55, 0.71, s.down === i ? 'chip' : e.dark ? 'mark' : 'markSoft');
           e.flag(`az-${i}`, s.down === i ? `Zone ${ZN[i]} mất điện` : `Zone ${ZN[i]}`, s.down === i ? 'red' : null);
         });
         wins.done(w);
@@ -116,9 +118,9 @@ export const scene = defineScene<S>({
           const d = hs[h];
           const on = h < n;
           const ok = Math.min(d.load, d.capacity);
-          load.set(h, BX(h), 0.1 + (ok * U) / 2, 0, 'ink', 1, on ? Math.max(0.0001, ok * U) : 0.0001);
-          lost.set(h, BX(h), 0.1 + (ok + d.dropped / 2) * U, 0, 'red', 1, on && d.dropped ? d.dropped * U : 0.0001);
-          cold.set(h, BX(h), 0.1 + (d.load + 0.18) * U, 0, 'mark', on && d.cold ? 1 : 0.0001, on && d.cold ? 0.14 : 0.0001);
+          bar(load, h, 0.1, on ? ok * U : 0, 'ink');
+          bar(lost, h, 0.1 + ok * U, on ? d.dropped * U : 0, 'red');
+          bar(cold, h, 0.1 + d.load * U, on && d.cold ? 0.14 : 0, 'mark');
           caps[h].visible = on && d.capacity > 0;
           caps[h].scale.y = Math.max(0.001, d.capacity * U);
           caps[h].position.y = 0.1 + (d.capacity * U) / 2;

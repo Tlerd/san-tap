@@ -1,0 +1,8 @@
+[
+  { "front": "Một kiểu thỏa interface trong Go khi nào?", "back": "Khi nó có đủ các method. Không cần khai báo `implements`." },
+  { "front": "Method dùng `*T` receiver: `T` hay `*T` thỏa interface?", "back": "Chỉ `*T`." },
+  { "front": "Khi nào một giá trị interface bằng `nil`?", "back": "Khi nó chưa chứa **kiểu** lẫn giá trị nào. Con trỏ nil có kiểu thì không nil." },
+  { "front": "Vì sao đa hình giúp khi thêm loại mới?", "back": "Thêm kiểu mới, code đang gọi qua interface **không sửa**." },
+  { "front": "Vì sao nên giữ interface nhỏ?", "back": "Nhiều kiểu thỏa được hơn, và bản giả để test ngắn hơn." },
+  { "front": "Khi nào `switch` tốt hơn interface?", "back": "Ít nhánh, ổn định, một nơi dùng, hoặc chỉ khác con số." }
+]

@@ -1,0 +1,15 @@
+{
+  "summary": "Dùng interface để mỗi gói giá tự biết cách tính, và tránh bẫy interface chứa con trỏ nil.",
+  "goals": [
+    "Sau bài này bạn viết được interface nhỏ và nhiều kiểu cùng thỏa nó.",
+    "Bạn thay được một switch theo loại bằng đa hình, và biết khi nào không nên thay.",
+    "Bạn giải thích được vì sao trả con trỏ nil qua error làm err != nil."
+  ],
+  "sources": [
+    { "title": "The Go Specification: Interface types", "url": "https://go.dev/ref/spec#Interface_types", "kind": "docs" },
+    { "title": "The Go Specification: Method sets", "url": "https://go.dev/ref/spec#Method_sets", "kind": "docs" },
+    { "title": "Effective Go: Interfaces", "url": "https://go.dev/doc/effective_go#interfaces", "kind": "docs" },
+    { "title": "Go FAQ: Why is my nil error value not equal to nil?", "url": "https://go.dev/doc/faq#nil_error", "kind": "docs" },
+    { "title": "otp-sender.ts", "url": "apps/api/src/modules/otp/otp-sender.ts", "kind": "monsport" }
+  ]
+}

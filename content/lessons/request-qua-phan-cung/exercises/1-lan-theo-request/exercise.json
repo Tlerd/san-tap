@@ -1,0 +1,10 @@
+{
+  "title": "Lần theo các yêu cầu đặt sân qua mạng, app và pool database",
+  "kind": "go", "file": "trace.go", "lang": "go", "level": 3,
+  "prompt": "Bạn mô phỏng đường đi của nhiều yêu cầu để biết chặng nào làm chậm. Mọi thời gian tính bằng ms, `RTT` luôn chẵn.\n\nVới mỗi `Req`:\n\n1. Nếu `NewConn`, tốn thêm `DNS + 2*RTT` (tra DNS, bắt tay TCP và TLS).\n2. Đi tới server mất `RTT/2`.\n3. App tính `AppCPU` (giả sử đủ nhân, không ai chờ CPU).\n4. Lấy một trong `PoolSize` kết nối. Ai **sẵn sàng trước** được trước; bằng nhau thì theo thứ tự trong danh sách. Giữ kết nối `DB` ms.\n5. Trả lời đi về mất `RTT/2`.\n\nViết `Trace(reqs []Req, cfg Config) []Result`, kết quả **theo thứ tự đầu vào**:\n\n- `Total`: từ `Start` tới lúc khách nhận trả lời.\n- `Wait`: thời gian đứng chờ kết nối.\n- `Slowest`: chặng lớn nhất trong `\"network\"` (mọi thời gian mạng, kể cả mở kết nối), `\"app\"`, `\"pool\"`, `\"db\"`. Bằng nhau thì lấy tên đứng trước trong danh sách này.",
+  "hints": [
+    "Tính `ready` (lúc yêu cầu cần kết nối) cho mọi request trước. Sau đó mới phát kết nối theo thứ tự `ready` tăng dần.",
+    "Sắp xếp một slice **chỉ số** bằng `slices.SortStableFunc` để giữ được vị trí gốc. Giữ `free := make([]int, cfg.PoolSize)` là lúc mỗi kết nối rảnh.",
+    "Với từng chỉ số `i` theo thứ tự đó: `k` là kết nối có `free[k]` nhỏ nhất; `begin := max(ready[i], free[k])`; `free[k] = begin + cfg.DB`; `Wait = begin - ready[i]`."
+  ]
+}

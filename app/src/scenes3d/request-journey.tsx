@@ -92,11 +92,12 @@ export const scene = defineScene<S>({
     return {
       parts,
       anchors,
-      view: e.narrow ? { az: -32, el: 46 } : { az: -14, el: 34 },
+      view: e.narrow ? { az: -52, el: 40 } : { az: -14, el: 34 },
       minFocus: 3.6,
+      quiet: e.narrow ? ['router', 'edge', 'lb', 'nic', 'kernel', 'app'] : [],
       labelAt: { isp: V(-1.2, 0.5, 0.6), nic: V(7.75, 0.1, 1.4), kernel: V(7.75, 0.75, 1.4), app: V(7.75, 1.5, 1.4), lb: V(4, 0.05, 1.7) },
       update(s) {
-        e.label('place', `Server ở ${PLACES[s.place].name}, 1 vòng ${PLACES[s.place].rtt} ms`, V(5.6, 0.15, 3.2), { prio: 7, tone: 'ink' });
+        e.label('place', `Server ở ${PLACES[s.place].name}, 1 vòng ${PLACES[s.place].rtt} ms`, V(5.6, 0.15, e.narrow ? 5 : 3.2), { prio: 7, tone: 'ink' });
         if (s.sent === sent) return;
         sent = s.sent;
         e.clearFly('req');

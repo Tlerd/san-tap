@@ -1,0 +1,7 @@
+[
+  { "front": "`t.Errorf` khác `t.Fatalf` thế nào?", "back": "`Errorf` ghi lỗi rồi chạy tiếp. `Fatalf` ghi lỗi rồi dừng test đó." },
+  { "front": "Nên chọn case test ở đâu?", "back": "Ở **ranh giới** của luật: đúng ngưỡng, ngay trước và ngay sau." },
+  { "front": "Fake khác mock thế nào?", "back": "Fake là cài đặt gọn chạy được, kiểm trạng thái. Mock đặt kỳ vọng về lời gọi." },
+  { "front": "Làm sao test code phụ thuộc giờ hiện tại?", "back": "Tiêm đồng hồ, ví dụ field `now func() time.Time`." },
+  { "front": "Vì sao phải thấy test đỏ trước?", "back": "Để chắc nó thật sự bắt được việc thiếu hành vi." }
+]

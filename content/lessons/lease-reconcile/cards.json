@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao worker hết lease vẫn có thể ghi?", "back": "Process bị đứng thì không kiểm tra được gì; tỉnh dậy nó làm tiếp. Hết hạn không dừng ai." },
+  { "front": "Fencing token được kiểm tra ở đâu?", "back": "Ở **nơi ghi**, trong cùng transaction với lần ghi." },
+  { "front": "Store chỉ nhớ token lớn nhất đã thấy thì không chặn được gì?", "back": "Lần ghi muộn tới **trước khi** chủ mới ghi lần đầu." },
+  { "front": "`SKIP LOCKED` làm gì?", "back": "Bỏ qua dòng người khác đang khóa, để nhiều worker chia việc không chờ nhau." },
+  { "front": "Compensation khác rollback thế nào?", "back": "Rollback xóa như chưa xảy ra. Compensation là **hành động ngược mới**, để lại dấu vết, cần lặp lại được." },
+  { "front": "Cổng chưa có giao dịch cho một đơn đang treo đã lâu. Ghi gì?", "back": "`unknown` và cho người xem, không ghi `failed`." }
+]

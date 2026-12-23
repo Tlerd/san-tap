@@ -1,0 +1,10 @@
+{
+  "title": "Kho đặt sân sống sót qua mất điện",
+  "kind": "go", "file": "store.go", "lang": "go", "level": 3,
+  "prompt": "Bạn viết một kho đặt sân dùng nhật ký ghi trước. `Disk` giả lập ổ đĩa: `Append` mới vào page cache, `Sync` mới bền. Mất điện thì mọi thứ chưa `Sync` biến mất, hoặc chỉ còn **một phần**.\n\nMỗi bản ghi là một dòng `slot|customer\\n`.\n\nViết:\n\n- `Open(d Disk)`: đọc nhật ký và dựng lại các đơn. Dòng cuối **không có** `\\n` là dòng cụt: bỏ nó và cắt nó khỏi đĩa bằng `Truncate`.\n- `Book(slot, customer)`: khung giờ đã có người thì trả `ErrTaken`. Chỉ trả `nil` khi đơn đã bền. Đĩa lỗi thì trả lỗi và khung giờ vẫn coi như trống.\n\nTên khách không chứa `|` hay xuống dòng.",
+  "hints": [
+    "Thứ tự trong `Book`: kiểm tra trùng, `Append`, `Sync`, rồi **mới** ghi vào map. Lỗi ở đâu thì trả ngay ở đó.",
+    "Trong `Open`: `end := strings.LastIndexByte(data, '\\n') + 1`. Mọi thứ sau `end` là phần cụt. Nếu không cắt, đơn kế tiếp sẽ dính vào đuôi cụt.",
+    "`for _, line := range strings.Split(data[:end], \"\\n\")`, rồi `slot, customer, ok := strings.Cut(line, \"|\")`; chỉ lưu khi `ok`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Ai tạo idempotency key, và khi nào?", "back": "**Client**, khi người dùng bấm. Một ý định một khóa, giữ tới khi có kết quả cuối." },
+  { "front": "Vì sao request ID không thay được idempotency key?", "back": "Request ID đổi ở mỗi lần gửi, nên không nối được lần gửi lại với lần đầu." },
+  { "front": "Giữ chỗ khóa thế nào để hai request cùng lúc không cùng làm?", "back": "`INSERT ... ON CONFLICT DO NOTHING` trên khóa duy nhất `(customer_id, key)`, commit trước khi gọi cổng." },
+  { "front": "Bốn câu trả lời theo trạng thái của khóa?", "back": "Mới: làm. Đang xử lý: 409. Đã xong: trả kết quả cũ. Khác fingerprint: 422." },
+  { "front": "Gọi cổng timeout thì khóa ở trạng thái nào?", "back": "Vẫn `in_progress`. Không xóa, không ghi thất bại." },
+  { "front": "Khóa idempotency **không** chặn được gì?", "back": "Hai ý định khác khóa cho cùng một đơn đã trả. Cần thêm luật nghiệp vụ." }
+]

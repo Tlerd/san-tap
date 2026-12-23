@@ -1,0 +1,10 @@
+{
+  "title": "Hết hạn yêu cầu chờ, với đồng hồ tiêm vào",
+  "kind": "go", "file": "expire.go", "lang": "go", "level": 3,
+  "prompt": "Một việc chạy định kỳ: chuyển các yêu cầu đặt sân quá hạn thành hết hạn, rồi báo khách. Test đưa vào đồng hồ giả, repo giả và bộ báo tin giả.\n\nViết `Job.Run()`:\n\n- Hỏi giờ bằng `j.Now`, **đúng một lần** cho cả lượt. Không gọi `time.Now`.\n- Lấy danh sách bằng `Repo.Pending()`. Lỗi thì trả `0` và lỗi.\n- Yêu cầu quá hạn khi `Deadline` **trước** giờ hiện tại. Đúng bằng hạn thì chưa.\n- Gọi `Repo.Expire(id)`. Nó trả `false` khi yêu cầu đã được ai đó xử lý rồi: không đếm, không báo tin.\n- `Expire` lỗi với một đơn thì vẫn xử lý đơn sau, và lỗi đó nằm trong lỗi trả về.\n- Chỉ sau khi `Expire` trả `true` mới báo tin. Báo tin lỗi không làm giảm số đếm.\n\nTrả số yêu cầu vừa hết hạn.",
+  "hints": [
+    "Dòng đầu: `now := j.Now()`. Sau đó chỉ dùng biến `now`.",
+    "Đúng bằng hạn thì chưa hết: dùng `if !r.Deadline.Before(now) { continue }`.",
+    "`ok, err := j.Repo.Expire(r.ID)`: lỗi thì gom vào `errs` và `continue`; `!ok` thì `continue`; còn lại `n++` rồi `_ = j.Notifier.Notify(r.ID)` (hoặc ghi log). Cuối: `return n, errors.Join(errs...)`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Không mất tin, không cộng điểm hai lần",
+  "kind": "go", "file": "outbox.go", "lang": "go", "level": 3,
+  "prompt": "File cho sẵn một database giả có transaction: `db.Tx(fn)` chỉ giữ thay đổi khi `fn` trả `nil`. Đừng sửa phần đó. Viết ba hàm ở cuối file.\n\n**`Confirm(db, booking, customer)`**: đặt đơn thành `\"confirmed\"` và thêm một tin vào outbox, cùng một transaction. Đơn đã `confirmed` thì không làm gì.\n\n**`Relay(db, publish)`**: gửi mọi tin chưa gửi, theo thứ tự. `publish` lỗi thì dừng và trả lỗi. Gửi được thì đánh dấu đã gửi.\n\n**`Consume(db, msg)`**: cộng 10 điểm cho `msg.Customer`, mỗi `msg.ID` đúng một lần, kể cả khi message được giao lại hay đến đồng thời.\n\nBài kiểm tra sẽ làm hỏng từng thao tác ghi để giả crash.",
+  "hints": [
+    "`Confirm` chỉ gọi `db.Tx` **một lần**, bên trong có cả `tx.SetStatus` lẫn `tx.AddOutbox`. Trả lỗi ra khỏi `fn` để rollback.",
+    "`Relay`: lấy danh sách bằng `db.Tx` và `tx.Unsent()`. Gọi `publish` **ngoài** transaction. Sau đó mở transaction khác để `tx.MarkSent(m.ID)`.",
+    "`Consume`: trong một `db.Tx`, nếu `tx.InInbox(msg.ID)` thì `return nil`; ngược lại `tx.AddPoints` rồi `tx.AddInbox`, trả lỗi của từng lệnh."
+  ]
+}

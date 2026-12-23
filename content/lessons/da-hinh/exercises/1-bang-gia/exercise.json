@@ -1,0 +1,10 @@
+{
+  "title": "Bảng giá ghép được, và một lỗi nil ẩn trong hàm kiểm tra",
+  "kind": "go", "file": "pricing.go", "lang": "go", "level": 2,
+  "prompt": "Viết lõi tính giá không dùng `switch` theo tên gói.\n\n- `Flat{PerHour}`: số giờ nhân giá.\n- `ByTime{Normal, Peak}`: giá cao điểm khi `b.Peak` đúng.\n- `Discount{Base, Percent}`: lấy giá của `Base` rồi giảm `Percent` phần trăm (chia số nguyên, tính `full - full*Percent/100`). `Base` là **bất kỳ** `Rule`.\n- `Cheapest(b, rules...)`: trả giá thấp nhất và `true`. Không có rule nào thì trả `false`. Người khác sẽ thêm kiểu `Rule` mới, hàm vẫn phải đúng.\n- `Check(b)`: trả `*HoursError` khi `b.Hours <= 0`, ngược lại **không có lỗi**. Hàm này đang có một lỗi khó thấy.\n\n`rules ...Rule` nghĩa là nhận số tham số tùy ý, bên trong `rules` là một slice.",
+  "hints": [
+    "`Discount.Price` chỉ cần gọi `d.Base.Price(b)`, không cần biết Base là kiểu gì.",
+    "`Cheapest`: nếu `len(rules) == 0` thì trả `0, false`. Gán giá đầu tiên làm mốc rồi so với các giá còn lại.",
+    "`Check`: biến `bad *HoursError` nil khi trả qua `error` vẫn khác nil. Viết `if ... { return &HoursError{b.Hours} }` rồi `return nil`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "DNS làm gì, và TTL là gì?", "back": "Đổi tên miền thành IP. **TTL** là số giây được nhớ câu trả lời." },
+  { "front": "Latency khác bandwidth?", "back": "Latency: mất bao lâu để tới nơi. Bandwidth: mỗi giây chở được bao nhiêu." },
+  { "front": "Request HTTPS mới (DNS đã cache) tốn mấy RTT?", "back": "Thường **3**: TCP, TLS 1.3, rồi HTTP." },
+  { "front": "Vì sao một lần đọc từ TCP không bằng một request?", "back": "TCP là **dòng byte**. Có thể đọc được nửa request hoặc hai request dính nhau." },
+  { "front": "Keep-alive tiết kiệm gì?", "back": "Request sau bỏ được bắt tay TCP và TLS." },
+  { "front": "HTTP/2 thêm gì so với HTTP/1.1?", "back": "Nhiều request xen nhau trên **một** kết nối (multiplexing)." }
+]

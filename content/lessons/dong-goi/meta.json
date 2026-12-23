@@ -1,0 +1,14 @@
+{
+  "summary": "Giấu field, kiểm tra ở constructor và method để một booking không bao giờ rơi vào trạng thái vô lý.",
+  "goals": [
+    "Sau bài này bạn nêu được invariant của một object và chỉ ra chỗ giữ nó.",
+    "Bạn viết được constructor, pointer receiver và getter không làm lộ dữ liệu.",
+    "Bạn nói được private của Java khác chữ thường của Go ở đâu."
+  ],
+  "sources": [
+    { "title": "The Go Specification: Exported identifiers", "url": "https://go.dev/ref/spec#Exported_identifiers", "kind": "docs" },
+    { "title": "Effective Go: Getters", "url": "https://go.dev/doc/effective_go#Getters", "kind": "docs" },
+    { "title": "Go FAQ: Should I define methods on values or pointers?", "url": "https://go.dev/doc/faq#methods_on_values_or_pointers", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "Lease chỉ xếp lịch ai làm; nơi ghi phải từ chối token cũ, và việc dở dang phải được đối soát rồi bù lại.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao worker hết lease vẫn ghi được, và fencing token chặn nó ở đâu, không chặn gì.",
+    "Bạn chia việc cho nhiều worker bằng lease và SKIP LOCKED, và giữ chỗ có hạn cho đơn đặt sân.",
+    "Bạn viết được job đối soát chạy lại bao nhiêu lần cũng đúng, kèm bước hoàn tiền bù."
+  ],
+  "sources": [
+    { "title": "Martin Kleppmann: How to do distributed locking", "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html", "kind": "docs" },
+    { "title": "PostgreSQL: SELECT (FOR UPDATE SKIP LOCKED)", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE", "kind": "docs" },
+    { "title": "Microsoft Azure Architecture: Compensating Transaction pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction", "kind": "docs" },
+    { "title": "Stripe API: Idempotent requests", "url": "https://docs.stripe.com/api/idempotent_requests", "kind": "docs" },
+    { "title": "booking-time.ts (confirmDeadline)", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "booking-sync.ts (expireBookings)", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "The lease expired, yet the old worker still writes", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-09", "kind": "200lab" },
+    { "title": "Time-limited holds during payment: Redis or Postgres", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-10", "kind": "200lab" },
+    { "title": "Undo completed steps when a later step fails", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-14", "kind": "200lab" }
+  ]
+}

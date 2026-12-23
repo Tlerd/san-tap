@@ -1,0 +1,10 @@
+{
+  "title": "Booking không thể sinh ra sai, cũng không thể bị đổi thành sai",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 2,
+  "prompt": "Giờ tính bằng **phút từ 00:00**: 19:00 là `1140`. Sân mở từ 05:00 (`300`) tới 23:00 (`1380`).\n\nViết `NewBooking(customer, court, start, end)`. Đơn hợp lệ khi:\n\n- tên khách không rỗng và không chỉ gồm dấu cách,\n- số sân lớn hơn 0,\n- `start` và `end` là bội của 30,\n- dài ít nhất 60 phút,\n- nằm trọn trong giờ mở cửa.\n\nĐơn sai trả `nil` và lỗi nhận ra được bằng `errors.Is(err, ErrInvalid)`.\n\nViết getter `Customer()`, `Court()`, `Start()`, `End()`. Viết `Reschedule(start, end)` đổi giờ theo cùng luật. Đổi thất bại thì đơn **giữ nguyên**.\n\nMọi field của `Booking` phải viết thường.",
+  "hints": [
+    "Gom luật giờ vào một hàm `checkTime(start, end) error`, để `NewBooking` và `Reschedule` dùng chung.",
+    "Bội của 30: `start%30 == 0`. Tên chỉ có dấu cách: `strings.TrimSpace(customer) == \"\"`.",
+    "`Reschedule` dùng receiver `(b *Booking)`: gọi `checkTime` trước, có lỗi thì `return err`, sau đó mới gán `b.start, b.end`."
+  ]
+}

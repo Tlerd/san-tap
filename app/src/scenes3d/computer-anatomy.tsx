@@ -53,7 +53,7 @@ export const scene = defineScene<S>({
     for (let i = 0; i < 2; i++) e.box(0.85, 0.12, 0.75, 'base2', { parent: ssd, x: 0.25 + i * 1, y: 0.18, r: 0.04 });
     e.box(0.5, 0.12, 0.5, 'base3', { parent: ssd, x: -0.6, y: 0.18, r: 0.04 });
     e.box(0.18, 0.24, 1.2, 'base3', { parent: ssd, x: -1.75, r: 0.03 });
-    e.decal('SSD', 0.36, 'chip', { parent: ssd, x: 0.75, y: 0.31, flat: true });
+    e.decal('SSD', 0.3, 'ink', { parent: ssd, x: 0.25, y: 0.31, flat: true });
 
     const nic = e.group({ x: 4.7, z: -2.6, part: 'nic' });
     e.box(1.9, 0.14, 1.9, 'chip', { parent: nic, r: 0.04 });
@@ -86,6 +86,7 @@ export const scene = defineScene<S>({
       parts: { cpu, ram, ssd, nic, gpu, power, l3, ...first },
       view: e.narrow ? { az: 28, el: 52 } : { az: 22, el: 42 },
       minFocus: 2.6,
+      labelAt: { cpu: V(-3.1, 0.35, -2.35), ssd: V(-3.3, 0.35, 3.1) },
       update(s, now) {
         const dur = now ? 0 : 700;
         inner.visible = true;

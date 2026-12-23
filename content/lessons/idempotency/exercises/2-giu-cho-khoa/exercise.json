@@ -1,0 +1,10 @@
+{
+  "title": "Giữ chỗ khóa trong một câu SQL",
+  "kind": "sql", "file": "reserve.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `idempotency(customer_id, key, fingerprint, status, response, expires_at)` có khóa chính `(customer_id, key)`. Thời gian là số giây.\n\nBây giờ là `1000`. Khách `7` gửi khóa `'k1'` với fingerprint `'f-new'`. Viết **một** câu lệnh giữ chỗ: trạng thái `'in_progress'`, `response` là `NULL`, `expires_at` là `4600`.\n\n- Khóa chưa có: chèn dòng mới.\n- Khóa đã `completed` và `expires_at <= 1000`: dùng lại dòng đó cho lần mới.\n- Mọi trường hợp khác: không đổi gì và không báo lỗi. Kể cả khóa `in_progress` đã quá hạn.\n\nApp xem số dòng bị ảnh hưởng để biết mình có giữ được khóa không.",
+  "hints": [
+    "`INSERT ... ON CONFLICT (customer_id, key) DO UPDATE SET ... WHERE ...` chỉ cập nhật khi điều kiện đúng.",
+    "Trong `DO UPDATE`, `excluded.fingerprint` là giá trị định chèn, còn `idempotency.status` là giá trị đang có.",
+    "`... DO UPDATE SET fingerprint = excluded.fingerprint, status = excluded.status, response = NULL, expires_at = excluded.expires_at WHERE idempotency.status = 'completed' AND idempotency.expires_at <= 1000;`"
+  ]
+}

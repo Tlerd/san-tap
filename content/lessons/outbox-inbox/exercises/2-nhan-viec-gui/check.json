@@ -1,0 +1,35 @@
+{
+  "schema": "CREATE TABLE outbox (id INTEGER PRIMARY KEY, status TEXT NOT NULL, attempts INTEGER NOT NULL, claimed_until INTEGER);",
+  "cases": [
+    {
+      "name": "lấy hai tin cũ nhất",
+      "seed": "INSERT INTO outbox VALUES (3,'pending',0,NULL), (1,'pending',0,NULL), (2,'pending',0,NULL);",
+      "after": "SELECT id, status, attempts, claimed_until FROM outbox ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "bỏ qua tin đang được giữ",
+      "seed": "INSERT INTO outbox VALUES (1,'pending',1,1030), (2,'pending',0,NULL), (3,'pending',0,NULL), (4,'pending',0,NULL);",
+      "after": "SELECT id, status, attempts, claimed_until FROM outbox ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "nhận lại tin của relay đã quá hạn",
+      "seed": "INSERT INTO outbox VALUES (1,'pending',1,999), (2,'pending',1,1000), (3,'pending',0,NULL);",
+      "after": "SELECT id, status, attempts, claimed_until FROM outbox ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "không đụng tin đã gửi hay đã hỏng",
+      "seed": "INSERT INTO outbox VALUES (1,'sent',1,NULL), (2,'failed',5,NULL), (3,'pending',0,NULL), (4,'sent',1,500);",
+      "after": "SELECT id, status, attempts, claimed_until FROM outbox ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "tin đã thử đủ 5 lần thì thôi",
+      "seed": "INSERT INTO outbox VALUES (1,'pending',5,500), (2,'pending',4,500), (3,'pending',0,NULL), (4,'pending',0,NULL);",
+      "after": "SELECT id, status, attempts, claimed_until FROM outbox ORDER BY id",
+      "ordered": true
+    }
+  ]
+}

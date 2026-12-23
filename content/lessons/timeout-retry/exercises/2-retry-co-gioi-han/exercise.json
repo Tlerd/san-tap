@@ -1,0 +1,10 @@
+{
+  "title": "Vòng retry có backoff, jitter, deadline và ngân sách",
+  "kind": "go", "file": "retry.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Do(ctx, cfg, op)` và `Budget`. Đồng hồ, giấc ngủ và số ngẫu nhiên đều được truyền vào, nên test không phải chờ thật.\n\n`Do` gọi `op` tối đa `cfg.MaxAttempts` lần:\n\n- chỉ thử lại khi lỗi là `*Retryable` (có thể đã bọc); lỗi khác trả về ngay;\n- delay trước lần thử lại thứ `n` (n từ 1) là `Rand() × min(Cap, Base × 2^(n-1))`;\n- nếu `Retryable.After` lớn hơn delay đó thì chờ `After`;\n- nếu `ctx` có deadline và `Now() + delay` chạm hoặc vượt nó thì trả lỗi của `op`, không ngủ;\n- nếu có `Budget` và `Take()` trả `false` thì trả lỗi của `op`;\n- `Sleep` trả lỗi thì `Do` trả đúng lỗi đó.\n\n`Budget` dùng số nguyên, đơn vị là một phần mười token: `NewBudget(max)` bắt đầu đầy với `max` token. Mỗi lần gọi `Do` nạp đúng một lần 1/10 token, không vượt `max`. Mỗi lần thử lại tốn 1 token.",
+  "hints": [
+    "Viết `Budget` với `units` là số phần mười: đầy là `max*10`, `deposit` cộng 1, `Take` trừ 10 khi đủ. Bảo vệ bằng mutex.",
+    "Gọi `deposit()` một lần ở đầu `Do`, ngoài vòng lặp. Lấy `*Retryable` bằng `errors.As`.",
+    "Thứ tự trong vòng lặp: gọi `op`, kiểm tra lỗi, kiểm tra số lần, tính delay, kiểm tra deadline, lấy budget, ngủ. Lấy budget sau deadline để không phí token."
+  ]
+}

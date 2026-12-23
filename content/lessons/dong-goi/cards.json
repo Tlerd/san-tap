@@ -1,0 +1,7 @@
+[
+  { "front": "Invariant là gì?", "back": "Điều **luôn đúng** về một object trong suốt đời nó, ví dụ giờ kết thúc sau giờ bắt đầu." },
+  { "front": "Go che giấu ở cấp nào?", "back": "Cấp **package**. Mọi file cùng package vẫn đọc và sửa được field chữ thường." },
+  { "front": "Vì sao method sửa dữ liệu phải dùng pointer receiver?", "back": "Receiver giá trị nhận **bản sao**, sửa xong bản gốc không đổi." },
+  { "front": "Go thay constructor bằng gì?", "back": "Hàm thường `NewX` kiểm tra đầu vào, trả object hoặc error." },
+  { "front": "Getter trả slice thì cần làm gì?", "back": "Trả **bản sao** (`slices.Clone`), nếu không bên ngoài sửa được dữ liệu bên trong." }
+]

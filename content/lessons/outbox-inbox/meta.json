@@ -1,0 +1,19 @@
+{
+  "summary": "Ghi ý định gửi tin vào chính database trong cùng transaction, gửi ít nhất một lần, và để bên nhận bỏ bản trùng.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được cửa sổ crash giữa ghi database và gửi tin, theo cả hai thứ tự.",
+    "Bạn viết được outbox, relay và inbox sao cho crash ở đâu cũng không mất tin và không cộng hai lần.",
+    "Bạn biết phải theo dõi gì để một relay đứng im không trôi qua lặng lẽ."
+  ],
+  "sources": [
+    { "title": "microservices.io: Pattern: Transactional outbox", "url": "https://microservices.io/patterns/data/transactional-outbox.html", "kind": "docs" },
+    { "title": "microservices.io: Pattern: Idempotent Consumer", "url": "https://microservices.io/patterns/communication-style/idempotent-consumer.html", "kind": "docs" },
+    { "title": "Amazon SQS: Visibility timeout", "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-visibility-timeout.html", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "PostgreSQL: SELECT (FOR UPDATE SKIP LOCKED)", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "migration f014_web_push (trigger pg_notify)", "url": "apps/api/prisma/migrations/20261020000000_f014_web_push/migration.sql", "kind": "monsport" },
+    { "title": "A database write and an external call do not share a transaction", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-07", "kind": "200lab" },
+    { "title": "Stop a consumer from processing a redelivered message twice", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-08", "kind": "200lab" }
+  ]
+}

@@ -15,20 +15,23 @@ const at = (layer: number, deg: number) => {
   return V(Math.cos(a) * r, TOP[layer], Math.sin(a) * r);
 };
 const SPOT: Record<string, [number, number]> = { booking: [0, 0], 'book-court': [1, 152], 'repo-port': [1, 38], 'http-handler': [2, 154], 'repo-impl': [2, 31], router: [3, 170], db: [3, 6] };
+/** Màn hẹp: rải các khối theo chiều dọc để nhãn không đè nhau. */
+const SPOT_NARROW: typeof SPOT = { booking: [0, 0], 'book-court': [1, 178], 'repo-port': [1, 24], 'http-handler': [2, 142], 'repo-impl': [2, 54], router: [3, 192], db: [3, -12] };
 const NAMES: Record<string, string> = { booking: 'Booking', 'book-court': 'BookCourt', 'repo-port': 'port BookingRepo', 'http-handler': 'Handler', 'repo-impl': 'Repo', db: 'Database' };
 
 export const scene = defineScene<S>({
   init: () => ({ db: 'postgres', violated: false, swapped: false }),
   build(e) {
+    const spot = e.narrow ? SPOT_NARROW : SPOT;
     e.sheet(15.5, 15);
     for (let i = 3; i >= 0; i--) e.cyl(R[i], TOP[i], COLOR[i], { seg: 56 });
     ['Entities', 'Use cases', 'Adapters', 'Frameworks, DB'].forEach((t, i) => {
-      const p = i === 0 ? V(0, TOP[0], 1.2) : at(i, 90);
+      const p = i === 0 ? V(0, TOP[0], 1.2) : V(0, TOP[i], R[i] - 0.45);
       e.decal(t, i === 0 ? 0.36 : 0.52, i < 2 ? e.c.onInk : 'ink', { x: 0, y: p.y + 0.012, z: p.z, flat: true });
     });
     const parts: Record<string, THREE.Object3D> = {};
     const skin: Record<string, THREE.Mesh[]> = {};
-    for (const [id, [layer, deg]] of Object.entries(SPOT)) {
+    for (const [id, [layer, deg]] of Object.entries(spot)) {
       const p = at(layer, deg);
       const g = e.group({ x: p.x, y: p.y, z: p.z, part: id });
       parts[id] = g;
@@ -46,9 +49,9 @@ export const scene = defineScene<S>({
     let drawn = '';
     return {
       parts,
-      view: e.narrow ? { az: 0, el: 52 } : { az: 0, el: 44 },
+      view: e.narrow ? { az: 0, el: 60 } : { az: 0, el: 44 },
       minFocus: 4,
-      labelAt: Object.fromEntries(Object.entries(SPOT).filter(([id]) => id !== 'booking').map(([id, [l, d]]) => [id, at(l, d).add(V(0, -0.1, 1.15))])),
+      labelAt: Object.fromEntries(Object.entries(spot).filter(([id]) => id !== 'booking').map(([id, [l, d]]) => [id, at(l, d).add(V(0, -0.1, 1.15))])),
       update(s, now) {
         const mods = modules(s.violated);
         const bad = violations(mods);
@@ -58,8 +61,8 @@ export const scene = defineScene<S>({
           for (const o of [...arrows.children]) o.removeFromParent();
           for (const m of mods)
             for (const to of m.imports) {
-              const [la, da] = SPOT[m.id];
-              const [lb, db] = SPOT[to];
+              const [la, da] = spot[m.id];
+              const [lb, db] = spot[to];
               const a = at(la, da).add(V(0, 0.4, 0));
               const b = at(lb, db).add(V(0, 0.4, 0));
               const dir = b.clone().sub(a).normalize();
@@ -85,7 +88,7 @@ export const scene = defineScene<S>({
         for (const [id, name] of Object.entries(NAMES)) {
           const n = id === 'db' ? (s.db === 'postgres' ? 'Postgres' : 'Map trong RAM') : id === 'repo-impl' ? (s.db === 'postgres' ? 'PostgresRepo' : 'MemoryRepo') : name;
           const fix = hit.includes(id) && id !== 'db';
-          e.flag(id, fix ? `${n}: phải xem lại` : n, fix ? 'red' : id === 'db' && s.swapped ? 'court' : null);
+          e.flag(id, fix ? `${n}: sửa` : n, fix ? 'red' : id === 'db' && s.swapped ? 'court' : null);
         }
       },
     };

@@ -1,0 +1,8 @@
+[
+  { "front": "`write` trả về không lỗi nghĩa là gì?", "back": "Kernel đã nhận dữ liệu vào **page cache**. Chưa chắc đã xuống ổ." },
+  { "front": "`fsync` làm gì?", "back": "Đẩy dữ liệu của file xuống ổ đĩa rồi mới trả về." },
+  { "front": "Thứ tự của WAL khi commit?", "back": "Ghi nhật ký, **fsync nhật ký**, báo thành công, ghi trang dữ liệu sau." },
+  { "front": "Vì sao nhật ký nhanh?", "back": "Ghi **tuần tự** vào cuối một file." },
+  { "front": "Bản ghi cụt ở cuối nhật ký xử lý sao?", "back": "Bỏ nó. Nó chưa được xác nhận với ai." },
+  { "front": "`fsync` có thay được backup không?", "back": "Không. Ổ hỏng hay xóa nhầm vẫn mất dữ liệu." }
+]

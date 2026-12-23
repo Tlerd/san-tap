@@ -1,0 +1,15 @@
+{
+  "summary": "Viết table test trong Go, đóng thế database và đồng hồ, và đi vòng red, green, refactor.",
+  "goals": [
+    "Sau bài này bạn viết được table test với subtest và thông báo lỗi có ích.",
+    "Bạn chọn được case ở ranh giới đủ để bắt code sai.",
+    "Bạn tiêm đồng hồ và fake để test cho cùng kết quả mọi lúc."
+  ],
+  "sources": [
+    { "title": "Package testing", "url": "https://pkg.go.dev/testing", "kind": "docs" },
+    { "title": "Using Subtests and Sub-benchmarks", "url": "https://go.dev/blog/subtests", "kind": "docs" },
+    { "title": "Martin Fowler: Mocks Aren't Stubs", "url": "https://martinfowler.com/articles/mocksArentStubs.html", "kind": "docs" },
+    { "title": "Martin Fowler: Test Driven Development", "url": "https://martinfowler.com/bliki/TestDrivenDevelopment.html", "kind": "docs" },
+    { "title": "clock.ts", "url": "apps/api/src/modules/database/clock.ts", "kind": "monsport" }
+  ]
+}

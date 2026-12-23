@@ -24,7 +24,7 @@ export function humanTime(ns: number): string {
 }
 
 /** Thời gian bóng đi trên màn hình, thang log để người học không phải đợi. */
-export const travelMs = (ns: number): number => Math.round(350 + 420 * Math.log10(Math.max(1, ns)));
+export const travelMs = (ns: number): number => Math.round(700 + 480 * Math.log10(Math.max(1, ns)));
 
 export const LINE_BYTES = 64;
 export const ELEM_BYTES = 8;

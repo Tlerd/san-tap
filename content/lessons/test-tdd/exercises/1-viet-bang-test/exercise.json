@@ -1,0 +1,10 @@
+{
+  "title": "Lần này bạn viết test: bắt cho được mọi bản sai",
+  "kind": "go", "file": "cases.go", "lang": "go", "level": 2,
+  "prompt": "Hàm `Overlaps(aStart, aEnd, bStart, bEnd)` trả `true` khi hai khung giờ giao nhau. Giờ là phút từ 00:00. Khung giờ tính đầu, bỏ cuối: 19:00–20:00 và 20:00–21:00 **không** giao.\n\nBạn không viết hàm đó. Bạn viết **bảng case** trong `Cases()`.\n\nBộ chấm có một bản đúng và nhiều bản sai viết kiểu hay gặp. Bài đạt khi:\n\n- mọi case của bạn đúng với bản đúng,\n- mỗi bản sai bị **ít nhất một** case bắt được,\n- mọi khung giờ trong case có `Start < End`.\n\nTên test đỏ cho biết bản sai nào đang lọt.",
+  "hints": [
+    "Vẽ khung A cố định là 19:00–20:00 trên giấy. Rồi đặt B ở mọi vị trí tương đối với A.",
+    "Cần đủ: đứng cạnh **cả hai phía**, chồng một phần bên trái, chồng bên phải, B nằm trong A, B bao A, trùng khít, rời xa hẳn.",
+    "Tám case với A = 1140, 1200: B = (1080,1140) false; (1200,1260) false; (1110,1170) true; (1170,1230) true; (1155,1185) true; (1110,1230) true; (1140,1200) true; (600,660) false."
+  ]
+}

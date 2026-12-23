@@ -13,7 +13,7 @@ function spots(s: RaftState) {
   const seen = [0, 0];
   return s.group.map((g) => {
     const k = seen[g]++;
-    return g === 0 ? { x: -3.9, z: -1.5 + k * 3.2 } : [{ x: 3, z: -2.5 }, { x: 1.4, z: 1.6 }, { x: 4.4, z: 1.6 }][k];
+    return g === 0 ? { x: -3.9, z: -2.4 + k * 4.1 } : [{ x: 3, z: -2.5 }, { x: 1.4, z: 1.6 }, { x: 4.4, z: 1.6 }][k];
   });
 }
 
@@ -62,6 +62,8 @@ export const scene = defineScene<RaftState>({
           const from = Math.max(0, n.log.length - 6);
           o.log.sync(n.log.slice(from).map((_, k) => ({ i: from + k, done: from + k < n.commit })), (x) => x.i, (x) => ({ x: (x.i - from - (Math.min(6, n.log.length) - 1) / 2) * 0.32 }), { first: now, paint: (x, m) => ((m as THREE.Mesh).material = e.mat(x.done ? 'court' : 'mark')) });
           const role = !n.alive ? 'chết' : n.role === 'leader' ? 'leader' : n.role === 'candidate' ? `ứng cử, ${n.votes.length} phiếu` : 'follower';
+          // Nhãn nằm trên vương miện hoặc lá cờ.
+          e.label(`part:s${i}`, `S${i + 1}`, o.g, { dy: o.crown.visible ? 1.72 : o.flag.visible ? 2.1 : 1.32 });
           e.flag(`s${i}`, `S${i + 1} ${role}, term ${n.term}`, !n.alive ? 'red' : n.role === 'leader' ? 'ink' : n.role === 'candidate' ? 'mark' : null);
         });
         wall.visible = isCut(s);

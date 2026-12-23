@@ -1,0 +1,8 @@
+[
+  { "front": "Tám chặng lớn của một cú bấm Đặt sân?", "back": "Chạm, app, lên sóng, đường mạng, card mạng và kernel, app server, database, quay về và vẽ." },
+  { "front": "UI thread và JavaScript thread trong React Native khác gì?", "back": "UI thread đụng vào native view. JavaScript thread thường chạy logic và render React." },
+  { "front": "Interrupt là gì?", "back": "Tín hiệu từ thiết bị làm CPU tạm dừng để xử lý, ví dụ có gói mới." },
+  { "front": "Connection pool là gì, và hết kết nối thì sao?", "back": "Nhóm kết nối database giữ sẵn. Hết thì request **xếp hàng**." },
+  { "front": "Vì sao code nhanh trên laptop có thể chậm trên cloud?", "back": "Database và người dùng ở xa hơn: mỗi lượt đi-về tốn thời gian mạng." },
+  { "front": "Sửa chậm bắt đầu từ đâu?", "back": "**Đo từng chặng**, kể cả thời gian chờ, rồi sửa chặng lớn nhất." }
+]

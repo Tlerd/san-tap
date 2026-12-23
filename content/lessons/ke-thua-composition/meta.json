@@ -1,0 +1,15 @@
+{
+  "summary": "Embedding không phải kế thừa: giữ trình tự cố định trong một hàm và thay từng bước bằng cách truyền vào.",
+  "goals": [
+    "Sau bài này bạn đoán đúng method nào chạy khi một struct nhúng struct khác.",
+    "Bạn chỉ ra được lớp con đang dựa vào trình tự bên trong của lớp cha.",
+    "Bạn viết được khung cố định nhận các bước làm tham số, và lớp bọc ủy quyền."
+  ],
+  "sources": [
+    { "title": "Go FAQ: Why is there no type inheritance?", "url": "https://go.dev/doc/faq#inheritance", "kind": "docs" },
+    { "title": "Effective Go: Embedding", "url": "https://go.dev/doc/effective_go#embedding", "kind": "docs" },
+    { "title": "The Go Specification: Struct types", "url": "https://go.dev/ref/spec#Struct_types", "kind": "docs" },
+    { "title": "push-sender.ts", "url": "apps/api/src/modules/push/push-sender.ts", "kind": "monsport" },
+    { "title": "Template Method và composition: chuỗi bước cố định nên nằm ở đâu", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-06", "kind": "200lab" }
+  ]
+}

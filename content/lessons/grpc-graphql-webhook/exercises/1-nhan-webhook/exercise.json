@@ -1,0 +1,10 @@
+{
+  "title": "Bên nhận webhook: chống giả, chống cũ, chống lặp",
+  "kind": "go", "file": "receiver.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Handle(id, timestamp, signatures, body)` trả về status code.\n\n- `timestamp` là số giây Unix. Lệch `r.now()` quá 5 phút (cả hai chiều), hoặc không phải số, thì trả **401**.\n- `signatures` chứa một hay nhiều chữ ký cách nhau bằng dấu cách. Mỗi chữ ký là `v1,` cộng base64 (chuẩn) của HMAC-SHA256 trên `id.timestamp.body` với `r.secret`. Không chữ ký nào đúng thì trả **401**.\n- ID đã xử lý **thành công**: trả **200**, không gọi `process`.\n- ID đang được xử lý bởi request khác: trả **409**, để bên gửi thử lại.\n- `process` trả lỗi: trả **500**, và lần gửi lại phải được xử lý.\n- Thành công: **200**.\n\nRequest không hợp lệ không được để lại dấu vết gì. Không giữ khóa chung trong lúc chạy `process`.",
+  "hints": [
+    "Kiểm tra theo thứ tự: timestamp, chữ ký, rồi mới đụng tới trạng thái của ID.",
+    "Mỗi ID có ba trạng thái: chưa có, đang xử lý, đã xong. Dùng `map[string]bool` với `false` là đang xử lý và `true` là xong.",
+    "Khóa mutex, xem và đặt `seen[id] = false`, mở khóa. Gọi `process`. Khóa lại: lỗi thì `delete(r.seen, id)`, được thì `seen[id] = true`."
+  ]
+}

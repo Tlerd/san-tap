@@ -1,0 +1,10 @@
+{
+  "title": "Đối soát thanh toán treo và hoàn tiền bù",
+  "kind": "go", "file": "reconcile.go", "lang": "go", "level": 3,
+  "prompt": "File cho sẵn `Store`, `Gateway` và `staleAfter` (5 phút). Viết `Reconcile(s, g, now)`, chạy lại bao nhiêu lần cũng đúng.\n\nVới thanh toán `pending` hoặc `unknown`, hỏi `g.Lookup`:\n\n| Cổng trả | Làm gì |\n|---|---|\n| `succeeded`, giữ chỗ còn | `succeeded`, đơn được xác nhận |\n| `succeeded`, giữ chỗ hết | chuyển `refunding` **rồi** mới hoàn tiền; hoàn xong thì `refunded` |\n| `failed` | `failed` |\n| `none`, tuổi từ 5 phút | `unknown` |\n| `none`, còn mới | để nguyên |\n\nVới thanh toán `refunding`: hoàn lại lần nữa, **cùng key** `refund-<ID>`, không cần hỏi trạng thái.\n\nTrạng thái khác thì không đụng tới. Lỗi ở một thanh toán không được chặn các thanh toán sau; trả lỗi ở cuối.",
+  "hints": [
+    "Lọc bằng `switch p.State` trước. `refunding` đi thẳng tới bước hoàn tiền.",
+    "Viết hàm `refund(id)`: gọi `g.Refund`, chỉ khi không lỗi mới `Transition(id, Refunding, Refunded)`.",
+    "Gom lỗi vào slice, dùng `continue`, cuối cùng `return errors.Join(errs...)`. `none` không bao giờ dẫn tới `Failed`."
+  ]
+}

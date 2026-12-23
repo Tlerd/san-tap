@@ -1,0 +1,10 @@
+{
+  "title": "Vòng đời booking: chỉ đi được các bước hợp lệ",
+  "kind": "go", "file": "lifecycle.go", "lang": "go", "level": 3,
+  "prompt": "Một đơn bắt đầu ở `PENDING`. Bạn viết bốn method. `now` là thời điểm hiện tại, được truyền vào để test được.\n\n| Method | Cho phép từ | Thành |\n|---|---|---|\n| `Confirm(now)` | `PENDING` | `CONFIRMED` |\n| `Reject(now)` | `PENDING` | `REJECTED` |\n| `Cancel(now)` (khách hủy) | `PENDING`, `CONFIRMED` | `CANCELLED` |\n\n- Đã tới giờ chơi (`now` không trước `start`) thì mọi bước đều trả `ErrBadState`.\n- Hủy đơn `CONFIRMED` khi còn **dưới 6 giờ** trả `ErrCallOwner`. Còn đúng 6 giờ thì được. Đơn `PENDING` hủy lúc nào trước giờ chơi cũng được.\n- Bước không hợp lệ trả `ErrBadState`, và đơn không đổi.\n- `History()` trả các trạng thái đã đi qua, bắt đầu bằng `PENDING`. Người gọi sửa kết quả không được làm hỏng đơn.\n\n`New(start)` đã viết sẵn một phần. `time.Time` có `Before` và `Sub`.",
+  "hints": [
+    "Viết một hàm riêng `move(now, to)` kiểm tra giờ chơi, gán trạng thái và ghi lịch sử. Ba method gọi nó.",
+    "Đã tới giờ chơi: `!now.Before(b.start)`. Còn dưới 6 giờ: `b.start.Sub(now) < 6*time.Hour`.",
+    "`Cancel`: `switch b.status` với `case Pending` và `case Confirmed` (kiểm tra 6 giờ), `default` trả `ErrBadState`. `History` trả `slices.Clone(b.history)`."
+  ]
+}

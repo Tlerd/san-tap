@@ -1,0 +1,10 @@
+{
+  "title": "Nhiều relay chia việc mà không giành nhau",
+  "kind": "sql", "file": "claim.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `outbox(id, status, attempts, claimed_until)`. Thời gian là số giây, bây giờ là `1000`.\n\nViết **một** câu `UPDATE` để relay này nhận tối đa **2** tin:\n\n- chỉ tin `status = 'pending'` và `attempts < 5`;\n- chưa ai giữ (`claimed_until IS NULL`) hoặc người giữ đã quá hạn (`claimed_until <= 1000`);\n- tin cũ nhất trước (`id` nhỏ nhất);\n- đặt `claimed_until = 1060` và tăng `attempts` thêm 1.\n\nTăng `attempts` ngay lúc nhận, để một tin làm relay chết cũng không được thử mãi.\n\nSQLite chỉ cho một transaction ghi tại một thời điểm. Trên PostgreSQL, bạn thêm `FOR UPDATE SKIP LOCKED` vào câu chọn con.",
+  "hints": [
+    "`UPDATE ... WHERE id IN (SELECT id ... ORDER BY id LIMIT 2)` giới hạn số dòng được cập nhật.",
+    "Điều kiện giữ chỗ cần ngoặc: `(claimed_until IS NULL OR claimed_until <= 1000)`.",
+    "`UPDATE outbox SET claimed_until = 1060, attempts = attempts + 1 WHERE id IN (SELECT id FROM outbox WHERE status = 'pending' AND attempts < 5 AND (...) ORDER BY id LIMIT 2);`"
+  ]
+}

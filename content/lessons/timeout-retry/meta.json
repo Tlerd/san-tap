@@ -1,0 +1,20 @@
+{
+  "summary": "Timeout nghĩa là không biết kết quả. Chỉ gửi lại khi an toàn, và mọi vòng gửi lại phải có giới hạn.",
+  "goals": [
+    "Sau bài này bạn phân biệt được ba kết cục: thành công, thất bại, chưa biết.",
+    "Bạn quyết định được lỗi nào gửi lại, dựa trên bằng chứng và việc thao tác có lặp lại được không.",
+    "Bạn viết được vòng retry có backoff, jitter, deadline và retry budget."
+  ],
+  "sources": [
+    { "title": "RFC 9110: HTTP Semantics (9.2.2 Idempotent Methods, 10.2.3 Retry-After)", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2.2", "kind": "docs" },
+    { "title": "RFC 6585: Additional HTTP Status Codes (429)", "url": "https://www.rfc-editor.org/rfc/rfc6585.html#section-4", "kind": "docs" },
+    { "title": "AWS Builders' Library: Timeouts, retries, and backoff with jitter", "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/", "kind": "docs" },
+    { "title": "AWS Architecture Blog: Exponential Backoff And Jitter", "url": "https://aws.amazon.com/blogs/architecture/exponential-backoff-and-jitter/", "kind": "docs" },
+    { "title": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/", "kind": "book" },
+    { "title": "Go: context", "url": "https://pkg.go.dev/context", "kind": "docs" },
+    { "title": "otp-sender.ts", "url": "apps/api/src/modules/otp/otp-sender.ts", "kind": "monsport" },
+    { "title": "prisma.service.ts (retryOnDeadlock)", "url": "apps/api/src/modules/database/prisma.service.ts", "kind": "monsport" },
+    { "title": "The request ended but the external outcome is unknown", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-01", "kind": "200lab" },
+    { "title": "Which errors to retry, how often, how far apart", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-04", "kind": "200lab" }
+  ]
+}

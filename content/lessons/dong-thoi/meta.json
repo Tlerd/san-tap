@@ -1,0 +1,17 @@
+{
+  "summary": "Vì sao nhiều goroutine làm trận quá số người, và cách dùng mutex, channel, WaitGroup, context và worker pool.",
+  "goals": [
+    "Sau bài này bạn phân biệt được data race với race condition và chỉ ra chỗ hở.",
+    "Bạn bảo vệ được kiểm tra và ghi bằng mutex mà không giữ khóa khi gọi mạng.",
+    "Bạn viết được worker pool giới hạn số việc, hủy được bằng context và không bỏ rơi goroutine."
+  ],
+  "sources": [
+    { "title": "The Go Memory Model", "url": "https://go.dev/ref/mem", "kind": "docs" },
+    { "title": "Data Race Detector", "url": "https://go.dev/doc/articles/race_detector", "kind": "docs" },
+    { "title": "Package sync", "url": "https://pkg.go.dev/sync", "kind": "docs" },
+    { "title": "Go Concurrency Patterns: Pipelines and cancellation", "url": "https://go.dev/blog/pipelines", "kind": "docs" },
+    { "title": "Go Concurrency Patterns: Context", "url": "https://go.dev/blog/context", "kind": "docs" },
+    { "title": "match-players.service.ts", "url": "apps/api/src/modules/matches/match-players.service.ts", "kind": "monsport" },
+    { "title": "Đọc timeline của hai request chạy song song để tìm race condition", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-02", "kind": "200lab" }
+  ]
+}

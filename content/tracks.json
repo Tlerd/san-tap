@@ -10,7 +10,9 @@
      "id": "cach-hoc",
      "title": "Cách học trên Sân Tập và chạy chương trình Go đầu tiên",
      "minutes": 20,
-     "scenes": [],
+     "scenes": [
+      "computer-anatomy"
+     ],
      "sims": [],
      "outline": "Method: predict, simulate, understand, follow, code, recall, explain, spaced review. go run/build/test. First exercise: Go function.",
      "readFrom": [],
@@ -151,7 +153,9 @@
      "title": "Interface và đa hình: tính giá nhiều kiểu mà không if/else",
      "minutes": 35,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "dependency-ripple"
+     ],
      "outline": "interface, implicit satisfaction, polymorphism, small interfaces, nil interface trap",
      "readFrom": [],
      "exercises": [
@@ -163,7 +167,9 @@
      "title": "Kế thừa và composition: vì sao Go bỏ kế thừa",
      "minutes": 30,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "dependency-ripple"
+     ],
      "outline": "embedding, delegation, fragile base class, Template Method vs composition",
      "readFrom": [
       "dpa-06"
@@ -191,7 +197,9 @@
      "title": "Test trong Go: table test và viết test trước",
      "minutes": 35,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "dependency-ripple"
+     ],
      "outline": "testing pkg, table tests, fakes vs mocks, clock injection, red-green-refactor",
      "readFrom": [],
      "exercises": [
@@ -493,7 +501,9 @@
      "title": "Phân trang cursor, đổi API không làm hỏng app cũ",
      "minutes": 40,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "btree-lookup"
+     ],
      "outline": "offset vs keyset, breaking change, versioning, deprecation, contract test",
      "readFrom": [
       "sd6-06",
@@ -509,7 +519,9 @@
      "title": "gRPC, GraphQL, webhook: chọn cái nào cho ai",
      "minutes": 35,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
      "outline": "protobuf field numbers, deadlines, N+1, webhook signature + replay, choice table",
      "readFrom": [
       "sd6-17",

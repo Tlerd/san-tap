@@ -42,7 +42,7 @@ export const scene = defineScene<LB>({
       parts,
       view: e.narrow ? { az: 0, el: 48 } : { az: 0, el: 38 },
       minFocus: 4,
-      labelAt: { lb: V(0, 0, 5.3) },
+      labelAt: { lb: V(e.narrow ? -1.9 : 0, 0, 5.3) },
       home: (s) => {
         const w = Math.max(3.4, (s.servers.length * LANE) / 2);
         return new THREE.Box3(V(-w, 0, Z - 0.6), V(w, 1.7, 5.2));
@@ -69,7 +69,7 @@ export const scene = defineScene<LB>({
         for (let i = Math.max(3, n); i < 6; i++) e.label(`x${i}`, null);
         for (let i = 0; i < 3; i++) e.labelState(`part:server-${i}`, { on: i < n });
         const list = s.servers.flatMap((v) => v.queue.map((r, i) => ({ ...r, x: laneX(v.id, n), i, slow: v.slow })));
-        reqs.sync(list, (r) => r.id, (r) => ({ x: r.x, y: 0, z: Z + 0.98 + r.i * 0.46, s: 0.38 }), { first: now, dur: 260, from: () => ({ x: 0, y: 0.6, z: 3.4, s: 0.38 }), exit: { z: Z, y: 0.7 } });
+        reqs.sync(list, (r) => r.id, (r) => ({ x: r.x, y: 0.2, z: Z + 0.98 + r.i * 0.46, s: 0.38 }), { first: now, dur: 260, from: () => ({ x: 0, y: 0.6, z: 3.4, s: 0.38 }), exit: { z: Z, y: 0.7 } });
         if (s.t > t && t >= 0 && s.lastSent.length) {
           const to = s.lastSent[s.lastSent.length - 1].server;
           if (to !== null) {

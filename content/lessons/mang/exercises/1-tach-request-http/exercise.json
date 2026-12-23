@@ -1,0 +1,10 @@
+{
+  "title": "Tách request HTTP từ dòng byte TCP",
+  "kind": "go", "file": "parser.go", "lang": "go", "level": 3,
+  "prompt": "TCP đưa cho server từng khúc byte, cắt ở bất kỳ đâu. Bạn viết phần ghép chúng lại thành request.\n\nViết `Feed(chunk []byte) ([]Request, error)` trên `Parser`:\n\n- Trả **mọi** request đã trọn sau khi nhận thêm `chunk`. Phần dở giữ lại cho lần sau.\n- Header kết thúc bằng `\\r\\n\\r\\n`. Dòng đầu có đúng 3 phần: method, đường dẫn, phiên bản.\n- Body dài đúng `Content-Length` **byte**. Tên header không phân biệt hoa thường. Không có header đó thì body rỗng.\n- Dòng đầu sai, hoặc `Content-Length` không phải số từ 0 trở lên, thì trả `ErrBadRequest`.",
+  "hints": [
+    "Nối `chunk` vào bộ đệm `p.buf`. Rồi lặp: tìm `\\r\\n\\r\\n`; chưa có thì dừng và chờ khúc sau.",
+    "Khi có phần header, đọc `Content-Length`. Nếu bộ đệm chưa đủ `đầu + 4 + n` byte thì dừng, **đừng** cắt gì khỏi bộ đệm.",
+    "`head, rest, ok := strings.Cut(p.buf, \"\\r\\n\\r\\n\")`; duyệt `strings.Split(head, \"\\r\\n\")`; dùng `strings.EqualFold` cho tên header, `strconv.Atoi` cho độ dài; xong thì `p.buf = rest[n:]`."
+  ]
+}

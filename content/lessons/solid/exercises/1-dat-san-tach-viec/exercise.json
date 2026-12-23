@@ -1,0 +1,10 @@
+{
+  "title": "Đặt sân tách việc: giá, lưu, báo tin",
+  "kind": "go", "file": "service.go", "lang": "go", "level": 3,
+  "prompt": "Ghép `Service` từ các phần nhỏ. Các interface đã khai sẵn.\n\n**`Service.Book(b)`**:\n\n1. Tiền bắt đầu bằng `b.Hours * perHour`, rồi áp từng `Rule` **theo thứ tự đưa vào**. Gán vào `b.Total`.\n2. Lưu bằng `Saver`. Lỗi thì trả lỗi đó và **không báo tin**.\n3. Báo cho **mọi** `Notifier`. Một cái lỗi không làm đơn thất bại và không chặn cái sau. Trả số lỗi báo tin trong `Receipt.Failed`.\n\n**`MemoryStore`** phải giữ lời hứa của `Saver`:\n\n- dùng được ngay từ zero value (`&MemoryStore{}`),\n- ID đã có thì trả lỗi `ErrDuplicate` và **không đè** đơn cũ,\n- `Find(id)` trả đơn đã lưu.\n\nBạn không cần sửa các interface.",
+  "hints": [
+    "`MemoryStore.Save`: `if _, ok := m.byID[b.ID]; ok { return ErrDuplicate }`, sau đó tạo map nếu còn `nil` rồi mới ghi.",
+    "Trong `Book`: `b.Total = b.Hours * s.perHour`, rồi `for _, r := range s.rules { b.Total = r.Apply(b.Total, b) }`.",
+    "Sau khi `Save` thành công: duyệt `s.notifiers`, `if err := n.Notify(b); err != nil { failed++ }`. Trả `Receipt{Booking: b, Failed: failed}, nil`."
+  ]
+}

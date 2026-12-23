@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao không được dùng lại số field protobuf đã xóa?", "back": "Trên đường truyền chỉ có số. Bản cũ sẽ đọc dữ liệu mới theo nghĩa cũ. Khai báo `reserved`." },
+  { "front": "N+1 là gì?", "back": "1 truy vấn lấy danh sách rồi N truy vấn lấy chi tiết từng phần tử. Chữa bằng gom id thành một truy vấn." },
+  { "front": "Chữ ký webhook nên ký những gì?", "back": "`id.timestamp.body`, trên đúng các byte nhận được." },
+  { "front": "Timestamp trong webhook chống điều gì?", "back": "**Phát lại** một request cũ đã bị chép. Loại nếu lệch quá khoảng cho phép, ví dụ 5 phút." },
+  { "front": "Đánh dấu ID webhook trước hay sau khi xử lý?", "back": "**Sau khi thành công**, tốt nhất trong cùng transaction. Đánh dấu trước thì lỗi làm mất sự kiện." },
+  { "front": "Deadline mặc định của một lời gọi gRPC?", "back": "**Không có.** Client phải tự đặt." }
+]

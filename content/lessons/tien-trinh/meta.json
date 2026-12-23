@@ -6,6 +6,7 @@
     "Bạn đọc được lỗi cổng đã bị dùng và giới hạn được số việc chạy song song."
   ],
   "sources": [
+    { "title": "Go 1.14 release notes: ngắt goroutine bất đồng bộ", "url": "https://go.dev/doc/go1.14", "kind": "docs" },
     { "title": "Go FAQ: goroutines", "url": "https://go.dev/doc/faq#goroutines", "kind": "docs" },
     { "title": "Go: package runtime (GOMAXPROCS)", "url": "https://pkg.go.dev/runtime", "kind": "docs" },
     { "title": "Go runtime: bộ lập lịch (proc.go)", "url": "https://go.dev/src/runtime/proc.go", "kind": "docs" },
