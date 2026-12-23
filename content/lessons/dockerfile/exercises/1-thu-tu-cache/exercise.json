@@ -1,0 +1,10 @@
+{
+  "title": "Sửa Dockerfile để đổi code không tải lại thư viện",
+  "kind": "file", "file": "Dockerfile", "lang": "dockerfile", "level": 1,
+  "prompt": "API đặt sân viết bằng Go, có `go.mod`, `go.sum` và lệnh chính ở `./cmd/api`.\n\nSửa Dockerfile sao cho:\n\n- Image nền có phiên bản rõ ràng, không phải `latest`.\n- Đổi một file `.go` không làm tải lại thư viện.\n- File nằm trong một thư mục làm việc riêng.\n- App là process chính và nhận được `SIGTERM`.\n\nBộ chấm đọc file theo luật, không chạy Docker.",
+  "hints": [
+    "Nghĩ xem file nào quyết định việc tải thư viện. Chỉ hai file.",
+    "Thứ tự: `WORKDIR`, chép `go.mod go.sum`, tải, rồi mới `COPY . .`.",
+    "Dòng cuối viết dạng mảng JSON: `CMD [\"/server\"]`."
+  ]
+}

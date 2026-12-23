@@ -1,0 +1,20 @@
+{
+  "summary": "Cloud là máy của người khác trong datacenter thật. Hiểu rack, zone, Cloud Run và Cloud SQL thì đoán được app sẽ hỏng ở đâu và tốn gì.",
+  "goals": [
+    "Sau bài này bạn vẽ được đường đi từ region xuống tới nhân CPU chạy app của bạn.",
+    "Bạn giải thích được Cloud Run thêm bớt instance, tính tiền và nối Cloud SQL thế nào.",
+    "Bạn tính được số instance và trần max-instances để không làm cạn kết nối database."
+  ],
+  "sources": [
+    { "title": "Google Cloud: Geography and regions", "url": "https://docs.cloud.google.com/docs/geography-and-regions", "kind": "docs" },
+    { "title": "Cloud Run: Container runtime contract", "url": "https://docs.cloud.google.com/run/docs/container-contract", "kind": "docs" },
+    { "title": "Cloud Run: Concurrency", "url": "https://docs.cloud.google.com/run/docs/about-concurrency", "kind": "docs" },
+    { "title": "Cloud Run: Maximum instances", "url": "https://docs.cloud.google.com/run/docs/configuring/max-instances", "kind": "docs" },
+    { "title": "Cloud Run: Pricing", "url": "https://cloud.google.com/run/pricing", "kind": "docs" },
+    { "title": "Cloud SQL: Connect from Cloud Run", "url": "https://docs.cloud.google.com/sql/docs/postgres/connect-run", "kind": "docs" },
+    { "title": "Cloud SQL: High availability", "url": "https://docs.cloud.google.com/sql/docs/postgres/high-availability", "kind": "docs" },
+    { "title": "Cloud Storage: Introduction", "url": "https://docs.cloud.google.com/storage/docs/introduction", "kind": "docs" },
+    { "title": "Google Cloud: Shared responsibility and shared fate", "url": "https://docs.cloud.google.com/architecture/framework/security/shared-responsibility-shared-fate", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

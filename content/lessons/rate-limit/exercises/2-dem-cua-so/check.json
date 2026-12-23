@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE throttle (key TEXT PRIMARY KEY, count INTEGER NOT NULL, window_start INTEGER NOT NULL);",
+  "cases": [
+    { "name": "lần thử đầu tiên tạo cửa sổ mới", "seed": "", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" },
+    { "name": "trong cửa sổ thì tăng đếm và giữ mốc cũ", "seed": "INSERT INTO throttle VALUES ('login:An', 4, 9500);", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" },
+    { "name": "cửa sổ đã hết thì đếm lại từ 1", "seed": "INSERT INTO throttle VALUES ('login:An', 10, 8000);", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" },
+    { "name": "đúng mép 9100 là đã hết cửa sổ", "seed": "INSERT INTO throttle VALUES ('login:An', 10, 9100);", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" },
+    { "name": "sát mép 9101 là vẫn còn cửa sổ", "seed": "INSERT INTO throttle VALUES ('login:An', 10, 9101);", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" },
+    { "name": "không đụng tới khóa của người khác", "seed": "INSERT INTO throttle VALUES ('login:Binh', 3, 9999);", "after": "SELECT key, count, window_start FROM throttle ORDER BY key" }
+  ]
+}

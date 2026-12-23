@@ -16,8 +16,8 @@ why: Một request đơn lẻ chủ yếu **đứng chờ** database. Nhân khô
 
 Giờ hãy xem một con chip bên trong.
 
-:::scene computer-anatomy {"focus": "cpu"}
-Bật "Mở nắp CPU để thấy nhân và cache". Chọn "Tính toán", đổi 1 nhân sang 4 nhân và nhìn số. Sau đó chọn "Chờ database" và làm lại. Con số trong cảnh là số ví dụ của mô hình.
+:::scene computer-anatomy
+Mở tab "Thử thay đổi". Bật "Mở nắp CPU để thấy nhân và cache". Chọn "Tính toán", đổi 1 nhân sang 4 nhân và nhìn số. Sau đó chọn "Chờ database" và làm lại. Con số trong cảnh là số ví dụ của mô hình.
 :::
 
 # hieu

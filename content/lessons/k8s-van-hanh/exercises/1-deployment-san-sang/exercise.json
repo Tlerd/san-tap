@@ -1,0 +1,10 @@
+{
+  "title": "Deployment deploy giờ cao điểm không rớt request",
+  "kind": "file", "file": "deployment.yaml", "lang": "yaml", "level": 3,
+  "prompt": "Hoàn thiện Deployment của API đặt sân. Thông tin về app:\n\n- Nghe cổng `3000`. Có `/livez` (process còn sống) và `/readyz` (đã nối được database, chưa đang tắt).\n- Khởi động mất tới 30 giây. Trong thời gian đó nó không được bị khởi động lại.\n- Khi tắt, cần tối đa 40 giây để làm nốt.\n- Bình thường dùng khoảng 200 MiB RAM và một phần tư nhân CPU.\n- Đọc `DATABASE_URL` từ Secret tên `booking-db`, khóa `url`.\n\nYêu cầu: chạy ít nhất 2 bản. Khi deploy, không được thiếu Pod nào so với số mong muốn.",
+  "hints": [
+    "`strategy.rollingUpdate` với `maxUnavailable: 0` và `maxSurge: 1`.",
+    "`startupProbe` với `periodSeconds` nhân `failureThreshold` từ 30 trở lên. `terminationGracePeriodSeconds` nằm ở `spec.template.spec`, cạnh `containers`.",
+    "Biến từ Secret: `env: [{name: DATABASE_URL, valueFrom: {secretKeyRef: {name: booking-db, key: url}}}]`."
+  ]
+}

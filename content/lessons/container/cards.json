@@ -1,0 +1,7 @@
+[
+  { "front": "Namespace và cgroup khác nhau thế nào?", "back": "Namespace giới hạn **nhìn thấy gì**. Cgroup giới hạn **dùng được bao nhiêu**." },
+  { "front": "Vượt giới hạn CPU và vượt giới hạn RAM gây hậu quả gì?", "back": "CPU: bị **throttle**, app chậm. RAM: **OOM kill**, process chết." },
+  { "front": "Copy-up và whiteout trong overlayfs là gì?", "back": "Copy-up: chép file từ lower lên upper trước khi sửa. Whiteout: dấu ở upper che file đã xóa." },
+  { "front": "Vì sao file app ghi trong container mất khi deploy lại?", "back": "Nó nằm ở lớp **upper** của container cũ. Container mới có upper trống." },
+  { "front": "Container khác máy ảo ở điểm gốc nào?", "back": "Container dùng chung kernel máy chủ. Máy ảo có kernel riêng trên phần cứng ảo." }
+]

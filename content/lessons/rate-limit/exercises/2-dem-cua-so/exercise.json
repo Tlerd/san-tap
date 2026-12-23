@@ -1,0 +1,10 @@
+{
+  "title": "Đếm số lần đăng nhập bằng một câu UPSERT",
+  "kind": "sql", "file": "hit.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `throttle(key, count, window_start)`, thời gian tính bằng giây.\n\nViết **một** câu lệnh ghi nhận một lần thử đăng nhập của khóa `'login:An'` tại thời điểm `10000`, cửa sổ dài `900` giây:\n\n- Khóa chưa có: tạo dòng với `count = 1`, `window_start = 10000`.\n- Cửa sổ còn hiệu lực: tăng `count` thêm 1, giữ nguyên `window_start`.\n- Cửa sổ đã hết (`window_start <= 9100`): bắt đầu cửa sổ mới, `count = 1`, `window_start = 10000`.\n\nKhông được đọc rồi ghi bằng hai câu: hai instance chạy cùng lúc sẽ đếm thiếu.",
+  "hints": [
+    "`INSERT INTO throttle (...) VALUES (...) ON CONFLICT (key) DO UPDATE SET ...` chạy nguyên tử.",
+    "Trong `DO UPDATE SET`, tên cột `count` và `window_start` là giá trị **cũ** của dòng. Dùng `CASE WHEN ... THEN ... ELSE ... END` cho cả hai cột.",
+    "`count = CASE WHEN window_start <= 9100 THEN 1 ELSE count + 1 END, window_start = CASE WHEN window_start <= 9100 THEN 10000 ELSE window_start END`"
+  ]
+}

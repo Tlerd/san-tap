@@ -19,7 +19,7 @@ why: Thư mục chỉ là nơi để file. Nếu không có gì **ngăn** `match
 :::
 
 :::scene dependency-rings
-Bật "Vi phạm luật" rồi đổi database: một mũi tên sai kéo theo bao nhiêu khối? Một đường tắt giữa hai module cũng lan y như vậy.
+Mở tab "Thử thay đổi". Bật "Vi phạm luật" rồi đổi database: một mũi tên sai kéo theo bao nhiêu khối? Một đường tắt giữa hai module cũng lan y như vậy.
 :::
 
 # hieu

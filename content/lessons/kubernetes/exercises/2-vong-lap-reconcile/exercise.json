@@ -1,0 +1,10 @@
+{
+  "title": "Viết vòng reconcile của ReplicaSet",
+  "kind": "go", "file": "reconcile.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Reconcile(want, pods)` trả về các hành động đưa cluster về đúng số Pod. Hàm chạy lặp lại mãi, nên chạy lần hai sau khi đã làm xong phải không sinh thêm gì.\n\nLuật:\n\n- Chỉ quản Pod có **mọi** label trong `Selector`. Pod khác không được đụng.\n- Pod đang bị xóa (`Deleting`) coi như không còn, và không xóa lại.\n- Pod `Failed` hoặc `Succeeded` không được tính, và phải xóa để dọn.\n- Pod `Pending` hoặc `Running` được tính, kể cả khi chưa `Ready`.\n- Thiếu thì `create`. Thừa thì `delete`, ưu tiên Pod chưa `Ready`.\n\n`Action{Kind: \"create\"}` không cần tên. `Action{Kind: \"delete\", Name: ...}` cần tên Pod.",
+  "hints": [
+    "Lọc trước: bỏ Pod lạ và Pod `Deleting`. Pod đã kết thúc thì sinh `delete` ngay. Còn lại là danh sách `active`.",
+    "Thiếu: sinh `want.Replicas - len(active)` lần `create`. Pod Pending đã nằm trong `active`, nên không tạo thừa.",
+    "Thừa: xếp `active` sao cho Pod chưa Ready đứng trước (`sort.SliceStable`), rồi xóa `len(active) - want.Replicas` Pod đầu."
+  ]
+}

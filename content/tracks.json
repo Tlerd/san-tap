@@ -644,7 +644,9 @@
      "id": "compose",
      "title": "Docker Compose: chạy app, database, cache cùng lúc",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "vm-vs-container"
+     ],
      "sims": [],
      "outline": "service DNS, bridge network, port mapping, volume, healthcheck, env/secrets, state in container is lost",
      "readFrom": [],

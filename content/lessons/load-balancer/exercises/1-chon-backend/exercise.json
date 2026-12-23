@@ -1,0 +1,10 @@
+{
+  "title": "Bộ chọn backend có health check",
+  "kind": "go", "file": "balancer.go", "lang": "go", "level": 2,
+  "prompt": "Viết phần lõi của load balancer.\n\n- `Acquire()` chọn backend **đang nhận việc** có ít request dở nhất. Hòa thì chọn backend đứng trước trong danh sách. Trả về id và hàm `release` để báo request đã xong. Gọi `release` hai lần chỉ tính một lần.\n- Không còn backend nào nhận việc thì trả lỗi `ErrNoBackend`.\n- `Report(id, ok)` là kết quả một lần health check. Backend bị **loại** sau 2 lần lỗi **liên tiếp**. Backend đã loại được **nhận lại** sau 2 lần đạt liên tiếp.\n\nRequest đang dở ở backend vừa bị loại vẫn được `release` bình thường. Mọi hàm có thể bị gọi từ nhiều goroutine.",
+  "hints": [
+    "Mỗi backend cần: số đang dở, có đang nhận việc không, và một bộ đếm chuỗi kết quả liên tiếp ngược với trạng thái hiện tại.",
+    "Trong `Report`: nếu kết quả khớp trạng thái hiện tại (đang nhận và ok, hoặc đã loại và lỗi) thì đặt chuỗi về 0. Ngược lại tăng chuỗi, đủ 2 thì lật trạng thái.",
+    "`if ok == b.up { b.streak = 0; return }; b.streak++; if b.streak >= 2 { b.up, b.streak = ok, 0 }`. Dùng `sync.OnceFunc` cho `release`."
+  ]
+}

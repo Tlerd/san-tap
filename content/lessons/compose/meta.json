@@ -1,0 +1,15 @@
+{
+  "summary": "Compose mô tả cả nhóm container trong một file: mạng, tên gọi nhau, dữ liệu và thứ tự khởi động.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao localhost trong container không phải máy của bạn.",
+    "Bạn viết được file Compose cho app và Postgres: có volume, healthcheck, thứ tự khởi động và không lộ mật khẩu.",
+    "Bạn đoán đúng dữ liệu nào còn, dữ liệu nào mất sau mỗi lệnh."
+  ],
+  "sources": [
+    { "title": "Docker Compose: Networking", "url": "https://docs.docker.com/compose/how-tos/networking/", "kind": "docs" },
+    { "title": "Docker Compose: Control startup order", "url": "https://docs.docker.com/compose/how-tos/startup-order/", "kind": "docs" },
+    { "title": "Docker: Compose file reference, services", "url": "https://docs.docker.com/reference/compose-file/services/", "kind": "docs" },
+    { "title": "Docker Official Image: postgres", "url": "https://hub.docker.com/_/postgres", "kind": "docs" },
+    { "title": "ci.yml của MONSPORT", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

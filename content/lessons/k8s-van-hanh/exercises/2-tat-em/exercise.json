@@ -1,0 +1,10 @@
+{
+  "title": "Server tắt êm: không cắt request đang dở",
+  "kind": "go", "file": "serve.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Serve`, chạy API đặt sân trên `ln` cho tới khi `ctx` bị hủy (trong production, `ctx` bị hủy khi nhận `SIGTERM`).\n\n- `/livez` luôn trả `200`.\n- `/readyz` trả `200`, và trả `503` ngay khi `ctx` bị hủy.\n- Mọi đường dẫn khác giao cho `app`.\n- Sau khi `ctx` bị hủy, vẫn nhận request mới trong khoảng `drain`.\n- Sau đó ngừng nhận, đợi request đang dở tối đa `grace`.\n- Trả `nil` nếu mọi request xong. Trả lỗi nếu quá `grace`, và đóng hẳn server.\n\n`Serve` chỉ được trả về khi việc tắt đã xong.",
+  "hints": [
+    "`srv.Serve(ln)` chạy trong một goroutine. Goroutine chính đợi `<-ctx.Done()`.",
+    "Một `atomic.Bool` cho `/readyz`. Đổi nó trước khi `time.Sleep(drain)`.",
+    "`srv.Shutdown` cần một context **mới** có timeout `grace`. Dùng lại `ctx` đã hủy thì nó bỏ cuộc ngay. Nếu `Shutdown` lỗi, gọi `srv.Close()`."
+  ]
+}

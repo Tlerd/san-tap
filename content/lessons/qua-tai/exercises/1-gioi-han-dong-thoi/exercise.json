@@ -1,0 +1,10 @@
+{
+  "title": "Middleware giới hạn đồng thời",
+  "kind": "go", "file": "limit.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Limit(max, next)`: một handler chỉ cho tối đa `max` request chạy trong `next` cùng lúc.\n\n- Vượt giới hạn thì trả **ngay** `503` kèm header `Retry-After: 1`. Không được xếp hàng chờ.\n- Request xong thì trả chỗ, kể cả khi `next` **panic**.\n- Panic vẫn phải đi tiếp lên trên, đừng nuốt nó.",
+  "hints": [
+    "Một channel có buffer `max` phần tử dùng làm bộ đếm chỗ rất tiện.",
+    "`select` có nhánh `default` cho phép thử lấy chỗ mà không bị chặn.",
+    "Trong `case slots <- struct{}{}:` viết `defer func() { <-slots }()` rồi mới gọi `next.ServeHTTP(w, r)`. `defer` chạy cả khi panic."
+  ]
+}

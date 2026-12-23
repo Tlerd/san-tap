@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao p99 vọt lên khi utilization gần 100%?", "back": "Thời gian làm không đổi nhưng thời gian **xếp hàng** tăng phi tuyến: mô hình đơn giản là `S / (1 − ρ)`." },
+  { "front": "Goodput là gì?", "back": "Số việc làm xong **còn kịp dùng** mỗi giây, khác throughput là mọi việc làm xong." },
+  { "front": "503 và 429 khác nhau thế nào?", "back": "429: **client này** gửi quá nhiều. 503: **server** đang quá tải." },
+  { "front": "Hàng đợi tốt khi quá tải cần gì?", "back": "Có chặn, bỏ việc đã hết hạn, và bỏ việc ít quan trọng trước." },
+  { "front": "Pool kết nối quá to gây gì?", "back": "Query giành CPU database, chạy lâu hơn, giữ kết nối lâu hơn. Hàng đợi chuyển vào trong database." }
+]

@@ -1,0 +1,17 @@
+{
+  "summary": "Cache-aside, hit ratio, TTL, cuộc đua giữa đọc và xóa cache, và cách chặn cache stampede.",
+  "goals": [
+    "Sau bài này bạn tính được database còn gánh bao nhiêu query khi biết hit ratio.",
+    "Bạn vẽ được timeline làm cache giữ giá cũ dù đã xóa key, và chặn nó bằng version.",
+    "Bạn viết được single-flight và chọn đúng giữa single-flight, TTL jitter và stale-while-revalidate."
+  ],
+  "sources": [
+    { "title": "Go: package golang.org/x/sync/singleflight", "url": "https://pkg.go.dev/golang.org/x/sync/singleflight", "kind": "docs" },
+    { "title": "Redis: SET command (NX, PX)", "url": "https://redis.io/docs/latest/commands/set/", "kind": "docs" },
+    { "title": "RFC 5861: HTTP Cache-Control Extensions for Stale Content", "url": "https://www.rfc-editor.org/rfc/rfc5861", "kind": "docs" },
+    { "title": "RFC 9111: HTTP Caching", "url": "https://www.rfc-editor.org/rfc/rfc9111", "kind": "docs" },
+    { "title": "availability.service.ts", "url": "apps/api/src/modules/venues/availability.service.ts", "kind": "monsport" },
+    { "title": "Đã xóa key cache mà khách vẫn thấy giá cũ", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-11", "kind": "200lab" },
+    { "title": "Cache stampede: một key hết hạn, hàng nghìn request dồn vào database", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-12", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Trong container, `localhost` là ai?", "back": "Chính container đó. Gọi container khác bằng **tên service**." },
+  { "front": "`\"127.0.0.1:8080:3000\"` nghĩa là gì?", "back": "Máy chủ nghe `127.0.0.1:8080`, chuyển vào cổng `3000` trong container." },
+  { "front": "`depends_on` dạng ngắn đợi điều gì?", "back": "Chỉ đợi container kia **bắt đầu**. Muốn đợi sẵn sàng cần `service_healthy`." },
+  { "front": "`down` khác `down -v` ở đâu?", "back": "`down -v` xóa cả volume, tức xóa dữ liệu." },
+  { "front": "Volume cho `postgres:18` gắn vào đâu?", "back": "`/var/lib/postgresql`" }
+]

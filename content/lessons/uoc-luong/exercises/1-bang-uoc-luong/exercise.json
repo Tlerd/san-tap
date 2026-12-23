@@ -1,0 +1,10 @@
+{
+  "title": "Máy tính ước lượng tải cho ngày mở lịch",
+  "kind": "go", "file": "plan.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Plan`, biến số đo thô thành kế hoạch tài nguyên.\n\nĐầu vào `Workload`:\n\n- `PerMinute`: số request đếm được của từng phút có traffic trong **một ngày**.\n- `MeanMs`: thời gian xử lý trung bình.\n- `PerInstance`, `TargetUtil`: sức giữ đồng thời của một instance và mức dùng mục tiêu (0,6 là 60%).\n- `Spare`: số bản dự phòng.\n- `RowsPerDay`, `BytesPerRow`, `Overhead`: dữ liệu ghi mỗi ngày và hệ số index.\n- `ResponseBytes`: kích thước một response.\n\nĐầu ra `Estimate`:\n\n- `PeakRPS`: phút đông nhất chia 60.\n- `InFlight`: Little's Law tại đỉnh.\n- `Instances`: làm tròn **lên** `InFlight / (PerInstance × TargetUtil)`, tối thiểu 1, rồi cộng `Spare`.\n- `StorageYear`: byte ghi trong 365 ngày, gồm hệ số.\n- `PeakBytesPerSec`: băng thông ra lúc đỉnh.\n- `EgressMonth`: tổng byte ra trong 30 ngày.",
+  "hints": [
+    "Cần hai số khác nhau từ `PerMinute`: phút lớn nhất, và tổng cả ngày.",
+    "W trong Little's Law tính bằng giây: `MeanMs / 1000`. Làm tròn lên bằng `math.Ceil`.",
+    "`peak, total := 0, 0; for _, n := range w.PerMinute { total += n; peak = max(peak, n) }`. Sau đó `EgressMonth = total * ResponseBytes * 30`."
+  ]
+}

@@ -1,0 +1,8 @@
+FROM golang:1.27
+WORKDIR /src
+ENV DATABASE_PASSWORD=doi-mat-khau-nay
+COPY go.mod go.sum ./
+RUN go mod download
+COPY . .
+RUN go build -o /server ./cmd/api
+CMD ["/server"]

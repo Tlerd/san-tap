@@ -1,0 +1,8 @@
+[
+  { "front": "Công thức tải còn lại cho database sau cache?", "back": "`request đọc × (1 − hit ratio)`." },
+  { "front": "Vì sao xóa key sau commit vẫn có thể để lại dữ liệu cũ?", "back": "Một người đọc đã lấy bản cũ **trước** commit có thể ghi vào cache **sau** lệnh xóa." },
+  { "front": "Tombstone trong cache là gì?", "back": "Dấu \"đã xóa ở version N\". Đọc thì coi như miss, ghi bản cũ hơn N thì bị từ chối." },
+  { "front": "Single-flight làm gì?", "back": "Với mỗi key, chỉ một request được nạp. Những request khác **chờ kết quả** của nó, trong cùng process." },
+  { "front": "TTL jitter chữa được gì, không chữa được gì?", "back": "Chữa **nhiều key** hết hạn cùng lúc. Không chữa **một key nóng**." },
+  { "front": "Stale-while-revalidate đổi gì lấy gì?", "back": "Trả bản cũ ngay và nạp nền: không ai chờ, đổi lại dữ liệu cũ thêm một chút." }
+]

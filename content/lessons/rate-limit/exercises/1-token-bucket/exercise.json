@@ -1,0 +1,10 @@
+{
+  "title": "Token bucket theo từng client, không cần timer",
+  "kind": "go", "file": "bucket.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Limiter` với token bucket cho **mỗi khóa**.\n\n- `New(rate, burst, now)`: nạp `rate` token mỗi giây, thùng chứa tối đa `burst`. Khóa mới bắt đầu với thùng đầy.\n- `Allow(key)`: còn đủ 1 token thì lấy và trả `true, 0`. Không đủ thì trả `false` và **thời gian chờ** tới khi đủ 1 token.\n- Lấy thời gian chỉ qua `now()`. Không dùng `time.Sleep`, ticker hay goroutine nạp token.\n- Gọi được từ nhiều goroutine.",
+  "hints": [
+    "Mỗi khóa lưu `tokens float64` và `last time.Time`.",
+    "Mỗi lần `Allow`: cộng `now().Sub(last).Seconds() * rate`, chặn ở `burst`, đặt `last`. Toàn bộ đọc và ghi nằm trong một khóa.",
+    "Thời gian chờ: `time.Duration((1 - tokens) / rate * float64(time.Second))`."
+  ]
+}

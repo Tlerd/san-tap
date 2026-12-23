@@ -1,0 +1,16 @@
+{
+  "summary": "Đổi yêu cầu mơ hồ thành con số: đỉnh theo phút, số request đang xử lý, số instance, dung lượng và băng thông.",
+  "goals": [
+    "Sau bài này bạn lấy được đỉnh tải theo phút từ log, thay vì tin số trung bình cả ngày.",
+    "Bạn dùng Little's Law để đổi request mỗi giây thành số request đang xử lý cùng lúc, rồi ra số instance.",
+    "Bạn lập được bảng giả định, ước lượng dung lượng và băng thông, và biết giả định nào nguy hiểm nhất."
+  ],
+  "sources": [
+    { "title": "John D. C. Little, A Proof for the Queuing Formula: L = λW (Operations Research, 1961)", "url": "https://doi.org/10.1287/opre.9.3.383", "kind": "paper" },
+    { "title": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/", "kind": "book" },
+    { "title": "Cloud Run: Maximum concurrent requests per instance", "url": "https://cloud.google.com/run/docs/about-concurrency", "kind": "docs" },
+    { "title": "Deploy GCP của MONSPORT", "url": "docs/en/van-hanh/2026/10/2026-10-17-deploy-gcp.md", "kind": "monsport" },
+    { "title": "Ước lượng máy, dung lượng và băng thông trước khi xây", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-06", "kind": "200lab" },
+    { "title": "Mô tả tải bằng đỉnh theo phút, không chỉ bằng trung bình", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-05", "kind": "200lab" }
+  ]
+}

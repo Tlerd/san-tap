@@ -1,0 +1,8 @@
+[
+  { "front": "Saga là gì?", "back": "Chuỗi transaction cục bộ, mỗi bước có **lệnh bù**. Một bước lỗi thì bù các bước đã xong theo thứ tự ngược." },
+  { "front": "Bù khác rollback thế nào?", "back": "Rollback bỏ thay đổi chưa commit. Bù là **việc mới** hủy tác dụng của thay đổi đã commit, và người khác có thể đã thấy." },
+  { "front": "Khi nào nghiêng về orchestration?", "back": "Nhiều bước, mỗi bước có hạn và lệnh bù, và cần trả lời \"đang kẹt ở đâu\"." },
+  { "front": "Expected version dùng để làm gì?", "back": "Store từ chối ghi nếu stream đã đổi từ lúc bạn đọc, để luật được kiểm tra lại." },
+  { "front": "CQRS và event sourcing khác nhau thế nào?", "back": "CQRS tách **mô hình đọc và ghi**. Event sourcing lấy **sự kiện làm sự thật**. Có thể dùng riêng." },
+  { "front": "Câu hỏi nào thì audit log là đủ?", "back": "\"Ai đổi gì, lúc nào, từ đâu sang đâu\"." }
+]

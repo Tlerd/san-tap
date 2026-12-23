@@ -20,7 +20,7 @@ why: Luật nằm trong một kênh thì kênh mới phải **nhớ** chép. Lu�
 :::
 
 :::scene dependency-rings
-Bấm "Đổi database" và đếm khối phải xem lại. Bật "Vi phạm luật" rồi bấm lại, so hai con số.
+Mở tab "Thử thay đổi". Bấm "Đổi database" và đếm khối phải xem lại. Bật "Vi phạm luật" rồi bấm lại, so hai con số.
 :::
 
 # hieu

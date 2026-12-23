@@ -1,0 +1,10 @@
+{
+  "title": "Deployment và Service khớp nhau",
+  "kind": "file", "file": "booking.yaml", "lang": "yaml", "level": 2,
+  "prompt": "File này được apply lên cluster nhưng Service không có Pod nào sau lưng, và có vài lỗi khác.\n\nYêu cầu:\n\n- Deployment tên `booking` chạy **3** bản của image `registry.example.com/booking-api`, ghim một phiên bản.\n- Label của Pod, selector của Deployment và selector của Service khớp nhau.\n- App nghe cổng `3000`. Trong cluster người ta gọi `http://booking` (cổng 80).\n- Service chỉ cần gọi được từ bên trong cluster.\n\nHai tài liệu trong một file, ngăn bằng `---`.",
+  "hints": [
+    "Ba chỗ phải cùng một cặp label: `spec.selector.matchLabels`, `spec.template.metadata.labels`, và `spec.selector` của Service.",
+    "`apiVersion` của Deployment là `apps/v1`, của Service là `v1`.",
+    "Service: `port: 80`, `targetPort: 3000`, không cần `type` (mặc định ClusterIP)."
+  ]
+}

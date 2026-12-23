@@ -1,0 +1,10 @@
+{
+  "title": "Tính số instance và trần max-instances",
+  "kind": "go", "file": "capacity.go", "lang": "go", "level": 2,
+  "prompt": "Viết hai hàm lập kế hoạch cho service đặt sân.\n\n`Plan(s, rps, latencyMs, streams)`:\n\n- `InFlight`: số request cùng lúc, gồm request thường (`rps × latencyMs / 1000`, **làm tròn lên**) và `streams` kết nối mở lâu.\n- `Instances`: đủ chứa `InFlight` với `Concurrency` mỗi instance, không dưới `Min`, không quá `Max`.\n- `Waiting`: số request không còn chỗ.\n- `DBConns`: số kết nối database tối đa các instance này có thể mở.\n\n`SafeMax(dbMax, reserved, pool, revisions)`: `max-instances` lớn nhất để `revisions` phiên bản cùng chạy đủ vẫn không vượt trần database. Không âm.\n\nChỉ dùng số nguyên cho chắc.",
+  "hints": [
+    "Làm tròn lên bằng số nguyên: `(a + b - 1) / b`.",
+    "`InFlight` phải cộng `streams` trước khi chia cho `Concurrency`. Kẹp kết quả bằng `max` và `min`.",
+    "`SafeMax`: `(dbMax - reserved) / (pool * revisions)`, chia nguyên đã làm tròn xuống. Nhỏ hơn 0 thì trả 0."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Gọi người trực khi error budget cháy nhanh",
+  "kind": "go", "file": "alert.go", "lang": "go", "level": 3,
+  "prompt": "`history` là số liệu từng phút, **phần tử cuối là phút mới nhất**.\n\n- `BurnRate(window, slo)`: tỉ lệ lỗi của **cả cửa sổ** chia cho `1 - slo`. Không có request thì `0`.\n- `ShouldPage(history, slo)`: `true` khi burn rate của **60 phút** gần nhất **và** của **5 phút** gần nhất đều từ `14.4` trở lên.\n\n`slo` viết dạng phân số, ví dụ `0.999`. `history` có thể ngắn hơn 60 phút, khi đó dùng phần đang có.",
+  "hints": [
+    "Cộng tổng `Bad` và tổng `Total` rồi mới chia. Đừng lấy trung bình tỉ lệ từng phút.",
+    "Lấy `n` phút cuối an toàn: `history[max(0, len(history)-n):]`.",
+    "`return BurnRate(last(history, 60), slo) >= 14.4 && BurnRate(last(history, 5), slo) >= 14.4`"
+  ]
+}

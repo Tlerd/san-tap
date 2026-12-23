@@ -1,0 +1,16 @@
+{
+  "summary": "Bạn khai báo trạng thái muốn có. Các vòng lặp của Kubernetes liên tục kéo thực tế về đúng trạng thái đó.",
+  "goals": [
+    "Sau bài này bạn kể được việc gì xảy ra từ lúc gõ kubectl apply tới lúc Pod nhận request.",
+    "Bạn viết được Deployment và Service khớp nhau bằng label.",
+    "Bạn tự viết được một vòng reconcile đúng, chạy lại bao nhiêu lần cũng không tạo thừa."
+  ],
+  "sources": [
+    { "title": "Kubernetes: Cluster components", "url": "https://kubernetes.io/docs/concepts/overview/components/", "kind": "docs" },
+    { "title": "Kubernetes: Deployments", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "kind": "docs" },
+    { "title": "Kubernetes: Service", "url": "https://kubernetes.io/docs/concepts/services-networking/service/", "kind": "docs" },
+    { "title": "Kubernetes: Ingress", "url": "https://kubernetes.io/docs/concepts/services-networking/ingress/", "kind": "docs" },
+    { "title": "Kubernetes: Images", "url": "https://kubernetes.io/docs/concepts/containers/images/", "kind": "docs" },
+    { "title": "Docker Desktop: Kubernetes", "url": "https://docs.docker.com/desktop/use-desktop/kubernetes/", "kind": "docs" }
+  ]
+}

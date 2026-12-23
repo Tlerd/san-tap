@@ -1,0 +1,7 @@
+[
+  { "front": "Region và zone khác nhau thế nào?", "back": "Region là khu vực địa lý. Zone là một miền hỏng bên trong region." },
+  { "front": "Định luật Little dùng để làm gì ở đây?", "back": "Số request đang chạy ≈ `request/giây × thời gian`. Chia cho concurrency ra số instance." },
+  { "front": "Cloud Run đòi container những gì?", "back": "Nghe `0.0.0.0:$PORT`, khởi động kịp hạn, tắt trong 10 giây sau `SIGTERM`." },
+  { "front": "Vì sao phải đặt `max-instances`?", "back": "Tổng kết nối database = số instance × pool, có thể vượt trần." },
+  { "front": "HA khác backup ở đâu?", "back": "HA chống hỏng máy hoặc zone. Backup cứu dữ liệu bị xóa hay sửa nhầm." }
+]

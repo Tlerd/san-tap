@@ -1,0 +1,8 @@
+[
+  { "front": "Queue và consumer group khác nhau ở điểm nào khi có hai service?", "back": "Chung một queue thì hai bên **chia** tin. Mỗi service một group thì cả hai **nhận đủ**." },
+  { "front": "Thứ tự được giữ trong phạm vi nào?", "back": "Trong **một partition**. Cùng key thì cùng partition." },
+  { "front": "At-least-once đòi hỏi gì ở consumer?", "back": "**Idempotent**: nhận một tin hai lần vẫn cho kết quả như một lần." },
+  { "front": "Nên cảnh báo lag thế nào?", "back": "Theo **lag lớn nhất từng partition** và tuổi tin cũ nhất, không theo trung bình." },
+  { "front": "Poison message là gì, xử lý sao?", "back": "Tin thử bao nhiêu lần cũng lỗi. Cất vào **DLQ** rồi commit, để không kẹt partition." },
+  { "front": "DLQ giữ thứ tự bằng cách nào?", "back": "Treo **key**: tin sau của key đó cũng vào DLQ, tới khi redrive xong." }
+]

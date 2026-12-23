@@ -1,0 +1,8 @@
+[
+  { "front": "Một bước build trượt cache thì các bước sau ra sao?", "back": "**Tất cả** chạy lại. Vì vậy thứ hay đổi phải đặt dưới." },
+  { "front": "Cache của `RUN` so cái gì?", "back": "Chỉ **chuỗi lệnh** (trên cùng một nền). Không tự hết hạn." },
+  { "front": "Vì sao xóa file ở bước sau không làm image nhỏ đi?", "back": "Layer cũ bất biến và vẫn chứa file. Bước sau chỉ che nó." },
+  { "front": "Multi-stage giữ gì trong image cuối?", "back": "Chỉ những gì nằm ở **stage cuối**, gồm file lấy bằng `COPY --from`." },
+  { "front": "Vì sao nên viết `CMD` dạng exec `[\"/server\"]`?", "back": "App là process chính và nhận được `SIGTERM`. Shell form đặt `sh` đứng giữa." },
+  { "front": "Truyền token lúc build mà không để lại trong image?", "back": "`RUN --mount=type=secret,id=...`" }
+]

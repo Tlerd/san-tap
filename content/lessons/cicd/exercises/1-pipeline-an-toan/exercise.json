@@ -1,0 +1,10 @@
+{
+  "title": "Workflow: test rồi mới deploy, không giữ khóa",
+  "kind": "file", "file": "deploy.yml", "lang": "yaml", "level": 3,
+  "prompt": "Workflow này deploy được, và nguy hiểm ở nhiều chỗ. Sửa để đạt:\n\n- Chỉ chạy khi `push` vào `main`.\n- Job `test` chạy `go test ./...`. Job `deploy` chỉ chạy khi `test` thành công.\n- Đăng nhập Google bằng Workload Identity Federation (`workload_identity_provider` và `service_account` lấy từ `vars`). Không còn khóa JSON.\n- Quyền tối thiểu: đọc mã, và xin được id token.\n- Hai lượt deploy không chồng nhau và không bị hủy giữa chừng.\n- Mọi action ghim bằng SHA. Dùng đúng ba chuỗi này:\n\n```text\nactions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\ngoogle-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093\ngoogle-github-actions/deploy-cloudrun@2028e2d7d30a78c6910e0632e48dd561b064884d\n```",
+  "hints": [
+    "`on: {push: {branches: [main]}}`. `permissions` có `contents: read` và `id-token: write`.",
+    "`needs: test` nằm trong job `deploy`. Mỗi job cần `checkout` riêng vì chạy trên máy khác nhau.",
+    "`concurrency: {group: deploy, cancel-in-progress: false}`. Bước auth có `with:` gồm `workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}`."
+  ]
+}

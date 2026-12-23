@@ -1,0 +1,18 @@
+{
+  "summary": "Queue, pub/sub và event log; consumer group, partition key, thứ tự, lag, message độc và dead letter queue.",
+  "goals": [
+    "Sau bài này bạn chọn được queue, pub/sub hay event log, và không để hai service chia mất tin của nhau.",
+    "Bạn chọn được partition key theo luật thứ tự cần giữ, và đọc lag theo từng partition.",
+    "Bạn viết được consumer xử lý message độc bằng DLQ mà không đảo thứ tự, kể cả khi ghi dở dang."
+  ],
+  "sources": [
+    { "title": "Apache Kafka Documentation", "url": "https://kafka.apache.org/documentation/", "kind": "docs" },
+    { "title": "RabbitMQ: Dead Letter Exchanges", "url": "https://www.rabbitmq.com/docs/dlx", "kind": "docs" },
+    { "title": "Amazon SQS: Dead-letter queues", "url": "https://docs.aws.amazon.com/AWSSimpleQueueService/latest/SQSDeveloperGuide/sqs-dead-letter-queues.html", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "Hai service chung một queue thì mỗi bên chỉ nhận một phần", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-02", "kind": "200lab" },
+    { "title": "Chọn partition key để sự kiện của một đơn được xử lý đúng thứ tự", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-05", "kind": "200lab" },
+    { "title": "Poison message: một sự kiện hỏng không được làm kẹt cả partition", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-09", "kind": "200lab" }
+  ]
+}

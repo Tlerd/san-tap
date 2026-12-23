@@ -1,0 +1,16 @@
+{
+  "summary": "Container là một process bình thường được Linux kernel che mắt, chia phần và đưa cho một cây file riêng.",
+  "goals": [
+    "Sau bài này bạn giải thích được namespace, cgroup và overlayfs làm gì khi một container chạy.",
+    "Bạn phân biệt được container với máy ảo, và biết Docker trên Windows chạy Linux ở đâu.",
+    "Bạn tự viết được mô hình overlay: nhiều container dùng chung image mà không làm bẩn nhau."
+  ],
+  "sources": [
+    { "title": "namespaces(7), Linux manual page", "url": "https://man7.org/linux/man-pages/man7/namespaces.7.html", "kind": "docs" },
+    { "title": "Linux kernel: Control Group v2", "url": "https://docs.kernel.org/admin-guide/cgroup-v2.html", "kind": "docs" },
+    { "title": "Linux kernel: Overlay Filesystem", "url": "https://docs.kernel.org/filesystems/overlayfs.html", "kind": "docs" },
+    { "title": "Open Container Initiative: Overview", "url": "https://opencontainers.org/about/overview/", "kind": "docs" },
+    { "title": "Docker Desktop: WSL 2 backend", "url": "https://docs.docker.com/desktop/features/wsl/", "kind": "docs" },
+    { "title": "Dockerfile của MONSPORT", "url": "Dockerfile", "kind": "monsport" }
+  ]
+}

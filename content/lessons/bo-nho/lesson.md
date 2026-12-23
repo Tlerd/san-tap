@@ -53,7 +53,7 @@ Vì thế cách bạn **đi qua** dữ liệu quan trọng. Đọc lần lượt
 Cache nhỏ, nên khi đầy nó phải bỏ bớt line cũ. Một chính sách dễ hiểu là **LRU**: bỏ line lâu nhất chưa được dùng. Chip thật dùng biến thể gần giống.
 
 :::scene memory-tower
-Chọn "Tuần tự hay ngẫu nhiên" rồi cho chạy cả hai thứ tự. So số "Trúng cache" và "Trượt ra RAM". Sau đó chọn "Đọc ở từng tầng" và thử tầng SSD.
+Mở tab "Thử thay đổi". Chọn "Tuần tự hay ngẫu nhiên" rồi cho chạy cả hai thứ tự. So số "Trúng cache" và "Trượt ra RAM". Sau đó chọn "Đọc ở từng tầng" và thử tầng SSD.
 :::
 
 ## Stack và heap: hai chỗ đặt biến trong RAM

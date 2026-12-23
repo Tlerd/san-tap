@@ -1,0 +1,10 @@
+{
+  "title": "Viết circuit breaker ba trạng thái",
+  "kind": "go", "file": "breaker.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Breaker.Do(fn)`.\n\n- **Closed**: chạy `fn`, nhớ kết quả của `Window` lần gần nhất. Mở khi đã có ít nhất `MinCalls` kết quả và tỉ lệ lỗi `>= Threshold`.\n- **Open**: trả `ErrOpen`, không chạy `fn`. Sau `OpenFor` kể từ lúc mở thì sang half-open.\n- **Half-open**: cho tối đa `Trials` lời gọi thử. Lời thứ `Trials+1` nhận `ErrOpen`. Đủ `Trials` lần đạt thì đóng, **một** lần lỗi thì mở lại.\n- `ErrRejected` (ví dụ thẻ sai) vẫn được trả về cho người gọi nhưng **không tính là lỗi**.\n- Mỗi lần đổi trạng thái thì xóa bộ đếm cũ. Lời gọi bắt đầu ở trạng thái trước, về muộn, không được tính.\n\nLấy giờ qua `Config.Now`. Không giữ mutex khi đang chạy `fn`.",
+  "hints": [
+    "Chia `Do` làm ba phần: xin phép (trong khóa), chạy `fn` (ngoài khóa), ghi kết quả (trong khóa).",
+    "Giữ một số `gen`, tăng mỗi lần đổi trạng thái. Lúc xin phép nhớ `gen`. Lúc ghi kết quả, nếu `gen` đã khác thì bỏ qua.",
+    "Half-open cần hai bộ đếm: `sent` (đã cho đi) và `passed` (đã đạt). Xin phép thì từ chối khi `sent >= Trials`."
+  ]
+}

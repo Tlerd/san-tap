@@ -1,0 +1,10 @@
+{
+  "title": "Event log nhỏ với partition và consumer group",
+  "kind": "go", "file": "broker.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter là một queue: đọc là mất, hai service chia nhau tin. Biến nó thành event log.\n\n- `Publish`: cùng `Key` luôn vào cùng partition, key khác nhau được rải ra. Trả partition và offset (bắt đầu từ 0).\n- `Fetch(group, p)`: trả tin tại vị trí **đã commit** của group. Chưa commit thì gọi lại vẫn nhận tin đó.\n- `Commit(group, p, offset)`: tin ở `offset` đã xong. Commit đến muộn không được kéo vị trí lùi.\n- `Lag(group)`: số tin chưa commit của từng partition.\n- `Assign(consumers, partitions)`: mỗi partition cho đúng một consumer, chia đều (chênh nhau tối đa 1). Consumer dư nhận danh sách rỗng hoặc không có.\n\nĐừng xóa tin khỏi log.",
+  "hints": [
+    "Mỗi partition là một slice chỉ nối thêm. Offset là chỉ số trong slice.",
+    "Vị trí đọc phải theo cả group và partition: `map[string][]int`. Băm key bằng `hash/fnv`.",
+    "`Commit`: `next[p] = max(next[p], offset+1)`. `Assign`: `for p := range partitions { c := consumers[p%len(consumers)]; out[c] = append(out[c], p) }`."
+  ]
+}

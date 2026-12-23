@@ -1,0 +1,17 @@
+{
+  "summary": "Image là chồng layer. Hiểu cache của từng layer thì build nhanh, image nhỏ và không lộ bí mật.",
+  "goals": [
+    "Sau bài này bạn đoán đúng layer nào phải build lại sau mỗi thay đổi.",
+    "Bạn viết được Dockerfile nhiều stage, chạy bằng user thường, không mang theo mã nguồn hay bí mật.",
+    "Bạn đọc được Dockerfile của MONSPORT và chỉ ra từng đánh đổi."
+  ],
+  "sources": [
+    { "title": "Docker: Dockerfile reference", "url": "https://docs.docker.com/reference/dockerfile/", "kind": "docs" },
+    { "title": "Docker: Build cache invalidation", "url": "https://docs.docker.com/build/cache/invalidation/", "kind": "docs" },
+    { "title": "Docker: Understanding image layers", "url": "https://docs.docker.com/get-started/docker-concepts/building-images/understanding-image-layers/", "kind": "docs" },
+    { "title": "Docker: Multi-stage builds", "url": "https://docs.docker.com/build/building/multi-stage/", "kind": "docs" },
+    { "title": "Docker: Build secrets", "url": "https://docs.docker.com/build/building/secrets/", "kind": "docs" },
+    { "title": "Distroless container images", "url": "https://github.com/GoogleContainerTools/distroless", "kind": "docs" },
+    { "title": "Dockerfile của MONSPORT", "url": "Dockerfile", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Rate limit khác concurrency limit ở điểm nào?", "back": "Rate limit đếm **theo client, theo thời gian** để công bằng. Concurrency limit đếm **tổng đang dở** để bảo vệ server." },
+  { "front": "Lỗ hổng của fixed window?", "back": "Ở mép cửa sổ có thể lọt gần **2N** request trong vài giây." },
+  { "front": "Trong token bucket, rate và burst là gì?", "back": "**Rate**: token nạp mỗi giây (trung bình lâu dài). **Burst**: sức chứa (đợt dồn lớn nhất)." },
+  { "front": "Lazy refill là gì?", "back": "Không chạy timer. Khi request đến mới cộng `giây đã trôi × rate`, chặn ở burst." },
+  { "front": "Vì sao bộ đếm phải cập nhật bằng một thao tác nguyên tử?", "back": "Đọc rồi ghi riêng là check-then-act: hai request cùng thấy còn chỗ." },
+  { "front": "Bị chặn vì gửi quá nhiều thì trả gì?", "back": "`429` kèm `Retry-After`, số giây làm tròn lên." }
+]

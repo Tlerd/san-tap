@@ -1,0 +1,10 @@
+{
+  "title": "Image nhỏ, chạy user thường, không mang bí mật",
+  "kind": "file", "file": "Dockerfile", "lang": "dockerfile", "level": 3,
+  "prompt": "Image hiện tại nặng vì mang cả bộ công cụ Go, chạy bằng root và chứa mật khẩu database. Viết lại cho production.\n\n- Hai stage: một stage build có tên, một stage chạy dùng `gcr.io/distroless/static-debian13`.\n- Binary không phụ thuộc thư viện C.\n- Stage chạy chỉ nhận binary, không nhận mã nguồn.\n- Process chạy bằng user id `65532`.\n- Không còn bí mật nào trong file. App đọc `DATABASE_URL` được cấp lúc chạy.\n- Ghi chú cổng `8080`, và app nhận được `SIGTERM`.\n\nGiữ nguyên tính chất cache: đổi code không tải lại thư viện.",
+  "hints": [
+    "`FROM golang:1.27 AS build`, rồi ở cuối file một `FROM` thứ hai.",
+    "`RUN CGO_ENABLED=0 go build -o /out/server ./cmd/api`, sau đó `COPY --from=build /out/server /server`.",
+    "Stage cuối: `FROM gcr.io/distroless/static-debian13`, `COPY --from=build ...`, `USER 65532`, `EXPOSE 8080`, `ENTRYPOINT [\"/server\"]`."
+  ]
+}

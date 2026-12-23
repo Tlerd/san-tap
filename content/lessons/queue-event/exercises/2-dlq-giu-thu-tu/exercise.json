@@ -1,0 +1,10 @@
+{
+  "title": "DLQ giữ đúng thứ tự, kể cả khi ghi dở dang",
+  "kind": "go", "file": "consumer.go", "lang": "go", "level": 3,
+  "prompt": "Viết consumer cho sự kiện đơn đặt sân.\n\n`Handle(m)`: trả `nil` nghĩa là offset được commit. Trả lỗi nghĩa là tin sẽ được **giao lại**.\n\n- `Apply` trả lỗi bọc `ErrTransient`: thử lại, tổng cộng tối đa `MaxAttempts` lần gọi.\n- Lỗi khác là vĩnh viễn: không thử lại.\n- Không xử lý được thì **treo key** (`Parked.Park`) và đưa tin vào `DLQ`. Tin sau của key đang treo vào DLQ, không gọi `Apply`.\n- `DLQ.Add` và `Park` là hai lần ghi **riêng**, lần nào cũng có thể lỗi. Khi tin được giao lại: không mất tin, không có hai bản cùng ID trong DLQ, không vừa áp dụng vừa nằm trong DLQ.\n\n`Redrive(key)`: áp dụng các tin trong DLQ theo thứ tự, mỗi tin xong thì `Remove`. Gặp lỗi thì dừng và trả lỗi. Chỉ `Unpark` khi DLQ của key **đã trống**, kể cả tin mới tới trong lúc redrive.",
+  "hints": [
+    "Viết hàm phụ `shelve(m)`: treo key, xem `DLQ.List(m.Key)` đã có `m.ID` chưa, chưa có mới `Add`. Mọi lỗi đều trả ra.",
+    "Thứ tự ghi quan trọng: treo key **trước**. Nếu `Add` lỗi, lần giao lại thấy key đang treo và vẫn gọi `shelve`, nên tin không mất.",
+    "`Redrive`: `for { list := DLQ.List(key); if len(list) == 0 { return Parked.Unpark(key) }; for _, m := range list { Apply; Remove } }`."
+  ]
+}

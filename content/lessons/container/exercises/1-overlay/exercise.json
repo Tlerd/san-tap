@@ -1,0 +1,10 @@
+{
+  "title": "Tự làm overlayfs: hai container chung một image",
+  "kind": "go", "file": "overlay.go", "lang": "go", "level": 2,
+  "prompt": "Bạn mô phỏng cách overlayfs cho nhiều container dùng chung image.\n\n- `Layer` là map từ đường dẫn tới nội dung. Image là danh sách layer, **phần tử sau nằm trên** phần tử trước.\n- Mỗi `Container` có một lớp ghi riêng. Không bao giờ được sửa layer của image.\n\nViết:\n\n- `Read(path)`: bản ở lớp cao nhất đang thấy được.\n- `Write(path, data)`: tạo hoặc ghi đè trong container này.\n- `Delete(path)`: trả `false` nếu file không thấy được. File đã xóa không được hiện lại.\n- `List()`: mọi đường dẫn đang thấy được, xếp theo thứ tự chữ cái, không trùng.\n\nBạn được đổi các field của `Container`.",
+  "hints": [
+    "Cần hai thứ riêng cho mỗi container: một map `upper` và một tập `whiteout` ghi đường dẫn đã bị che.",
+    "`Read` hỏi theo thứ tự: bị whiteout thì không có; có trong upper thì lấy; còn lại duyệt image **từ trên xuống**.",
+    "`Delete`: nếu không `Read` được thì trả false. Nếu được thì `delete(c.upper, path)` **và** `c.whiteout[path] = true`. `Write` phải bỏ whiteout."
+  ]
+}

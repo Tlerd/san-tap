@@ -1,0 +1,8 @@
+[
+  { "front": "Log, metric, trace: mỗi cái trả lời câu gì?", "back": "Log: chuyện gì xảy ra. Metric: bao nhiêu, nhanh chậm. Trace: thời gian mất ở đâu." },
+  { "front": "Vì sao không nhìn latency trung bình?", "back": "Vài request rất chậm bị số đông che mất. Nhìn p50, p95, p99." },
+  { "front": "RED và USE là gì?", "back": "RED cho dịch vụ: Rate, Errors, Duration. USE cho tài nguyên: Utilization, Saturation, Errors." },
+  { "front": "Burn rate tính thế nào?", "back": "`tỉ lệ lỗi / (1 − SLO)`." },
+  { "front": "Vì sao cảnh báo dùng cả cửa sổ dài và ngắn?", "back": "Dài: tránh báo vì chớp nhoáng. Ngắn: tắt nhanh khi đã hồi phục." },
+  { "front": "Error budget là gì?", "back": "Phần được phép hỏng: `1 − SLO`, đếm theo số request." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Chạy checkout trong một ngân sách thời gian",
+  "kind": "go", "file": "budget.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Run(now, deadline, steps)` chạy các bước **lần lượt**.\n\nVới mỗi bước:\n\n- `timeout = min(step.Cap, (deadline − now()) − tổng P99 của các bước BẮT BUỘC phía sau)`.\n- Nếu `timeout < step.P99` thì không đủ thời gian để đáng gọi. Bước `Optional` thì **bỏ qua**. Bước bắt buộc thì dừng và trả `ErrNoBudget`, không gọi.\n- Gọi `step.Call(timeout)`. Lỗi ở bước `Optional` thì bỏ qua và đi tiếp. Lỗi ở bước bắt buộc thì trả lỗi đó.\n\nBài test dùng đồng hồ giả: mỗi `Call` tự đẩy giờ tới.",
+  "hints": [
+    "Tính phần cần dành trước: duyệt `steps[i+1:]`, cộng `P99` của những bước không `Optional`.",
+    "Lấy `now()` lại ở **mỗi** bước, vì bước trước đã tiêu một phần thời gian.",
+    "`left := deadline.Sub(now()) - reserve; timeout := min(s.Cap, left); if timeout < s.P99 { if s.Optional { continue }; return ErrNoBudget }`"
+  ]
+}

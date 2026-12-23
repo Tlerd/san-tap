@@ -1,0 +1,17 @@
+{
+  "summary": "Chặn sự cố lan dây chuyền: chia deadline, circuit breaker, bulkhead và chạy ở chế độ giảm tính năng.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao một dịch vụ chậm có thể kéo sập tính năng không liên quan.",
+    "Bạn chia được một deadline tổng cho các bước, chừa phần cho bước sau.",
+    "Bạn viết được circuit breaker có ba trạng thái và chọn được tham số từ số liệu."
+  ],
+  "sources": [
+    { "title": "Azure Architecture Center: Circuit Breaker pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/circuit-breaker", "kind": "docs" },
+    { "title": "Azure Architecture Center: Bulkhead pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/bulkhead", "kind": "docs" },
+    { "title": "Google SRE Book: Addressing Cascading Failures", "url": "https://sre.google/sre-book/addressing-cascading-failures/", "kind": "book" },
+    { "title": "Go: package context", "url": "https://pkg.go.dev/context", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "Circuit breaker: ngừng gọi một dependency đang lỗi", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-17", "kind": "200lab" },
+    { "title": "Chia một deadline cho các service mà request đi qua", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-15", "kind": "200lab" }
+  ]
+}

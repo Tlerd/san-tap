@@ -1,0 +1,10 @@
+{
+  "title": "Đưa session ra khỏi bộ nhớ của app",
+  "kind": "go", "file": "session.go", "lang": "go", "level": 2,
+  "prompt": "App chạy nhiều bản sau load balancer. Bản starter cất session trong `map` của chính nó, nên người dùng bị đăng xuất khi request vào bản khác.\n\nSửa `App` để mọi bản dùng chung `Store`:\n\n- `Login(userID)` tạo token mới, lưu vào store, hạn dùng `TTL` kể từ `now()`.\n- `Who(token)` trả user của token. Token lạ, đã đăng xuất, hoặc **đã tới hạn** thì trả `false`.\n- `Logout(token)` có hiệu lực **ngay ở mọi bản**.\n\nGiữ nguyên `Store` và chữ ký các hàm. Đừng cất session trong `App`, kể cả để làm cache.",
+  "hints": [
+    "`App` không cần map nào. Mọi thao tác đi thẳng vào `a.store`.",
+    "Token phải không trùng giữa các bản. Bộ đếm riêng của từng bản sẽ tạo token giống nhau. Dùng `crypto/rand.Text()`.",
+    "`Who`: `s, ok := a.store.Get(token); if !ok || !a.now().Before(s.ExpiresAt) { return \"\", false }`."
+  ]
+}

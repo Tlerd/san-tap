@@ -1,0 +1,27 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: booking
+  template:
+    metadata:
+      labels:
+        app: booking
+    spec:
+      containers:
+        - name: api
+          image: registry.example.com/booking-api:1.4.0
+          ports:
+            - containerPort: 3000
+          env:
+            - name: DATABASE_URL
+              value: postgres://app:doi-mat-khau@db:5432/booking
+          livenessProbe:
+            httpGet: { path: /readyz, port: 3000 }
+          resources:
+            limits:
+              memory: 256m

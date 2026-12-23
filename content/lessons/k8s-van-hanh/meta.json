@@ -1,0 +1,21 @@
+{
+  "summary": "Probe, resource, autoscaling và rolling update: cách để deploy giữa giờ cao điểm mà người đặt sân không nhận ra.",
+  "goals": [
+    "Sau bài này bạn chọn đúng liveness, readiness, startup probe và biết mỗi cái hỏng thì chuyện gì xảy ra.",
+    "Bạn đặt được requests và limits, và đọc được triệu chứng throttling và OOMKilled.",
+    "Bạn viết được app tắt êm và một Deployment rolling update không rớt request."
+  ],
+  "sources": [
+    { "title": "Kubernetes: Liveness, readiness and startup probes", "url": "https://kubernetes.io/docs/concepts/configuration/liveness-readiness-startup-probes/", "kind": "docs" },
+    { "title": "Kubernetes: Pod lifecycle", "url": "https://kubernetes.io/docs/concepts/workloads/pods/pod-lifecycle/", "kind": "docs" },
+    { "title": "Kubernetes: Resource management for containers", "url": "https://kubernetes.io/docs/concepts/configuration/manage-resources-containers/", "kind": "docs" },
+    { "title": "Kubernetes: Horizontal Pod Autoscaling", "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/", "kind": "docs" },
+    { "title": "Kubernetes: Deployments", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "kind": "docs" },
+    { "title": "Kubernetes: Secrets", "url": "https://kubernetes.io/docs/concepts/configuration/secret/", "kind": "docs" },
+    { "title": "Kubernetes: StatefulSets", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/", "kind": "docs" },
+    { "title": "Go: net/http Server.Shutdown", "url": "https://pkg.go.dev/net/http#Server.Shutdown", "kind": "docs" },
+    { "title": "Go blog: Container-aware GOMAXPROCS", "url": "https://go.dev/blog/container-aware-gomaxprocs", "kind": "docs" },
+    { "title": "NestJS: Lifecycle events", "url": "https://github.com/nestjs/docs.nestjs.com/blob/master/content/fundamentals/lifecycle-events.md", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

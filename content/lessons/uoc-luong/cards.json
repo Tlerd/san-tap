@@ -1,0 +1,7 @@
+[
+  { "front": "Little's Law nói gì?", "back": "`L = λ × W`: số request đang dở bằng tốc độ đến nhân thời gian ở lại trung bình. Đúng khi hệ thống ổn định." },
+  { "front": "Vì sao trung bình cả ngày nguy hiểm khi tính tải?", "back": "Cửa sổ dài hơn đợt dồn nên đỉnh bị san phẳng. Đếm theo phút hoặc ngắn hơn." },
+  { "front": "Công thức số instance từ L?", "back": "`làm_tròn_lên(L / (sức mỗi instance × mức mục tiêu))`, rồi cộng bản dự phòng." },
+  { "front": "Đỉnh và tổng, số nào dùng cho đường truyền, số nào cho tiền băng thông?", "back": "**Đỉnh** cho sức của đường truyền. **Tổng** cho tiền cuối tháng." },
+  { "front": "Vì sao thêm instance có thể vô ích?", "back": "Nếu nghẽn ở database, thêm instance không tăng sức của database. Hãy tìm chỗ làm W tăng." }
+]

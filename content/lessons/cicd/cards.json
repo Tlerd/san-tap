@@ -1,0 +1,7 @@
+[
+  { "front": "`needs` trong GitHub Actions làm gì?", "back": "Bắt job đợi job khác thành công. Không có nó, các job chạy song song." },
+  { "front": "OIDC giải quyết vấn đề gì?", "back": "Pipeline lấy quyền **ngắn hạn** từ cloud, không cần lưu khóa dài hạn." },
+  { "front": "Ba pha đổi schema an toàn?", "back": "**Expand**, **migrate**, **contract**." },
+  { "front": "Rollback code có rollback database không?", "back": "Không. Migration phải chạy được với bản code cũ." },
+  { "front": "Vì sao ghim action bằng SHA?", "back": "Tag có thể bị dời sang code khác. SHA thì không." }
+]

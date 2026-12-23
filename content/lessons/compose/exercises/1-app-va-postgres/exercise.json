@@ -1,0 +1,10 @@
+{
+  "title": "Compose cho API đặt sân và Postgres",
+  "kind": "file", "file": "compose.yaml", "lang": "yaml", "level": 2,
+  "prompt": "File hiện tại chạy được trên máy một người, và sai ở nhiều chỗ. Sửa để đạt:\n\n- `api` build từ thư mục hiện tại, chỉ mở cổng `8080` cho `127.0.0.1`.\n- `api` nối database bằng tên service `db`.\n- `db` dùng `postgres:18`, không mở cổng ra máy chủ.\n- Dữ liệu nằm trong volume có tên, gắn đúng đường dẫn của Postgres 18.\n- `api` chỉ khởi động khi `db` đã nhận kết nối (`pg_isready`).\n- Mật khẩu lấy từ biến `DB_PASSWORD`, không viết thẳng trong file.\n\nGiữ tên hai service là `api` và `db`. Đừng dùng anchor `&` hay `*` của YAML.",
+  "hints": [
+    "Mật khẩu xuất hiện ở hai nơi: biến của `db` và `DATABASE_URL` của `api`. Cả hai viết `${DB_PASSWORD}`.",
+    "`healthcheck.test` có dạng `[\"CMD-SHELL\", \"pg_isready -U postgres\"]`. `depends_on` phải là map, có `condition`.",
+    "Volume khai báo hai lần: `- pgdata:/var/lib/postgresql` trong `db`, và `volumes:` với `pgdata:` ở cấp ngoài cùng."
+  ]
+}

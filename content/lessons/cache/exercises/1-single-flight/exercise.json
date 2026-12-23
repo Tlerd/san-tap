@@ -1,0 +1,10 @@
+{
+  "title": "Viết single-flight: 50 người hỏi, database chỉ trả lời một lần",
+  "kind": "go", "file": "flight.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Group.Do(key, fn)` (chỉ dùng thư viện chuẩn).\n\n- Nếu **chưa** có lượt nào đang chạy cho `key`: chạy `fn` và trả kết quả.\n- Nếu **đang** có: không chạy `fn`. Gọi `OnWait` (nếu khác `nil`), chờ lượt kia xong, trả cùng giá trị và cùng lỗi.\n- Lượt chạy xong thì quên nó đi. Lần gọi sau chạy `fn` lại. Single-flight **không phải cache**.\n- Key này đang chạy không được làm key khác phải chờ.\n\n`OnWait` để bài test biết ai đang chờ, nên test không cần `sleep`.",
+  "hints": [
+    "Cần một `map[string]*call`, được bảo vệ bằng mutex. Mỗi `call` có giá trị, lỗi, và cách báo \"xong rồi\" (`sync.WaitGroup` hoặc một channel đóng lại).",
+    "Không được giữ mutex của map khi đang chạy `fn` hoặc đang chờ. Mở khóa trước.",
+    "Khóa; nếu có `c`: mở khóa, gọi OnWait, `<-c.done`, trả `c.val, c.err`. Nếu không: tạo `c`, đặt vào map, mở khóa, chạy `fn`, khóa, `delete`, mở khóa, `close(c.done)`."
+  ]
+}

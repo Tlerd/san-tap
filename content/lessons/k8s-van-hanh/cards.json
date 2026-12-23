@@ -1,0 +1,8 @@
+[
+  { "front": "Liveness trượt và readiness trượt khác nhau ra sao?", "back": "Liveness: **khởi động lại** container. Readiness: **gỡ khỏi Service**, không khởi động lại." },
+  { "front": "Scheduler dùng requests hay limits?", "back": "**requests**. limits được kernel thi hành bằng cgroup." },
+  { "front": "Công thức HPA?", "back": "`ceil(current × metric / target)`, bỏ qua nếu lệch trong 10%." },
+  { "front": "Vì sao app vẫn nên phục vụ vài giây sau SIGTERM?", "back": "Gỡ khỏi EndpointSlice chạy song song và cần thời gian để tới mọi node." },
+  { "front": "Rollout kẹt, Kubernetes có tự rollback không?", "back": "Không. Bạn chạy `kubectl rollout undo`." },
+  { "front": "Secret base64 có an toàn không?", "back": "Không. Ai đọc được là giải mã được. Cần mã hóa ở etcd và phân quyền." }
+]

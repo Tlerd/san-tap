@@ -1,0 +1,17 @@
+{
+  "summary": "Chia tải cho nhiều bản app: điều kiện stateless, thuật toán chọn server, health check, N+1 và chỗ nghẽn tiếp theo.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao restart không chữa được quá tải.",
+    "Bạn viết được bộ chọn backend theo số request đang dở, biết loại và nhận lại server bằng health check.",
+    "Bạn đưa được session ra khỏi bộ nhớ app, và biết đọc bảng USE để tìm chỗ nghẽn sau khi thêm instance."
+  ],
+  "sources": [
+    { "title": "nginx: Using nginx as HTTP load balancer", "url": "https://nginx.org/en/docs/http/load_balancing.html", "kind": "docs" },
+    { "title": "Google SRE Book: Load Balancing in the Datacenter", "url": "https://sre.google/sre-book/load-balancing-datacenter/", "kind": "book" },
+    { "title": "Google SRE Book: Addressing Cascading Failures", "url": "https://sre.google/sre-book/addressing-cascading-failures/", "kind": "book" },
+    { "title": "Brendan Gregg: The USE Method", "url": "https://www.brendangregg.com/usemethod.html", "kind": "docs" },
+    { "title": "session.guard.ts", "url": "apps/api/src/modules/auth/session.guard.ts", "kind": "monsport" },
+    { "title": "Khi nào cần load balancer, reverse proxy hay API gateway", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-08", "kind": "200lab" },
+    { "title": "Thêm instance mà throughput không tăng: tìm chỗ nghẽn", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-16", "kind": "200lab" }
+  ]
+}

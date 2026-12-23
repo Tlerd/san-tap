@@ -18,7 +18,7 @@ why: Tự lôi kiến thức ra khỏi đầu làm nó bám lâu hơn đọc l�
 
 Bạn sẽ gõ `go run` rất nhiều lần. Trước khi đọc giải thích, hãy xem nó đi qua những bộ phận nào của máy.
 
-:::scene computer-anatomy {"focus": "ssd"}
+:::scene computer-anatomy
 Bấm qua từng bước, từ "Bạn gõ go run" tới "Ra card mạng". Ở mỗi bước, tự nói to: dữ liệu đang ở bộ phận nào? Chưa cần nhớ tên, bốn bài sau sẽ mổ từng cái.
 :::
 

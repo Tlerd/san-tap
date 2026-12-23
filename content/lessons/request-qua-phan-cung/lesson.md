@@ -14,8 +14,8 @@ q: Server nhận 60 yêu cầu đặt sân cùng lúc. App chỉ mở tối đa 
 why: 60 yêu cầu chia 6 kết nối là 10 lượt, mỗi lượt 100 ms. Yêu cầu cuối chờ khoảng 900 ms **trước khi** database làm gì cho nó.
 :::
 
-:::scene request-journey {"focus": "phone"}
-Bấm "Gửi request" và đọc từng bước: điện thoại, router, nhà mạng, datacenter, server, database. Đổi "Nơi đặt server" và để ý chặng nào dài ra.
+:::scene request-journey
+Ở tab "Từng bước", đi qua từng chặng: điện thoại, router, nhà mạng, datacenter, server, database. Sang tab "Thử thay đổi", bấm "Gửi request", đổi "Nơi đặt server" rồi gửi lại. Để ý chặng nào dài ra.
 :::
 
 # hieu

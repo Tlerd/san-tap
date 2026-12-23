@@ -1,0 +1,10 @@
+{
+  "title": "Hàng đợi có chặn, bỏ việc hết hạn và nhường chỗ theo ưu tiên",
+  "kind": "go", "file": "queue.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Queue` chứa tối đa `capacity` việc. Mỗi việc có `Prio` (số lớn quan trọng hơn) và `Deadline`. Việc **hết hạn** khi `now` đã tới `Deadline`.\n\n`Push(job, now)`:\n- Trước tiên bỏ mọi việc đã hết hạn trong hàng.\n- Còn chỗ thì nhận.\n- Đầy: nếu có việc ưu tiên **thấp hơn hẳn** việc mới thì đẩy nó ra, lấy việc thấp nhất, và trong số bằng nhau lấy việc **vào sau cùng**. Không có thì trả `ErrFull`.\n\n`Pop(now)`:\n- Bỏ việc hết hạn, rồi lấy việc ưu tiên cao nhất. Cùng ưu tiên thì ai vào trước ra trước.\n\nCả hai hàm trả về `dropped`: mọi việc bị bỏ trong lần gọi, để người gọi trả 503 cho từng việc. Không việc nào được biến mất trong im lặng.",
+  "hints": [
+    "Giữ hàng là một slice theo thứ tự vào. Hàng nhỏ nên duyệt tuyến tính là đủ, chưa cần heap.",
+    "Viết hàm phụ `expire(now) []Job` tách slice thành còn hạn và hết hạn, rồi dùng cho cả hai hàm.",
+    "Tìm nạn nhân: duyệt từ đầu, chọn `i` khi `items[i].Prio <= items[victim].Prio` (dấu `<=` lấy việc vào sau). Chỉ đẩy khi `items[victim].Prio < job.Prio`."
+  ]
+}

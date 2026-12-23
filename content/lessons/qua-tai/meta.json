@@ -1,0 +1,18 @@
+{
+  "summary": "Vì sao p99 vọt lên khi gần hết công suất, và cách giữ goodput bằng giới hạn đồng thời, hàng đợi có chặn và bỏ tải theo ưu tiên.",
+  "goals": [
+    "Sau bài này bạn giải thích được đường cong utilization và phân biệt throughput với goodput.",
+    "Bạn viết được giới hạn đồng thời trả 503 ngay, và hàng đợi có chặn biết bỏ việc hết hạn và việc ít quan trọng.",
+    "Bạn tính được cỡ pool kết nối và chọn chỗ để request xếp hàng."
+  ],
+  "sources": [
+    { "title": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/", "kind": "book" },
+    { "title": "Google SRE Book: Addressing Cascading Failures", "url": "https://sre.google/sre-book/addressing-cascading-failures/", "kind": "book" },
+    { "title": "Jeffrey Dean, Luiz André Barroso: The Tail at Scale (CACM, 2013)", "url": "https://doi.org/10.1145/2408776.2408794", "kind": "paper" },
+    { "title": "Go: Managing connections", "url": "https://go.dev/doc/database/manage-connections", "kind": "docs" },
+    { "title": "RFC 9110: 503 Service Unavailable và Retry-After", "url": "https://www.rfc-editor.org/rfc/rfc9110#name-503-service-unavailable", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" },
+    { "title": "Vì sao p99 nhảy vọt khi service chạy gần công suất", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-02", "kind": "200lab" },
+    { "title": "Chọn cỡ connection pool và chỗ để request chờ", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-03", "kind": "200lab" }
+  ]
+}

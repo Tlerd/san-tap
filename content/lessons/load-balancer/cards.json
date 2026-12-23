@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao restart không chữa được quá tải?", "back": "Nó xóa hàng chờ nhưng không đổi tỉ số giữa **việc đến** và **sức làm**." },
+  { "front": "L4 và L7 khác nhau chỗ nào?", "back": "L4 chia **kết nối TCP** theo IP và port. L7 hiểu **HTTP**, chia từng request theo path, header, cookie." },
+  { "front": "Khi nào least connections hơn round robin?", "back": "Khi request nặng nhẹ khác nhau hoặc có server chậm: server chậm giữ nhiều việc nên nhận ít hơn." },
+  { "front": "N+1 nghĩa là gì?", "back": "Đủ bản để **mất một** mà số còn lại vẫn gánh được tải đỉnh." },
+  { "front": "Ba câu hỏi của phương pháp USE?", "back": "Bận bao nhiêu (**utilization**), có ai chờ không (**saturation**), có lỗi không (**errors**)." },
+  { "front": "Vì sao health check không nên phụ thuộc database dùng chung?", "back": "Database chậm thì mọi server cùng trượt và bị loại hết." }
+]

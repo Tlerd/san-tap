@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao dependency **chậm** nguy hiểm hơn dependency trả lỗi nhanh?", "back": "Chậm thì giữ worker và kết nối. Số đang dở = tốc độ × thời gian chờ, dễ làm cạn chỗ." },
+  { "front": "Timeout cho một bước trong chuỗi tính thế nào?", "back": "`min(giới hạn riêng, thời gian còn lại − p99 của các bước sau)`. Không dương thì đừng gọi." },
+  { "front": "Ba trạng thái của circuit breaker?", "back": "**Closed** cho gọi và đếm. **Open** từ chối ngay. **Half-open** cho vài lời thử." },
+  { "front": "Bulkhead là gì?", "back": "Giới hạn tài nguyên riêng cho từng dependency, để một bên hỏng không chiếm hết chỗ." },
+  { "front": "Lỗi 4xx kiểu \"thẻ sai\" có làm mở breaker không?", "back": "Không. Đó là câu trả lời đúng của một dịch vụ đang khỏe." }
+]

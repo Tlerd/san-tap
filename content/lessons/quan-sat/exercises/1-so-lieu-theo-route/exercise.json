@@ -1,0 +1,10 @@
+{
+  "title": "Tỉ lệ lỗi và p99 theo route, không bị pha loãng",
+  "kind": "go", "file": "stats.go", "lang": "go", "level": 2,
+  "prompt": "Bạn có log của load balancer. Viết `Summarize(log, route)` chỉ tính các dòng của **đúng route đó**.\n\n- `Total`: số request.\n- `Errors`: số request có status từ `500` trở lên. `409` hay `400` không phải lỗi hệ thống.\n- `ErrorRate`: `Errors / Total`, là `0` khi không có request.\n- `P99`: p99 của thời gian **các request không lỗi**. Cách tính: xếp tăng dần, lấy phần tử thứ `ceil(0.99 × n)` (đếm từ 1). Không có thì `0`.\n\nKhông được đổi thứ tự slice `log` của người gọi.",
+  "hints": [
+    "Một vòng lặp: bỏ qua route khác, đếm `Total`, rồi chia hai nhóm: lỗi thì tăng `Errors`, không lỗi thì gom `Ms` vào slice mới.",
+    "Sắp slice mới bằng `slices.Sort`.",
+    "Chỉ số đếm từ 0 là `(99*n+99)/100 - 1`, toàn số nguyên nên không sai số."
+  ]
+}

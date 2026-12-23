@@ -1,0 +1,16 @@
+{
+  "summary": "Đếm theo từng client ở cửa vào: fixed window, token bucket, bộ đếm dùng chung, 429 và Retry-After.",
+  "goals": [
+    "Sau bài này bạn chọn được khóa để đếm: tài khoản, API key hay địa chỉ IP, và biết mỗi loại sai ở đâu.",
+    "Bạn viết được token bucket bơm token đúng theo thời gian, và tính được Retry-After.",
+    "Bạn viết được bộ đếm cửa sổ nguyên tử bằng một câu SQL, và biết lỗ hổng ở mép cửa sổ."
+  ],
+  "sources": [
+    { "title": "RFC 6585: 429 Too Many Requests", "url": "https://www.rfc-editor.org/rfc/rfc6585#section-4", "kind": "docs" },
+    { "title": "RFC 9110: Retry-After", "url": "https://www.rfc-editor.org/rfc/rfc9110#name-retry-after", "kind": "docs" },
+    { "title": "Go: package golang.org/x/time/rate", "url": "https://pkg.go.dev/golang.org/x/time/rate", "kind": "docs" },
+    { "title": "SQLite: UPSERT", "url": "https://sqlite.org/lang_upsert.html", "kind": "docs" },
+    { "title": "throttle.service.ts", "url": "apps/api/src/modules/auth/throttle.service.ts", "kind": "monsport" },
+    { "title": "Giới hạn tốc độ theo client để một client không làm chậm mọi người", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-04", "kind": "200lab" }
+  ]
+}

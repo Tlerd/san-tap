@@ -1,0 +1,18 @@
+{
+  "summary": "Đường ống tự động đưa code tới production: kiểm, đóng gói, deploy, và đổi database mà bản cũ vẫn chạy.",
+  "goals": [
+    "Sau bài này bạn đọc và viết được workflow GitHub Actions có test trước deploy và không giữ khóa dài hạn.",
+    "Bạn đổi được schema theo expand, migrate, contract để rollback vẫn an toàn.",
+    "Bạn biết bí mật được đặt ở đâu và không được đặt ở đâu."
+  ],
+  "sources": [
+    { "title": "GitHub Actions: Workflow syntax", "url": "https://docs.github.com/en/actions/reference/workflows-and-actions/workflow-syntax", "kind": "docs" },
+    { "title": "GitHub Actions: Secure use reference", "url": "https://docs.github.com/en/actions/reference/security/secure-use", "kind": "docs" },
+    { "title": "Cloud Run: Rollouts, rollbacks and traffic migration", "url": "https://docs.cloud.google.com/run/docs/rollouts-rollbacks-traffic-migration", "kind": "docs" },
+    { "title": "Cloud Run: Configure secrets", "url": "https://docs.cloud.google.com/run/docs/configuring/services/secrets", "kind": "docs" },
+    { "title": "Terraform: Introduction", "url": "https://developer.hashicorp.com/terraform/intro", "kind": "docs" },
+    { "title": "Martin Fowler: Parallel Change", "url": "https://martinfowler.com/bliki/ParallelChange.html", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" },
+    { "title": "ci.yml của MONSPORT", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

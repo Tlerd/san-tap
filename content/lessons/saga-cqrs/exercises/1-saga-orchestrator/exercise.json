@@ -1,0 +1,10 @@
+{
+  "title": "Orchestrator chạy tiếp được sau khi crash",
+  "kind": "go", "file": "saga.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Saga.Run(id)`. Trạng thái nằm trong `Store`, nên `Run` có thể được gọi lại bất cứ lúc nào.\n\n`State.Done` là số bước đã xong và chưa bị bù. `State.Status` rỗng nghĩa là saga mới.\n\n- `running`: chạy bước kế tiếp. Được thì tăng `Done` và lưu. Hết bước thì `completed`.\n- `Do` lỗi: chuyển sang `compensating` và lưu. Bước lỗi coi như chưa làm gì, không bù nó.\n- `compensating`: gọi `Undo` theo thứ tự ngược, mỗi lần được thì giảm `Done` và lưu. Về 0 thì `cancelled`.\n- `Undo` lỗi: dừng, trả `compensating` kèm lỗi. Lần `Run` sau làm tiếp đúng chỗ.\n- `Store` lỗi: trả lỗi ngay, không làm thêm gì.\n- Saga đã `completed` hoặc `cancelled` thì không làm gì.\n\nKhi saga kết thúc bằng bù trừ thành công, lỗi trả về là `nil`. `Do` và `Undo` được coi là idempotent.",
+  "hints": [
+    "Viết một vòng lặp: đọc trạng thái một lần, rồi `switch st.Status`. Sau **mỗi** thay đổi thì `Save` ngay.",
+    "Nhánh bù dùng `s.Steps[st.Done-1].Undo(id)`. Không gọi `Do` ở nhánh này.",
+    "`for { switch st.Status { case Running: if st.Done == len(s.Steps) {st.Status = Completed} else if err := ...Do(id); err != nil {st.Status = Compensating} else {st.Done++}; case Compensating: ...; default: return st.Status, nil }; if err := s.Store.Save(id, st); err != nil { return st.Status, err } }`"
+  ]
+}

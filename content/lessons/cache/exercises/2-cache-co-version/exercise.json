@@ -1,0 +1,10 @@
+{
+  "title": "Cache biết từ chối dữ liệu cũ đến muộn",
+  "kind": "go", "file": "cache.go", "lang": "go", "level": 3,
+  "prompt": "Bản starter xóa key khi giá đổi. Một lượt đọc đang dở vẫn ghi được giá cũ vào sau đó.\n\nMỗi bản ghi trong database có `version` tăng dần. Viết lại `Cache`:\n\n- `SetIfNewer(key, value, version)`: ghi nếu key chưa biết gì, hoặc `version` **không nhỏ hơn** version đang biết. Trả `true` nếu đã ghi.\n- `Invalidate(key, version)`: đánh dấu \"dữ liệu trước version này đã cũ\" (tombstone). Lệnh invalidate đến muộn với version nhỏ hơn thì bỏ qua.\n- `Get(key)`: tombstone tính là **không có**.\n\n`ReadThrough` đã viết sẵn. Các hàm có thể được gọi từ nhiều goroutine.",
+  "hints": [
+    "Xóa khỏi map làm mất luôn thông tin version. Hãy giữ lại một mục đánh dấu đã chết.",
+    "Mỗi mục gồm `value`, `version`, `dead`. Cả `SetIfNewer` và `Invalidate` đều so version trước khi ghi, trong cùng một khóa.",
+    "`if e, ok := c.items[key]; ok && version < e.version { return false }` rồi ghi mục mới. Dấu là `<`, không phải `<=`: bản mới nhất phải nạp lại được sau tombstone."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Giao dịch qua nhiều service bằng saga và bù trừ; CQRS và event sourcing giải bài toán nào và tốn gì.",
+  "goals": [
+    "Sau bài này bạn thiết kế được một saga: thứ tự bước, lệnh bù, và chỗ không thể quay lại.",
+    "Bạn viết được orchestrator chạy tiếp đúng chỗ sau khi crash, và event store chặn ghi đè bằng expected version.",
+    "Bạn chọn được giữa CRUD kèm audit log, CQRS và event sourcing theo câu hỏi mà hệ thống phải trả lời."
+  ],
+  "sources": [
+    { "title": "Azure Architecture Center: Saga pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/saga", "kind": "docs" },
+    { "title": "Azure Architecture Center: Compensating Transaction pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction", "kind": "docs" },
+    { "title": "Azure Architecture Center: CQRS pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/cqrs", "kind": "docs" },
+    { "title": "Azure Architecture Center: Event Sourcing pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing", "kind": "docs" },
+    { "title": "Hector Garcia-Molina, Kenneth Salem: Sagas (SIGMOD, 1987)", "url": "https://doi.org/10.1145/38713.38742", "kind": "paper" },
+    { "title": "match-players.service.ts", "url": "apps/api/src/modules/matches/match-players.service.ts", "kind": "monsport" },
+    { "title": "Choreography hay orchestration cho một luồng nhiều bước", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-12", "kind": "200lab" },
+    { "title": "CRUD kèm audit log, CQRS hay event sourcing cho từng service", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-25", "kind": "200lab" }
+  ]
+}

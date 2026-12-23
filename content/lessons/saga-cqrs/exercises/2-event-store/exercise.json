@@ -1,0 +1,10 @@
+{
+  "title": "Ví tiền bằng event sourcing, không thể chi quá số dư",
+  "kind": "go", "file": "wallet.go", "lang": "go", "level": 2,
+  "prompt": "Ví của khách là một stream sự kiện `TopUp` và `Spent`.\n\n- `MemStore.Append(id, expected, events...)`: chỉ ghi khi stream đang có đúng `expected` sự kiện. Sai thì trả `ErrConflict`, không ghi gì.\n- `Spend(store, id, amount, at)`: đọc stream, tính số dư, không đủ thì `ErrInsufficient`, đủ thì ghi `Spent`. Gặp `ErrConflict` thì **đọc lại và quyết định lại**, lặp tới khi có kết quả.\n- `BalanceAt(events, t)`: số dư tại thời điểm `t`, gồm cả sự kiện xảy ra đúng lúc `t`.",
+  "hints": [
+    "Version của stream chính là số sự kiện đang có: `len(s.streams[id])`. So và `append` trong cùng một khóa.",
+    "`Spend` là vòng `for`: mỗi vòng gọi lại `Load`. Đừng giữ số dư của vòng trước.",
+    "`err := s.Append(id, version, ev); if !errors.Is(err, ErrConflict) { return err }` rồi để vòng lặp chạy tiếp."
+  ]
+}

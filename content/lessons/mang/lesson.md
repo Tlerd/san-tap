@@ -114,7 +114,7 @@ Ví dụ: RTT 40 ms, DNS mất 20 ms, server xử lý 15 ms.
 | Tổng (ms) | 155 | 55 |
 
 :::scene request-journey
-Chọn "Nơi đặt server" là Mỹ rồi bấm "Gửi request". Bấm "Gửi request kế tiếp" và so hai con số. Tắt "Keep-alive" rồi làm lại.
+Mở tab "Thử thay đổi". Chọn "Nơi đặt server" là Mỹ rồi bấm "Gửi request". Bấm "Gửi request kế tiếp" và so hai con số. Tắt "Keep-alive" rồi làm lại.
 :::
 
 :::key

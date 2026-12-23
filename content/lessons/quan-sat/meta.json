@@ -1,0 +1,19 @@
+{
+  "summary": "Log, metric và trace cho biết request đặt sân chậm hay lỗi ở đâu. SLO cho biết lúc nào đáng đánh thức bạn.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao trung bình che mất người đang chờ, và đọc được p99.",
+    "Bạn biết khi nào dùng log, metric, trace, và đo theo RED và USE.",
+    "Bạn viết được SLO, tính error budget và quyết định cảnh báo bằng burn rate."
+  ],
+  "sources": [
+    { "title": "Google SRE Book: Service Level Objectives", "url": "https://sre.google/sre-book/service-level-objectives/", "kind": "book" },
+    { "title": "Google SRE Book: Monitoring Distributed Systems", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "kind": "book" },
+    { "title": "Google SRE Workbook: Alerting on SLOs", "url": "https://sre.google/workbook/alerting-on-slos/", "kind": "book" },
+    { "title": "Prometheus: Histograms and summaries", "url": "https://prometheus.io/docs/practices/histograms/", "kind": "docs" },
+    { "title": "OpenTelemetry: Traces", "url": "https://opentelemetry.io/docs/concepts/signals/traces/", "kind": "docs" },
+    { "title": "Brendan Gregg: The USE Method", "url": "https://www.brendangregg.com/usemethod.html", "kind": "docs" },
+    { "title": "Đọc p99, throughput, error rate và saturation trên một dashboard", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-23", "kind": "200lab" },
+    { "title": "Thay \"chạy nhanh và luôn sẵn sàng\" bằng SLO và error budget", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-04", "kind": "200lab" },
+    { "title": "health.controller.ts", "url": "apps/api/src/modules/health/health.controller.ts", "kind": "monsport" }
+  ]
+}

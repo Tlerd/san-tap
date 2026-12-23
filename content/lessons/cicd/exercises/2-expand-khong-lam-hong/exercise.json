@@ -1,0 +1,10 @@
+{
+  "title": "Bước expand: thêm cột giá mà bản cũ vẫn chạy",
+  "kind": "sql", "file": "expand.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `booking(id, court_id, start_min, price_k)` lưu giá theo **nghìn đồng** trong `price_k`. Cột này cho phép `NULL`, nghĩa là chưa chốt giá.\n\nBản code mới muốn cột `price_vnd` tính bằng **đồng**. Trong lúc deploy, bản cũ vẫn chạy câu:\n\n```sql\nINSERT INTO booking (court_id, start_min, price_k) VALUES (2, 600, 90);\n```\n\nViết migration cho bước expand và chép dữ liệu:\n\n1. Thêm cột `price_vnd` kiểu `INTEGER`.\n2. Điền `price_vnd` cho các dòng đang có. Dòng chưa chốt giá phải giữ `NULL`.\n\nBản cũ vẫn phải ghi được sau migration. Chưa đến lúc xóa hay đổi tên gì.",
+  "hints": [
+    "Hai câu lệnh: một `ALTER TABLE ... ADD COLUMN`, một `UPDATE`.",
+    "Đừng đặt `NOT NULL` hay `DEFAULT 0`: giá 0 nghĩa là miễn phí, khác với chưa chốt.",
+    "`UPDATE booking SET price_vnd = price_k * 1000 WHERE price_vnd IS NULL;` `NULL * 1000` vẫn là `NULL`."
+  ]
+}

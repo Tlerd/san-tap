@@ -1,0 +1,7 @@
+[
+  { "front": "Reconcile loop làm gì?", "back": "So **mong muốn** với **thực tế** rồi làm một bước cho gần nhau, lặp mãi." },
+  { "front": "Service tìm Pod bằng gì?", "back": "**Selector** khớp **label**. Pod sẵn sàng mới vào EndpointSlice." },
+  { "front": "`port` khác `targetPort`?", "back": "`port` là cổng của Service. `targetPort` là cổng app nghe trong Pod." },
+  { "front": "Scheduler và kubelet chia việc thế nào?", "back": "Scheduler **chọn node**. Kubelet trên node đó **bật container**." },
+  { "front": "Vì sao không sửa tay trong một Pod?", "back": "Pod là đồ thay thế. Thay đổi mất khi Pod bị tạo lại." }
+]
