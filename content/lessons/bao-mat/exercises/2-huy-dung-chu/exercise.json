@@ -1,0 +1,10 @@
+{
+  "title": "Hủy đơn chỉ khi đơn thuộc cụm sân của người gọi",
+  "kind": "sql", "file": "cancel.sql", "lang": "sql", "level": 2,
+  "prompt": "Người gọi là user `7` (đã lấy từ phiên đăng nhập). URL yêu cầu hủy booking `100`.\n\nBảng: `venue(id, owner_id)`, `court(id, venue_id)`, `booking(id, court_id, status)`.\n\nViết **một** câu `UPDATE` đổi booking `100` sang `'CANCELLED'` chỉ khi:\n\n- sân của booking thuộc một cụm do user `7` làm chủ;\n- trạng thái đang là `PENDING` hoặc `CONFIRMED`.\n\nKhông thỏa thì không sửa dòng nào, và không báo lỗi. App nhìn số dòng bị sửa để trả `404`.",
+  "hints": [
+    "Điều kiện quyền phải nằm ngay trong `WHERE` của `UPDATE`, không phải một câu `SELECT` riêng trước đó.",
+    "Dùng `EXISTS (SELECT 1 FROM court c JOIN venue v ON ... WHERE c.id = booking.court_id AND v.owner_id = 7)`.",
+    "`UPDATE booking SET status = 'CANCELLED' WHERE id = 100 AND status IN (...) AND EXISTS (...);`"
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "CREATE TABLE venue (id INTEGER PRIMARY KEY, owner_id INTEGER NOT NULL); CREATE TABLE court (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL); CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, status TEXT NOT NULL);",
+  "cases": [
+    { "name": "đơn của cụm mình thì hủy được", "seed": "INSERT INTO venue VALUES (1,7),(2,8); INSERT INTO court VALUES (10,1),(20,2); INSERT INTO booking VALUES (100,10,'CONFIRMED'),(101,10,'PENDING'),(200,20,'CONFIRMED');", "after": "SELECT id, status FROM booking ORDER BY id" },
+    { "name": "đơn của cụm người khác không đổi", "seed": "INSERT INTO venue VALUES (1,7),(2,8); INSERT INTO court VALUES (10,1),(20,2); INSERT INTO booking VALUES (100,20,'CONFIRMED');", "after": "SELECT id, status FROM booking ORDER BY id" },
+    { "name": "đơn đã hoàn tất không hủy được", "seed": "INSERT INTO venue VALUES (1,7); INSERT INTO court VALUES (10,1); INSERT INTO booking VALUES (100,10,'COMPLETED');", "after": "SELECT id, status FROM booking ORDER BY id" },
+    { "name": "đơn đang chờ của cụm thứ hai cũng của mình thì hủy được", "seed": "INSERT INTO venue VALUES (1,7),(3,7); INSERT INTO court VALUES (30,3); INSERT INTO booking VALUES (100,30,'PENDING');", "after": "SELECT id, status FROM booking ORDER BY id" }
+  ]
+}

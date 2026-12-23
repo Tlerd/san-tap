@@ -1,0 +1,10 @@
+{
+  "title": "Danh bạ bucket: thêm database, chỉ chuyển một phần",
+  "kind": "go", "file": "router.go", "lang": "go", "level": 3,
+  "prompt": "`Buckets[i]` là tên database đang giữ bucket `i`. `Override` cho cụm sân lớn ở riêng. `Codes` là lookup index `mã đơn -> venue id`.\n\nViết:\n\n- `DB(venueID)`: ghi đè được xét trước, không có thì theo bucket (`bucketOf`).\n- `ByCode(code)`: database của đơn, `ok = false` nếu không biết mã.\n- `PlanAdd(buckets, newDB)`: trả danh sách `Move` để thêm database. **Chỉ chuyển sang `newDB`**, chuyển ít nhất có thể, và sau khi áp dụng thì số bucket giữa các database lệch nhau không quá 1. `newDB` đã có rồi thì trả rỗng. Không sửa slice đầu vào. Cùng đầu vào phải cho cùng kế hoạch.",
+  "hints": [
+    "Số bucket chuyển là `len(buckets) / (số database cũ + 1)`.",
+    "Mỗi lần chọn một bucket từ database đang giữ **nhiều nhất**. Hòa thì chọn tên nhỏ nhất, vì duyệt map trong Go có thứ tự ngẫu nhiên.",
+    "Đếm `count[db]` trên bản sao. Lặp `need` lần: tìm db lớn nhất, lấy bucket có chỉ số cao nhất của nó, thêm `Move{i, db, newDB}`, giảm `count`."
+  ]
+}

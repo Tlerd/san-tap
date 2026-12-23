@@ -1,0 +1,10 @@
+{
+  "title": "Máy tính sức chứa: từ tải tới instance, query và kết nối",
+  "kind": "go", "file": "capacity.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Estimate(load)`:\n\n- `Concurrency`: Little's Law, làm tròn lên.\n- `Instances`: mỗi instance chỉ tính `PerInstance × TargetUtil` request. Nếu `Zones > 1` thì mất một zone vẫn phải đủ, và số instance chia đều các zone.\n- `DBQPS`: query mỗi giây vào database. Đọc trúng cache (`CacheHit`) không tới database. Ghi luôn tới database.\n- `DBQPSCacheDown`: query mỗi giây khi cache chết.\n- `Connections`: tổng kết nối của mọi instance.\n\nDùng hàm `ceil` có sẵn để tránh sai số số thực.",
+  "hints": [
+    "`Concurrency = ceil(PeakRPS × Latency.Seconds())`. Số cơ bản là `ceil(Concurrency / (PerInstance × TargetUtil))`.",
+    "Với nhiều zone: `perZone = ceil(base / (Zones-1))`, tổng là `perZone × Zones`.",
+    "`reads = PeakRPS × ReadShare`, `writes = PeakRPS - reads`. `DBQPS = ceil(reads×(1-CacheHit)×QueriesPerRead + writes×QueriesPerWrite)`. Khi cache chết, `CacheHit` bằng 0."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Bốn câu hỏi của threat modeling?", "back": "Ta xây gì? Cái gì có thể sai? Làm gì với nó? Đã đủ tốt chưa?" },
+  { "front": "IDOR (BOLA) là gì và chặn ở đâu?", "back": "Truy cập đối tượng của người khác bằng cách đổi id. Chặn ở server: điều kiện quyền trong truy vấn, cho cả đọc và ghi." },
+  { "front": "Parameterized query chặn injection vì sao? Không dùng được cho gì?", "back": "Lệnh và dữ liệu đi riêng. Không tham số hóa được tên cột hay bảng, phải dùng allowlist." },
+  { "front": "Bốn việc chính để chặn SSRF khi đích tùy ý?", "back": "Chỉ `https`, mọi IP phân giải ra phải công khai, kết nối đúng IP đã kiểm, không theo redirect." },
+  { "front": "Secret đã lỡ commit thì làm gì trước?", "back": "Thu hồi và cấp mới. Xóa commit không lấy lại được bản đã bị sao chép." },
+  { "front": "Audit log ghi gì và không ghi gì?", "back": "Ghi ai, làm gì, với gì, lúc nào, kết quả. Không ghi mật khẩu, token, OTP." }
+]

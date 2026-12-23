@@ -1,0 +1,8 @@
+[
+  { "front": "Năm bước chuyển bảng khi app vẫn ghi?", "back": "Bắt thay đổi, backfill theo lô, đối soát, cutover có epoch, giữ đường lui rồi dọn." },
+  { "front": "Vì sao không nhớ mốc `seq` lớn nhất khi đọc bảng thay đổi?", "back": "Thứ tự cấp số khác thứ tự commit. Số nhỏ commit muộn sẽ bị bỏ sót." },
+  { "front": "Tombstone để làm gì?", "back": "Nhớ rằng dòng đã xóa ở version nào, để bản cũ tới muộn không làm nó sống lại." },
+  { "front": "Vì sao dual write sang hai database không đáng tin?", "back": "Không có transaction chung: một bên thành công bên kia không, và thứ tự hai bên có thể khác nhau." },
+  { "front": "Cutover chặn instance có danh bạ cũ bằng gì?", "back": "Database kiểm tra **epoch** trong cùng transaction với lệnh ghi và từ chối số cũ." },
+  { "front": "Expand/contract nghĩa là gì?", "back": "Thêm cái mới trước, chuyển dần ghi và đọc, chỉ xóa cái cũ khi không ai còn dùng." }
+]

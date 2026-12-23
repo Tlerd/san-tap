@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm tra URL webhook trước khi server gọi",
+  "kind": "go", "file": "webhook.go", "lang": "go", "level": 3,
+  "prompt": "Chủ sân nhập URL webhook. Viết `Check(raw, resolve)` trả về địa chỉ **IP và cổng đã kiểm**, để nơi gọi kết nối đúng vào đó.\n\nTừ chối bằng `ErrBlocked` khi:\n\n- không phải `https`, hoặc URL có phần `user@`;\n- cổng khác `443` (không ghi cổng nghĩa là 443), hoặc thiếu host;\n- phân giải lỗi hoặc không ra IP nào;\n- **bất kỳ** IP nào không công khai: loopback, private, link-local, multicast, `0.0.0.0/8`, `100.64.0.0/10`, địa chỉ chưa chỉ định. Kể cả dạng IPv4 bọc trong IPv6 như `::ffff:10.0.0.1`.\n\nHost là IP viết thẳng thì dùng luôn IP đó, không gọi `resolve`. Danh sách dải đặc biệt đầy đủ dài hơn (RFC 6890), bài này chỉ kiểm các dải nêu trên.",
+  "hints": [
+    "`url.Parse`, rồi `u.Hostname()` và `u.Port()`. `netip.ParseAddr(host)` thành công thì đó là IP viết thẳng.",
+    "Gọi `ip.Unmap()` trước khi xét, rồi dùng `IsGlobalUnicast()` và `IsPrivate()`. Hai dải `0.0.0.0/8` và `100.64.0.0/10` phải tự kiểm bằng `netip.MustParsePrefix(...).Contains`.",
+    "Duyệt **mọi** IP trước khi trả `netip.AddrPortFrom(ips[0].Unmap(), 443)`."
+  ]
+}

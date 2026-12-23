@@ -1,0 +1,10 @@
+{
+  "title": "Lease có hạn và nơi ghi từ chối leader cũ",
+  "kind": "go", "file": "lease.go", "lang": "go", "level": 3,
+  "prompt": "Ba `Voter` cấp lease. `Leader` xin lease rồi ghi vào `Store`. Mọi giờ lấy từ hàm `now` được truyền vào, không dùng `time.Now`.\n\n`Voter.Grant(id, term)` đồng ý khi:\n\n- `term` không cũ hơn term đã thấy, và cùng term thì chỉ cho đúng người đang giữ;\n- nếu người khác đang giữ, đã qua hạn lease **cộng** `margin`.\n\nĐồng ý thì ghi nhận term, người giữ, và hạn = `now() + ttl`.\n\n`Leader.Acquire(term, voters, store)`: xin mọi voter, cần quá bán. Thắng thì lease kết thúc lúc **bắt đầu xin** + `ttl`, và dựng hàng rào ở store bằng `store.Fence(term)`. Gọi lại cùng term là gia hạn.\n\n`Leader.Write`: hết lease thì trả `ErrNoLease`, còn lại ghi qua `store.Write`. `Store` từ chối term nhỏ hơn số lớn nhất đã thấy bằng `ErrStale`.",
+  "hints": [
+    "Lấy `start := l.now()` **trước** khi hỏi voter. Câu trả lời tới muộn không được kéo dài lease.",
+    "Trong `Grant`: từ chối nếu `term < v.term`; nếu `v.holder != id` thì xét thêm: `term == v.term` hoặc còn trong `until+margin` đều từ chối.",
+    "`Store.Fence(term)` chỉ nâng `highest`. `Store.Write` so `term < highest`, nhận thì nâng `highest` rồi thêm vào `Log`."
+  ]
+}

@@ -969,7 +969,9 @@
      "id": "bao-mat",
      "title": "Bảo mật hệ thống: nghĩ như người tấn công để phòng thủ",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "request-journey"
+     ],
      "sims": [],
      "outline": "threat model, OWASP Top 10, injection, IDOR, SSRF, secrets, least privilege, supply chain, audit log; defensive",
      "readFrom": [],

@@ -1,0 +1,8 @@
+[
+  { "front": "Bốn chặng của một thay đổi từ primary tới replica?", "back": "Commit ở primary, replica **nhận** (write), **ghi bền** (flush), **áp dụng** (replay). Người đọc chỉ thấy sau replay." },
+  { "front": "Cách làm read-your-writes bằng LSN?", "back": "Ghi xong lưu LSN của primary cho phiên. Chỉ đọc replica đã replay tới đó, không có thì đọc primary." },
+  { "front": "Monotonic reads cần nhớ thêm gì so với read-your-writes?", "back": "LSN của nơi **vừa đọc**, để lần sau không đọc nơi lùi hơn." },
+  { "front": "`synchronous_commit` mức nào đảm bảo đọc trên replica sync thấy ngay?", "back": "`remote_apply`. Mức `on` chỉ đợi replica ghi bền WAL." },
+  { "front": "Vì sao replica không thay được backup?", "back": "Replica chép cả lỗi, ví dụ `DELETE` nhầm. Cần backup cùng kho WAL để khôi phục tới một thời điểm (PITR)." },
+  { "front": "RPO và RTO khác nhau thế nào?", "back": "**RPO**: mất tối đa bao nhiêu dữ liệu (tính theo thời gian). **RTO**: ngừng tối đa bao lâu." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Một term một phiếu, và quá bán trên tổng số node",
+  "kind": "go", "file": "vote.go", "lang": "go", "level": 2,
+  "prompt": "Viết phần bỏ phiếu của một node Raft rút gọn.\n\n`HandleVote` trả về term hiện tại của voter và có đồng ý không:\n\n- Yêu cầu có term **cũ hơn** thì từ chối.\n- Term **mới hơn** thì voter nhận term đó và quên phiếu cũ, kể cả khi sau đó nó từ chối.\n- Không bầu ứng viên có log cũ hơn: so `LastTerm` trước, bằng nhau mới so `LastIndex`.\n- Mỗi term chỉ bầu một người. Cùng người hỏi lại thì vẫn đồng ý.\n\n`Won(grants, clusterSize)` cho biết đủ quá bán chưa. `clusterSize` là tổng số node đã cấu hình.",
+  "hints": [
+    "Làm theo thứ tự: term cũ, term mới, log, phiếu đã bỏ.",
+    "Khi nhận term mới phải đặt `VotedFor = \"\"`. Nếu không, voter kẹt với phiếu của nhiệm kỳ trước.",
+    "`upToDate := r.LastTerm > v.LastTerm || (r.LastTerm == v.LastTerm && r.LastIndex >= v.LastIndex)`. `Won` là `grants*2 > clusterSize`."
+  ]
+}

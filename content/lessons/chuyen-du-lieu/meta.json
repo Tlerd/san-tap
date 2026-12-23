@@ -1,0 +1,16 @@
+{
+  "summary": "Chuyển bảng sang database mới khi app vẫn ghi: chép, bắt thay đổi, đối soát, cắt chuyển có epoch và đường lui.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao dump rồi restore, hoặc ghi đôi, đều làm mất dữ liệu.",
+    "Bạn viết được backfill không ghi đè bản mới và không làm sống lại dòng đã xóa.",
+    "Bạn viết được truy vấn đối soát tìm dòng thiếu, thừa và khác.",
+    "Bạn lên được kế hoạch cutover có epoch, đường lui và đổi schema kiểu expand/contract."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Logical Replication", "url": "https://www.postgresql.org/docs/current/logical-replication.html", "kind": "docs" },
+    { "title": "PostgreSQL: Sequence Manipulation Functions", "url": "https://www.postgresql.org/docs/current/functions-sequence.html", "kind": "docs" },
+    { "title": "PostgreSQL: Explicit Locking", "url": "https://www.postgresql.org/docs/current/explicit-locking.html", "kind": "docs" },
+    { "title": "Chuyển bảng sang database mới khi app vẫn ghi", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-10", "kind": "200lab" },
+    { "title": "Shard đã chuyển nhưng app vẫn ghi vào database cũ", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-11", "kind": "200lab" }
+  ]
+}

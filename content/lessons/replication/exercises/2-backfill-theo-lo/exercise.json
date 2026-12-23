@@ -1,0 +1,10 @@
+{
+  "title": "Job cộng điểm theo lô: chạy lại được, không làm replica ngộp",
+  "kind": "go", "file": "job.go", "lang": "go", "level": 3,
+  "prompt": "Mỗi đêm, mỗi khách trong danh sách được cộng **10 điểm**. Bản hiện tại làm tất cả trong một transaction, khiến replica trễ hàng phút.\n\nViết lại `Run`:\n\n- Mỗi lô tối đa `batch` khách, lấy theo id tăng dần bằng `store.NextIDs`.\n- `store.Commit(runDate, points, cursor)` lưu điểm và **vị trí đã làm** trong một transaction.\n- Chạy lại cùng `runDate` (sau khi chết giữa chừng) phải tiếp tục, không cộng hai lần.\n- Trước mỗi lô, nếu `lag() > maxLag` thì gọi `sleep()` rồi đo lại.\n- `Commit` lỗi thì trả lỗi ngay, không bỏ qua lô đó.\n\nJob của ngày khác bắt đầu lại từ đầu, vì con trỏ lưu theo `runDate`.",
+  "hints": [
+    "Đừng tự giữ con trỏ trong biến từ đầu. Hỏi `store.Cursor(runDate)`: ngày mới trả 0.",
+    "Vòng lặp: đợi lag xuống, lấy `NextIDs(cursor, batch)`, rỗng thì xong, ngược lại `Commit` với cursor là id cuối của lô.",
+    "Đợi lag bằng `for lag() > maxLag { sleep() }`. Chỉ nâng biến `cursor` sau khi `Commit` trả `nil`."
+  ]
+}

@@ -1,0 +1,17 @@
+{
+  "summary": "Ghép cả chặng đường: ước lượng tải gấp 100 lần, tiến hóa theo triệu chứng, ghi quyết định, diễn tập sự cố và viết dịch vụ đặt sân chắc chắn.",
+  "goals": [
+    "Sau bài này bạn biến được một câu \"tải sẽ gấp 100 lần\" thành các con số có giả định rõ.",
+    "Bạn chọn được bước tiếp theo theo triệu chứng đo được, không theo mốt.",
+    "Bạn so được hai phương án bằng số và ghi lại quyết định kèm điều kiện đảo ngược.",
+    "Bạn viết được dịch vụ đặt sân có model, transaction, idempotency, outbox và giới hạn tần suất."
+  ],
+  "sources": [
+    { "title": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/", "kind": "docs" },
+    { "title": "Google SRE Book: Service Level Objectives", "url": "https://sre.google/sre-book/service-level-objectives/", "kind": "docs" },
+    { "title": "Cloud Run: Maximum concurrent requests per instance", "url": "https://cloud.google.com/run/docs/about-concurrency", "kind": "docs" },
+    { "title": "prisma.service.ts", "url": "apps/api/src/modules/database/prisma.service.ts", "kind": "monsport" },
+    { "title": "Thiết kế lại khi flash sale làm tải tăng 40 lần", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-22", "kind": "200lab" },
+    { "title": "Thêm thành phần nào, khi nào và vì sao", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-14", "kind": "200lab" }
+  ]
+}

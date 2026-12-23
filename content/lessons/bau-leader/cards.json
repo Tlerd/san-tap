@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao timeout không đủ để promote replica?", "back": "Im lặng không phân biệt máy chết, máy chậm và mạng đứt. Máy cũ có thể vẫn đang nhận ghi." },
+  { "front": "Vì sao cần quá bán **tổng** số node?", "back": "Hai nhóm quá bán luôn chung một node, nên hai phía bị cắt không thể cùng có leader hợp lệ." },
+  { "front": "Trong Raft, khi nào một node từ chối bỏ phiếu?", "back": "Term của ứng viên cũ, đã bầu người khác trong term này, hoặc log ứng viên cũ hơn." },
+  { "front": "Giới hạn của fencing token?", "back": "Nơi lưu chỉ từ chối số cũ **sau khi** đã thấy số mới. Leader mới nên ghi một lệnh đầu tiên ngay." },
+  { "front": "Lease bảo vệ bằng cách nào?", "back": "Leader tự ngừng ghi khi hết hạn. Voter chỉ cấp cho người khác sau hạn cộng khoảng dư." },
+  { "front": "`R + W > N` hứa điều gì và không hứa gì?", "back": "Tập đọc và tập ghi chung ít nhất một node. Không tự xử lý ghi thất bại dở dang hay ghi song song." }
+]

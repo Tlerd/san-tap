@@ -1,0 +1,10 @@
+{
+  "title": "Backfill, rút hàng đợi và cutover không mất đơn",
+  "kind": "go", "file": "migrate.go", "lang": "go", "level": 3,
+  "prompt": "Hai `Shard`: `src` đang phục vụ, `dst` đang được chép. `Put` và `Remove` đã viết sẵn: mỗi lần ghi tăng `Version`, để lại bia mộ khi xóa, và thêm một `Change` vào `Log`.\n\nViết bốn chỗ còn thiếu:\n\n- `check(epoch)`: chỉ nhận ghi khi shard đang `Open` và đúng `Epoch`, còn lại trả `ErrMoved`.\n- `Copy(dst, row)`: nhận bản sao chỉ khi mới hơn những gì `dst` biết, **kể cả bia mộ**.\n- `Drain(src, dst)`: với mỗi thay đổi trong `src.Log`, đọc lại trạng thái **hiện tại** ở `src` rồi áp sang `dst` (xóa thì ghi bia mộ), sau đó làm rỗng log.\n- `Cutover(src, dst)`: chặn ghi `src`, `Drain`, so `Rows`. Lệch thì mở lại `src` và trả `ErrMismatch`. Khớp thì `dst.Epoch = src.Epoch+1` và mở `dst`.",
+  "hints": [
+    "`Copy` có hai lý do từ chối: bia mộ `>=` version, hoặc dòng đang có `>=` version.",
+    "Trong `Drain`: `if r, ok := src.Rows[c.ID]; ok { Copy(dst, r) } else if v := src.Gone[c.ID]; ...` thì xóa khỏi `dst.Rows` và lưu `dst.Gone[c.ID] = v`, chỉ khi `v` mới hơn dòng ở `dst`.",
+    "`Cutover`: `src.Open = false` đứng đầu tiên. So bằng `maps.Equal(src.Rows, dst.Rows)`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Partition khác sharding ở đâu?", "back": "Partition chia bảng **trong một** database. Sharding chia sang **nhiều** database và mới tăng được sức ghi." },
+  { "front": "Ba câu hỏi chọn shard key?", "back": "Query chính có mang khóa không? Dòng chung transaction có cùng khóa không? Tải có đều không?" },
+  { "front": "Đổi `% N` thành `% (N+1)` chuyển bao nhiêu?", "back": "Khoảng N/(N+1). Vòng băm hay bucket chỉ khoảng 1/(N+1)." },
+  { "front": "Node ảo để làm gì?", "back": "Cho mỗi node nhiều điểm trên vòng, cung đều hơn nên tải đều hơn." },
+  { "front": "Bucket và danh bạ hơn vòng băm ở đâu, phải trả giá gì?", "back": "Chọn được bucket nào chuyển và ghi đè cụm lớn. Đổi lại danh bạ phải luôn đúng, hàm băm không được đổi." },
+  { "front": "Vì sao `SERIAL` không dùng được khi sharding?", "back": "Mỗi database đếm riêng nên trùng id. Dùng UUID, ví dụ UUIDv7." }
+]

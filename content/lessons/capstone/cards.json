@@ -1,0 +1,8 @@
+[
+  { "front": "Thứ tự khi nhận yêu cầu \"tải gấp 100 lần\"?", "back": "Hỏi giả định, ước lượng, tìm chỗ quá tải đầu tiên, so phương án bằng số, ghi ADR, diễn tập sự cố." },
+  { "front": "Little's Law dùng làm gì ở đây?", "back": "Số request đang trong hệ = tốc độ đến × thời gian ở lại. Từ đó tính số instance." },
+  { "front": "Vì sao tăng instance phải tính lại kết nối?", "back": "Mỗi instance có pool riêng. Pool × instance không được vượt giới hạn của database." },
+  { "front": "Mỗi thành phần mới cần kèm ba thứ gì?", "back": "Triệu chứng gọi nó tới, chỉ số theo dõi nó, và cách hệ sống khi nó hỏng." },
+  { "front": "Thứ tự một lệnh đặt sân an toàn?", "back": "Kiểm tra dữ liệu, giới hạn tần suất, rồi một transaction: khóa idempotency, kiểm tra trùng, ghi booking, outbox và khóa." },
+  { "front": "Một ADR cần có gì ngoài lựa chọn?", "back": "Số liệu, cái giá phải trả và điều kiện đảo ngược quyết định." }
+]

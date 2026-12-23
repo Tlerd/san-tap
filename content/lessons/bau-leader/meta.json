@@ -1,0 +1,18 @@
+{
+  "summary": "Timeout không phân biệt được chết và chậm, nên cần đa số, term, lease và một nơi ghi biết từ chối leader cũ.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao hai node không nên tự bầu nhau lên làm primary.",
+    "Bạn tính được cần bao nhiêu node để chịu được số máy hỏng mong muốn.",
+    "Bạn viết được luật bỏ phiếu theo term và một lease không bị leader cũ qua mặt.",
+    "Bạn nói đúng khi nào R + W > N hứa được gì và CAP nói gì."
+  ],
+  "sources": [
+    { "title": "In Search of an Understandable Consensus Algorithm (Raft)", "url": "https://raft.github.io/raft.pdf", "kind": "paper" },
+    { "title": "Lamport: Time, Clocks, and the Ordering of Events in a Distributed System", "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf", "kind": "paper" },
+    { "title": "Gilbert và Lynch: Brewer's Conjecture (CAP)", "url": "https://groups.csail.mit.edu/tds/papers/Gilbert/Brewer2.pdf", "kind": "paper" },
+    { "title": "Go: package time, Monotonic Clocks", "url": "https://pkg.go.dev/time#hdr-Monotonic_Clocks", "kind": "docs" },
+    { "title": "Martin Kleppmann: How to do distributed locking", "url": "https://martin.kleppmann.com/2016/02/08/how-to-do-distributed-locking.html", "kind": "docs" },
+    { "title": "Script watchdog promote replica khi primary vẫn sống", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-08", "kind": "200lab" },
+    { "title": "Primary cũ vẫn nhận ghi sau khi đã promote", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-09", "kind": "200lab" }
+  ]
+}

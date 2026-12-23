@@ -1,0 +1,10 @@
+{
+  "title": "Vòng băm có node ảo",
+  "kind": "go", "file": "ring.go", "lang": "go", "level": 2,
+  "prompt": "Bản hiện tại chia bằng modulo, nên thêm một máy làm gần hết cụm sân đổi chỗ. Viết lại `Ring` thành **consistent hashing**.\n\n- `NewRing(vnodes)`: mỗi node có `vnodes` điểm trên vòng, tên điểm là `node#i`.\n- `Add`, `Remove`: thêm hoặc bỏ một node. Thứ tự thêm không được ảnh hưởng kết quả.\n- `Get(key)`: node đầu tiên có hash `>=` hash của key, quá hết thì quay về điểm đầu. Vòng rỗng trả `\"\"`.\n\nDùng hàm `hashKey` có sẵn, đừng sửa nó.",
+  "hints": [
+    "Giữ một slice `[]point{hash, node}` luôn được sắp theo `hash`.",
+    "`Add` thêm `vnodes` điểm rồi sắp lại. `Remove` dùng `slices.DeleteFunc` bỏ mọi điểm của node.",
+    "`Get`: `i := sort.Search(len(r.points), func(i int) bool { return r.points[i].hash >= h })` rồi trả `r.points[i%len(r.points)].node`."
+  ]
+}

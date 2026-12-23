@@ -1,0 +1,10 @@
+{
+  "title": "Đối soát: tìm dòng thiếu, khác và thừa",
+  "kind": "sql", "file": "check.sql", "lang": "sql", "level": 2,
+  "prompt": "`booking_old` là nguồn. `booking_new` là đích, có cột `deleted`: `1` nghĩa là bia mộ, coi như **không có** dòng.\n\nViết **một** truy vấn trả hai cột `(id, kind)`, sắp theo `id`:\n\n- `'thieu'`: có ở nguồn, không có dòng sống ở đích.\n- `'khac'`: có cả hai nhưng `status` hoặc `price` khác nhau. `price` có thể `NULL`.\n- `'thua'`: dòng sống ở đích mà nguồn không còn.\n\nHai bên khớp thì không trả dòng nào.",
+  "hints": [
+    "Ghép hai nửa bằng `UNION ALL`: một nửa đi từ `booking_old` `LEFT JOIN` đích, nửa kia tìm dòng thừa.",
+    "Điều kiện `n.deleted = 0` phải nằm trong `ON`, không phải `WHERE`. So `NULL` bằng `IS NOT`, vì `NULL <> 100` không đúng.",
+    "`CASE WHEN n.id IS NULL THEN 'thieu' ELSE 'khac' END`, với `WHERE n.id IS NULL OR n.status IS NOT o.status OR n.price IS NOT o.price`. Nửa thứ hai: `NOT EXISTS`. Cuối cùng `ORDER BY 1`."
+  ]
+}

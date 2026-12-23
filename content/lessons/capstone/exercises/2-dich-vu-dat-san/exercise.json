@@ -1,0 +1,10 @@
+{
+  "title": "Dịch vụ đặt sân: model, giới hạn, transaction, idempotency, outbox",
+  "kind": "go", "file": "service.go", "lang": "go", "level": 3,
+  "prompt": "Đây là bài gộp. Làm **từng bước**, chạy sau mỗi bước để thấy thêm subtest xanh. `Store` và `Tx` là repository đã cho sẵn giao diện. `Tx` nằm trong một transaction: hàm trả lỗi thì mọi thay đổi bị hủy.\n\n1. **Model**: `Book` trả `ErrInvalid` khi thiếu `userID` hoặc `key`, `CourtID <= 0`, hoặc không thỏa `0 <= Start < End <= 1440`.\n2. **Transaction**: đúng **một** `InTx` cho mỗi lần đặt. Trùng giờ trả `ErrTaken`. Chưa trùng thì `Insert`.\n3. **Outbox**: trong cùng transaction, `AddOutbox` với `ID = \"booked:\" + booking.ID`, `Type = \"booked\"`.\n4. **Idempotency**: phạm vi là `userID|key`. Đã có bản ghi và cùng nội dung thì trả lại booking cũ. Khác nội dung thì `ErrKeyReuse`. Chưa có thì sau khi đặt, `IdemPut`.\n5. **Giới hạn**: mỗi user có token bucket, chứa tối đa `burst`, thêm 1 token mỗi `refill`. Hết token trả `ErrLimited` và không chạm `Store`. Mọi lần gọi hợp lệ đều tốn 1 token. Giờ lấy từ `now`.\n6. **Relay**: gửi từng event đang chờ. Gửi lỗi thì dừng và trả lỗi. Gửi được mới `MarkSent`.",
+  "hints": [
+    "Nội dung để so sánh chính là `Request`, vì struct này so bằng `==` được. Lưu nó trong `Record.Req`.",
+    "Trong `InTx`: `IdemGet`, rồi `Overlaps`, rồi `Insert`, `AddOutbox`, `IdemPut`. Trả ngay mọi lỗi để transaction bị hủy.",
+    "Bucket: `n := int(now.Sub(b.last) / s.refill)`; `b.tokens = min(s.burst, b.tokens+n)`; `b.last = b.last.Add(time.Duration(n) * s.refill)`; đầy thì đặt `b.last = now`. User mới bắt đầu với `burst` token. Map dùng chung cần `sync.Mutex`."
+  ]
+}

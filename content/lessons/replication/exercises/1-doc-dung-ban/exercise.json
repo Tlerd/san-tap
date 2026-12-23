@@ -1,0 +1,10 @@
+{
+  "title": "Định tuyến đọc: thấy điều mình ghi, không bao giờ lùi thời gian",
+  "kind": "go", "file": "router.go", "lang": "go", "level": 2,
+  "prompt": "App có một primary và vài replica. Mỗi `Node` cho biết đã replay tới `LSN` nào và có `Healthy` không. Mỗi người dùng có một `Session`.\n\nViết:\n\n- `Wrote(lsn)`: phiên vừa ghi, primary trả về `lsn`.\n- `Pick(primary, replicas)`: chọn nơi đọc cho một trang thường. Ưu tiên replica đầu tiên đủ mới. Không có thì primary. Primary cũng hỏng thì `nil`.\n- `PickStrict(primary)`: cho kiểm tra quyền và thu hồi phiên. Chỉ primary, hỏng thì `nil`.\n\nPhiên phải giữ **read-your-writes** và **monotonic reads**: đã đọc tới đâu thì lần sau không đọc nơi lùi hơn. Replica không `Healthy` thì bỏ qua.",
+  "hints": [
+    "Một con số là đủ: mốc LSN xa nhất phiên từng ghi hoặc từng đọc.",
+    "Sau khi chọn một nơi để đọc, nâng mốc theo `LSN` của nơi đó. Mốc không bao giờ giảm.",
+    "`Pick`: vòng qua replicas, `if r.Healthy && r.LSN >= s.seen { s.seen = r.LSN; return r }`. Hết vòng thì xét primary. `PickStrict` không được nhìn tới replica nào."
+  ]
+}

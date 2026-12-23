@@ -1,0 +1,22 @@
+{
+  "summary": "Lập mô hình mối đe dọa cho app đặt sân, rồi chặn injection, truy cập chéo, SSRF, lộ bí mật và rủi ro chuỗi cung ứng.",
+  "goals": [
+    "Sau bài này bạn lập được mô hình mối đe dọa cho một tính năng trong vài chục phút.",
+    "Bạn kiểm tra được quyền ngay trong câu truy vấn, không chỉ ở màn hình.",
+    "Bạn viết được bộ kiểm tra URL chống SSRF từ chối địa chỉ nội bộ.",
+    "Bạn biết giữ bí mật, cấp quyền tối thiểu và ghi audit log mà không lộ dữ liệu."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025", "url": "https://owasp.org/Top10/2025/", "kind": "docs" },
+    { "title": "OWASP Threat Modeling Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP API1:2023 Broken Object Level Authorization", "url": "https://owasp.org/API-Security/editions/2023/en/0xa1-broken-object-level-authorization/", "kind": "docs" },
+    { "title": "OWASP Query Parameterization Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Query_Parameterization_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP SSRF Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Secrets Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "NIST CSRC Glossary: least privilege", "url": "https://csrc.nist.gov/glossary/term/least_privilege", "kind": "docs" },
+    { "title": "RFC 6890: Special-Purpose IP Address Registries", "url": "https://www.rfc-editor.org/rfc/rfc6890", "kind": "docs" },
+    { "title": "GitHub Actions: Secure use reference", "url": "https://docs.github.com/en/actions/reference/security/secure-use", "kind": "docs" },
+    { "title": "Người bán đọc được đơn của người bán khác qua API nội bộ", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-15", "kind": "200lab" }
+  ]
+}

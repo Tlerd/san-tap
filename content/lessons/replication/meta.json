@@ -1,0 +1,16 @@
+{
+  "summary": "Vì sao bạn vừa ghi xong mà đọc lại không thấy, và cách chọn đúng nơi để đọc.",
+  "goals": [
+    "Sau bài này bạn đọc được ba con số lag và chỉ ra chặng nào đang chậm.",
+    "Bạn viết được bộ định tuyến giữ read-your-writes và monotonic reads bằng LSN.",
+    "Bạn chọn được tính năng nào đọc replica, tính năng nào bắt buộc đọc primary.",
+    "Bạn phân biệt được replica với backup, và nói được RPO, RTO của hệ mình."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Log-Shipping Standby Servers", "url": "https://www.postgresql.org/docs/current/warm-standby.html", "kind": "docs" },
+    { "title": "PostgreSQL: pg_stat_replication", "url": "https://www.postgresql.org/docs/current/monitoring-stats.html", "kind": "docs" },
+    { "title": "PostgreSQL: Continuous Archiving and Point-in-Time Recovery", "url": "https://www.postgresql.org/docs/current/continuous-archiving.html", "kind": "docs" },
+    { "title": "Replication lag tăng vọt mỗi đêm khi chạy batch", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-03", "kind": "200lab" },
+    { "title": "Đăng xuất mọi thiết bị mà máy cũ vẫn vào được", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-05", "kind": "200lab" }
+  ]
+}
