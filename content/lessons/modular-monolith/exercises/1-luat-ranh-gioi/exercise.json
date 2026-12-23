@@ -1,0 +1,10 @@
+{
+  "title": "Tự viết công cụ canh ranh giới module",
+  "kind": "go", "file": "boundaries.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Check(imports)`. Khóa là đường dẫn một package, ví dụ `\"booking/service\"`, giá trị là các package nó import. **Module** là đoạn đầu của đường dẫn (`booking`). Trả về danh sách vi phạm đã **sắp xếp**, mỗi vi phạm một chuỗi:\n\n- `\"deep <from> <to>\"`: import sang module khác mà không qua đúng package `<module>/api`.\n- `\"shared <from> <to>\"`: package thuộc module `shared` import một module khác.\n- `\"cycle <m1> <m2> ...\"`: các module phụ thuộc vòng vào nhau (tên đã sắp xếp), mỗi nhóm một dòng.\n\nAi cũng được import mọi thứ trong `shared`, và trong cùng module thì import tự do. `shared` không tính vào vòng. Không vi phạm thì trả slice rỗng.",
+  "hints": [
+    "Lấy module bằng `strings.Cut(path, \"/\")`. So cả đoạn, đừng so tiền tố: `courtesy` không phải `court`.",
+    "Trong lúc duyệt, dựng `deps[from][to]` giữa các module. Viết `reaches(a, b)` bằng duyệt đồ thị với map đã thăm.",
+    "Hai module cùng vòng khi `reaches(a, b) && reaches(b, a)`. Duyệt tên module theo thứ tự, gom nhóm, đánh dấu đã báo, cuối cùng `slices.Sort(out)`."
+  ]
+}

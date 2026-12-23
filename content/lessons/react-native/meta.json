@@ -1,0 +1,19 @@
+{
+  "summary": "Component, props, state, reducer và effect trong React Native, bốn trạng thái của một màn hình gọi API, và cách nó thành view thật.",
+  "goals": [
+    "Sau bài này bạn viết được một màn hình có đủ trạng thái đang tải, lỗi, rỗng và có dữ liệu.",
+    "Bạn chặn được response cũ ghi đè dữ liệu mới.",
+    "Bạn biết khi nào nên cập nhật lạc quan và cách hoàn lại cho đúng."
+  ],
+  "sources": [
+    { "title": "React: State as a Snapshot", "url": "https://react.dev/learn/state-as-a-snapshot", "kind": "docs" },
+    { "title": "React: useReducer", "url": "https://react.dev/reference/react/useReducer", "kind": "docs" },
+    { "title": "React: useEffect (fetching data)", "url": "https://react.dev/reference/react/useEffect", "kind": "docs" },
+    { "title": "React: useOptimistic", "url": "https://react.dev/reference/react/useOptimistic", "kind": "docs" },
+    { "title": "React Native: Render, Commit, and Mount", "url": "https://reactnative.dev/architecture/render-pipeline", "kind": "docs" },
+    { "title": "React Native: Networking", "url": "https://reactnative.dev/docs/network", "kind": "docs" },
+    { "title": "React Native: Using Hermes", "url": "https://reactnative.dev/docs/hermes", "kind": "docs" },
+    { "title": "Android: Emulator networking", "url": "https://developer.android.com/studio/run/emulator-networking", "kind": "docs" },
+    { "title": "useVenueAvailability.ts", "url": "apps/mobile/src/features/venues/useVenueAvailability.ts", "kind": "monsport" }
+  ]
+}

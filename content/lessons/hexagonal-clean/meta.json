@@ -1,0 +1,16 @@
+{
+  "summary": "Đặt luật nghiệp vụ vào một lõi không biết HTTP hay SQL, nối ra ngoài bằng port và adapter, và giữ mũi tên phụ thuộc hướng vào trong.",
+  "goals": [
+    "Sau bài này bạn chỉ được đâu là lõi, port, adapter lái vào và adapter bị lái trong một tính năng.",
+    "Bạn viết được use case test được bằng bản giả, và một bộ contract test cho bản giả đó.",
+    "Bạn biết khi nào một CRUD mỏng không cần tới kiến trúc này."
+  ],
+  "sources": [
+    { "title": "Alistair Cockburn: Hexagonal Architecture", "url": "https://alistair.cockburn.us/hexagonal-architecture/", "kind": "docs" },
+    { "title": "Robert C. Martin: The Clean Architecture", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html", "kind": "docs" },
+    { "title": "Go: Organizing a Go module", "url": "https://go.dev/doc/modules/layout", "kind": "docs" },
+    { "title": "mcp.service.ts", "url": "apps/api/src/modules/mcp/mcp.service.ts", "kind": "monsport" },
+    { "title": "DPA-27: Hexagonal architecture (Ports and Adapters)", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-27", "kind": "200lab" },
+    { "title": "DPA-33: Clean Architecture and the dependency rule", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-33", "kind": "200lab" }
+  ]
+}

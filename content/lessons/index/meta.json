@@ -1,0 +1,19 @@
+{
+  "summary": "Index B-tree giúp tìm vài dòng trong hàng triệu dòng ra sao, thứ tự cột quyết định gì, và cái giá phải trả khi ghi.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao B-tree chỉ đọc vài trang để tìm một dòng trong bảng lớn.",
+    "Bạn chọn được thứ tự cột cho index ghép và viết điều kiện để index dùng được.",
+    "Bạn đọc được kết quả `EXPLAIN` và biết khi nào không nên thêm index."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Multicolumn Indexes", "url": "https://www.postgresql.org/docs/current/indexes-multicolumn.html", "kind": "docs" },
+    { "title": "PostgreSQL: Index-Only Scans and Covering Indexes", "url": "https://www.postgresql.org/docs/current/indexes-index-only-scans.html", "kind": "docs" },
+    { "title": "PostgreSQL: Using EXPLAIN", "url": "https://www.postgresql.org/docs/current/using-explain.html", "kind": "docs" },
+    { "title": "PostgreSQL: CREATE INDEX", "url": "https://www.postgresql.org/docs/current/sql-createindex.html", "kind": "docs" },
+    { "title": "PostgreSQL: Database Page Layout", "url": "https://www.postgresql.org/docs/current/storage-page-layout.html", "kind": "docs" },
+    { "title": "SQLite: Query Planning", "url": "https://www.sqlite.org/queryplanner.html", "kind": "docs" },
+    { "title": "SQLite: EXPLAIN QUERY PLAN", "url": "https://www.sqlite.org/eqp.html", "kind": "docs" },
+    { "title": "SQLite: Database File Format", "url": "https://www.sqlite.org/fileformat.html", "kind": "docs" },
+    { "title": "booking_stats_indexes migration", "url": "apps/api/prisma/migrations/20261205100000_booking_stats_indexes/migration.sql", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Chia code theo năng lực nghiệp vụ, mở cho mỗi module một cửa hẹp được công cụ canh giữ, và bỏ những tầng không làm việc gì.",
+  "goals": [
+    "Sau bài này bạn thiết kế được public API của một module bằng câu hỏi nghiệp vụ thay vì bảng dữ liệu.",
+    "Bạn viết được luật kiểm tra import: chỉ đi qua cửa, không vòng tròn, phần dùng chung không phụ thuộc module.",
+    "Bạn nhận ra tầng thừa và biết tín hiệu nào đáng để thêm lại."
+  ],
+  "sources": [
+    { "title": "Go command: Internal Directories", "url": "https://pkg.go.dev/cmd/go#hdr-Internal_Directories", "kind": "docs" },
+    { "title": "Martin Fowler: MonolithFirst", "url": "https://martinfowler.com/bliki/MonolithFirst.html", "kind": "docs" },
+    { "title": "Martin Fowler: Transaction Script", "url": "https://martinfowler.com/eaaCatalog/transactionScript.html", "kind": "docs" },
+    { "title": "Jimmy Bogard: Vertical Slice Architecture", "url": "https://www.jimmybogard.com/vertical-slice-architecture/", "kind": "docs" },
+    { "title": "dependency-cruiser", "url": "https://github.com/sverweij/dependency-cruiser", "kind": "docs" },
+    { "title": ".dependency-cruiser.cjs", "url": ".dependency-cruiser.cjs", "kind": "monsport" },
+    { "title": "DPA-39: Modular monolith", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-39", "kind": "200lab" },
+    { "title": "DPA-41: Over-layering", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-41", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Repository không được nói dối về booking",
+  "kind": "go", "file": "repo.go", "lang": "go", "level": 2,
+  "prompt": "`Query` là phần đọc database cho sẵn. Nó trả `sql.ErrNoRows` (có thể đã bọc) khi không có dòng, và lỗi khác khi database trục trặc.\n\n- `Repo.Get(id)`: không có dòng thì trả `ErrNotFound`. Lỗi khác phải giữ nguyên nhân gốc để `errors.Is` vẫn nhận ra, và **không** được là `ErrNotFound`.\n- `StatusFor(repo, id)`: trả `200` khi đọc được, `404` khi `ErrNotFound`, `503` cho mọi lỗi khác.\n\n`StatusFor` chỉ biết interface `BookingRepo`, không biết `database/sql`.",
+  "hints": [
+    "`errors.Is(err, sql.ErrNoRows)` đúng cả khi lỗi đã được bọc. `err == sql.ErrNoRows` thì không.",
+    "Bọc lỗi còn lại: `fmt.Errorf(\"đọc booking %d: %w\", id, err)`.",
+    "`StatusFor`: `switch { case err == nil: return 200; case errors.Is(err, ErrNotFound): return 404; default: return 503 }`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Một lõi tìm sân cho cả API lẫn chatbot",
+  "kind": "go", "file": "search.go", "lang": "go", "level": 2,
+  "prompt": "Port `CourtIndex.ByName(q)` trả **mọi** sân khớp tên: chưa lọc, chưa xếp, chưa giới hạn.\n\n- `SearchCourts(idx, q)` là lõi: chỉ sân `Active`, xếp `Rating` giảm dần, bằng điểm thì theo `Name` tăng dần, tối đa 3 sân. Lỗi của port được trả ra.\n- `BotReply(idx, q)` là adapter cho chatbot. Nó trả tên các sân theo đúng kết quả của lõi, nối bằng `\", \"`. Không có sân nào thì trả `\"Không có sân phù hợp\"`. Port lỗi thì trả `\"Hệ thống đang bận\"`.\n\nAdapter không được tự viết lại luật.",
+  "hints": [
+    "Luật chỉ viết một lần, trong `SearchCourts`. `BotReply` gọi nó, không gọi `idx.ByName`.",
+    "Lọc vào slice mới, rồi `slices.SortFunc` với `cmp.Or(cmp.Compare(b.Rating, a.Rating), cmp.Compare(a.Name, b.Name))`.",
+    "`if len(out) > 3 { out = out[:3] }`. Trong `BotReply`: lỗi, rồi rỗng, rồi `strings.Join(names, \", \")`."
+  ]
+}

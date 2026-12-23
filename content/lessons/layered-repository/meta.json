@@ -1,0 +1,16 @@
+{
+  "summary": "Chia controller, service, repository; bơm phụ thuộc ở một chỗ; và gom nhiều câu ghi vào một Unit of Work.",
+  "goals": [
+    "Sau bài này bạn nói được mỗi tầng biết gì và không biết gì, và lắp chúng ở composition root.",
+    "Bạn viết được repository phân biệt rõ \"không có\" với \"đọc không được\".",
+    "Bạn viết được Unit of Work: một transaction, một chỗ commit, mặc định rollback."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: Repository", "url": "https://martinfowler.com/eaaCatalog/repository.html", "kind": "docs" },
+    { "title": "Martin Fowler: Unit of Work", "url": "https://martinfowler.com/eaaCatalog/unitOfWork.html", "kind": "docs" },
+    { "title": "Go database/sql package", "url": "https://pkg.go.dev/database/sql", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "DPA-23: Repository, and meaning leaking through an abstraction", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-23", "kind": "200lab" },
+    { "title": "DPA-24: Unit of Work and Optimistic Offline Lock", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-24", "kind": "200lab" }
+  ]
+}

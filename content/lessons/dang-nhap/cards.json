@@ -1,0 +1,8 @@
+[
+  { "front": "Xác thực khác phân quyền thế nào?", "back": "Xác thực: bạn là ai. Phân quyền: bạn được làm gì với đối tượng này." },
+  { "front": "Salt dùng để làm gì?", "back": "Cùng mật khẩu cho hash khác nhau, và không dùng được bảng tính sẵn." },
+  { "front": "Vì sao mật khẩu cần hàm băm **chậm**?", "back": "Để mỗi lần đoán của kẻ tấn công tốn thời gian hoặc RAM." },
+  { "front": "Đăng xuất thật sự nghĩa là gì?", "back": "Server ngừng chấp nhận phiên đó, không chỉ xóa cookie ở trình duyệt." },
+  { "front": "CSRF xảy ra được vì sao?", "back": "Trình duyệt tự gửi cookie, kể cả khi trang lạ tạo ra request." },
+  { "front": "Cách chặn IDOR chắc nhất?", "back": "Đưa chủ sở hữu từ session vào câu truy vấn: `WHERE id = ? AND created_by = ?`." }
+]

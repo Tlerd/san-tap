@@ -1,0 +1,7 @@
+[
+  { "front": "Controller, service, repository: mỗi tầng biết gì?", "back": "Controller: HTTP. Service: luật. Repository: cách lưu." },
+  { "front": "Repository được giấu gì và không được giấu gì?", "back": "Giấu **cách** lưu. Không giấu **ý nghĩa**, nhất là \"không có\" so với \"đọc không được\"." },
+  { "front": "Composition root là gì?", "back": "Chỗ duy nhất tạo các kiểu cụ thể và nối chúng, thường là `main`." },
+  { "front": "Unit of Work bảo đảm gì?", "back": "Nhiều câu ghi của một thao tác cùng commit hoặc cùng rollback." },
+  { "front": "Optimistic lock dùng version của ai?", "back": "Version mà **client đã thấy**, không phải version vừa đọc lại." }
+]

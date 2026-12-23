@@ -1,0 +1,8 @@
+[
+  { "front": "Props khác state thế nào?", "back": "Props do cha truyền xuống và chỉ đọc. State do component tự nhớ." },
+  { "front": "Bốn trạng thái của màn hình gọi API?", "back": "Đang tải, lỗi, rỗng, có dữ liệu." },
+  { "front": "Vì sao response cũ ghi đè được dữ liệu mới?", "back": "Response về theo thứ tự mạng, không theo thứ tự gửi." },
+  { "front": "`fetch` coi `500` là gì?", "back": "Một response bình thường. Phải tự kiểm `response.ok`." },
+  { "front": "Hoàn lại cập nhật lạc quan thế nào cho an toàn?", "back": "Giữ riêng số đã xác nhận, chỉ bỏ phần đang chờ." },
+  { "front": "Ba bước React Native vẽ giao diện?", "back": "Render, Commit (tính bố cục), Mount (view thật)." }
+]

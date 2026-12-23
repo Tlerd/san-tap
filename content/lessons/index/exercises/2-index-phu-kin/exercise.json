@@ -1,0 +1,10 @@
+{
+  "title": "Thiết kế index phủ kín cho trang lịch tuần",
+  "kind": "sql", "file": "index.sql", "lang": "sql", "level": 3,
+  "prompt": "Trang lịch tuần chạy câu này rất nhiều lần trên bảng `booking(id, court_id, status, start_at, end_at, customer)`:\n\n```sql\nSELECT start_at, end_at FROM booking\nWHERE court_id = 3 AND status = 'CONFIRMED'\n  AND start_at >= '2026-11-20' AND start_at < '2026-11-27'\nORDER BY start_at;\n```\n\nViết **một** câu `CREATE INDEX` sao cho:\n\n- database thu hẹp được theo cả sân, trạng thái và khoảng giờ;\n- nó trả kết quả ngay từ index, không phải đọc bảng.\n\nBạn chỉ viết `CREATE INDEX`, không viết `SELECT`.",
+  "hints": [
+    "Hai cột so bằng là `court_id` và `status`. Cột so khoảng là `start_at`. Cái nào đứng sau cùng trong ba cột này?",
+    "Để phủ kín, mọi cột trong `SELECT` cũng phải nằm trong index.",
+    "`CREATE INDEX ... ON booking (court_id, status, start_at, end_at);`"
+  ]
+}

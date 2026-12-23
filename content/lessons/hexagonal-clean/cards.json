@@ -1,0 +1,7 @@
+[
+  { "front": "Port và adapter là gì?", "back": "Port: interface ở biên, đặt theo mục đích. Adapter: code nối một công nghệ vào port." },
+  { "front": "Driving khác driven ở tiêu chí nào?", "back": "**Ai bắt đầu** cuộc nói chuyện: bên ngoài gọi lõi là driving, lõi gọi ra là driven." },
+  { "front": "Luật phụ thuộc của Clean Architecture?", "back": "Phụ thuộc trong mã nguồn chỉ hướng vào trong, cả tên lẫn hình dạng dữ liệu." },
+  { "front": "Contract test là gì?", "back": "Bộ test viết cho port, chạy trên mọi bản cài đặt, kể cả bản giả." },
+  { "front": "Lợi ích hằng ngày của hexagonal?", "back": "Mọi kênh cùng một hành vi, và test luật không cần hạ tầng." }
+]

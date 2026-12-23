@@ -1,0 +1,8 @@
+[
+  { "front": "Chi phí truy vấn gần như được đo bằng gì?", "back": "Số **trang** phải đọc." },
+  { "front": "Vì sao B-tree tìm nhanh trong bảng lớn?", "back": "Mỗi trang giữ hàng trăm khóa, nên cây rất thấp: chỉ vài lần đọc trang." },
+  { "front": "Thứ tự cột trong index ghép?", "back": "Cột so bằng trước, cột so khoảng sau." },
+  { "front": "Vì sao không bọc cột trong hàm ở `WHERE`?", "back": "Index sắp theo giá trị cột, không theo kết quả của hàm." },
+  { "front": "Covering index là gì?", "back": "Index chứa mọi cột truy vấn cần, nên có thể khỏi đọc bảng." },
+  { "front": "`EXPLAIN ANALYZE` cần cẩn thận điều gì?", "back": "Nó chạy thật câu lệnh, kể cả `UPDATE` và `DELETE`." }
+]

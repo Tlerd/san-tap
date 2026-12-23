@@ -1,0 +1,10 @@
+{
+  "title": "Viết lại truy vấn để index dùng được cả hai cột",
+  "kind": "sql", "file": "day.sql", "lang": "sql", "level": 1,
+  "prompt": "Bảng `booking(id, court_id, status, start_at, end_at, customer)`, có sẵn index `booking_court_start ON booking(court_id, start_at)`.\n\nCâu dưới đây cho đúng kết quả nhưng chỉ dùng được cột `court_id` của index. Viết lại sao cho kết quả **không đổi** và index thu hẹp được theo **cả** `start_at`.\n\nBài kiểm tra xem cả kết quả lẫn kế hoạch chạy của câu bạn viết.",
+  "hints": [
+    "`date(start_at)` bắt database tính trên từng dòng. Hãy để `start_at` đứng một mình.",
+    "Một ngày là khoảng nửa mở: từ 00:00 ngày 20 tới **trước** 00:00 ngày 21.",
+    "`WHERE court_id = 3 AND start_at >= '2026-11-20' AND start_at < '2026-11-21'`. Đừng dùng `BETWEEN`: nó lấy cả đầu cuối."
+  ]
+}

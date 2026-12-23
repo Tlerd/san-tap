@@ -140,9 +140,9 @@ nhận hàm gửi gốc và số lần tối đa
 trả về một hàm mới cùng chữ ký
   lặp tối đa số lần cho phép
     gọi hàm gốc
-    nếu lỗi không phải tạm thời thì dừng, kể cả khi thành công
-    nếu là lỗi tạm thời thì sang lần sau
-  trả lỗi của lần gọi cuối
+    nếu thành công hoặc lỗi vĩnh viễn thì thoát vòng lặp
+    còn lại là lỗi tạm thời: chờ một chút rồi lặp tiếp
+  sau vòng lặp, trả lỗi của lần gọi cuối
 :::
 
 :::monsport apps/api/src/modules/otp/otp-sender.ts

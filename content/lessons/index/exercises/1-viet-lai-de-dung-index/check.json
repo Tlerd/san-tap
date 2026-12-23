@@ -1,0 +1,9 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, status TEXT NOT NULL, start_at TEXT NOT NULL, end_at TEXT NOT NULL, customer TEXT NOT NULL); CREATE INDEX booking_court_start ON booking(court_id, start_at);",
+  "cases": [
+    { "name": "đúng ngày 20 của sân 3, kể cả 00:00", "ordered": true, "seed": "INSERT INTO booking (court_id,status,start_at,end_at,customer) VALUES (3,'CONFIRMED','2026-11-19 21:00','2026-11-19 22:00','Hôm qua'),(3,'CONFIRMED','2026-11-20 00:00','2026-11-20 01:00','Đầu ngày'),(3,'CONFIRMED','2026-11-20 19:00','2026-11-20 20:00','Bình'),(5,'CONFIRMED','2026-11-20 19:00','2026-11-20 20:00','Sân khác'),(3,'CANCELLED','2026-11-20 20:00','2026-11-20 21:00','Đã hủy'),(3,'CONFIRMED','2026-11-21 00:00','2026-11-21 01:00','Hôm sau'),(3,'CONFIRMED','2026-11-26 19:00','2026-11-26 20:00','Tuần này'),(3,'CONFIRMED','2026-11-27 00:00','2026-11-27 01:00','Tuần sau');" },
+    { "name": "bảng trống", "seed": "" },
+    { "name": "00:00 ngày 21 không thuộc ngày 20", "ordered": true, "seed": "INSERT INTO booking (court_id,status,start_at,end_at,customer) VALUES (3,'CONFIRMED','2026-11-21','2026-11-21 01:00','Nửa đêm'),(3,'CONFIRMED','2026-11-20 23:00','2026-11-21 00:00','Muộn');" }
+  ],
+  "plan": "USING (COVERING )?INDEX booking_court_start \\(court_id=\\? AND start_at>\\? AND start_at<\\?\\)"
+}

@@ -259,7 +259,9 @@
      "title": "Database quan hệ: bảng, khóa, JOIN",
      "minutes": 45,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "btree-lookup"
+     ],
      "outline": "tables for venue/court/booking, PK/FK, JOIN, GROUP BY, normalization, NULL",
      "readFrom": [],
      "exercises": [
@@ -305,7 +307,9 @@
      "title": "Đăng nhập an toàn: mật khẩu, session, cookie, JWT",
      "minutes": 45,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
      "outline": "hashing (argon2/bcrypt), session vs JWT, cookie flags, CSRF, IDOR/authorization, logout; MONSPORT sessionsValidFrom, IDOR test",
      "readFrom": [
       "sd6-15"
@@ -378,7 +382,9 @@
      "title": "Adapter, Decorator, Factory: bọc thư viện ngoài, thêm log và retry",
      "minutes": 40,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "retry-storm"
+     ],
      "outline": "adapter for push/OTP provider, decorator order, middleware as decorator, factory",
      "readFrom": [
       "dpa-11",
@@ -394,7 +400,9 @@
      "title": "Observer và Command: báo tin và hoàn tác",
      "minutes": 35,
      "scenes": [],
-     "sims": [],
+     "sims": [
+      "outbox-crash"
+     ],
      "outline": "in-process events, leak/unsubscribe, command w/ undo/queue, MONSPORT lobby SSE + Postgres NOTIFY",
      "readFrom": [],
      "exercises": [

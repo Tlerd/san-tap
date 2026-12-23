@@ -1,0 +1,10 @@
+{
+  "title": "Reducer cho màn hình giờ trống",
+  "kind": "js", "file": "availability.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `reducer(state, action)` cho màn hình giờ trống. `initialState` đã cho sẵn.\n\nAction:\n\n- `{ type: 'load', requestId }`: bắt đầu tải. `status` thành `'loading'`, xóa `slots` và `error`, nhớ `requestId`.\n- `{ type: 'success', requestId, slots }`: `status` là `'ready'`, hoặc `'empty'` khi không có giờ nào.\n- `{ type: 'failure', requestId, message }`: `status` là `'error'`, giữ `message`.\n\n`success` và `failure` của request **không phải mới nhất** thì trả nguyên state cũ. Action lạ cũng vậy. Không sửa state cũ tại chỗ.",
+  "hints": [
+    "Dùng `switch (action.type)`, `default: return state`. Mỗi nhánh trả object mới bằng `{ ...state, ... }`.",
+    "Đầu nhánh `success` và `failure`: `if (action.requestId !== state.requestId) return state;`.",
+    "`case 'success': ... return { ...state, status: action.slots.length ? 'ready' : 'empty', slots: action.slots };`"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Bảng tin kèo có hủy đăng ký, và lịch sử hoàn tác",
+  "kind": "go", "file": "events.go", "lang": "go", "level": 3,
+  "prompt": "Phần 1, `Hub`:\n\n- `Subscribe(fn)` trả về `unsubscribe`. Gọi nó một hay nhiều lần chỉ gỡ đúng lần đăng ký đó.\n- `Publish(e)` gọi mọi người đang đăng ký. Người nghe được phép tự hủy trong lúc đang được gọi.\n- Một người nghe `panic` không được làm người khác mất tin.\n- `Len()` là số người đang đăng ký.\n\nPhần 2, `History`:\n\n- `Run(cmd)` gọi `Do`. Lỗi thì trả lỗi và không lưu.\n- `Undo()` hoàn tác lệnh mới nhất. Lỗi thì giữ lệnh lại. Lịch sử rỗng thì trả `ErrNothingToUndo`.",
+  "hints": [
+    "Go không so sánh được hai hàm. Cấp cho mỗi lần đăng ký một id và giữ `map[int]func(Event)`.",
+    "Trong `Publish`: khóa, chép các hàm sang slice, mở khóa, rồi gọi. Mỗi lời gọi nằm trong một hàm con có `defer func() { recover() }()`.",
+    "`Undo`: lấy `last := h.done[len(h.done)-1]`, gọi `last.Undo()`. Chỉ khi không lỗi mới `h.done = h.done[:len(h.done)-1]`."
+  ]
+}

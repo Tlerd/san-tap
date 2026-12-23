@@ -1,0 +1,8 @@
+[
+  { "front": "Modular monolith là gì?", "back": "Một lần triển khai, module chia theo năng lực nghiệp vụ, ranh giới được **công cụ** kiểm tra." },
+  { "front": "Public API của module nên đặt theo gì?", "back": "Theo **câu hỏi của bên gọi**, trả kiểu của module, không trả dòng database." },
+  { "front": "Thư mục `internal/` của Go làm gì?", "back": "Chỉ code nằm dưới thư mục cha của `internal` mới import được nó." },
+  { "front": "Câu hỏi để phát hiện tầng thừa?", "back": "Hôm nay mảnh này làm **việc gì**? Chỉ chuyển tiếp thì gộp." },
+  { "front": "Tín hiệu thêm tầng lại?", "back": "Luật có kênh thứ hai, trải nhiều bảng, hoặc muốn test mà phải dựng database." },
+  { "front": "Vì sao phải thử cho luật import bị đỏ?", "back": "Luật hoặc công cụ cấu hình sai sẽ luôn xanh mà không ai biết." }
+]

@@ -1,0 +1,15 @@
+{
+  "summary": "Observer báo tin mà bên phát không biết ai đang nghe. Command biến một thao tác thành dữ liệu để xếp hàng và hoàn tác.",
+  "goals": [
+    "Sau bài này bạn viết được một hub sự kiện trong một process, có hủy đăng ký, không deadlock và không bị một người nghe làm sập.",
+    "Bạn viết được command có Do và Undo với ngăn xếp lịch sử đúng thứ tự.",
+    "Bạn biết sự kiện trong bộ nhớ mất khi nào, và khi nào gọi hàm trực tiếp là tốt hơn."
+  ],
+  "sources": [
+    { "title": "Go sync package: Mutex", "url": "https://pkg.go.dev/sync#Mutex", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "PostgreSQL: LISTEN", "url": "https://www.postgresql.org/docs/current/sql-listen.html", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" },
+    { "title": "useLobbyStream.ts", "url": "apps/mobile/src/features/lobby/useLobbyStream.ts", "kind": "monsport" }
+  ]
+}

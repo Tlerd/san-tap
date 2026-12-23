@@ -1,0 +1,8 @@
+[
+  { "front": "Observer đảo phụ thuộc thế nào?", "back": "Bên phát chỉ biết hình dạng sự kiện. Người nghe tự đăng ký, nên thêm việc mới không sửa bên phát." },
+  { "front": "Rò rỉ người nghe là gì?", "back": "Đăng ký mà không hủy. Danh sách dài mãi và giữ bộ nhớ, kết nối cũ." },
+  { "front": "Vì sao `Publish` phải mở khóa trước khi gọi người nghe?", "back": "`sync.Mutex` không khóa lại được. Người nghe tự hủy hoặc phát tiếp sẽ deadlock." },
+  { "front": "Sự kiện khác command ở đâu?", "back": "Sự kiện: **đã xảy ra**, ai nghe cũng được. Command: **hãy làm**, một nơi thực hiện." },
+  { "front": "`Undo` lỗi thì lệnh đi đâu?", "back": "Ở lại đỉnh ngăn xếp để thử lại." },
+  { "front": "Postgres `NOTIFY` tới lúc nào và tới ai?", "back": "Sau khi **commit**, chỉ tới phiên đang `LISTEN`. Người mất kết nối có thể lỡ." }
+]

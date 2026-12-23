@@ -1,0 +1,10 @@
+{
+  "title": "Hủy đơn trong một Unit of Work",
+  "kind": "go", "file": "uow.go", "lang": "go", "level": 3,
+  "prompt": "`Store`, `Tx`, `Begin`, `Commit` và `Rollback` đã có. **Đừng sửa** chúng. `Tx` làm việc trên bản sao, chỉ `Commit` mới đưa vào `Store`.\n\nViết hai hàm:\n\n- `WithTx(s, fn)`: mở transaction, chạy `fn`. Lỗi hoặc `panic` thì rollback. Không lỗi thì commit và trả lỗi của `Commit`. `panic` vẫn phải bay ra ngoài.\n- `CancelBooking(s, id, seenVersion)`: trong **một** transaction: đơn phải có (`ErrNotFound`), đang `CONFIRMED` (`ErrNotCancellable`), và `Version` bằng `seenVersion` (`ErrConflict`). Rồi đổi sang `CANCELLED`, tăng version, trả khung giờ, ghi một dòng nhật ký `\"cancel <id>\"`.\n\nTest làm từng bước lỗi để xem có gì còn sót lại.",
+  "hints": [
+    "`defer tx.Rollback()` ngay sau `Begin`. Sau khi commit, `Rollback` không làm gì. `defer` cũng chạy khi `panic`.",
+    "Mọi đọc và ghi trong `CancelBooking` đi qua `tx`, không đụng `s` trực tiếp.",
+    "Thứ tự: `b, ok := tx.Booking(id)`, kiểm tra ba điều kiện, `b.Status, b.Version = \"CANCELLED\", b.Version+1`, rồi `tx.Save(b)`, `tx.FreeSlot(id)`, `tx.AddAudit(...)`, lỗi nào cũng `return` ngay."
+  ]
+}

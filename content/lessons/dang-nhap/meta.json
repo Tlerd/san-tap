@@ -1,0 +1,23 @@
+{
+  "summary": "Lưu mật khẩu, giữ đăng nhập bằng session hoặc JWT, đặt cờ cookie, chặn CSRF và kiểm tra quyền trên từng đối tượng.",
+  "goals": [
+    "Sau bài này bạn lưu được mật khẩu bằng hàm băm chậm có salt, và giải thích được vì sao.",
+    "Bạn chọn được giữa session và JWT, và biết đăng xuất thật sự cần gì.",
+    "Bạn chặn được việc một người dùng sửa dữ liệu của người khác (IDOR)."
+  ],
+  "sources": [
+    { "title": "OWASP: Password Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Authentication Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Session Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Cross-Site Request Forgery Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Insecure Direct Object Reference Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "RFC 7519: JSON Web Token", "url": "https://www.rfc-editor.org/rfc/rfc7519", "kind": "docs" },
+    { "title": "RFC 8725: JSON Web Token Best Current Practices", "url": "https://www.rfc-editor.org/rfc/rfc8725", "kind": "docs" },
+    { "title": "RFC 6265: HTTP State Management Mechanism (cookie)", "url": "https://www.rfc-editor.org/rfc/rfc6265", "kind": "docs" },
+    { "title": "Go: package crypto/pbkdf2", "url": "https://pkg.go.dev/crypto/pbkdf2", "kind": "docs" },
+    { "title": "Go: net/http CrossOriginProtection", "url": "https://pkg.go.dev/net/http#CrossOriginProtection", "kind": "docs" },
+    { "title": "session.ts", "url": "apps/api/src/modules/auth/session.ts", "kind": "monsport" },
+    { "title": "idor.e2e.test.ts", "url": "apps/api/src/modules/idor.e2e.test.ts", "kind": "monsport" },
+    { "title": "Một seller đọc được đơn của seller khác qua API nội bộ", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-15", "kind": "200lab" }
+  ]
+}

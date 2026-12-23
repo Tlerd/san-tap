@@ -1,0 +1,10 @@
+{
+  "title": "Vào trận lạc quan, hoàn lại cho đúng",
+  "kind": "js", "file": "join.mjs", "lang": "javascript", "level": 3,
+  "prompt": "State của nút \"Vào trận\": `{ serverCount, capacity, joined, pendingId, error }`. `serverCount` và `joined` là điều **server đã xác nhận**. `pendingId` là request đang chờ.\n\nViết `reducer(state, action)`:\n\n- `{ type: 'join', requestId }`: bắt đầu vào trận và xóa lỗi cũ. Bỏ qua nếu đã vào, đang chờ, hoặc trận đầy.\n- `{ type: 'accepted', requestId, count }`: server nhận. `count` là số mới của server.\n- `{ type: 'rejected', requestId, message }`: server từ chối, giữ lý do.\n- `{ type: 'update', count }`: server báo số người đổi, do người khác.\n\n`accepted` và `rejected` không khớp `pendingId` thì bỏ qua.\n\nViết `view(state)` trả `{ count, joined, busy }` để vẽ: khi đang chờ thì hiện như đã vào và số tăng 1, nhưng không vượt `capacity`.",
+  "hints": [
+    "Đừng sửa `serverCount` khi `join`. Chỉ đặt `pendingId`. Phần cộng 1 nằm trong `view`.",
+    "Nhờ vậy `rejected` chỉ cần `pendingId: null` và `error`. Không có số cũ nào để khôi phục.",
+    "`view`: `const busy = s.pendingId !== null; return { count: Math.min(s.capacity, s.serverCount + (busy ? 1 : 0)), joined: s.joined || busy, busy };`"
+  ]
+}

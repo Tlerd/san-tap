@@ -1,0 +1,10 @@
+{
+  "title": "Use case đặt sân và một repo giả giữ đúng lời hứa",
+  "kind": "go", "file": "book.go", "lang": "go", "level": 3,
+  "prompt": "Port `Repo` hứa bốn điều. Test chính là **contract test** của lời hứa đó, chạy trên `MemoryRepo` của bạn:\n\n1. `Add` gán `ID` khác nhau, bắt đầu từ 1.\n2. `Add` trả `ErrTaken` nếu trùng giờ cùng sân, kể cả khi 50 goroutine gọi cùng lúc. Hai lượt sát nhau không trùng.\n3. `ByCourt` chỉ trả đơn của sân đó.\n4. Sửa slice nhận từ `ByCourt` không làm đổi dữ liệu trong repo.\n\nRồi viết `BookCourt.Run(courtID, start, end)`: `end` phải sau `start` (`ErrBadTime`), giờ bắt đầu phải cách `Now()` ít nhất 60 phút (`ErrTooLate`). Yêu cầu sai thì **không gọi** repo. Giờ là số phút.",
+  "hints": [
+    "Kiểm tra trùng và thêm phải nằm trong cùng một lần giữ `sync.Mutex`.",
+    "Trùng khi `b.Start < x.End && x.Start < b.End`. `ByCourt` dựng một slice mới bằng `append`.",
+    "`Run`: hai `if` trả lỗi trước, rồi `return u.Repo.Add(Booking{CourtID: courtID, Start: start, End: end})`."
+  ]
+}

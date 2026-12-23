@@ -1,0 +1,10 @@
+{
+  "title": "Lưu mật khẩu bằng PBKDF2 có salt",
+  "kind": "go", "file": "password.go", "lang": "go", "level": 2,
+  "prompt": "Code đang lưu `SHA-256` thuần. Sửa lại. Bài dùng PBKDF2 vì gói `crypto/pbkdf2` có sẵn trong Go. Dự án thật có thể chọn Argon2id qua thư viện ngoài.\n\nChuỗi lưu có bốn phần, nối bằng `$`:\n\n`pbkdf2-sha256$<số vòng>$<salt base64>$<hash base64>`\n\nDùng `base64.RawStdEncoding`, salt 16 byte ngẫu nhiên, hash 32 byte.\n\n- `Hash`: số vòng lấy từ `Hasher.Iterations`, bằng 0 thì dùng `DefaultIterations`. `DefaultIterations` phải theo mức OWASP cho PBKDF2-HMAC-SHA-256.\n- `Verify`: dùng số vòng và salt **ghi trong chuỗi**. Chuỗi hỏng thì trả `false`, không panic.\n- `NeedsRehash`: `true` khi chuỗi dùng ít vòng hơn mức hiện tại hoặc không đọc được.",
+  "hints": [
+    "Salt: `salt := make([]byte, 16); rand.Read(salt)` với `crypto/rand`. Băm: `pbkdf2.Key(sha256.New, password, salt, iter, 32)`.",
+    "Viết hàm phụ `parse(stored) (iter int, salt, hash []byte, ok bool)` dùng `strings.Split`, `strconv.Atoi` và kiểm `iter > 0`. Cả `Verify` và `NeedsRehash` dùng nó.",
+    "Trong `Verify`: băm lại mật khẩu với `iter` và `salt` vừa đọc, rồi `return subtle.ConstantTimeCompare(got, hash) == 1`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Session thu hồi được, và chỉ chủ mới hủy được booking",
+  "kind": "go", "file": "auth.go", "lang": "go", "level": 3,
+  "prompt": "Hoàn thành `Service`. Giữ nguyên tên các field đã khai báo.\n\n- `Login(userID)` (mật khẩu đã kiểm xong) trả token ngẫu nhiên, không đoán được, sống đúng `TTL`. Trong `sessions`, khóa là **SHA-256 dạng hex** của token, không phải token.\n- `Logout(token)` bỏ đúng phiên đó.\n- `LogoutAll(userID)` bỏ mọi phiên của user đó, không đụng người khác.\n- `Cancel(token, bookingID)`: token không hợp lệ hoặc hết hạn thì `ErrUnauthorized`. Booking không tồn tại **hoặc của người khác** thì `ErrNotFound`. Còn lại đổi trạng thái thành `CANCELLED`.\n\nPhiên hết hạn đúng lúc `now` đạt tới `expires`. Dùng `s.now()` thay cho `time.Now()`.",
+  "hints": [
+    "`crypto/rand` có `rand.Text()` trả chuỗi ngẫu nhiên đủ mạnh. Viết `key(token)`: `sum := sha256.Sum256([]byte(token))`, rồi `hex.EncodeToString(sum[:])`.",
+    "Viết `userOf(token) (int, bool)`: tra `sessions[key(token)]`, kiểm `s.now().Before(expires)`. Mọi hàm cần đăng nhập gọi nó trước.",
+    "Trong `Cancel`: `b, ok := s.bookings[id]; if !ok || b.Owner != userID { return ErrNotFound }`. Nhớ ghi `b` đã sửa lại vào map, và khóa `s.mu`."
+  ]
+}
