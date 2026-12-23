@@ -2,7 +2,7 @@
 
 Web học lập trình backend bằng tiếng Việt, chạy trên máy của bạn: từ OOP, MVC tới Docker, Kubernetes và hệ thống phân tán. Mỗi bài đi theo một app đặt sân thể thao.
 
-> Dự án đang được xây dựng. Giáo trình có 57 bài. Bài nào chưa viết xong thì hiện "Đang soạn".
+Giáo trình có 57 bài và 97 bài tập. Có 23 mô phỏng tương tác và 11 mô hình 3D.
 
 ## Mỗi bài có sáu chặng
 
