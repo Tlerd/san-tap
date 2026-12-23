@@ -42,6 +42,7 @@ export const scene = defineScene<LB>({
       parts,
       view: e.narrow ? { az: 0, el: 48 } : { az: 0, el: 38 },
       minFocus: 4,
+      labelAt: { lb: V(0, 0, 5.3) },
       home: (s) => {
         const w = Math.max(3.4, (s.servers.length * LANE) / 2);
         return new THREE.Box3(V(-w, 0, Z - 0.6), V(w, 1.7, 5.2));

@@ -1,0 +1,10 @@
+{
+  "title": "Doanh thu từng sân, kể cả sân chưa ai đặt",
+  "kind": "sql", "file": "revenue.sql", "lang": "sql", "level": 2,
+  "prompt": "Cùng ba bảng `venue`, `court`, `booking` như bài trước.\n\nChủ sân An Phú muốn một bảng, **mỗi sân của An Phú một dòng**, ba cột: tên sân, số booking `CONFIRMED`, tổng `price` của chúng.\n\n- Sân không có đơn xác nhận vẫn phải hiện, với `0` và `0`.\n- Sắp theo `court.id`.",
+  "hints": [
+    "Bắt đầu `FROM court`, vì mỗi sân phải có mặt. Booking thì `LEFT JOIN` vào.",
+    "Điều kiện `status = 'CONFIRMED'` đặt trong `ON`, không đặt trong `WHERE`. Đếm bằng `COUNT(b.id)`.",
+    "`SELECT c.name, COUNT(b.id), COALESCE(SUM(b.price), 0) FROM court c JOIN venue v ON ... LEFT JOIN booking b ON b.court_id = c.id AND b.status = 'CONFIRMED' WHERE v.name = 'An Phú' GROUP BY c.id, c.name ORDER BY c.id`"
+  ]
+}

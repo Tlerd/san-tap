@@ -5,7 +5,7 @@ import { affected, modules, violations, type DB } from './logic/rings';
 import { defineScene } from './types';
 
 type S = { db: DB; violated: boolean; swapped: boolean };
-const R = [1.55, 3, 4.45, 5.9];
+const R = [1.6, 3.4, 5.2, 7];
 const TOP = [1.7, 1.25, 0.8, 0.35];
 const COLOR: Paint[] = ['ink', 'violet', 'inkSoft', 'base'];
 /** Vị trí theo vòng và góc, góc 0 là bên phải, 90 là phía trước. */
@@ -20,10 +20,10 @@ const NAMES: Record<string, string> = { booking: 'Booking', 'book-court': 'BookC
 export const scene = defineScene<S>({
   init: () => ({ db: 'postgres', violated: false, swapped: false }),
   build(e) {
-    e.sheet(14, 13.5);
+    e.sheet(15.5, 15);
     for (let i = 3; i >= 0; i--) e.cyl(R[i], TOP[i], COLOR[i], { seg: 56 });
     ['Entities', 'Use cases', 'Adapters', 'Frameworks, DB'].forEach((t, i) => {
-      const p = i === 0 ? V(0, TOP[0], 1.12) : at(i, 90);
+      const p = i === 0 ? V(0, TOP[0], 1.2) : at(i, 90);
       e.decal(t, i === 0 ? 0.36 : 0.52, i < 2 ? e.c.onInk : 'ink', { x: 0, y: p.y + 0.012, z: p.z, flat: true });
     });
     const parts: Record<string, THREE.Object3D> = {};
@@ -48,6 +48,7 @@ export const scene = defineScene<S>({
       parts,
       view: e.narrow ? { az: 0, el: 52 } : { az: 0, el: 44 },
       minFocus: 4,
+      labelAt: Object.fromEntries(Object.entries(SPOT).filter(([id]) => id !== 'booking').map(([id, [l, d]]) => [id, at(l, d).add(V(0, -0.1, 1.15))])),
       update(s, now) {
         const mods = modules(s.violated);
         const bad = violations(mods);
@@ -65,7 +66,7 @@ export const scene = defineScene<S>({
               const wrong = bad.some((v) => v.from === m.id && v.to === to);
               // Mũi tên import port và booking của cùng adapter đè lên nhau, chỉ vẽ mũi tên gần.
               if (m.id === 'repo-impl' && to === 'booking') continue;
-              e.arrow(a.addScaledVector(dir, 0.62), b.addScaledVector(dir, -0.68), wrong ? 'red' : 'mark', wrong ? 0.15 : 0.1, arrows);
+              e.arrow(a.addScaledVector(dir, 0.52), b.addScaledVector(dir, -0.6), wrong ? 'red' : 'mark', wrong ? 0.2 : 0.14, arrows);
             }
         }
         const hit = s.swapped ? affected(mods, 'db') : [];

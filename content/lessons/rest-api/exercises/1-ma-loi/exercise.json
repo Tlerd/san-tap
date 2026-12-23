@@ -1,0 +1,10 @@
+{
+  "title": "Một chỗ duy nhất dịch lỗi thành Problem Details",
+  "kind": "go", "file": "problem.go", "lang": "go", "level": 2,
+  "prompt": "Viết `WriteProblem(w, err)`. Mọi handler gọi hàm này khi có lỗi.\n\n| Lỗi | Status | `code` |\n|---|---|---|\n| `ErrSlotTaken` | 409 | `SLOT_TAKEN` |\n| `ErrNotOwner` | 403 | `NOT_OWNER` |\n| `ErrUnavailable` | 503 | `UNAVAILABLE` |\n| `*ValidationError` | 422 | `VALIDATION` |\n| lỗi khác | 500 | `INTERNAL` |\n\nYêu cầu:\n\n- `Content-Type` là `application/problem+json`.\n- Body có `title`, `status`, `code`. Với `*ValidationError` thì thêm `errors`.\n- 503 kèm header `Retry-After: 5`.\n- Lỗi có thể đã được bọc bằng `fmt.Errorf(\"...: %w\", err)`.\n- Body **không bao giờ** chứa `err.Error()` của lỗi lạ.",
+  "hints": [
+    "So lỗi bằng `errors.Is`. Lấy `*ValidationError` ra bằng `errors.As`.",
+    "Bắt đầu với `p := Problem{Status: 500, Code: \"INTERNAL\", Title: \"Lỗi hệ thống\"}` rồi dùng `switch` để ghi đè.",
+    "Thứ tự ghi: `w.Header().Set(...)`, rồi `w.WriteHeader(p.Status)`, cuối cùng `json.NewEncoder(w).Encode(p)`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Kéo luật đặt sân ra khỏi handler thành Model",
+  "kind": "go", "file": "model.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Model.Book(court, start, hours)`: toàn bộ luật đặt sân, không dính gì tới HTTP. Giờ là số nguyên, `19` nghĩa là 19:00.\n\nLuật:\n\n- `court` từ 1 trở lên, `hours` từ 1 tới 3, bắt đầu không sớm hơn 6 và kết thúc không muộn hơn 22. Sai thì trả `ErrInvalid`.\n- Giá tính **cho từng giờ**: trước 17:00 là `120000`, từ 17:00 là `200000`.\n- Sân đã có người trong khoảng đó thì trả `ErrTaken`.\n- Hợp lệ thì lưu qua `Store` và trả booking **đã lưu** (có `ID`).\n\nKhi có lỗi, không được lưu gì.",
+  "hints": [
+    "Kiểm tra theo thứ tự: dữ liệu vào, rồi trùng giờ, rồi mới tính giá và lưu.",
+    "Đừng nhân giá của giờ đầu với số giờ. Lặp `for h := start; h < start+hours; h++` và cộng từng giờ.",
+    "`end := start + hours`; `if m.Store.HasOverlap(court, start, end) { return Booking{}, ErrTaken }`; cuối cùng `return m.Store.Insert(Booking{Court: court, Start: start, End: end, Price: price}), nil`."
+  ]
+}

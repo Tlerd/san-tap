@@ -1,0 +1,10 @@
+{
+  "title": "Báo cáo doanh thu không được đọc chuỗi của màn hình",
+  "kind": "go", "file": "report.go", "lang": "go", "level": 2,
+  "prompt": "Báo cáo hiện tại lấy chuỗi giá của màn hình (`200000đ`) rồi **đọc ngược** ra số. Đổi cách hiển thị thành `200k` là doanh thu sai, dù build vẫn xanh.\n\nSửa lại để phụ thuộc đi đúng hướng:\n\n- Viết `Price(b Booking) int64`: tiền của một lượt, tính bằng đồng.\n- `Revenue(bs)` cộng `Price` của các lượt có `Status` là `CONFIRMED`. Nó không được đụng tới chuỗi nào dành cho người đọc.\n- `Report(bs, format)` trả `\"Doanh thu: \" + format(tổng)`. `format` là seam: ai gọi thì chọn cách hiển thị.\n- `InvoiceLine(b, format)` trả `tên sân + \": \" + format(tiền)`.\n\nTest sẽ đưa vào nhiều kiểu `format`, và đọc mã nguồn của `Revenue` để chắc nó không đọc chuỗi.",
+  "hints": [
+    "Con số là sự thật, chuỗi chỉ là cách trình bày. Mũi tên phải đi từ phần trình bày sang phần tính tiền.",
+    "`format` có kiểu `func(int64) string`. Chỉ gọi nó ở bước cuối, sau khi đã cộng xong.",
+    "`Revenue`: vòng `for _, b := range bs`, nếu `b.Status == \"CONFIRMED\"` thì `total += Price(b)`. `Report` chỉ còn `return \"Doanh thu: \" + format(Revenue(bs))`."
+  ]
+}

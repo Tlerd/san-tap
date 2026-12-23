@@ -1,0 +1,8 @@
+[
+  { "front": "Process và thread khác nhau chính ở đâu?", "back": "Process có **bộ nhớ riêng**. Thread trong một process **chung bộ nhớ**." },
+  { "front": "Context switch là gì?", "back": "Cất trạng thái thread đang chạy trên nhân và nạp thread khác. Có chi phí." },
+  { "front": "Trong mô hình G-M-P, P là gì?", "back": "Quyền chạy code Go. Số P bằng `GOMAXPROCS`." },
+  { "front": "Vì sao chờ mạng trong goroutine rẻ?", "back": "Runtime cất goroutine đó, **thread chạy việc khác**; netpoller báo khi có dữ liệu." },
+  { "front": "File descriptor là gì?", "back": "Số nhỏ hệ điều hành cấp cho file hoặc socket đang mở. Quên đóng thì cạn." },
+  { "front": "`address already in use` nghĩa là gì?", "back": "Đã có process nghe địa chỉ và cổng đó." }
+]

@@ -1,0 +1,8 @@
+[
+  { "front": "Cache line thường dài bao nhiêu trên x86, và vì sao đáng nhớ?", "back": "**64 byte**. Đọc một số là kéo cả hàng xóm về, nên đọc tuần tự rẻ." },
+  { "front": "Tỷ lệ cỡ độ lớn: SSD đọc ngẫu nhiên so với RAM?", "back": "Chậm hơn cỡ **nghìn lần** (khoảng 150 µs so với 100 ns, số ví dụ)." },
+  { "front": "Stack khác heap ở cách dọn thế nào?", "back": "Stack: frame bị gỡ khi hàm trả về. Heap: **GC** thu hồi khi không còn ai tham chiếu." },
+  { "front": "Escape analysis là gì?", "back": "Compiler quyết định biến ở stack được hay phải lên heap vì còn sống sau hàm." },
+  { "front": "Process vượt giới hạn bộ nhớ thì sao?", "back": "Bị **tắt cả process**. Mọi request đang dở mất, code không bắt được." },
+  { "front": "Làm sao xử lý nhiều dòng với bộ nhớ cố định?", "back": "Đọc **theo trang**, hoặc để database tổng hợp." }
+]

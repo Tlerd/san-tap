@@ -139,7 +139,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       e.clearFly('step');
       e.setTrace(null);
       const on = new Set([...ids, ...(step?.path ?? [])]);
-      for (const p of text.parts) e.labelState(`part:${p.id}`, { prio: ids.includes(p.id) ? 8 : on.has(p.id) ? 6 : 1, tone: ids.includes(p.id) ? 'mark' : 'plain' });
+      for (const p of text.parts) e.labelState(`part:${p.id}`, { on: on.has(p.id) || !b.quiet?.includes(p.id), prio: ids.includes(p.id) ? 8 : on.has(p.id) ? 6 : 1, tone: ids.includes(p.id) ? 'mark' : 'plain' });
       e.mark(objs);
       const home = b.home?.(now.current) ?? homeBox.current;
       if (objs.length) {
@@ -246,7 +246,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       {tab === 'act' ? (
         <Panel>
           <def.Actions s={s} set={change} engine={() => eng.current} />
-          {sim ? (
+          {sim && (sim.shown?.(s) ?? true) ? (
             <Row>
               <Btn small kind="primary" label={playing ? 'Dừng' : 'Chạy'} onPress={() => {
                 if (!playing && settled) setS((v) => sim.step(v));

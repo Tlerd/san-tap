@@ -1,0 +1,10 @@
+{
+  "title": "Viết một CPU tí hon biết lấy, giải mã, thực hiện",
+  "kind": "go", "file": "cpu.go", "lang": "go", "level": 2,
+  "prompt": "Bạn sẽ làm \"nhân CPU\" chạy một chương trình gồm các lệnh. Có 4 thanh ghi `r[0]` tới `r[3]` và một mảng bộ nhớ `mem`.\n\n| Lệnh | Nghĩa |\n|---|---|\n| `LOADI A B` | `r[A] = B` |\n| `LOAD A B` | `r[A] = mem[r[B]]` |\n| `ADD A B` | `r[A] += r[B]` |\n| `JLT A B C` | nếu `r[A] < r[B]` thì nhảy tới lệnh số `C` |\n| `HALT A` | dừng và trả `r[A]` |\n\nViết `Run(prog []Instr, mem []int, maxSteps int) (int, error)`:\n\n- Bắt đầu ở lệnh số 0, mọi thanh ghi bằng 0.\n- PC trỏ ra ngoài chương trình thì trả `ErrBadPC`.\n- Đã chạy `maxSteps` lệnh mà chưa `HALT` thì trả `ErrTooLong`.\n- `LOAD` đọc ngoài `mem` thì trả `ErrBadAddr`. Không được panic.\n\nTest chạy một chương trình cộng giá nhiều lượt đặt sân bằng vòng lặp.",
+  "hints": [
+    "Viết vòng `for` theo số bước. Mỗi vòng: kiểm tra `pc` hợp lệ, lấy `prog[pc]`, rồi `switch` theo `Op`.",
+    "Tăng `pc` **trước** khi thực hiện lệnh, để lệnh nhảy chỉ cần gán `pc = in.C` và không bị cộng thêm 1.",
+    "Khung: `for step := 0; step < maxSteps; step++ { if pc < 0 || pc >= len(prog) { return 0, ErrBadPC }; in := prog[pc]; pc++; switch in.Op { ... } }` rồi trả `ErrTooLong`."
+  ]
+}

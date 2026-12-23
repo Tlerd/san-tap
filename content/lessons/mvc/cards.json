@@ -1,0 +1,8 @@
+[
+  { "front": "Model, View, Controller trả lời ba câu hỏi nào?", "back": "Model: được hay không. View: trông thế nào. Controller: request muốn gì và trả gì." },
+  { "front": "Model gồm những gì, ngoài struct?", "back": "Luật nghiệp vụ và cách lưu dữ liệu." },
+  { "front": "Fat controller là gì, và hại gì?", "back": "Controller ôm cả luật. Luật bị chép sang chỗ khác và khó test." },
+  { "front": "Model báo lỗi bằng gì?", "back": "Lỗi nghiệp vụ như `ErrTaken`. Controller mới dịch thành status." },
+  { "front": "MVC web khác MVC gốc ở điểm nào?", "back": "View dựng một lần cho mỗi response, không theo dõi Model." },
+  { "front": "Khi nào không nên tách MVC?", "back": "Không có luật nghiệp vụ: health check, script một lần, bản thử." }
+]

@@ -1,0 +1,16 @@
+{
+  "summary": "Khi nào if/else là đủ, khi nào tách mỗi cách tính thành một hàm (Strategy), và khi nào đưa luật trạng thái vào một bảng chuyển (State).",
+  "goals": [
+    "Sau bài này bạn phân biệt được hai vấn đề: chọn cách tính (Strategy) và chọn việc được phép theo trạng thái (State).",
+    "Bạn viết được bảng giá bằng map các hàm và máy trạng thái booking từ chối mọi bước không được liệt kê.",
+    "Bạn biết khi nào giữ nguyên if/else là quyết định tốt hơn."
+  ],
+  "sources": [
+    { "title": "Go Spec: Function types", "url": "https://go.dev/ref/spec#Function_types", "kind": "docs" },
+    { "title": "Go Spec: Index expressions", "url": "https://go.dev/ref/spec#Index_expressions", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "owner-bookings.service.ts", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" },
+    { "title": "DPA-05: Strategy pattern, and when if/else is enough", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-05", "kind": "200lab" },
+    { "title": "DPA-07: State pattern and transition tables", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-07", "kind": "200lab" }
+  ]
+}

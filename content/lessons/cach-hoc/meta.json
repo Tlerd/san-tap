@@ -1,0 +1,17 @@
+{
+  "summary": "Cách học để nhớ lâu trên Sân Tập, và đường đi của một chương trình Go từ file chữ tới lúc chạy và được test.",
+  "goals": [
+    "Sau bài này bạn biết vòng học: đoán, mô phỏng, hiểu, làm theo, tự code, nhớ lại, giải thích, ôn giãn cách.",
+    "Bạn phân biệt được go run, go build và go test.",
+    "Bạn viết được một hàm Go tính khung giờ trống và đọc được lỗi mà test báo."
+  ],
+  "sources": [
+    { "title": "Go command: go run, go build, go test", "url": "https://pkg.go.dev/cmd/go", "kind": "docs" },
+    { "title": "Tutorial: Get started with Go", "url": "https://go.dev/doc/tutorial/getting-started", "kind": "docs" },
+    { "title": "Go: package testing", "url": "https://pkg.go.dev/testing", "kind": "docs" },
+    { "title": "Roediger & Karpicke (2006): Test-Enhanced Learning", "url": "https://doi.org/10.1111/j.1467-9280.2006.01693.x", "kind": "paper" },
+    { "title": "Cepeda và cộng sự (2006): Distributed practice in verbal recall tasks", "url": "https://doi.org/10.1037/0033-2909.132.3.354", "kind": "paper" },
+    { "title": "Richland, Kornell, Kao (2009): The pretesting effect", "url": "https://doi.org/10.1037/a0016496", "kind": "paper" },
+    { "title": "availability.ts", "url": "packages/shared/src/availability.ts", "kind": "monsport" }
+  ]
+}

@@ -72,7 +72,7 @@ export const scene = defineScene<S>({
     e.box(1.8, 0.8, 1.5, 'ink', { parent: app, r: 0.08 });
     for (const dx of [-0.5, 0, 0.5]) e.ball(0.17, 'mark', { parent: app, x: dx, y: 0.4, z: 0.72 });
 
-    const db = e.group({ x: 8.2, y: 0.12, z: 0.6, part: 'db' });
+    const db = e.group({ x: 8.2, y: 0.12, z: -1.3, part: 'db' });
     e.db(0.68, 1.4, 'court', { parent: db });
 
     const parts: Record<string, THREE.Object3D> = { phone, router, dns, isp, edge, lb, nic, kernel, app, db };
@@ -86,7 +86,7 @@ export const scene = defineScene<S>({
       nic: V(6.1, 0.4, 1.6),
       kernel: V(6.1, 1.05, 1.6),
       app: V(6.1, 1.9, 1.6),
-      db: V(8.2, 1.85, 0.8),
+      db: V(8.2, 1.85, -1),
     };
     let sent = start.sent;
     return {
@@ -94,7 +94,7 @@ export const scene = defineScene<S>({
       anchors,
       view: e.narrow ? { az: -32, el: 46 } : { az: -14, el: 34 },
       minFocus: 3.6,
-      labelAt: { isp: V(-1.2, 0.5, 0.6), nic: V(6.9, 0.3, 1.4), kernel: V(6.9, 0.95, 1.4), app: V(6.1, 2.3, 0.6) },
+      labelAt: { isp: V(-1.2, 0.5, 0.6), nic: V(7.75, 0.1, 1.4), kernel: V(7.75, 0.75, 1.4), app: V(7.75, 1.5, 1.4), lb: V(4, 0.05, 1.7) },
       update(s) {
         e.label('place', `Server ở ${PLACES[s.place].name}, 1 vòng ${PLACES[s.place].rtt} ms`, V(5.6, 0.15, 3.2), { prio: 7, tone: 'ink' });
         if (s.sent === sent) return;

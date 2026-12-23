@@ -1,0 +1,16 @@
+{
+  "summary": "Cú pháp Go đủ để viết lõi app đặt sân: kiểu, struct, con trỏ, slice, map, error và zero value.",
+  "goals": [
+    "Sau bài này bạn đọc và viết được hàm, struct, method và vòng lặp trong Go.",
+    "Bạn đoán đúng khi nào hai slice dùng chung một mảng, và biết lúc nào phải chép.",
+    "Bạn trả lỗi có ngữ cảnh và nhận ra nó bằng errors.Is."
+  ],
+  "sources": [
+    { "title": "A Tour of Go", "url": "https://go.dev/tour/", "kind": "docs" },
+    { "title": "The Go Programming Language Specification", "url": "https://go.dev/ref/spec", "kind": "docs" },
+    { "title": "Go Slices: usage and internals", "url": "https://go.dev/blog/slices-intro", "kind": "docs" },
+    { "title": "Go maps in action", "url": "https://go.dev/blog/maps", "kind": "docs" },
+    { "title": "Working with Errors in Go 1.13", "url": "https://go.dev/blog/go1.13-errors", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" }
+  ]
+}

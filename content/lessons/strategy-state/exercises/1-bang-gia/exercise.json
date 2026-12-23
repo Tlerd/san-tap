@@ -1,0 +1,10 @@
+{
+  "title": "Bảng giá nhiều kiểu bằng map các hàm",
+  "kind": "go", "file": "pricing.go", "lang": "go", "level": 2,
+  "prompt": "`Quote` đang là một `switch`, và mã lạ bị tính giá cao điểm mà không ai biết.\n\nSửa thành Strategy:\n\n- `DefaultRules()` trả map có ba mã: `\"thuong\"`, `\"cao-diem\"`, `\"thanh-vien\"`.\n- `\"thuong\"`: mỗi giờ giá `HourNormal`.\n- `\"cao-diem\"`: xét **từng ô 30 phút**. Ô bắt đầu từ 17:00 tới trước 22:00 tính giá `HourPeak`, ô khác tính `HourNormal`. Mỗi ô bằng nửa giá một giờ.\n- `\"thanh-vien\"`: bằng giá `\"cao-diem\"` giảm 10%.\n- `Quote(rules, code, s)` dùng đúng map được truyền vào. Mã không có thì trả `ErrUnknownRule`.\n\nGiờ là số phút từ 00:00, luôn chia hết cho 30. Ví dụ 16:30 tới 17:30 với giá 100000 và 200000: `cao-diem` là 150000.",
+  "hints": [
+    "`Quote` không cần biết tên mã nào cả. Nó chỉ tra map và gọi hàm tìm được.",
+    "`rule, ok := rules[code]`. Thiếu thì `return 0, ErrUnknownRule`.",
+    "Cao điểm: `for t := s.Start; t < s.End; t += 30`, cộng giá giờ của từng ô vào `sum`, cuối cùng `return sum / 2`. Giá thành viên: `peakPrice(s) * 90 / 100`."
+  ]
+}

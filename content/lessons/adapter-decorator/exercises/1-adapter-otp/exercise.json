@@ -1,0 +1,10 @@
+{
+  "title": "Adapter cho nhà cung cấp OTP mới",
+  "kind": "go", "file": "adapter.go", "lang": "go", "level": 2,
+  "prompt": "App chỉ biết `OtpSender.Send(phone, code) error`. Nhà cung cấp mới có interface `VendorAPI` cho sẵn. Viết `Send` của `Adapter`.\n\n- `phone` vào dạng `0901234567`, nhà cung cấp cần `84901234567`.\n- Số không bắt đầu bằng `0` hoặc không đủ 10 ký tự: trả `ErrBadPhone`, **không gọi** nhà cung cấp.\n- `Text` là `\"Ma OTP cua ban la <code>\"`.\n- `Status` 0 là thành công. 3 là số không hợp lệ (`ErrBadPhone`). 7 là đang bận (`ErrTemporary`).\n- Lỗi truyền tải (`err` khác nil) cũng là `ErrTemporary`.\n- Mọi `Status` khác là lỗi, không phải hai lỗi trên, và thông điệp phải chứa mã số đó.",
+  "hints": [
+    "Có hai đường thất bại riêng: `err` khác nil, và `err` nil nhưng `Status` khác 0.",
+    "Dùng `fmt.Errorf(\"%w: chi tiết\", ErrTemporary)` để `errors.Is` vẫn nhận ra.",
+    "Sau khi gọi: `if err != nil { ... }`, rồi `switch res.Status { case 0: return nil; case 3: ...; case 7: ...; default: return fmt.Errorf(\"nhà cung cấp trả mã %d\", res.Status) }`."
+  ]
+}

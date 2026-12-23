@@ -16,7 +16,6 @@ export const scene = defineScene<Cluster>({
     e.db(0.6, 1, 'court', { parent: etcd });
     const api = e.group({ x: -1.3, y: 0.2, z: -3.5, part: 'api' });
     e.box(2, 0.95, 1.2, 'ink', { parent: api, r: 0.12 });
-    e.decal('API', 0.5, e.c.onInk, { parent: api, y: 0.48, z: 0.61 });
     const controller = e.group({ x: 1.35, y: 0.2, z: -3.5, part: 'controller' });
     e.box(1.3, 0.75, 1.1, 'violet', { parent: controller, r: 0.1 });
     // Bánh xe quay: vòng lặp so sánh.
@@ -38,7 +37,6 @@ export const scene = defineScene<Cluster>({
     });
     const service = e.group({ z: 3.7, part: 'service' });
     e.box(10, 0.42, 0.95, 'court', { parent: service, r: 0.12 });
-    e.decal('Service', 0.44, e.c.onInk, { parent: service, y: 0.43, flat: true });
 
     // Mỗi pod giữ một ô cố định trên node cho tới khi mất.
     const slot = new Map<number, { node: number; i: number }>();
@@ -68,7 +66,7 @@ export const scene = defineScene<Cluster>({
     return {
       parts: { api, etcd, controller, scheduler, service, 'node-0': nodes[0].g, 'node-1': nodes[1].g, 'node-2': nodes[2].g },
       view: e.narrow ? { az: 0, el: 52 } : { az: 0, el: 40 },
-      labelAt: { 'node-0': V(NX[0] - 0.7, 0.8, -0.95), 'node-1': V(NX[1] - 0.7, 0.8, -0.95), 'node-2': V(NX[2] - 0.7, 0.8, -0.95), service: V(4.2, 0.45, 3.7), controller: V(1.35, 1.35, -3.5) },
+      labelAt: { 'node-0': V(NX[0] - 0.7, 0.8, -0.95), 'node-1': V(NX[1] - 0.7, 0.8, -0.95), 'node-2': V(NX[2] - 0.7, 0.8, -0.95), service: V(0, 0.1, 4.1), controller: V(1.35, 1.6, -3.5), scheduler: V(3.75, 1.4, -3.7) },
       minFocus: 4,
       update(s, now) {
         for (const id of [...slot.keys()]) if (!s.pods.some((p) => p.id === id)) slot.delete(id);

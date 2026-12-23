@@ -1,0 +1,18 @@
+{
+  "summary": "Một máy phục vụ nhiều người cùng lúc nhờ process, thread và goroutine; chúng khác nhau ở đâu và nối ra mạng bằng cổng thế nào.",
+  "goals": [
+    "Sau bài này bạn phân biệt được process, thread và goroutine, và biết cái nào chung bộ nhớ.",
+    "Bạn giải thích được vì sao hàng nghìn request đang chờ database không cần hàng nghìn thread.",
+    "Bạn đọc được lỗi cổng đã bị dùng và giới hạn được số việc chạy song song."
+  ],
+  "sources": [
+    { "title": "Go FAQ: goroutines", "url": "https://go.dev/doc/faq#goroutines", "kind": "docs" },
+    { "title": "Go: package runtime (GOMAXPROCS)", "url": "https://pkg.go.dev/runtime", "kind": "docs" },
+    { "title": "Go runtime: bộ lập lịch (proc.go)", "url": "https://go.dev/src/runtime/proc.go", "kind": "docs" },
+    { "title": "Go runtime: netpoller (netpoll.go)", "url": "https://go.dev/src/runtime/netpoll.go", "kind": "docs" },
+    { "title": "Linux man page: pthreads(7)", "url": "https://man7.org/linux/man-pages/man7/pthreads.7.html", "kind": "docs" },
+    { "title": "Linux man page: bind(2)", "url": "https://man7.org/linux/man-pages/man2/bind.2.html", "kind": "docs" },
+    { "title": "Node.js: Blocking vs Non-Blocking", "url": "https://nodejs.org/en/learn/asynchronous-work/overview-of-blocking-vs-non-blocking", "kind": "docs" },
+    { "title": "rust-proxy.ts", "url": "apps/api/src/rust-proxy.ts", "kind": "monsport" }
+  ]
+}

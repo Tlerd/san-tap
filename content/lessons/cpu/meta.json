@@ -1,0 +1,18 @@
+{
+  "summary": "Dòng code Go đi qua compiler, hệ điều hành và nhân CPU ra sao, và vì sao thêm nhân không phải lúc nào cũng nhanh hơn.",
+  "goals": [
+    "Sau bài này bạn kể được đường đi từ file .go tới lệnh máy đang chạy trên một nhân.",
+    "Bạn giải thích được vòng lấy lệnh, giải mã, thực hiện và lệnh rẽ nhánh.",
+    "Bạn phân biệt được việc nặng CPU và việc chờ IO, rồi chọn cách tăng tốc cho đúng."
+  ],
+  "sources": [
+    { "title": "Go: A Quick Guide to Go's Assembler", "url": "https://go.dev/doc/asm", "kind": "docs" },
+    { "title": "Go command: go build, go run", "url": "https://pkg.go.dev/cmd/go", "kind": "docs" },
+    { "title": "Linux man page: execve(2)", "url": "https://man7.org/linux/man-pages/man2/execve.2.html", "kind": "docs" },
+    { "title": "Intel 64 and IA-32 Architectures Software Developer Manuals", "url": "https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html", "kind": "docs" },
+    { "title": "Latency Numbers Every Programmer Should Know (bảng cỡ độ lớn, khoảng 2012)", "url": "https://gist.github.com/jboner/2841832", "kind": "docs" },
+    { "title": "Go 1.25 release notes: GOMAXPROCS theo giới hạn của container", "url": "https://go.dev/doc/go1.25", "kind": "docs" },
+    { "title": "Hermes trong React Native", "url": "https://reactnative.dev/docs/hermes", "kind": "docs" },
+    { "title": "passwords.ts", "url": "apps/api/src/modules/auth/passwords.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "schema": "PRAGMA foreign_keys = ON; CREATE TABLE venue (id INTEGER PRIMARY KEY, name TEXT NOT NULL); CREATE TABLE court (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL REFERENCES venue(id), name TEXT NOT NULL); CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL REFERENCES court(id), customer TEXT NOT NULL, start_at TEXT NOT NULL, price INTEGER NOT NULL, status TEXT NOT NULL); INSERT INTO venue VALUES (1,'An Phú'),(2,'Tân Lập'); INSERT INTO court VALUES (1,1,'Sân 1'),(2,1,'Sân 2'),(3,2,'Sân 1'),(4,1,'Sân 3');",
+  "cases": [
+    { "name": "chưa có booking nào: ba sân đều 0", "ordered": true, "seed": "" },
+    { "name": "cộng đúng theo từng sân", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An','2026-11-20 07:00',120000,'CONFIRMED'),(2,1,'Bình','2026-11-20 19:00',200000,'CONFIRMED'),(3,2,'Chi','2026-11-20 19:00',200000,'CONFIRMED');" },
+    { "name": "sân chỉ có đơn hủy vẫn hiện với 0", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An','2026-11-20 07:00',120000,'CONFIRMED'),(2,2,'Chi','2026-11-20 19:00',200000,'CANCELLED'),(3,4,'Lan','2026-11-20 19:00',200000,'PENDING');" },
+    { "name": "Sân 1 của đơn vị khác không được cộng vào", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An','2026-11-20 07:00',120000,'CONFIRMED'),(2,3,'Dũng','2026-11-20 19:00',900000,'CONFIRMED');" }
+  ]
+}

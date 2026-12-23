@@ -1,0 +1,8 @@
+[
+  { "front": "Adapter khác Facade ở đâu?", "back": "Adapter giấu chỗ **lệch** giữa hai interface. Facade giấu chỗ **rườm rà** của nhiều bước." },
+  { "front": "Vì sao kiểm tra `err != nil` chưa đủ khi gọi API ngoài?", "back": "Server có thể **từ chối** bằng mã trong phản hồi, còn `err` vẫn nil." },
+  { "front": "Điều kiện để một hàm bọc được gọi là Decorator?", "back": "Nhận vào và trả ra **cùng kiểu**, thêm việc và chuyển lời gọi vào trong." },
+  { "front": "`retry(log(f))` và `log(retry(f))` ghi log khác nhau thế nào?", "back": "Cái đầu ghi **mỗi lần thử**. Cái sau ghi **một lần** với kết quả cuối." },
+  { "front": "Lỗi nào đáng retry?", "back": "Lỗi **tạm thời** như server bận hay đứt kết nối. Dữ liệu sai thì không." },
+  { "front": "Factory gặp cấu hình lạ thì làm gì?", "back": "Thất bại to. Không lặng lẽ dùng bản giả." }
+]

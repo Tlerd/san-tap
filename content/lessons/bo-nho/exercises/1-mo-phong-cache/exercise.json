@@ -1,0 +1,10 @@
+{
+  "title": "Mô phỏng cache: đếm trúng và trượt",
+  "kind": "go", "file": "cache.go", "lang": "go", "level": 2,
+  "prompt": "Bạn làm một cache nhỏ để thấy vì sao thứ tự đọc quan trọng.\n\nViết `Simulate(addrs []int, lineSize, capacity int) (hits, misses int)`:\n\n- `addrs` là các địa chỉ byte được đọc theo thứ tự.\n- Địa chỉ `a` thuộc line số `a / lineSize`.\n- Cache giữ tối đa `capacity` line. Ban đầu trống.\n- Có sẵn line thì **trúng**. Không có thì **trượt**, và nạp line đó vào.\n- Khi đầy, bỏ line **lâu nhất chưa được dùng** (LRU). Một lần trúng cũng tính là dùng.\n- `capacity` bằng 0 thì mọi lần đều trượt.",
+  "hints": [
+    "Cache lưu **số line**, không lưu địa chỉ. Một slice là đủ: phần tử đầu là line dùng gần nhất.",
+    "Khi trúng, lấy line ra khỏi vị trí cũ rồi đưa lên đầu. Thiếu bước này bạn đang làm FIFO, không phải LRU.",
+    "`i := slices.Index(cache, line)`; nếu `i >= 0` thì `slices.Delete(cache, i, i+1)`; sau đó `cache = slices.Insert(cache, 0, line)` và cắt còn `capacity` phần tử."
+  ]
+}

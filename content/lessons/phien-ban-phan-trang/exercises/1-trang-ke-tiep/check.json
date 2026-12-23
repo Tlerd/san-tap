@@ -1,0 +1,38 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, created_at TEXT NOT NULL, status TEXT NOT NULL); CREATE INDEX booking_feed ON booking (status, created_at, id);",
+  "cases": [
+    {
+      "name": "ba đơn kế tiếp sau mốc",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'PENDING'), (102, '2026-12-24T08:30:00Z', 'PENDING'), (103, '2026-12-24T09:00:00Z', 'PENDING'), (104, '2026-12-24T09:30:00Z', 'PENDING'), (105, '2026-12-24T10:00:00Z', 'PENDING'), (106, '2026-12-24T10:30:00Z', 'PENDING'), (107, '2026-12-24T11:00:00Z', 'PENDING');",
+      "ordered": true
+    },
+    {
+      "name": "đơn cùng giờ với mốc vẫn phải được đọc",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'PENDING'), (102, '2026-12-24T08:30:00Z', 'PENDING'), (103, '2026-12-24T09:00:00Z', 'PENDING'), (106, '2026-12-24T09:00:00Z', 'PENDING'), (104, '2026-12-24T09:00:00Z', 'PENDING'), (105, '2026-12-24T09:00:00Z', 'PENDING'), (107, '2026-12-24T09:30:00Z', 'PENDING');",
+      "ordered": true
+    },
+    {
+      "name": "đơn mới hơn nhưng id nhỏ hơn vẫn phải được đọc",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'PENDING'), (102, '2026-12-24T08:30:00Z', 'PENDING'), (103, '2026-12-24T09:00:00Z', 'PENDING'), (7, '2026-12-24T09:30:00Z', 'PENDING'), (108, '2026-12-24T10:00:00Z', 'PENDING'), (5, '2026-12-24T09:00:00Z', 'PENDING'), (9, '2026-12-24T09:15:00Z', 'PENDING');",
+      "ordered": true
+    },
+    {
+      "name": "đơn làm mốc đã xác nhận và trang trước đã vơi",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'CONFIRMED'), (103, '2026-12-24T09:00:00Z', 'CONFIRMED'), (104, '2026-12-24T09:30:00Z', 'PENDING'), (105, '2026-12-24T10:00:00Z', 'PENDING'), (106, '2026-12-24T10:30:00Z', 'PENDING'), (107, '2026-12-24T11:00:00Z', 'PENDING');",
+      "ordered": true
+    },
+    {
+      "name": "đơn không còn chờ thì bỏ qua",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'PENDING'), (102, '2026-12-24T08:30:00Z', 'PENDING'), (103, '2026-12-24T09:00:00Z', 'PENDING'), (104, '2026-12-24T09:30:00Z', 'CANCELLED'), (105, '2026-12-24T10:00:00Z', 'PENDING'), (106, '2026-12-24T10:30:00Z', 'CONFIRMED'), (107, '2026-12-24T11:00:00Z', 'PENDING');",
+      "ordered": true
+    },
+    {
+      "name": "hết đơn thì trả bảng rỗng",
+      "seed": "INSERT INTO booking (id, created_at, status) VALUES (101, '2026-12-24T08:00:00Z', 'PENDING'), (102, '2026-12-24T08:30:00Z', 'PENDING'), (103, '2026-12-24T09:00:00Z', 'PENDING');",
+      "ordered": true
+    }
+  ],
+  "mustNot": [
+    "(?i)\\boffset\\b"
+  ]
+}

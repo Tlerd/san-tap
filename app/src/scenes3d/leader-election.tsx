@@ -6,7 +6,7 @@ import { defineScene } from './types';
 
 const ringSpot = (i: number) => {
   const a = (i / 5) * Math.PI * 2;
-  return { x: Math.sin(a) * 3.5, z: -Math.cos(a) * 2.9 + 0.2 };
+  return { x: Math.sin(a) * 3.5, z: -Math.cos(a) * 3.4 + 0.1 };
 };
 function spots(s: RaftState) {
   if (!isCut(s)) return s.nodes.map((_, i) => ringSpot(i));
@@ -20,7 +20,7 @@ function spots(s: RaftState) {
 export const scene = defineScene<RaftState>({
   init: initRaft,
   build(e) {
-    e.sheet(13, 9.5);
+    e.sheet(13, 10.5);
     const parts: Record<string, THREE.Object3D> = {};
     const nodes = [0, 1, 2, 3, 4].map((i) => {
       const g = e.group({ ...ringSpot(i), part: `s${i}` });

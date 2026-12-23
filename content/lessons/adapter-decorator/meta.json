@@ -1,0 +1,16 @@
+{
+  "summary": "Bọc thư viện ngoài bằng Adapter, thêm log và retry bằng Decorator, và gom việc chọn bản cài đặt vào một Factory.",
+  "goals": [
+    "Sau bài này bạn viết được adapter dịch tên, đơn vị, định dạng và lỗi của nhà cung cấp sang ngôn ngữ của app.",
+    "Bạn thêm được log và retry mà không sửa hàm lõi, và đoán đúng tác dụng khi đổi thứ tự bọc.",
+    "Bạn biết khi nào một lớp bọc chỉ làm code khó lần theo hơn."
+  ],
+  "sources": [
+    { "title": "Go net/http: Handler", "url": "https://pkg.go.dev/net/http#Handler", "kind": "docs" },
+    { "title": "Go errors package", "url": "https://pkg.go.dev/errors", "kind": "docs" },
+    { "title": "otp-sender.ts", "url": "apps/api/src/modules/otp/otp-sender.ts", "kind": "monsport" },
+    { "title": "push-sender.ts", "url": "apps/api/src/modules/push/push-sender.ts", "kind": "monsport" },
+    { "title": "DPA-11: Adapter and Facade", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-11", "kind": "200lab" },
+    { "title": "DPA-12: Decorator and Proxy", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-12", "kind": "200lab" }
+  ]
+}

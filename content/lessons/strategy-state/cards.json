@@ -1,0 +1,8 @@
+[
+  { "front": "Strategy và State trả lời hai câu hỏi nào?", "back": "Strategy: **tính thế nào**. State: **lúc này được làm gì**." },
+  { "front": "Dấu hiệu các nhánh chỉ là dữ liệu chứ không phải thuật toán?", "back": "Che con số đi thì các nhánh giống hệt nhau. Dùng một công thức và một map." },
+  { "front": "Vì sao deny-list nguy hiểm khi thêm trạng thái?", "back": "Trạng thái mới không nằm trong danh sách cấm nên **mặc nhiên được phép**." },
+  { "front": "Gọi `rules[code](s)` khi thiếu khóa thì sao?", "back": "Panic, vì map trả hàm `nil`. Dùng `rule, ok := rules[code]`." },
+  { "front": "Guard khác trạng thái thế nào?", "back": "Guard là **điều kiện của một bước chuyển**, ví dụ còn đủ 6 giờ. Nó không được lưu vào đơn." },
+  { "front": "Bảng chuyển trong bộ nhớ không chống được gì?", "back": "Hai request đồng thời. Cần `UPDATE ... WHERE status = <cũ>` và đếm số dòng." }
+]

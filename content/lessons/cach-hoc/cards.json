@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao tự nhớ lại tốt hơn đọc lại?", "back": "Việc **rút kiến thức ra** làm trí nhớ bền hơn. Đọc lại chỉ tạo cảm giác quen." },
+  { "front": "Đoán trước mà sai thì có ích không?", "back": "Có, **miễn là** sau đó bạn xem lời giải." },
+  { "front": "`go run` khác `go build` ở đâu?", "back": "`go run` biên dịch rồi chạy. `go build` để lại file chạy được." },
+  { "front": "Ba loại sai theo thời điểm phát hiện?", "back": "Lỗi biên dịch, panic lúc chạy, và sai logic (chỉ test hoặc người dùng thấy)." },
+  { "front": "Vì sao test nên thử đúng giá trị biên?", "back": "Lỗi `>` và `>=` chỉ lộ tại đúng biên." }
+]

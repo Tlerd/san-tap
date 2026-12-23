@@ -1,0 +1,10 @@
+{
+  "title": "Biến route đặt sân lỗi thành một API đúng HTTP",
+  "kind": "go", "file": "api.go", "lang": "go", "level": 2,
+  "prompt": "Phần `Store` đã viết sẵn và an toàn với nhiều goroutine. Bạn sửa `NewMux` để có hai route:\n\n- `POST /bookings` nhận `{\"court\":3,\"hour\":19}`. Thành công: `201`, header `Location: /bookings/{id}`, body JSON của booking.\n- `GET /bookings/{id}`: `200` và booking. Không có (kể cả id không phải số): `404`.\n\nLỗi:\n\n- JSON hỏng, có field lạ, `court` nhỏ hơn 1, hoặc `hour` ngoài 6 tới 21: `400`.\n- Giờ đã có người: `409`.\n- Gọi sai method vào `/bookings`: `405`, và không tạo gì.\n\nMọi response JSON có header `Content-Type: application/json`. Lỗi có dạng `{\"error\":\"...\"}`.",
+  "hints": [
+    "Ghi method ngay trong mẫu route: `\"POST /bookings\"`, `\"GET /bookings/{id}\"`. ServeMux tự lo `405`.",
+    "Viết hàm `writeJSON(w, status, value)`: đặt header, `WriteHeader`, `Encode`. Sau mỗi lần trả lỗi nhớ `return`.",
+    "Đọc body bằng `dec := json.NewDecoder(r.Body); dec.DisallowUnknownFields()`. Đọc id bằng `strconv.Atoi(r.PathValue(\"id\"))`, rồi gọi `store.Get`."
+  ]
+}

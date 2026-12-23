@@ -91,13 +91,14 @@ export const scene = defineScene<S>({
       view: e.narrow ? { az: 14, el: 44 } : { az: 16, el: 34 },
       views: { cpu: { az: 16, el: 55 }, vm: { az: 16, el: 40 }, server: { az: 20, el: 48 } },
       minFocus: 0.32,
-      labelAt: { region: V(6.2, 0.2, 3.6), 'az-0': V(ZX[0] - 0.9, 0.3, 3), 'az-1': V(ZX[1] - 0.9, 0.3, 3), 'az-2': V(ZX[2] - 0.9, 0.3, 3) },
+      quiet: ['rack', 'server', 'vm', 'cpu'],
+      labelAt: { region: V(6.2, 0.2, 3.6), 'az-0': V(ZX[0] - 0.9, 0.3, 3.3), 'az-1': V(ZX[1] - 0.9, 0.3, 3.3), 'az-2': V(ZX[2] - 0.9, 0.3, 3.3) },
       home: (s) => (s.view === 'zones' ? new THREE.Box3(V(-7.3, 0, -3.6), V(7.3, 2.4, 3.6)) : new THREE.Box3(V(-6.5, 0, -1), V(6.5, 9 * U, 1))),
       update(s, now) {
         zones.visible = s.view === 'zones';
         scale.visible = !zones.visible;
         const list = instancesPerZone(s.spread).flatMap((n, z) => Array.from({ length: n }, (_, i) => ({ z, i })));
-        copies.sync(list, (c) => `${c.z}-${c.i}`, (c) => ({ x: ZX[c.z] - 0.95 + c.i * 0.95, y: 0.26, z: 2 }), {
+        copies.sync(list, (c) => `${c.z}-${c.i}`, (c) => ({ x: ZX[c.z] - 0.95 + c.i * 0.95, y: 0.26, z: 1.45 }), {
           first: now,
           paint: (c, o) => ((o.children[0] as THREE.Mesh).material = e.mat(s.down === c.z ? 'red' : 'court')),
         });
@@ -129,7 +130,7 @@ export const scene = defineScene<S>({
       },
     };
   },
-  sim: { step: (s) => (s.view === 'scale' ? { ...s, hour: s.hour >= 24 ? 1 : s.hour + 1 } : s), ms: 320, settled: (s) => s.view !== 'scale' || s.hour >= 24 },
+  sim: { step: (s) => (s.view === 'scale' ? { ...s, hour: s.hour >= 24 ? 1 : s.hour + 1 } : s), ms: 320, settled: (s) => s.view !== 'scale' || s.hour >= 24, shown: (s) => s.view === 'scale' },
   status: (s) => {
     if (s.view === 'zones') {
       const r = serving(s.spread, s.down);

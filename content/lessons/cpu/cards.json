@@ -1,0 +1,8 @@
+[
+  { "front": "Compiler làm gì?", "back": "Dịch cả chương trình thành **lệnh máy** của một loại chip, trước khi chạy." },
+  { "front": "Ba việc một nhân CPU lặp lại?", "back": "**Fetch** (lấy lệnh), **decode** (giải mã), **execute** (thực hiện)." },
+  { "front": "`if` trong Go thành gì ở mức lệnh máy?", "back": "Lệnh so sánh và **lệnh nhảy** có điều kiện ghi địa chỉ mới vào PC." },
+  { "front": "CPU-bound khác IO-bound?", "back": "CPU-bound: nhân bận tính. IO-bound: nhân rảnh, đang chờ đĩa hoặc mạng." },
+  { "front": "Vì sao thêm nhân không làm một request chờ database nhanh hơn?", "back": "Thời gian của nó nằm ở việc **chờ**, không ở việc tính." },
+  { "front": "Vì sao argon2 cố ý tốn CPU và bộ nhớ?", "back": "Để kẻ lấy được database thử mật khẩu thật chậm và tốn kém." }
+]

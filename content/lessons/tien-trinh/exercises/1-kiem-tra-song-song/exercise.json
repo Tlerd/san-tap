@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm tra nhiều sân song song, nhưng có giới hạn",
+  "kind": "go", "file": "check.go", "lang": "go", "level": 2,
+  "prompt": "Trang tìm sân cần hỏi nhiều sân xem còn trống không. Mỗi lần hỏi `ask` là một lần chờ database. Database chỉ chịu được vài câu hỏi cùng lúc.\n\nViết `CheckAll(courts []int, workers int, ask func(courtID int) bool) []bool`:\n\n- Kết quả ở vị trí `i` là của `courts[i]`.\n- Chạy **song song**, nhưng không bao giờ quá `workers` lần `ask` cùng lúc. `workers` luôn từ 1 trở lên.\n- Đủ việc thì phải dùng **hết** `workers`.\n- Chỉ trả về khi mọi lần hỏi đã xong.",
+  "hints": [
+    "Cấp sẵn `results := make([]bool, len(courts))`, mỗi goroutine ghi đúng ô của nó. Dùng `sync.WaitGroup` để chờ.",
+    "Một channel có đệm làm được \"vé vào cửa\": `slots := make(chan struct{}, workers)`.",
+    "Trong vòng lặp: `slots <- struct{}{}` trước khi `go`, và trong goroutine `defer func() { <-slots }()`. Cuối cùng `wg.Wait()`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Một slice gồm những gì?", "back": "Con trỏ tới mảng, `len` (đang thấy) và `cap` (còn chỗ)." },
+  { "front": "Khi nào `append` làm ảnh hưởng slice khác?", "back": "Khi còn chỗ (`len < cap`): nó ghi vào mảng **chung**." },
+  { "front": "Map `nil`: đọc và ghi ra sao?", "back": "Đọc trả zero value. **Ghi thì panic**." },
+  { "front": "Truyền struct vào hàm thì hàm nhận gì?", "back": "Một **bản sao**. Muốn sửa bản gốc phải truyền con trỏ." },
+  { "front": "Vì sao dùng `errors.Is` thay vì `==`?", "back": "Lỗi có thể đã được bọc bằng `%w`. `errors.Is` đi qua các lớp bọc." },
+  { "front": "Tên viết hoa và viết thường khác nhau thế nào?", "back": "Viết hoa: package khác dùng được. Viết thường: chỉ trong package." }
+]

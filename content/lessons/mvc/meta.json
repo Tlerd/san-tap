@@ -1,0 +1,16 @@
+{
+  "summary": "Một tính năng đặt sân, viết trước trong một handler to, rồi tách thành Model, View, Controller, kèm lý do và cái giá.",
+  "goals": [
+    "Sau bài này bạn nhìn một dòng code và nói được nó thuộc Model, View hay Controller.",
+    "Bạn tách được một handler ôm hết thành ba phần mà hành vi không đổi.",
+    "Bạn test được luật đặt sân mà không cần HTTP, và biết khi nào không nên tách."
+  ],
+  "sources": [
+    { "title": "Trygve Reenskaug: The original MVC reports (1979)", "url": "https://duo.uio.no/handle/10852/9621", "kind": "paper" },
+    { "title": "Martin Fowler: GUI Architectures", "url": "https://martinfowler.com/eaaDev/uiArchs.html", "kind": "docs" },
+    { "title": "NestJS: Controllers", "url": "https://docs.nestjs.com/controllers", "kind": "docs" },
+    { "title": "NestJS: Providers", "url": "https://docs.nestjs.com/providers", "kind": "docs" },
+    { "title": "Go: package html/template", "url": "https://pkg.go.dev/html/template", "kind": "docs" },
+    { "title": "bookings.service.ts", "url": "apps/api/src/modules/bookings/bookings.service.ts", "kind": "monsport" }
+  ]
+}

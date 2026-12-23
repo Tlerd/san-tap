@@ -1,0 +1,10 @@
+{
+  "title": "Tìm khung giờ còn trống của một sân",
+  "kind": "go", "file": "free.go", "lang": "go", "level": 2,
+  "prompt": "Khách mở trang một sân và cần thấy các khoảng còn đặt được. Giờ tính bằng **phút từ 00:00**, ví dụ 17:00 là `1020`.\n\nViết `FreeRanges(open, close int, busy []Range) []Range`:\n\n- Trả các khoảng trống trong `[open, close)`, theo thứ tự tăng dần.\n- Chỉ giữ khoảng dài **từ 60 phút**.\n- `busy` **không** được sắp xếp sẵn, có thể chồng lên nhau và có thể lấn ra ngoài giờ mở cửa.\n- **Không sửa** slice `busy` của người gọi.\n\nVí dụ: mở 1020, đóng 1320, bận `{1080,1140}` thì trả `{1020,1080}` và `{1140,1320}`.",
+  "hints": [
+    "Sắp xếp các khoảng bận theo giờ bắt đầu, rồi đi từ trái sang phải với một biến `cursor` là mốc trống sớm nhất.",
+    "Chép slice trước khi sắp xếp: `sorted := slices.Clone(busy)`. Khi qua một khoảng bận, `cursor = max(cursor, b.End)`, vì khoảng sau có thể nằm lọt trong khoảng trước.",
+    "Với mỗi `b`: nếu `min(b.Start, close) - cursor >= 60` thì thêm khoảng đó. Sau vòng lặp đừng quên đoạn đuôi từ `cursor` tới `close`."
+  ]
+}

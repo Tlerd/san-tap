@@ -1,3 +1,4 @@
+import { router } from 'expo-router';
 import React from 'react';
 import { ActivityIndicator, Text, View } from 'react-native';
 import { ApiError } from '@/lib/api';
@@ -39,7 +40,9 @@ export function LoadError({ error, onRetry }: { error: Error; onRetry: () => voi
     <Panel style={{ borderColor: c.line, maxWidth: 640 }}>
       <Txt v="h2">Chưa mở được trang này</Txt>
       <Txt>{messageOf(error)}</Txt>
-      <Btn label="Tải lại" onPress={onRetry} style={{ alignSelf: 'flex-start' }} />
+      <Row>
+        {error instanceof ApiError && error.status === 404 ? <Btn kind="primary" label="Về lộ trình" onPress={() => router.navigate('/')} /> : <Btn label="Tải lại" onPress={onRetry} />}
+      </Row>
     </Panel>
   );
 }

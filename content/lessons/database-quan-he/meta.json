@@ -1,0 +1,17 @@
+{
+  "summary": "Chia dữ liệu đặt sân thành bảng, nối bằng khóa, đọc lại bằng JOIN và GROUP BY, và hiểu NULL.",
+  "goals": [
+    "Sau bài này bạn thiết kế được ba bảng đơn vị, sân, booking với khóa chính, khóa ngoại và ràng buộc.",
+    "Bạn viết được JOIN, LEFT JOIN và GROUP BY cho ra đúng số, kể cả sân chưa ai đặt.",
+    "Bạn biết NULL cư xử ra sao và SQLite khác PostgreSQL ở đâu."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Constraints", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html", "kind": "docs" },
+    { "title": "PostgreSQL: Table Expressions (JOIN, GROUP BY, HAVING)", "url": "https://www.postgresql.org/docs/current/queries-table-expressions.html", "kind": "docs" },
+    { "title": "PostgreSQL: Sorting Rows", "url": "https://www.postgresql.org/docs/current/queries-order.html", "kind": "docs" },
+    { "title": "SQLite: Foreign Key Support", "url": "https://www.sqlite.org/foreignkeys.html", "kind": "docs" },
+    { "title": "SQLite: Datatypes", "url": "https://www.sqlite.org/datatype3.html", "kind": "docs" },
+    { "title": "SQLite: NULL Handling", "url": "https://www.sqlite.org/nulls.html", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

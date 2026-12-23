@@ -1,0 +1,17 @@
+{
+  "summary": "Dữ liệu của một request nằm ở thanh ghi, cache, RAM hay SSD, ở stack hay heap, và điều gì xảy ra khi hết bộ nhớ.",
+  "goals": [
+    "Sau bài này bạn xếp được các tầng bộ nhớ theo tốc độ và hiểu vì sao đọc tuần tự nhanh.",
+    "Bạn phân biệt được stack với heap, biết con trỏ là gì và GC dọn cái gì.",
+    "Bạn đoán được khi nào server bị tắt vì hết bộ nhớ và biết cách tránh."
+  ],
+  "sources": [
+    { "title": "Latency Numbers Every Programmer Should Know (bảng cỡ độ lớn, khoảng 2012)", "url": "https://gist.github.com/jboner/2841832", "kind": "docs" },
+    { "title": "Go runtime: cỡ cache line trên x86", "url": "https://go.dev/src/internal/cpu/cpu_x86.go", "kind": "docs" },
+    { "title": "A Guide to the Go Garbage Collector", "url": "https://go.dev/doc/gc-guide", "kind": "docs" },
+    { "title": "Go FAQ: stack hay heap", "url": "https://go.dev/doc/faq#stack_or_heap", "kind": "docs" },
+    { "title": "Linux kernel: Memory Management Concepts (OOM killer)", "url": "https://docs.kernel.org/admin-guide/mm/concepts.html", "kind": "docs" },
+    { "title": "Cloud Run: Configure memory limits", "url": "https://docs.cloud.google.com/run/docs/configuring/services/memory-limits", "kind": "docs" },
+    { "title": "Hướng dẫn deploy MONSPORT lên Google Cloud", "url": "docs/en/van-hanh/2026/10/2026-10-17-deploy-gcp.md", "kind": "monsport" }
+  ]
+}

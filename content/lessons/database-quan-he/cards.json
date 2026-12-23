@@ -1,0 +1,8 @@
+[
+  { "front": "Khóa ngoại nằm ở phía nào của quan hệ một-nhiều?", "back": "Phía **nhiều**, ví dụ `court.venue_id`." },
+  { "front": "Vì sao booking vẫn lưu `price` dù bảng giá có sẵn?", "back": "Đó là giá tại lúc đặt, một sự thật khác giá hiện tại." },
+  { "front": "Lọc bảng bên phải của `LEFT JOIN` đặt ở đâu?", "back": "Trong `ON`. Đặt trong `WHERE` thì dòng không khớp bị loại." },
+  { "front": "`COUNT(*)` khác `COUNT(b.id)` thế nào?", "back": "`COUNT(*)` đếm dòng, `COUNT(b.id)` bỏ qua `NULL`." },
+  { "front": "Vì sao `note = NULL` không khớp dòng nào?", "back": "So với `NULL` cho kết quả \"không biết\". Dùng `IS NULL`." },
+  { "front": "Khóa ngoại trên SQLite có gì cần nhớ?", "back": "Mặc định không kiểm tra. Bật `PRAGMA foreign_keys = ON`." }
+]

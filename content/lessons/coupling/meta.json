@@ -1,0 +1,15 @@
+{
+  "summary": "Đoán trước một thay đổi sẽ lan tới đâu, bằng cách lần ngược mũi tên phụ thuộc và gom code theo lý do đổi.",
+  "goals": [
+    "Sau bài này bạn lần ngược mũi tên phụ thuộc và lập được hai danh sách: file phải sửa, file phải chạy lại.",
+    "Bạn phân biệt được coupling và cohesion bằng một thay đổi cụ thể, không bằng cảm giác code đẹp hay xấu.",
+    "Bạn tạo được một seam bằng tham số hàm hoặc interface nhỏ, và biết khi nào không nên tạo."
+  ],
+  "sources": [
+    { "title": "On the Criteria To Be Used in Decomposing Systems into Modules (D. L. Parnas, 1972)", "url": "https://dl.acm.org/doi/10.1145/361598.361623", "kind": "paper" },
+    { "title": "Go Code Review Comments: Interfaces", "url": "https://go.dev/wiki/CodeReviewComments#interfaces", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "DPA-02: Dependency direction and change propagation", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-02", "kind": "200lab" },
+    { "title": "DPA-03: Coupling and cohesion", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-03", "kind": "200lab" }
+  ]
+}

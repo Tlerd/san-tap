@@ -1,0 +1,10 @@
+{
+  "title": "Bọc retry và log quanh hàm gửi, đúng thứ tự",
+  "kind": "go", "file": "decorator.go", "lang": "go", "level": 3,
+  "prompt": "`SendFunc` là hàm gửi OTP. Viết ba thứ, không sửa hàm gốc:\n\n- `WithRetry(next, attempts)`: gọi tối đa `attempts` lần. Chỉ thử lại khi lỗi là `ErrTemporary` (kể cả lỗi bọc quanh nó). Trả lỗi của lần cuối.\n- `WithLog(next, log)`: mỗi lần gọi ghi **một** dòng. Dòng có số đã che dạng `090****567`, và kết quả: `ok` hoặc nội dung lỗi. **Không** bao giờ có mã OTP. Trả đúng lỗi nhận được.\n- `Build(base, log)`: lắp hai lớp với 3 lần thử, sao cho **mỗi lần gọi nhà cung cấp** có một dòng log.\n\nSố điện thoại luôn có 10 ký tự.",
+  "hints": [
+    "Mỗi hàm bọc trả về một `func(phone, code string) error` mới, bên trong gọi `next`.",
+    "Retry: vòng `for`, `err = next(...)`, rồi `if !errors.Is(err, ErrTemporary) { break }`. Che số: `phone[:3] + \"****\" + phone[7:]`.",
+    "Lớp nằm trong thấy từng lần gọi. Vậy `Build` trả `WithRetry(WithLog(base, log), 3)`."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "Status code nói kết quả cho máy, mã lỗi ổn định cho code của client, và kiểm tra payload ngay ở cửa vào.",
+  "goals": [
+    "Sau bài này bạn chọn đúng status code bằng cách hỏi: client phải làm gì tiếp theo.",
+    "Bạn viết được một chỗ duy nhất đổi lỗi nghiệp vụ thành Problem Details, không lộ chi tiết bên trong.",
+    "Bạn từ chối được payload sai trước khi nó chạm tới database, và trả về đủ mọi field sai trong một lần."
+  ],
+  "sources": [
+    { "title": "RFC 9110: HTTP Semantics", "url": "https://www.rfc-editor.org/rfc/rfc9110.html", "kind": "docs" },
+    { "title": "RFC 9457: Problem Details for HTTP APIs", "url": "https://www.rfc-editor.org/rfc/rfc9457.html", "kind": "docs" },
+    { "title": "RFC 6585: Additional HTTP Status Codes (429)", "url": "https://www.rfc-editor.org/rfc/rfc6585.html", "kind": "docs" },
+    { "title": "Go: encoding/json Decoder", "url": "https://pkg.go.dev/encoding/json#Decoder", "kind": "docs" },
+    { "title": "Zod: Basic usage", "url": "https://zod.dev/basics", "kind": "docs" },
+    { "title": "booking.ts (contract Zod dùng chung)", "url": "packages/shared/src/booking.ts", "kind": "monsport" },
+    { "title": "bookings.controller.ts", "url": "apps/api/src/modules/bookings/bookings.controller.ts", "kind": "monsport" },
+    { "title": "An API that answers 200 for rejected requests", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-03", "kind": "200lab" },
+    { "title": "Editing an error message breaks a partner's handling", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-04", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "A gọi B. Sửa file nào thì file nào có thể phải sửa theo?", "back": "Sửa **B** thì A có thể phải sửa. Sửa A không ảnh hưởng B. Thay đổi đi ngược mũi tên." },
+  { "front": "Hai danh sách cần lập trước khi sửa là gì?", "back": "**Phải sửa code** và **phải chạy lại**. Danh sách thứ hai đi hết cả chuỗi phụ thuộc gián tiếp." },
+  { "front": "Build xanh bỏ sót loại thay đổi nào?", "back": "Đổi **ý nghĩa** mà giữ chữ ký: đơn vị, thứ tự, đã gồm phí hay chưa." },
+  { "front": "Coupling và cohesion hỏi hai câu gì?", "back": "Coupling: một thay đổi kéo theo bao nhiêu chỗ khác? Cohesion: thứ đổi cùng nhau có ở cùng nhà không?" },
+  { "front": "Interface che được thay đổi nào và không che được thay đổi nào?", "back": "Che được việc **thay bản cài đặt**. Không che được việc **đổi hợp đồng**." },
+  { "front": "Seam là gì, cho một ví dụ trong Go.", "back": "Chỗ thay hành vi mà không sửa code ở đó. Ví dụ: tham số là hàm, hoặc interface nhỏ." }
+]

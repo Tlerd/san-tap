@@ -1,0 +1,10 @@
+{
+  "title": "Lịch ngày 20/11 của một đơn vị: ghép ba bảng",
+  "kind": "sql", "file": "schedule.sql", "lang": "sql", "level": 1,
+  "prompt": "Bảng:\n\n- `venue(id, name)`\n- `court(id, venue_id, name)`\n- `booking(id, court_id, customer, start_at, price, status)`. `start_at` là chữ dạng `'2026-11-20 19:00'`.\n\nViết một câu `SELECT` trả ba cột: **tên sân**, **tên khách**, **start_at**.\n\n- Chỉ booking `CONFIRMED` của đơn vị tên `'An Phú'`.\n- Chỉ ngày `2026-11-20`.\n- Sắp theo giờ, cùng giờ thì theo tên sân.",
+  "hints": [
+    "Đi từ `booking` sang `court` bằng `court_id`, rồi sang `venue` bằng `venue_id`.",
+    "So chữ dạng ngày giờ theo thứ tự được: lấy từ `'2026-11-20'` tới trước `'2026-11-21'`.",
+    "`FROM booking b JOIN court c ON c.id = b.court_id JOIN venue v ON v.id = c.venue_id WHERE v.name = 'An Phú' AND ... ORDER BY b.start_at, c.name`"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Trang kế tiếp không sót, không lặp",
+  "kind": "sql", "file": "page.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `booking(id, created_at, status)`. `created_at` là chuỗi ISO, nhiều đơn có thể trùng nhau.\n\nTrang trước kết thúc ở đơn có `created_at = '2026-12-24T09:00:00Z'` và `id = 103`. Viết **một** câu `SELECT id, created_at` lấy trang kế tiếp:\n\n- chỉ đơn `PENDING`;\n- sắp theo `created_at`, rồi `id`;\n- tối đa 3 đơn;\n- không dùng `OFFSET`.\n\nĐơn 103 có thể đã bị xác nhận hoặc bị xóa trước khi bạn chạy câu này.",
+  "hints": [
+    "Đừng tìm đơn 103 trong bảng. Dùng thẳng hai giá trị làm mốc.",
+    "Một điều kiện trên `created_at` là chưa đủ: các đơn cùng giờ với mốc nhưng `id` lớn hơn vẫn phải có mặt.",
+    "`WHERE status = 'PENDING' AND (created_at, id) > ('2026-12-24T09:00:00Z', 103) ORDER BY created_at, id LIMIT 3`"
+  ]
+}

@@ -1,0 +1,15 @@
+{
+  "summary": "Dựng HTTP server đầu tiên bằng Go: handler, đường dẫn kèm method, JSON, status code, middleware và test.",
+  "goals": [
+    "Sau bài này bạn viết được một handler nhận JSON, kiểm tra dữ liệu và trả đúng status code.",
+    "Bạn khai báo được route có method và tham số bằng `ServeMux`, không cần thư viện ngoài.",
+    "Bạn viết được middleware và test handler mà không mở cổng mạng."
+  ],
+  "sources": [
+    { "title": "Go: package net/http (ServeMux, patterns)", "url": "https://pkg.go.dev/net/http", "kind": "docs" },
+    { "title": "Go: package net/http/httptest", "url": "https://pkg.go.dev/net/http/httptest", "kind": "docs" },
+    { "title": "Go blog: Routing Enhancements for Go 1.22", "url": "https://go.dev/blog/routing-enhancements", "kind": "docs" },
+    { "title": "RFC 9110: HTTP Semantics", "url": "https://www.rfc-editor.org/rfc/rfc9110", "kind": "docs" },
+    { "title": "bookings.controller.ts", "url": "apps/api/src/modules/bookings/bookings.controller.ts", "kind": "monsport" }
+  ]
+}

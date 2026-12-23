@@ -15,6 +15,8 @@ export type Built<S> = {
   anchors?: Record<string, THREE.Vector3>;
   /** Chỗ đặt nhãn, mặc định là đỉnh giữa bộ phận. */
   labelAt?: Record<string, THREE.Vector3>;
+  /** Bộ phận nhỏ, chỉ hiện nhãn khi đang được soi. */
+  quiet?: string[];
   /** Khung nhìn cả cảnh, mặc định là mọi thứ trong cảnh. */
   home?: (s: S) => THREE.Box3;
   /** Khung nhỏ nhất khi soi bộ phận, để không dí sát quá. */
@@ -27,7 +29,7 @@ export type SceneDef<S> = {
   status: (s: S) => Status;
   Actions: React.ComponentType<{ s: S; set: Setter<S>; engine: () => Engine | null }>;
   /** Mô phỏng theo nhịp: vỏ ngoài lo nút Chạy, Từng bước. Tự dừng khi `settled`. */
-  sim?: { step: (s: S) => S; ms: number; settled: (s: S) => boolean; auto?: boolean };
+  sim?: { step: (s: S) => S; ms: number; settled: (s: S) => boolean; auto?: boolean; shown?: (s: S) => boolean };
   /** Bấm vào vật khi đang ở phần thử. Trả null thì mở thông tin bộ phận. */
   pick?: (s: S, id: string) => S | null;
   /** Đổi giá trị này thì camera soi lại. */

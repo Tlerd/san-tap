@@ -112,7 +112,7 @@ export const scene = defineScene<S>({
       ],
     };
   },
-  sim: { step: (s) => (s.view === 'lines' ? { ...s, run: readNext(s.run) } : { ...s, reads: s.reads + 1 }), ms: 170, settled: (s) => s.view === 'levels' || s.run.i >= 64 },
+  sim: { step: (s) => (s.view === 'lines' ? { ...s, run: readNext(s.run) } : { ...s, reads: s.reads + 1 }), ms: 170, settled: (s) => s.view === 'levels' || s.run.i >= 64, shown: (s) => s.view === 'lines' },
   Actions: ({ s, set }) => (
     <>
       <Segmented<S['view']> label="Chọn thí nghiệm" value={s.view} onChange={(view) => set((v) => ({ ...v, view }))} options={[{ value: 'levels', label: 'Đọc ở từng tầng' }, { value: 'lines', label: 'Tuần tự hay ngẫu nhiên' }]} />

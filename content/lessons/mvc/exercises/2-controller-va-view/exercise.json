@@ -1,0 +1,10 @@
+{
+  "title": "Một Controller mỏng, hai View: HTML cho web, JSON cho app",
+  "kind": "go", "file": "web.go", "lang": "go", "level": 3,
+  "prompt": "Model đã có (interface `Booker`). Viết `NewHandler` cho `POST /bookings`, nhận form `court`, `start`, `hours`, `customer`.\n\nController:\n\n- Field số không đổi được thành số: `400`, không gọi Model.\n- `ErrInvalid` thành `400`, `ErrTaken` thành `409`, lỗi khác thành `500`. Response `500` **không** chứa chi tiết lỗi.\n\nView khi thành công, status `201`:\n\n- Header `Accept: application/json`: JSON có **đúng ba** field `id`, `court`, `price`.\n- Còn lại: HTML (`text/html; charset=utf-8`) có tên khách và giá. Tên khách do người dùng gõ, nên phải được mã hóa an toàn.\n\nKhông tự tính giá: giá là việc của Model.",
+  "hints": [
+    "Dùng `r.FormValue` và `strconv.Atoi`. Kiểm tra lỗi của cả ba số trước khi gọi `m.Book`.",
+    "Với HTML, dùng gói `html/template`, không dùng `text/template` hay `fmt.Fprintf`. Với JSON, khai báo một struct riêng chỉ có ba field, đừng encode cả `Booking`.",
+    "Thứ tự trong View: `w.Header().Set(\"Content-Type\", ...)`, `w.WriteHeader(http.StatusCreated)`, rồi `Execute` hoặc `Encode`."
+  ]
+}

@@ -118,6 +118,7 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
   const host = useRef<HTMLDivElement | null>(null);
   const eng = useRef<Engine | null>(null);
   const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const wires = useRef<(HTMLDivElement | null)[]>([]);
   const lift = useRef<((id: string | null) => void) | null>(null);
   const [active, setActive] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(false);
@@ -173,7 +174,7 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
     e.ball(0.1, 'mark', { parent: roof, x: 0.9, y: 0.95, z: 0.3 });
 
     // Cây và ghế dưới sân.
-    for (const [x, z, s] of [[-4.5, 0.6, 1], [-4.6, -2.2, 0.8], [-4.1, 2.9, 0.6], [0.4, 3.5, 0.6]]) {
+    for (const [x, z, s] of [[-4.5, 0.6, 1], [-4.6, -2.2, 0.8], [-4.1, 2.9, 0.6], [-0.2, 3.7, 0.55]]) {
       const tree = e.group({ x, z });
       e.cyl(0.09 * s, 0.6 * s, 'base3', { parent: tree, seg: 8 });
       e.cyl(0.55 * s, 1.1 * s, 'leaf', { parent: tree, y: 0.45 * s, top: 0.04, seg: 7 });
@@ -215,10 +216,18 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
         e.root.rotation.y = Math.sin((t - base) / 4200) * 0.055;
       }
       e.root.updateMatrixWorld(true);
-      floors.forEach((g, i) => {
+      const at = floors.map((g) => e.project(g.localToWorld(edge.set(W / 2 + 0.08, FH * 0.5, D / 2))));
+      // Tên các tầng thẳng một cột, cách hẳn mép phải của toà nhà kể cả khi một tầng đang nhô ra.
+      const reach = e.project(e.root.localToWorld(edge.set(W / 2 + 0.08, FH * n, D / 2 + 0.95)));
+      const longest = Math.max(0, ...buttons.current.map((b) => b?.offsetWidth ?? 0));
+      const col = Math.min(Math.max(reach?.x ?? 0, ...at.map((p) => p?.x ?? 0)) + (small ? 8 : 26), e.width - longest - 2);
+      at.forEach((p, i) => {
         const el = buttons.current[i];
-        const p = e.project(g.localToWorld(edge.set(W / 2 + 0.12, FH * 0.5, D / 2)));
-        if (el && p) el.style.transform = `translate(${Math.round(p.x + (small ? 4 : 14))}px, ${Math.round(p.y)}px) translateY(-50%)`;
+        const wire = wires.current[i];
+        if (!el || !wire || !p) return;
+        el.style.transform = `translate(${Math.round(col)}px, ${Math.round(p.y)}px) translateY(-50%)`;
+        wire.style.transform = `translate(${Math.round(p.x)}px, ${Math.round(p.y)}px)`;
+        wire.style.width = `${Math.max(0, Math.round(col) - Math.round(p.x))}px`;
       });
       return !reduced;
     };
@@ -237,6 +246,14 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
   return (
     <View style={{ height: height ?? 600, overflow: 'hidden' }}>
       {React.createElement('div', { ref: host, style: { position: 'absolute', inset: 0 } })}
+      {tracks.map((t, i) =>
+        React.createElement('div', {
+          key: `w-${t.id}`,
+          ref: (el: HTMLDivElement | null) => void (wires.current[i] = el),
+          'aria-hidden': true,
+          style: { position: 'absolute', left: 0, top: 0, height: active === t.id ? 2 : 1, background: active === t.id ? c.mark : c.muted, opacity: active === t.id ? 1 : 0.6, pointerEvents: 'none' },
+        }),
+      )}
       {tracks.map((t, i) => {
         const on = active === t.id;
         return React.createElement(
@@ -258,7 +275,7 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
               margin: 0,
               padding: narrow ? '5px 6px' : '6px 10px',
               border: 'none',
-              borderLeft: `3px solid ${on ? c.mark : c.line}`,
+              borderLeft: `2px solid ${on ? c.mark : 'transparent'}`,
               borderRadius: 0,
               background: on ? c.markSoft : 'transparent',
               color: on ? c.markText : c.text,

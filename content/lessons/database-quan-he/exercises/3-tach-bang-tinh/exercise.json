@@ -1,0 +1,10 @@
+{
+  "title": "Chuyển bảng tính lộn xộn sang ba bảng chuẩn hóa",
+  "kind": "sql", "file": "migrate.sql", "lang": "sql", "level": 3,
+  "prompt": "Bảng cũ `sheet(venue_name, venue_phone, court_name, customer, start_at)` chép tên và số điện thoại ở mọi dòng.\n\nBa bảng mới đã tạo sẵn và đang trống:\n\n- `venue(id, name UNIQUE, phone)`\n- `court(id, venue_id, name)`, `UNIQUE (venue_id, name)`\n- `booking(id, court_id, customer, start_at)`\n\nViết ba câu `INSERT ... SELECT` chuyển dữ liệu từ `sheet` sang, theo đúng thứ tự khóa ngoại cho phép. Không tự đặt `id`: cột `INTEGER PRIMARY KEY` tự sinh số.\n\nCẩn thận: hai đơn vị khác nhau đều có thể có `Sân 1`.",
+  "hints": [
+    "Thứ tự: `venue` trước, rồi `court`, rồi `booking`. Dùng `SELECT DISTINCT` cho hai bảng đầu.",
+    "Để lấy `venue_id` cho sân: `FROM sheet s JOIN venue v ON v.name = s.venue_name`.",
+    "Với booking phải nối đủ hai điều kiện: `JOIN venue v ON v.name = s.venue_name JOIN court c ON c.venue_id = v.id AND c.name = s.court_name`."
+  ]
+}

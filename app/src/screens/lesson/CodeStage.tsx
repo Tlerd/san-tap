@@ -244,9 +244,7 @@ function Result({ r, compile }: { r: RunResult; compile: { line: number | null; 
               <View style={{ flex: 1, gap: 2 }}>
                 <Txt style={{ lineHeight: 26 }}>{t.name}</Txt>
                 {t.passed ? null : (
-                  <Txt tone="red" style={{ lineHeight: 26 }}>
-                    {t.message.trim() || 'Test này chưa qua nhưng không có lời giải thích. Mở phần chương trình in ra để xem.'}
-                  </Txt>
+                  <Message text={t.message.trim() || 'Test này chưa qua nhưng không có lời giải thích. Mở phần chương trình in ra để xem.'} />
                 )}
               </View>
             </View>
@@ -260,6 +258,19 @@ function Result({ r, compile }: { r: RunResult; compile: { line: number | null; 
           <Btn small kind="quiet" label="Xem phần chương trình in ra" onPress={() => setLog(true)} style={{ alignSelf: 'flex-start', marginLeft: -12 }} />
         )
       ) : null}
+    </View>
+  );
+}
+
+/** Lời phê bút đỏ. Các dòng bảng kết quả SQL ("| a | b |") dùng chữ đều nét cho thẳng cột. */
+function Message({ text }: { text: string }) {
+  return (
+    <View>
+      {text.split('\n').map((l, i) => (
+        <Txt key={i} v={l.startsWith('|') ? 'mono' : 'body'} tone="red" style={{ lineHeight: l.startsWith('|') ? 22 : 26 }}>
+          {l}
+        </Txt>
+      ))}
     </View>
   );
 }

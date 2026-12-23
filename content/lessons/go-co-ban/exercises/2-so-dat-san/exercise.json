@@ -1,0 +1,10 @@
+{
+  "title": "Sổ đặt sân: struct, map, error và zero value",
+  "kind": "go", "file": "ledger.go", "lang": "go", "level": 2,
+  "prompt": "Viết sổ ghi các giờ đã đặt của từng sân. Người dùng sổ viết `var l Ledger` và dùng ngay, không có hàm khởi tạo.\n\n- `Book(court, hour, name)` ghi tên khách. Giờ hợp lệ từ 0 tới 23.\n- Giờ sai thì trả lỗi nhận ra được bằng `errors.Is(err, ErrHour)`.\n- Giờ đã có người thì trả lỗi nhận ra được bằng `errors.Is(err, ErrBooked)`. Thông báo phải chứa **tên người đang giữ giờ**. Tên cũ không bị đè.\n- Cùng một giờ ở hai sân khác nhau là hợp lệ.\n- `Cancel(court, hour)` trả `true` nếu có xóa, `false` nếu giờ đó trống.\n- `Hours(court)` trả các giờ đã đặt, **tăng dần**. Sân chưa có gì thì độ dài 0.\n\nBạn được đổi field của `Ledger`. Dùng được gói `errors`, `fmt`, `slices`, `maps`.",
+  "hints": [
+    "Một map lồng map là đủ: `map[int]map[int]string` (sân, giờ, tên). Map `nil` đọc được, ghi thì panic.",
+    "Trong `Book`: kiểm tra giờ, kiểm tra `name, ok := l.days[court][hour]`, rồi mới tạo map còn thiếu (cả map ngoài lẫn map trong).",
+    "Bọc lỗi: `fmt.Errorf(\"sân %d, %dh đang là của %s: %w\", court, hour, holder, ErrBooked)`. Trong `Hours`: `slices.Sorted(maps.Keys(l.days[court]))`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Từ chối payload sai ngay ở cửa vào",
+  "kind": "go", "file": "decode.go", "lang": "go", "level": 3,
+  "prompt": "Viết `DecodeBooking(r)` đọc body của `POST /bookings`.\n\nTrả `ErrMalformed` (sẽ thành 400, được phép bọc thêm thông tin) khi:\n\n- body rỗng, JSON hỏng, sai kiểu (`\"courtId\":\"ba\"`);\n- có field lạ;\n- còn dữ liệu thừa sau object đầu tiên;\n- body dài hơn `MaxBody` byte.\n\nTrả `*ValidationError` (sẽ thành 422) chứa **mọi** field sai:\n\n| Field | `code` | Khi nào |\n|---|---|---|\n| cả ba | `required` | không được gửi |\n| `courtId` | `invalid` | nhỏ hơn 1 |\n| `startMin`, `endMin` | `invalid` | ngoài 0 tới 1440, hoặc không chia hết cho 30 |\n| `endMin` | `before_start` | hai giờ đều hợp lệ nhưng `endMin <= startMin` |\n\nGiờ tính bằng phút từ 00:00. `0` là giá trị hợp lệ của `startMin`.",
+  "hints": [
+    "Đọc vào struct có field `*int`. Field không được gửi sẽ là `nil`.",
+    "Dùng `json.NewDecoder`, gọi `DisallowUnknownFields()`. Sau lần `Decode` đầu, gọi `Decode` lần nữa và đòi nhận đúng `io.EOF`.",
+    "Đọc trước bằng `io.ReadAll(io.LimitReader(r, MaxBody+1))`. Nếu dài hơn `MaxBody` thì trả `ErrMalformed`. Gom lỗi field vào một slice, đừng `return` ở lỗi đầu tiên."
+  ]
+}

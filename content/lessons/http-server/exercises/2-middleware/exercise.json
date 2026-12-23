@@ -1,0 +1,10 @@
+{
+  "title": "Viết middleware: chặn panic, ghi log status, xếp đúng thứ tự",
+  "kind": "go", "file": "middleware.go", "lang": "go", "level": 2,
+  "prompt": "Hoàn thành ba hàm:\n\n- `Chain(h, a, b)` bọc `h` sao cho request đi qua `a` trước, rồi `b`, rồi `h`. Middleware ghi **đầu tiên** là lớp **ngoài cùng**.\n- `Recover(next)`: nếu handler panic thì trả `500`. Body **không** được chứa nội dung panic.\n- `AccessLog(logf)`: sau mỗi request gọi `logf(method, path, status)` đúng một lần, với status thật client nhận được.\n\nLưu ý: handler chỉ gọi `Write` thì status là `200`. `http.ResponseWriter` không cho đọc lại status, nên bạn phải bọc nó.",
+  "hints": [
+    "Trong `Chain`, bọc từ cuối danh sách về đầu: `for i := len(mws) - 1; i >= 0; i-- { h = mws[i](h) }`.",
+    "`Recover` cần `defer func() { if v := recover(); v != nil { http.Error(w, \"Lỗi server\", 500) } }()` trước khi gọi `next.ServeHTTP`.",
+    "Tạo struct `recorder` nhúng `http.ResponseWriter`, có field `status` khởi đầu là `200`, và ghi đè `WriteHeader` để nhớ mã rồi gọi bản gốc."
+  ]
+}

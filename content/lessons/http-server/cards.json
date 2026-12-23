@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao không được đặt sân bằng `GET`?", "back": "GET được coi là chỉ đọc. Bot, công cụ xem trước và trình duyệt có thể tự gọi nó." },
+  { "front": "Path khớp nhưng method sai thì `ServeMux` trả gì?", "back": "`405 Method Not Allowed`." },
+  { "front": "Thứ tự khi viết response trong Go?", "back": "Đặt header, `WriteHeader`, rồi ghi body." },
+  { "front": "`400` khác `409` thế nào?", "back": "`400`: request viết sai. `409`: request đúng nhưng đụng dữ liệu hiện tại." },
+  { "front": "Middleware là gì?", "back": "Hàm nhận một handler và trả về handler bọc ngoài, cho việc chung của nhiều route." },
+  { "front": "Vì sao map dùng trong handler cần mutex?", "back": "Mỗi request chạy trong một goroutine riêng." }
+]

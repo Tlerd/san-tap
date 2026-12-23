@@ -144,11 +144,9 @@ const nextLabel = (stage: StageId, name: string) => (stage === 'doan' || stage =
 
 function Stages({ lesson, stage, onGo, compact }: { lesson: Lesson; stage: StageId; onGo: (s: StageId) => void; compact: boolean }) {
   const { c } = useTheme();
-  const strip = useRef<React.ComponentRef<typeof ScrollView>>(null);
-  const spots = useRef<Record<string, number>>({});
-  useEffect(() => {
-    if (compact) strip.current?.scrollTo({ x: Math.max(0, (spots.current[stage] ?? 0) - 60), animated: false });
-  }, [compact, stage]);
+  // Điện thoại chỉ ghi tên phần đang mở, nhờ vậy cả sáu phần luôn nằm trong màn hình.
+  const { width } = useWindowDimensions();
+  const tiny = compact && width < 700;
 
   const items = STAGES.map((s, i) => {
     const here = s.id === stage;
@@ -159,9 +157,6 @@ function Stages({ lesson, stage, onGo, compact }: { lesson: Lesson; stage: Stage
         role="link"
         aria-current={here ? 'step' : undefined}
         aria-label={`Phần ${i + 1}: ${s.name}${done ? ', đã xong' : ''}`}
-        onLayout={(e) => {
-          spots.current[s.id] = e.nativeEvent.layout.x;
-        }}
         onPress={() => onGo(s.id)}
         style={(p) => [
           { flexDirection: 'row', alignItems: compact ? 'center' : 'flex-start', gap: compact ? 7 : 12, borderRadius: radius.control, minHeight: 44, paddingVertical: compact ? 5 : 9, paddingHorizontal: compact ? 9 : 12, backgroundColor: here ? c.markSoft : 'transparent' },
@@ -171,17 +166,17 @@ function Stages({ lesson, stage, onGo, compact }: { lesson: Lesson; stage: Stage
         <View style={{ width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', borderWidth: 1.5, borderColor: done ? c.court : here ? c.mark : c.line, backgroundColor: done ? c.court : here ? c.mark : c.sheet }}>
           {done ? <Icon name="check" size={15} width={3} color={c.sheet} /> : <Text style={{ fontFamily: font.medium, fontSize: 13, color: here ? '#1D2136' : c.muted }}>{i + 1}</Text>}
         </View>
-        <View style={{ flexShrink: 1 }}>
+        {(!tiny || here) && <View style={{ flexShrink: 1 }}>
           <Text style={{ fontFamily: here ? font.medium : font.body, fontSize: compact ? size.sm : 16, lineHeight: 25, color: here ? c.markText : c.text }}>{s.name}</Text>
           {!compact && <Text style={{ fontFamily: font.body, fontSize: 13, lineHeight: 19, color: here ? c.markText : c.muted }}>{s.does}</Text>}
-        </View>
+        </View>}
       </Pressable>
     );
   });
   if (compact)
     return (
       <View role="navigation" aria-label="Sáu phần của bài" style={{ backgroundColor: c.sheet, borderBottomWidth: 1, borderColor: c.line }}>
-        <ScrollView ref={strip} horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 2, paddingHorizontal: 8, paddingVertical: 5, flexGrow: 1, justifyContent: 'center' }}>
+        <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={{ gap: 2, paddingHorizontal: 8, paddingVertical: 5, flexGrow: 1, justifyContent: tiny ? 'space-between' : 'center' }}>
           {items}
         </ScrollView>
       </View>

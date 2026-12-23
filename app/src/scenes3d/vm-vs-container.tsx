@@ -9,7 +9,7 @@ const MAX = { vm: 6, ct: 12 };
 const gb = (n: number) => n.toLocaleString('vi-VN', { maximumFractionDigits: 2 });
 
 export const scene = defineScene<S>({
-  init: () => ({ vm: 2, ct: 2, ns: true, cg: false, last: null }),
+  init: () => ({ vm: 2, ct: 2, ns: true, cg: true, last: null }),
   build(e) {
     e.sheet(17, 7.5);
     const L = e.group({ x: -3.9 });
@@ -18,13 +18,11 @@ export const scene = defineScene<S>({
     const hwCt = e.group({ parent: Rr, part: 'hw-ct' });
     for (const g of [hwVm, hwCt]) {
       e.box(6.4, 0.55, 4.4, 'base3', { parent: g, r: 0.08 });
-      e.decal('Phần cứng', 0.4, e.dark ? 'chip' : 'white', { parent: g, y: 0.28, z: 2.21 });
     }
     const hypervisor = e.group({ parent: L, y: 0.58, part: 'hypervisor' });
     e.box(6.4, 0.42, 4.4, 'ink', { parent: hypervisor, r: 0.08 });
     const kernel = e.group({ parent: Rr, y: 0.58, part: 'kernel' });
     e.box(6.4, 0.62, 4.4, 'violet', { parent: kernel, r: 0.08 });
-    e.decal('Kernel', 0.4, 'white', { parent: kernel, y: 0.31, z: 2.21 });
     const runtime = e.group({ parent: Rr, y: 1.23, z: -1.85, part: 'runtime' });
     e.box(6.4, 0.5, 0.6, 'ink', { parent: runtime, r: 0.08 });
 
@@ -85,7 +83,7 @@ export const scene = defineScene<S>({
         'vm-app': { enumerable: true, get: () => vms.get(0)?.children[1] },
         'ct-app': { enumerable: true, get: () => cts.get(0) },
       }),
-      labelAt: { 'hw-vm': V(-6, 0.3, 2.3), 'hw-ct': V(1.8, 0.3, 2.3), hypervisor: V(-3.9, 0.7, 2.3), kernel: V(6, 0.85, 2.3), runtime: V(5.6, 1.8, -1.85), guest: V(-5.9, 1.65, 2), 'vm-app': V(-5.9, 2.95, 1), 'ct-app': V(1.6, 2.2, 1.5) },
+      labelAt: { 'hw-vm': V(-5.6, 0.02, 2.3), 'hw-ct': V(2.2, 0.02, 2.3), hypervisor: V(-2.2, 0.55, 2.3), kernel: V(5.6, 0.6, 2.3), runtime: V(5.6, 1.8, -1.85), guest: V(-5.9, 1.65, 2), 'vm-app': V(-5.9, 2.95, 1), 'ct-app': V(1.6, 2.35, 1.5) },
       view: e.narrow ? { az: 0, el: 30 } : { az: 0, el: 24 },
       minFocus: 3.4,
       update(s, now) {

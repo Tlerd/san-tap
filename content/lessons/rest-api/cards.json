@@ -1,0 +1,8 @@
+[
+  { "front": "Câu hỏi nào giúp chọn status code?", "back": "**Client phải làm gì tiếp theo?** Sửa request, đăng nhập, đọc lại, hay chờ rồi thử lại." },
+  { "front": "400, 422, 409 khác nhau thế nào (theo quy ước của bài)?", "back": "400: không đọc được, sai hình dạng. 422: đúng hình dạng, sai luật. 409: đụng trạng thái hiện tại." },
+  { "front": "Idempotent nghĩa là gì?", "back": "Gửi hai lần cho cùng **tác dụng** như gửi một lần. GET, PUT, DELETE có; POST không." },
+  { "front": "Trong body lỗi, field nào là hợp đồng, field nào là chữ tự do?", "back": "Hợp đồng: `type`, `code`, `status`, tên field. Tự do: `title` khi dịch, `detail`." },
+  { "front": "Lỗi không nằm trong bảng mã thì trả gì?", "back": "500 với câu chung. Ghi nguyên nhân thật vào **log**, không đưa vào body." },
+  { "front": "Vì sao field bắt buộc nên khai báo là `*int` khi đọc JSON trong Go?", "back": "Để phân biệt **không gửi** (nil) với **gửi số 0**." }
+]

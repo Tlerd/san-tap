@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao OFFSET làm sót dòng trên danh sách đang đổi?", "back": "Offset đếm vị trí **lúc này**. Dòng rời phần đã đọc làm phần chưa đọc dồn lên vào vùng bị bỏ." },
+  { "front": "Keyset cần gì ngoài cột sắp xếp?", "back": "Một khóa **duy nhất** để phá hòa, ví dụ `(created_at, id)`." },
+  { "front": "HMAC trên cursor cho bạn điều gì, và không cho điều gì?", "back": "Phát hiện **sửa đổi**. Không **giấu** nội dung; muốn giấu phải mã hóa." },
+  { "front": "Câu hỏi để xét một thay đổi có phải breaking change?", "back": "Code đúng hợp đồng cũ, đang chạy, có **hỏng hoặc hiểu sai** không?" },
+  { "front": "Ba bước đổi field mà không phá client cũ?", "back": "Mở rộng (trả cả hai), chuyển (đo ai còn dùng cũ), thu hẹp (xóa)." },
+  { "front": "Client *tolerant reader* làm gì với giá trị enum lạ?", "back": "Hiện một giá trị dự phòng và xử lý tiếp, không ném lỗi làm dừng cả danh sách." }
+]

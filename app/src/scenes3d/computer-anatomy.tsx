@@ -38,7 +38,7 @@ export const scene = defineScene<S>({
     e.box(2.65, 0.14, 0.56, 'court', { parent: l3, r: 0.04 });
     const lid = e.group({ parent: cpu, y: 0.26 });
     e.box(2.6, 0.26, 2.6, 'base', { parent: lid, r: 0.12 });
-    e.decal('CPU', 0.8, 'ink', { parent: lid, y: 0.27, flat: true });
+    e.decal('CPU', 0.8, 'ink', { parent: lid, y: 0.27, z: 0.7, flat: true });
 
     const ram = e.group({ x: 2.15, z: -0.7, part: 'ram' });
     for (let i = 0; i < 4; i++) {
@@ -103,7 +103,9 @@ export const scene = defineScene<S>({
     return {
       text:
         s.work === 'cpu'
-          ? `Việc tính toán giữ nhân suốt 100 ms. Chia cho ${s.cores} nhân thì nhanh gấp ${x} lần.`
+          ? s.cores === 1
+            ? `Việc tính toán giữ nhân suốt ${CPU_MS.cpu} ms. Một nhân phải làm lần lượt cả ${TASKS} việc. Thử thêm nhân.`
+            : `Việc tính toán giữ nhân suốt 100 ms. Chia cho ${s.cores} nhân thì nhanh gấp ${x} lần.`
           : `Mỗi việc chỉ tính ${CPU_MS.io} ms rồi chờ database 95 ms. Một nhân đã lo được cả ${TASKS} việc, nên thêm nhân gần như không nhanh hơn.`,
       tone: s.work === 'io' && s.cores > 1 ? 'mark' : 'court',
       counters: [

@@ -1,0 +1,10 @@
+{
+  "title": "Cursor có chữ ký cho danh sách đơn đang đổi",
+  "kind": "go", "file": "list.go", "lang": "go", "level": 3,
+  "prompt": "Viết `ListPage(all, status, cursor, limit)`. `all` là toàn bộ đơn, **không** theo thứ tự nào, và có thể đổi giữa hai lần gọi.\n\n- Chỉ lấy đơn có `Status == status`, sắp theo `CreatedAt` rồi `ID`.\n- `cursor` rỗng là trang đầu. `next` rỗng khi không còn đơn nào sau trang này.\n- Cursor ký bằng HMAC với `secret`. Bị sửa, bị cắt, là rác, hoặc thuộc `status` khác thì trả `ErrBadCursor`.\n- Đơn làm mốc bị hủy hay bị xóa thì trang sau vẫn đúng.\n\nGiữ chữ ký của `ListPage`. Bạn được thêm kiểu và hàm phụ.",
+  "hints": [
+    "Cursor cần ba thứ của dòng cuối: `CreatedAt`, `ID`, và `status`. Marshal thành JSON, nối HMAC vào sau, rồi `base64.RawURLEncoding`.",
+    "Lọc trước: giữ đơn đúng status và đứng sau mốc (`CreatedAt` lớn hơn, hoặc bằng và `ID` lớn hơn). Rồi `slices.SortFunc`.",
+    "Có trang sau khi số đơn lọc được lớn hơn `limit`. Khi đó cắt còn `limit` và tạo cursor từ đơn cuối sau khi cắt."
+  ]
+}

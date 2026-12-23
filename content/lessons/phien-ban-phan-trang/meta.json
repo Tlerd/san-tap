@@ -1,0 +1,19 @@
+{
+  "summary": "Phân trang bằng khóa của dòng cuối thay vì vị trí, và đổi API mà không làm hỏng app đang chạy ngoài kia.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao OFFSET làm sót và lặp dòng khi danh sách đang đổi.",
+    "Bạn viết được truy vấn keyset và một cursor không sửa được từ phía client.",
+    "Bạn xét được một thay đổi API có phá vỡ client cũ không, và gỡ field cũ theo từng bước."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: LIMIT and OFFSET", "url": "https://www.postgresql.org/docs/current/queries-limit.html", "kind": "docs" },
+    { "title": "PostgreSQL: Row Constructor Comparison", "url": "https://www.postgresql.org/docs/current/functions-comparisons.html", "kind": "docs" },
+    { "title": "SQLite: Row Values", "url": "https://www.sqlite.org/rowvalue.html", "kind": "docs" },
+    { "title": "Go: crypto/hmac", "url": "https://pkg.go.dev/crypto/hmac", "kind": "docs" },
+    { "title": "RFC 9745: The Deprecation HTTP Response Header Field", "url": "https://www.rfc-editor.org/rfc/rfc9745.html", "kind": "docs" },
+    { "title": "RFC 8594: The Sunset HTTP Header Field", "url": "https://www.rfc-editor.org/rfc/rfc8594.html", "kind": "docs" },
+    { "title": "oracle-target.ts (một bộ test chạy với hai server)", "url": "apps/api/test/oracle-target.ts", "kind": "monsport" },
+    { "title": "Offset pagination skips rows on a changing list", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-06", "kind": "200lab" },
+    { "title": "\"Only adding\" an enum value can be a breaking change", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-10", "kind": "200lab" }
+  ]
+}

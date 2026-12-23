@@ -1,0 +1,10 @@
+{
+  "title": "Máy trạng thái booking: cấm mặc định, có guard 6 giờ",
+  "kind": "go", "file": "state.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Apply(from, action, minutesLeft)`. `minutesLeft` là số phút còn lại tới giờ chơi. Hàm trả trạng thái mới, hoặc trả **trạng thái cũ** kèm lỗi.\n\n- Từ `PENDING`: `confirm`, `reject`, `expire`, `customerCancel` được phép. `ownerCancel` thì không, chủ sân phải từ chối.\n- Từ `CONFIRMED`: chỉ `customerCancel` và `ownerCancel`.\n- `REJECTED`, `EXPIRED`, `CANCELLED` là trạng thái cuối.\n- Guard: khách tự hủy đơn `CONFIRMED` phải còn từ 360 phút. Ít hơn thì trả `ErrCallOwner`.\n- Mọi trường hợp cấm khác, kể cả trạng thái lạ, trả `ErrForbidden`.\n\nTest duyệt đủ mọi cặp trạng thái và hành động.",
+  "hints": [
+    "Liệt kê ô được phép trong `map[Status]map[Action]Status`. Đừng liệt kê ô cấm.",
+    "Tra `to, ok := next[from][a]` trước. Không có ô thì `ErrForbidden`. Guard chỉ xét khi đã có ô.",
+    "Guard: `if from == Confirmed && a == CustomerCancel && minutesLeft < 360 { return from, ErrCallOwner }`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Thêm và bớt khung giờ mà không làm hỏng danh sách gốc",
+  "kind": "go", "file": "slots.go", "lang": "go", "level": 1,
+  "prompt": "Màn hình xem thử lịch nhận danh sách giờ trống của sân, ví dụ `[]int{18, 19, 20}`. Nhiều nơi cùng giữ danh sách này.\n\nViết hai hàm:\n\n- `With(hours, h)` trả danh sách mới có thêm giờ `h`, **sắp tăng dần**. Nếu `h` đã có thì không thêm lần nữa.\n- `Without(hours, h)` trả danh sách mới không còn giờ `h`.\n\nLuật quan trọng nhất: hai hàm **không được sửa** `hours`, và hai kết quả không được đè lên nhau.\n\nBạn được dùng gói `slices`.",
+  "hints": [
+    "`append(hours, h)` có thể ghi vào mảng của người gọi. Hãy làm việc trên một bản sao.",
+    "Với `With`: `out := slices.Clone(hours)`, rồi chỉ `append` khi `!slices.Contains(out, h)`, rồi `slices.Sort(out)`.",
+    "Với `Without`: tạo `out := []int{}`, duyệt `for _, x := range hours` và chỉ `append` các `x != h`."
+  ]
+}
