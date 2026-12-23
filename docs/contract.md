@@ -239,3 +239,13 @@ Quality floor for sims and scenes:
 - State logic lives in a pure TypeScript function (`step(state, input)`), separate from the drawing.
 - Works at 340 px wide. Keyboard reachable, visible focus. Colour is never the only signal.
 - Clean up timers, listeners, and WebGL resources on unmount.
+
+## Settled details (from the server)
+
+- JSON files are strict: an unknown field is an error. `verify` also enforces 5 to 9 parsons lines and at most 2 `:::key` blocks. A walk range outside the code makes the lesson unavailable.
+- `pct` is 0..100, `quizBest` is 0..1, quiz `score` counts right answers.
+- Cards are due right after the first quiz. Grade 1 comes back in 10 minutes.
+- `prev` and `next` skip unavailable lessons. `lessonsTotal` counts the whole syllabus, `exercisesTotal` only available lessons.
+- Running code saves it as the draft. A compile error counts as an attempt.
+- SQL comparison ignores column names. A syntax error is a `compileError`.
+- Go test names show `_` as a space, so avoid names like `court_id` in `t.Run`.
