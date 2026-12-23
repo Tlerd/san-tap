@@ -16,7 +16,7 @@ function palette(c: Colors, dark: boolean): Record<Paint, string> {
 }
 
 export type LabelTone = 'plain' | 'mark' | 'court' | 'red' | 'ink' | 'muted';
-type Label = { id: string; el: HTMLDivElement; at: THREE.Object3D | THREE.Vector3; dy: number; prio: number; w: number; h: number; on: boolean; part?: string; text: string; tone: LabelTone };
+type Label = { id: string; el: HTMLDivElement; at: THREE.Object3D | THREE.Vector3; dy: number; prio: number; w: number; h: number; on: boolean; part?: string; text: string; tone: LabelTone; alarm: LabelTone | null };
 type Tween = { obj: THREE.Object3D | null; key: string; t: number; dur: number; step: (k: number) => void; done?: () => void };
 export type Pose = { x?: number; y?: number; z?: number; s?: number; ry?: number };
 export type BoxOpt = { r?: number; x?: number; y?: number; z?: number; parent?: THREE.Object3D; alpha?: number; shadow?: boolean };
@@ -603,14 +603,15 @@ export class Engine {
       const el = document.createElement('div');
       el.style.cssText = `position:absolute;left:0;top:0;white-space:nowrap;border-radius:4px;padding:1px 6px;font:500 12px/18px Lexend_500Medium,Lexend,sans-serif;visibility:hidden;will-change:transform`;
       this.overlay.append(el);
-      l = { id, el, at, dy: 0, prio: 0, w: 0, h: 0, on: true, text: '', tone: 'plain' };
+      l = { id, el, at, dy: 0, prio: 0, w: 0, h: 0, on: true, text: '', tone: 'plain', alarm: null };
       this.labels.set(id, l);
     }
     if (at) l.at = at;
     l.dy = o.dy ?? l.dy;
     l.prio = o.prio ?? l.prio;
     l.part = o.part ?? l.part;
-    this.paintLabel(l, o.tone ?? l.tone);
+    l.tone = o.tone ?? l.tone;
+    this.paintLabel(l);
     if (l.text !== text) {
       l.text = text;
       l.el.textContent = text;
@@ -623,10 +624,24 @@ export class Engine {
     if (!l) return;
     if (o.on !== undefined) l.on = o.on;
     if (o.prio !== undefined) l.prio = o.prio;
-    if (o.tone) this.paintLabel(l, o.tone);
+    if (o.tone) l.tone = o.tone;
+    this.paintLabel(l);
     this.invalidate();
   }
-  private paintLabel(l: Label, tone: LabelTone) {
+  /** Đổi chữ và báo động cho nhãn của một bộ phận. Màu báo động thắng màu đang chọn. */
+  flag(part: string, text: string | null, alarm: LabelTone | null = null) {
+    const l = this.labels.get(`part:${part}`);
+    if (!l) return;
+    l.alarm = alarm;
+    if (text !== null && text !== l.text) {
+      l.text = text;
+      l.el.textContent = text;
+      this.measure(l);
+    }
+    this.paintLabel(l);
+    this.invalidate();
+  }
+  private paintLabel(l: Label) {
     const c = this.c;
     const t = {
       plain: [c.sheet, c.text, c.line],
@@ -635,8 +650,7 @@ export class Engine {
       court: [c.courtSoft, this.dark ? c.text : c.court, c.court],
       red: [c.redSoft, this.dark ? c.text : c.red, c.red],
       ink: [c.ink, c.onInk, c.ink],
-    }[tone];
-    l.tone = tone;
+    }[l.alarm ?? l.tone];
     l.el.style.background = t[0];
     l.el.style.color = t[1];
     l.el.style.border = `1px solid ${t[2]}`;
@@ -761,6 +775,33 @@ export class Keyed<T> {
         this.live.delete(k);
         this.e.to(obj, { ...o.exit, s: 0.0001 }, o.first ? 0 : 300, () => obj.removeFromParent());
       }
+  }
+}
+
+/** Nhiều vật giống nhau, vẽ trong một lần gọi. */
+export class Many {
+  readonly mesh: THREE.InstancedMesh;
+  private m = new THREE.Matrix4();
+  private col = new THREE.Color();
+  constructor(private e: Engine, geo: THREE.BufferGeometry, max: number, o: { parent?: THREE.Object3D; part?: string; shadow?: boolean } = {}) {
+    this.mesh = new THREE.InstancedMesh(geo, e.keep(new THREE.MeshLambertMaterial({ color: '#ffffff' })), max);
+    this.mesh.castShadow = o.shadow ?? true;
+    this.mesh.receiveShadow = true;
+    this.mesh.frustumCulled = false;
+    if (o.part) this.mesh.userData.part = o.part;
+    (o.parent ?? e.root).add(this.mesh);
+  }
+  set(i: number, x: number, y: number, z: number, p: Paint, sx = 1, sy = sx, sz = sx) {
+    this.mesh.setMatrixAt(i, this.m.makeScale(sx, sy, sz).setPosition(x, y, z));
+    this.mesh.setColorAt(i, this.col.set(this.e.paint[p]));
+  }
+  done(count: number) {
+    this.mesh.count = count;
+    this.mesh.instanceMatrix.needsUpdate = true;
+    if (this.mesh.instanceColor) this.mesh.instanceColor.needsUpdate = true;
+    this.mesh.boundingBox = null;
+    this.mesh.boundingSphere = null;
+    this.e.invalidate();
   }
 }
 export { THREE, V };

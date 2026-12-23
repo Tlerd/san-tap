@@ -13,6 +13,8 @@ export type Built<S> = {
   views?: Record<string, View>;
   /** Điểm gói tin đi qua, mặc định là đỉnh của bộ phận. */
   anchors?: Record<string, THREE.Vector3>;
+  /** Chỗ đặt nhãn, mặc định là đỉnh giữa bộ phận. */
+  labelAt?: Record<string, THREE.Vector3>;
   /** Khung nhìn cả cảnh, mặc định là mọi thứ trong cảnh. */
   home?: (s: S) => THREE.Box3;
   /** Khung nhỏ nhất khi soi bộ phận, để không dí sát quá. */
@@ -28,6 +30,10 @@ export type SceneDef<S> = {
   sim?: { step: (s: S) => S; ms: number; settled: (s: S) => boolean; auto?: boolean };
   /** Bấm vào vật khi đang ở phần thử. Trả null thì mở thông tin bộ phận. */
   pick?: (s: S, id: string) => S | null;
+  /** Đổi giá trị này thì camera soi lại. */
+  viewKey?: (s: S) => string;
+  /** Trạng thái cần có để nhìn thấy bộ phận, ví dụ mở nắp CPU. */
+  reveal?: (s: S, id: string) => S;
 };
 /** Mỗi file cảnh export `scene`. */
 export const defineScene = <S,>(d: SceneDef<S>): SceneDef<S> => d;

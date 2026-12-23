@@ -10,7 +10,7 @@ import { Parsons } from './Parsons';
 import { Predict } from './Predict';
 import { Walk } from './Walk';
 
-const FULL = new Set<Block['type']>(['sim', 'scene', 'walk', 'table', 'code', 'monsport']);
+const FULL = new Set<Block['type']>(['sim', 'scene', 'walk', 'table', 'code']);
 
 /** Vẽ các khối của bài. `memoryKey` phân biệt các câu đoán giữa các bài. */
 export function Blocks({ blocks, memoryKey = '', nested }: { blocks: Block[]; memoryKey?: string; nested?: boolean }) {
@@ -50,7 +50,7 @@ function One({ b, memoryKey }: { b: Block; memoryKey: string }) {
       );
     case 'quote':
       return (
-        <View role="blockquote" style={{ paddingLeft: 20 }}>
+        <View style={{ paddingLeft: 20 }}>
           <Txt style={{ fontFamily: font.light, fontSize: 19, lineHeight: 31 }}>
             <Inline text={b.text} />
           </Txt>
@@ -81,9 +81,7 @@ function One({ b, memoryKey }: { b: Block; memoryKey: string }) {
               {b.path}
             </Text>
           </View>
-          <View style={{ maxWidth: READING_WIDTH }}>
-            <Blocks nested blocks={b.blocks} memoryKey={memoryKey} />
-          </View>
+          <Blocks nested blocks={b.blocks} memoryKey={memoryKey} />
         </Panel>
       );
     case 'pitfall':
@@ -138,7 +136,9 @@ function Table({ b }: { b: BlockOf<'table'> }) {
   // Cột nhiều chữ được rộng hơn, nhưng không cột nào hẹp quá mức đọc được.
   const weight = b.header.map((h, i) => Math.min(60, Math.max(12, h.length, ...b.rows.map((r) => (r[i] ?? '').length))));
   const total = weight.reduce((a, x) => a + x, 0);
-  const min = weight.map((x) => Math.max(92, Math.min(230, x * 6)));
+  const longest = b.header.map((h, i) => Math.max(h.length, ...b.rows.map((r) => (r[i] ?? '').length)));
+  const cap = n <= 3 ? 136 : 160;
+  const min = longest.map((x) => Math.max(52, Math.min(cap, x * 9 + 26)));
   const width = Math.max(w, min.reduce((a, x) => a + x, 0));
   const spare = width - min.reduce((a, x) => a + x, 0);
   const cell = (i: number) => ({ width: min[i] + (spare * weight[i]) / total, paddingVertical: 11, paddingHorizontal: 12, borderLeftWidth: i ? 1 : 0, borderColor: c.grid });

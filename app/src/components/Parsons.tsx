@@ -9,6 +9,8 @@ import { Btn, Inline, Panel, Row, Txt, focusRing } from '@/ui';
 import { CodeLine } from './CodeBlock';
 import { Icon } from './Icon';
 
+type ViewRef = React.ComponentRef<typeof View>;
+
 type LineProps = {
   text: string;
   lang: string;
@@ -19,12 +21,12 @@ type LineProps = {
   onDragStart: () => void;
   onDragOver: () => void;
   onDragEnd: () => void;
-  btnRef: (dir: 'up' | 'down', el: View | null) => void;
+  btnRef: (dir: 'up' | 'down', el: ViewRef | null) => void;
 };
 
 function Line({ text, lang, at, count, mark, onMove, onDragStart, onDragOver, onDragEnd, btnRef }: LineProps) {
   const { c } = useTheme();
-  const box = useRef<View>(null);
+  const box = useRef<ViewRef>(null);
   const drag = useRef({ onDragStart, onDragOver, onDragEnd });
   useEffect(() => {
     drag.current = { onDragStart, onDragOver, onDragEnd };
@@ -96,7 +98,7 @@ export function Parsons({ block }: { block: BlockOf<'parsons'> }) {
   const [order, setOrder] = useState(() => shuffleLines(block.lines));
   const [checked, setChecked] = useState<{ ok: boolean[]; solved: boolean } | null>(null);
   const dragging = useRef<number | null>(null);
-  const buttons = useRef(new Map<string, View | null>());
+  const buttons = useRef(new Map<string, ViewRef | null>());
   const refocus = useRef<{ id: number; dir: 'up' | 'down' } | null>(null);
 
   useEffect(() => {

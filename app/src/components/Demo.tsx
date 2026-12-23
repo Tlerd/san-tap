@@ -12,7 +12,7 @@ type Props = { kind: 'sim' | 'scene'; id: string; props?: Record<string, unknown
 export function Demo({ kind, id, props, task, eager }: Props) {
   const { c } = useTheme();
   const win = useWindowDimensions();
-  const box = useRef<View>(null);
+  const box = useRef<React.ComponentRef<typeof View>>(null);
   const [near, setNear] = useState(!!eager || !isWeb);
   const [big, setBig] = useState(false);
 

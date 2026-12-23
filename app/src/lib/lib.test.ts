@@ -94,7 +94,7 @@ test('tìm không cần dấu', () => {
 });
 
 test('lỗi biên dịch giữ số dòng của file người học', () => {
-  const r = parseCompileError('# exercise [exercise.test]\n.\\booking.go:12:5: undefined: x\n./check_test.go:3:1: lỗi khác\n', 'booking.go');
+  const r = parseCompileError('# exercise [exercise.test]\n.\\booking.go:12:5: undefined: x\n./check_test.go:3:1: lỗi khác\nFAIL\texercise [build failed]\nFAIL\n', 'booking.go');
   assert.deepEqual(r, [{ line: 12, text: 'undefined: x' }, { line: null, text: './check_test.go:3:1: lỗi khác' }]);
 });
 

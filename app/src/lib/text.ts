@@ -18,7 +18,7 @@ export function parseCompileError(raw: string, file: string): CompileLine[] {
   const out: CompileLine[] = [];
   for (const l of raw.split('\n')) {
     const s = l.trimEnd();
-    if (!s.trim() || s.startsWith('# ')) continue;
+    if (!s.trim() || /^(# |FAIL\b)/.test(s)) continue;
     const m = /^\s*(?:vet: )?(?:.*[\\/])?([^\\/:\s]+):(\d+)(?::\d+)?:?\s*(.*)$/.exec(s);
     if (m && m[1] === file) out.push({ line: Number(m[2]), text: m[3] || s.trim() });
     else out.push({ line: null, text: s.trim() });

@@ -36,7 +36,7 @@ Cần Go 1.27 và Node 26.
 node scripts/start.mjs
 ```
 
-Mở http://localhost:8080. Lần đầu mất vài phút để build giao diện.
+Mở http://localhost:8088. Lần đầu mất vài phút để build giao diện.
 
 Kiểm tra mọi thứ: `node scripts/check.mjs`.
 

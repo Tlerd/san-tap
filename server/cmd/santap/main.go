@@ -38,7 +38,7 @@ func run(log *slog.Logger) error {
 		}
 		return flag.String(name, fallback, usage+" (env "+env+")")
 	}
-	addr := option("addr", "ADDR", "127.0.0.1:8080", "listen address")
+	addr := option("addr", "ADDR", "127.0.0.1:8088", "listen address")
 	contentDir := option("content", "CONTENT_DIR", "../content", "content folder")
 	webDir := option("web", "WEB_DIR", "../app/dist", "built web app")
 	dbPath := option("db", "DB_PATH", "data/santap.db", "SQLite file")

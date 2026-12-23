@@ -8,5 +8,5 @@ const must = async (cmd, cwd) => {
 };
 if (!existsSync(join(root, 'app/node_modules'))) await must('npm ci', 'app');
 if (process.argv.includes('--build') || !existsSync(join(root, 'app/dist/index.html'))) await must('npm run build', 'app');
-console.log('Sân Tập: http://localhost:8080  (Ctrl+C để dừng)');
+console.log('Sân Tập: http://localhost:8088  (Ctrl+C để dừng)');
 await must('go run ./cmd/santap', 'server');

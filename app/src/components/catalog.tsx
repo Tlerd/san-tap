@@ -25,7 +25,7 @@ export function useCatalog(fresh = false) {
 }
 
 export const trackPct = (t: Track) => (t.lessons.length ? t.lessons.reduce((s, l) => s + unit(l.progress.pct), 0) / t.lessons.length : 0);
-/** Server có thể trả 0..1 hoặc 0..100. */
-export const unit = (pct: number) => (pct > 1 ? pct / 100 : pct);
+/** Server trả 0 tới 100. */
+export const unit = (pct: number) => pct / 100;
 export const doneCount = (t: Track) => t.lessons.filter((l) => l.progress.status === 'done').length;
 export const lessonsOf = (tracks: Track[]): LessonRef[] => tracks.flatMap((t) => t.lessons);

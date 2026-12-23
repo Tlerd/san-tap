@@ -24,7 +24,7 @@ WORKDIR /srv
 COPY --from=server /out/santap ./santap
 COPY --from=web /src/app/dist ./web
 COPY content/ ./content/
-ENV ADDR=0.0.0.0:8080 CONTENT_DIR=/srv/content WEB_DIR=/srv/web DB_PATH=/data/santap.db
+ENV ADDR=0.0.0.0:8088 CONTENT_DIR=/srv/content WEB_DIR=/srv/web DB_PATH=/data/santap.db
 USER hoc
-EXPOSE 8080
+EXPOSE 8088
 CMD ["./santap"]

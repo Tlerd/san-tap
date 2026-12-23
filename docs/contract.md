@@ -16,7 +16,7 @@ UI text and lesson text: Vietnamese. Code identifiers: English. Code comments in
 | `content/tracks.json` | syllabus: order, titles, sims, scenes, outline | lead |
 | `content/lessons/<id>/` | one lesson | content agents |
 
-Edit only the paths you own. Other agents work in the same folder at the same time. Do not run `git`, do not install packages (ask the lead in your report if one is missing), do not start servers on ports 8080 or 8081 (the lead uses them; use 8090+ and stop what you start).
+Edit only the paths you own. Other agents work in the same folder at the same time. Do not run `git`, do not install packages (ask the lead in your report if one is missing), do not start servers on ports 8088 or 8081 (the lead uses them; use 8090+ and stop what you start).
 
 Go is at `/d/runenv/go/bin` (`export PATH=/d/runenv/go/bin:$PATH`). No gcc, so no `-race` and no cgo.
 
@@ -171,7 +171,7 @@ Reader: knows some Java/TypeScript, builds MONSPORT with AI agents, wants to und
 - Primary docs in `sources` (go.dev, postgresql.org, kubernetes.io, docs.docker.com, RFC, sre.google...). Give a URL only when you are sure it exists.
 - MONSPORT quotes must be real: open the file first.
 
-## HTTP API (JSON, same origin; dev: app on 8081 calls `http://localhost:8080`)
+## HTTP API (JSON, same origin; dev: app on 8081 calls `http://localhost:8088`)
 
 Single local learner, no accounts. The server listens on 127.0.0.1 by default.
 

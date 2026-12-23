@@ -4,8 +4,8 @@ import type { Card, Catalog, Grade, Hit, Lesson, Note, Progress, QuizResult, Rev
 function baseUrl(): string {
   const env = process.env.EXPO_PUBLIC_API_URL;
   if (env) return env.replace(/\/+$/, '');
-  if (Platform.OS !== 'web') return 'http://localhost:8080';
-  return typeof location !== 'undefined' && location.port === '8081' ? 'http://localhost:8080' : '';
+  if (Platform.OS !== 'web') return 'http://localhost:8088';
+  return typeof location !== 'undefined' && location.port === '8081' ? 'http://localhost:8088' : '';
 }
 const BASE = baseUrl();
 

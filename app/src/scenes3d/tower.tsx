@@ -1,0 +1,280 @@
+import React, { useCallback, useEffect, useRef, useState } from 'react';
+import { View } from 'react-native';
+import { font, useReducedMotion, useTheme } from '../theme';
+import { textOf } from './content';
+import { Engine, Many, THREE, V, type Paint } from './engine';
+import { litWindows } from './logic/tower';
+import type { SceneProps } from './types';
+
+type Track = { id: string; title: string; level?: string; pct?: number };
+const W = 5.4;
+const D = 3.6;
+const FH = 1.32;
+const WIN = 10;
+
+const defaults = (): Track[] => textOf('tower')!.parts.map((p) => ({ id: p.id, title: p.name, pct: 0 }));
+const shortOf = (t: Track) => textOf('tower')!.parts.find((p) => p.id === t.id)?.label ?? t.title;
+
+type Prop = (e: Engine, g: THREE.Group) => void;
+/** Đồ đạc của từng tầng, theo thứ tự các chặng học. */
+const PROPS: Prop[] = [
+  // Chip và RAM.
+  (e, g) => {
+    e.box(3.4, 0.08, 1.9, 'board', { parent: g, x: -0.35, r: 0.02 });
+    e.box(1, 0.16, 1, 'white', { parent: g, x: -1.2, y: 0.08, r: 0.04 });
+    e.box(0.7, 0.1, 0.7, 'ink', { parent: g, x: -1.2, y: 0.24, r: 0.04 });
+    for (let i = 0; i < 4; i++) e.box(0.09, 0.56, 1.5, 'violet', { parent: g, x: 0 + i * 0.3, y: 0.08, r: 0.02 });
+    for (const x of [-1.2, -0.2, 0.6]) e.box(0.12, 0.03, 1.8, 'mint', { parent: g, x: x + 0.62, y: 0.07, r: 0.005 });
+    e.box(0.7, 0.75, 0.7, 'base3', { parent: g, x: 1.95, z: -0.3, r: 0.06 });
+    e.cyl(0.24, 0.05, 'chip', { parent: g, x: 1.95, y: 0.75, z: -0.3 });
+  },
+  // Khối đối tượng lắp vào nhau.
+  (e, g) => {
+    const block = (x: number, y: number, z: number, p: Paint, s = 0.56) => {
+      const b = e.group({ parent: g, x, y, z });
+      e.box(s, s, s, p, { parent: b, r: 0.07 });
+      for (const dx of [-0.14, 0.14]) e.cyl(0.075, 0.08, p, { parent: b, x: dx, y: s, seg: 12 });
+    };
+    block(-1.7, 0, 0.1, 'ink');
+    block(-1.1, 0, 0.1, 'violet');
+    block(-1.4, 0.58, 0.1, 'mark', 0.5);
+    block(0.3, 0, -0.3, 'court');
+    block(0.95, 0, -0.3, 'ink');
+    block(1.9, 0, 0.3, 'court');
+    block(1.9, 0.58, 0.3, 'violet', 0.5);
+    block(-0.35, 0, 0.8, 'mark', 0.46);
+  },
+  // Ba phòng.
+  (e, g) => {
+    for (const x of [-0.85, 0.85]) e.box(0.08, 0.95, 2.6, 'white', { parent: g, x, z: -0.2, r: 0.02 });
+    e.box(0.9, 0.42, 0.45, 'ink', { parent: g, x: -1.7, z: 0.1, r: 0.05 });
+    e.box(0.5, 0.36, 0.05, 'chip', { parent: g, x: -1.7, y: 0.46, z: 0.05, r: 0.02 });
+    e.cyl(0.42, 0.4, 'mark', { parent: g, seg: 24, z: 0.1 });
+    e.arrow(V(-1.05, 0.25, 0.75), V(-0.5, 0.25, 0.4), 'red', 0.07, g);
+    e.arrow(V(0.5, 0.25, 0.4), V(1.1, 0.25, 0.75), 'red', 0.07, g);
+    e.box(0.95, 0.62, 0.07, 'chip', { parent: g, x: 1.75, y: 0.2, z: -0.3, r: 0.03 });
+    e.box(0.82, 0.5, 0.03, 'courtSoft', { parent: g, x: 1.75, y: 0.26, z: -0.25, r: 0.01 });
+    e.box(0.5, 0.2, 0.3, 'base3', { parent: g, x: 1.75, z: -0.3, r: 0.03 });
+  },
+  // Vòng lồng nhau.
+  (e, g) => {
+    (['base2', 'inkSoft', 'violet', 'ink'] as Paint[]).forEach((p, i) => e.cyl(1.32 - i * 0.34, 0.12 + i * 0.13, p, { parent: g, x: -0.4, seg: 36 }));
+    e.box(0.3, 0.26, 0.3, 'mark', { parent: g, x: -0.4, y: 0.51, r: 0.05 });
+    for (let i = 0; i < 3; i++) e.box(0.75, 0.2, 0.55, (['court', 'mint', 'courtSoft'] as Paint[])[i], { parent: g, x: 1.85, y: i * 0.21, z: 0.1, r: 0.03 });
+  },
+  // Ống và van.
+  (e, g) => {
+    const tube = (x: number, y: number, z: number, len: number, up = false, p: Paint = 'base3') => {
+      const c = e.cyl(0.13, len, p, { parent: g, x, y: up ? y : y - len / 2, z, seg: 16 });
+      if (!up) c.rotation.z = Math.PI / 2;
+    };
+    tube(0, 0.38, 0.5, 4.4);
+    tube(0, 0.7, -0.4, 4.4, false, 'violet');
+    tube(-1.1, 0.35, 0.5, 0.7, true);
+    tube(1.3, 0, 0.5, 0.4, true);
+    for (const [x, y, z, p] of [[-0.2, 0.38, 0.5, 'red'], [1.3, 0.7, -0.4, 'court']] as [number, number, number, Paint][]) {
+      e.cyl(0.22, 0.24, 'chip', { parent: g, x, y: y - 0.12, z, seg: 16 });
+      e.cyl(0.04, 0.3, 'chip', { parent: g, x, y: y + 0.05, z, seg: 8 });
+      e.cyl(0.26, 0.07, p, { parent: g, x, y: y + 0.32, z, seg: 20 });
+    }
+    e.box(0.6, 0.5, 0.6, 'mark', { parent: g, x: -2, y: 0.12, z: 0.5, r: 0.08 });
+  },
+  // Container trên kệ.
+  (e, g) => {
+    for (const y of [0, 0.5]) e.box(4, 0.06, 1.1, 'chip', { parent: g, y, r: 0.01 });
+    for (const x of [-1.95, 0, 1.95]) e.box(0.07, 1, 1.1, 'chip', { parent: g, x, r: 0.01 });
+    const c: Paint[] = ['ink', 'court', 'mark', 'violet', 'court', 'ink', 'mint'];
+    let i = 0;
+    for (const y of [0.06, 0.56]) for (const x of [-1.45, -0.55, 0.5, 1.4]) {
+      if (i === 5) { i++; continue; }
+      const p = c[i++ % c.length];
+      e.box(0.74, 0.36, 0.9, p, { parent: g, x, y, r: 0.03 });
+      for (const dx of [-0.2, 0, 0.2]) e.box(0.04, 0.26, 0.03, 'white', { parent: g, x: x + dx, y: y + 0.05, z: 0.45, r: 0.005 });
+    }
+  },
+  // Làn và cổng.
+  (e, g) => {
+    e.box(4.3, 0.04, 2.5, 'base3', { parent: g, z: 0, r: 0.01 });
+    for (const z of [-0.42, 0.42]) for (let i = 0; i < 6; i++) e.box(0.42, 0.02, 0.06, 'mark', { parent: g, x: -1.85 + i * 0.72, y: 0.04, z, r: 0.005 });
+    for (const z of [-0.84, 0, 0.84]) {
+      e.box(0.16, 0.5, 0.16, 'ink', { parent: g, x: 0.55, y: 0.04, z: z - 0.32, r: 0.03 });
+      const arm = e.box(0.07, 0.07, 0.62, z ? 'red' : 'court', { parent: g, x: 0.55, y: 0.42, z, r: 0.02 });
+      if (!z) { arm.rotation.x = -1.1; arm.position.set(0.55, 0.72, -0.17); }
+    }
+    for (const [x, z] of [[-0.1, -0.84], [-0.6, -0.84], [-1.1, -0.84], [-0.3, 0], [1.5, 0], [-0.1, 0.84], [-0.7, 0.84]]) e.ball(0.17, x > 1 ? 'court' : 'white', { parent: g, x, y: 0.2, z });
+  },
+  // Các cụm dữ liệu nối nhau.
+  (e, g) => {
+    const at = [V(-1.6, 0, 0.3), V(0.1, 0, -0.5), V(1.7, 0, 0.4)];
+    at.forEach((p, i) => e.db(0.46, 0.78, i === 1 ? 'mark' : 'court', { parent: g, x: p.x, z: p.z }));
+    for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) e.bar(at[a].clone().setY(0.35), at[b].clone().setY(0.35), 0.1, 'ink', g, 0.1);
+  },
+];
+
+/** Ảnh ký hiệu của app: toà nhà tám tầng cắt mở. */
+export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFail: () => void }) {
+  const { c, dark } = useTheme();
+  const reduced = useReducedMotion();
+  const host = useRef<HTMLDivElement | null>(null);
+  const eng = useRef<Engine | null>(null);
+  const buttons = useRef<(HTMLButtonElement | null)[]>([]);
+  const lift = useRef<((id: string | null) => void) | null>(null);
+  const [active, setActive] = useState<string | null>(null);
+  const [narrow, setNarrow] = useState(false);
+  const given = props?.tracks as Track[] | undefined;
+  const tracks = (given?.length ? given : defaults()).slice(0, 8);
+  const cb = useRef({ onNavigate, onFail });
+  cb.current = { onNavigate, onFail };
+  // Dựng lại khi dữ liệu đổi, không phải mỗi lần cha vẽ lại.
+  const key = JSON.stringify(tracks.map((t) => [t.id, t.title, t.pct ?? 0]));
+
+  useEffect(() => {
+    if (!host.current) return;
+    let e: Engine;
+    try {
+      e = new Engine(host.current, c, dark, !reduced, () => cb.current.onFail());
+    } catch {
+      cb.current.onFail();
+      return;
+    }
+    eng.current = e;
+    const n = tracks.length;
+    e.sheet(11, 9);
+    e.box(W + 1, 0.2, D + 1, 'base3', { r: 0.05 });
+    const small = e.width < 620;
+    setNarrow(small);
+
+    const floors = tracks.map((t, i) => {
+      const g = e.group({ y: 0.2 + i * FH, part: t.id });
+      e.box(W, 0.14, D, 'white', { parent: g, r: 0.03 });
+      e.box(W, FH - 0.14, 0.12, i % 2 ? 'base' : 'base2', { parent: g, y: 0.14, z: -D / 2 + 0.06, r: 0.01 });
+      e.box(0.12, FH - 0.14, D, i % 2 ? 'base2' : 'base', { parent: g, x: -W / 2 + 0.06, y: 0.14, r: 0.01 });
+      for (const [x, z] of [[W / 2 - 0.1, D / 2 - 0.1], [W / 2 - 0.1, -D / 2 + 0.16]]) e.box(0.13, FH - 0.14, 0.13, 'base3', { parent: g, x, z, y: 0.14, r: 0.02 });
+      // Mặt tường bên trái nhìn từ ngoài: mười cửa sổ, sáng dần theo tiến độ.
+      const wins = new Many(e, e.boxGeo(0.07, 0.42, 0.48, 0.02), WIN, { parent: g, shadow: false });
+      const lit = litWindows(t.pct ?? 0, WIN);
+      for (let k = 0; k < WIN; k++) wins.set(k, -W / 2 - 0.01, k < 5 ? 0.42 : 0.98, ((k % 5) - 2) * 0.66, k < lit ? 'mark' : dark ? 'chip' : 'base3');
+      wins.done(WIN);
+      const items = e.group({ parent: g, y: 0.14, z: 0.15 });
+      PROPS[i % PROPS.length](e, items);
+      return g;
+    });
+
+    // Mái nhà là một sân cầu: app này lớn lên từ chuyện đặt sân.
+    const roof = e.group({ y: 0.2 + n * FH });
+    e.box(W, 0.16, D, 'white', { parent: roof, r: 0.03 });
+    e.box(W - 0.5, 0.05, D - 0.5, 'board', { parent: roof, y: 0.16, r: 0.01 });
+    const ln = (x: number, z: number, w: number, d: number) => e.box(w, 0.02, d, 'white', { parent: roof, x, z, y: 0.21, r: 0.002, shadow: false });
+    const [cw, cd] = [W - 1.1, D - 1];
+    ln(0, -cd / 2, cw, 0.05); ln(0, cd / 2, cw, 0.05); ln(-cw / 2, 0, 0.05, cd); ln(cw / 2, 0, 0.05, cd);
+    ln(-cw / 4, 0, 0.05, cd); ln(cw / 4, 0, 0.05, cd); ln(0, 0, cw / 2, 0.05);
+    for (const z of [-cd / 2 - 0.08, cd / 2 + 0.08]) e.cyl(0.045, 0.62, 'chip', { parent: roof, z, y: 0.2, seg: 8 });
+    e.box(0.03, 0.34, cd + 0.16, 'mark', { parent: roof, y: 0.46, alpha: 0.85, r: 0.005 });
+    e.ball(0.1, 'mark', { parent: roof, x: 0.9, y: 0.95, z: 0.3 });
+
+    // Cây và ghế dưới sân.
+    for (const [x, z, s] of [[-4.5, 0.6, 1], [-4.6, -2.2, 0.8], [-4.1, 2.9, 0.6], [0.4, 3.5, 0.6]]) {
+      const tree = e.group({ x, z });
+      e.cyl(0.09 * s, 0.6 * s, 'base3', { parent: tree, seg: 8 });
+      e.cyl(0.55 * s, 1.1 * s, 'leaf', { parent: tree, y: 0.45 * s, top: 0.04, seg: 7 });
+      e.cyl(0.42 * s, 0.85 * s, 'leaf', { parent: tree, y: 1.05 * s, top: 0.02, seg: 7 });
+      tree.userData.ghost = true;
+    }
+    const bench = e.group({ x: -1.6, z: 3.3 });
+    e.box(1.2, 0.08, 0.36, 'mark', { parent: bench, y: 0.28, r: 0.03 });
+    for (const x of [-0.45, 0.45]) e.box(0.08, 0.28, 0.3, 'chip', { parent: bench, x, r: 0.01 });
+
+    const box = new THREE.Box3(V(-W / 2, -0.55, -D / 2), V(W / 2, 0.9 + n * FH, D / 2 + 0.6));
+    e.fitLight(e.boxOf(e.root));
+    // Chừa chỗ bên phải cho tên các tầng.
+    const room = small ? 3.6 : 6.2;
+    const view = box.clone();
+    view.max.x += room;
+    e.pad = 0.94;
+    const AZ = small ? -30 : -34;
+    e.look(view, { az: AZ, el: 15 }, 0);
+    e.controls.enableRotate = false;
+
+    let on: string | null = null;
+    lift.current = (id) => {
+      if (id === on) return;
+      on = id;
+      tracks.forEach((t, i) => e.to(floors[i], { z: t.id === id ? 0.95 : 0 }, 320));
+    };
+    e.onHover = (id) => setActive(tracks.some((t) => t.id === id) ? id : null);
+    e.onPick = (id) => {
+      if (id && tracks.some((t) => t.id === id)) cb.current.onNavigate?.(id);
+    };
+
+    // Cả toà nhà lắc rất chậm, nhãn bám theo.
+    const edge = V();
+    let base = -1;
+    e.onFrame = (t) => {
+      if (!reduced) {
+        if (base < 0) base = t;
+        e.root.rotation.y = Math.sin((t - base) / 4200) * 0.055;
+      }
+      e.root.updateMatrixWorld(true);
+      floors.forEach((g, i) => {
+        const el = buttons.current[i];
+        const p = e.project(g.localToWorld(edge.set(W / 2 + 0.12, FH * 0.5, D / 2)));
+        if (el && p) el.style.transform = `translate(${Math.round(p.x + (small ? 4 : 14))}px, ${Math.round(p.y)}px) translateY(-50%)`;
+      });
+      return !reduced;
+    };
+    e.invalidate();
+    return () => {
+      eng.current = null;
+      lift.current = null;
+      e.dispose();
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [dark, reduced, key]);
+
+  useEffect(() => lift.current?.(active), [active]);
+  const setBtn = useCallback((i: number) => (el: HTMLButtonElement | null) => void (buttons.current[i] = el), []);
+
+  return (
+    <View style={{ height: height ?? 600, overflow: 'hidden' }}>
+      {React.createElement('div', { ref: host, style: { position: 'absolute', inset: 0 } })}
+      {tracks.map((t, i) => {
+        const on = active === t.id;
+        return React.createElement(
+          'button',
+          {
+            key: t.id,
+            ref: setBtn(i),
+            type: 'button',
+            'aria-label': `Tầng ${i + 1}: ${t.title}. ${t.level ? `Mức ${t.level}. ` : ''}Đã học ${Math.round(t.pct ?? 0)}%`,
+            onClick: () => onNavigate?.(t.id),
+            onMouseEnter: () => setActive(t.id),
+            onMouseLeave: () => setActive(null),
+            onFocus: () => setActive(t.id),
+            onBlur: () => setActive(null),
+            style: {
+              position: 'absolute',
+              left: 0,
+              top: 0,
+              margin: 0,
+              padding: narrow ? '5px 6px' : '6px 10px',
+              border: 'none',
+              borderLeft: `3px solid ${on ? c.mark : c.line}`,
+              borderRadius: 0,
+              background: on ? c.markSoft : 'transparent',
+              color: on ? c.markText : c.text,
+              fontFamily: on ? font.medium : font.body,
+              fontSize: narrow ? 13 : 15.5,
+              lineHeight: '20px',
+              textAlign: 'left',
+              whiteSpace: 'nowrap',
+              cursor: 'pointer',
+              outlineColor: c.mark,
+            },
+          },
+          narrow ? shortOf(t) : t.title,
+          !narrow && (t.pct ?? 0) > 0 ? React.createElement('span', { style: { color: on ? c.markText : c.muted, marginLeft: 8, fontSize: 13 } }, `${Math.round(t.pct!)}%`) : null,
+        );
+      })}
+    </View>
+  );
+}

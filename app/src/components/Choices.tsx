@@ -44,7 +44,7 @@ export function Choices({ label, options, selected, multi, revealed, onToggle }:
               <Text style={{ fontFamily: font.body, fontSize: 16, lineHeight: 26, color: c.text }}>
                 <Inline text={o.text} />
               </Text>
-              {note ? <Text style={{ fontFamily: font.medium, fontSize: size.sm, color: right ? c.court : c.red }}>{note}</Text> : null}
+              {note ? <Text style={{ fontFamily: font.medium, fontSize: size.sm, color: c.text }}>{note}</Text> : null}
             </View>
           </Pressable>
         );

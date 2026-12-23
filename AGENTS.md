@@ -4,10 +4,10 @@ Local learning web app: Go API + SQLite in `server/`, Expo React Native Web in `
 
 ## Commands
 
-- `node scripts/start.mjs`: builds the web app when it is missing, then serves everything on http://localhost:8080. `--build` forces a new web build.
+- `node scripts/start.mjs`: builds the web app when it is missing, then serves everything on http://localhost:8088. `--build` forces a new web build.
 - `node scripts/check.mjs`: Go vet and tests, content verify, app type-check and tests. Work is done when it passes. Name parts to run only them: `node scripts/check.mjs server content app`.
 - `cd server && go run ./cmd/verify <lessonId>`: checks one lesson and runs its exercises.
-- `cd app && npm run web`: dev server on port 8081; it calls the API on 8080.
+- `cd app && npm run web`: dev server on port 8081; it calls the API on 8088.
 
 Go lives in `D:\runenv\go` (on the user PATH). There is no gcc: no cgo, no `-race`.
 

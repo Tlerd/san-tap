@@ -53,7 +53,7 @@ func newApp(t *testing.T, webDir string) *app {
 
 func (a *app) send(method, target, body string, headers map[string]string) *httptest.ResponseRecorder {
 	r := httptest.NewRequest(method, target, strings.NewReader(body))
-	r.Host = "localhost:8080"
+	r.Host = "localhost:8088"
 	if method != "GET" {
 		r.Header.Set("Content-Type", "application/json")
 	}
@@ -92,12 +92,12 @@ func TestGuard(t *testing.T) {
 		status               int
 	}{
 		{"localhost", "GET", "/api/health", nil, 200},
-		{"ipv4", "GET", "/api/health", map[string]string{"Host": "127.0.0.1:8080"}, 200},
-		{"ipv6", "GET", "/api/health", map[string]string{"Host": "[::1]:8080"}, 200},
-		{"rebinding", "GET", "/api/health", map[string]string{"Host": "evil.example:8080"}, 403},
+		{"ipv4", "GET", "/api/health", map[string]string{"Host": "127.0.0.1:8088"}, 200},
+		{"ipv6", "GET", "/api/health", map[string]string{"Host": "[::1]:8088"}, 200},
+		{"rebinding", "GET", "/api/health", map[string]string{"Host": "evil.example:8088"}, 403},
 		{"rebinding page", "GET", "/", map[string]string{"Host": "localhost.evil.example"}, 403},
 		{"no origin", "PUT", note, nil, 200},
-		{"same origin", "PUT", note, map[string]string{"Origin": "http://localhost:8080"}, 200},
+		{"same origin", "PUT", note, map[string]string{"Origin": "http://localhost:8088"}, 200},
 		{"dev origin", "PUT", note, map[string]string{"Origin": "http://localhost:8081"}, 200},
 		{"other site", "PUT", note, map[string]string{"Origin": "http://evil.example"}, 403},
 		{"other local port", "PUT", note, map[string]string{"Origin": "http://localhost:3000"}, 403},

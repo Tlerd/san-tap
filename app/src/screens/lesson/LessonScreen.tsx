@@ -8,7 +8,7 @@ import { InlineError, LoadError, Loading } from '@/components/States';
 import { useCatalog } from '@/components/catalog';
 import { api } from '@/lib/api';
 import { messageOf, useLoad, useTitle } from '@/lib/hooks';
-import type { Lesson, ReadStageId, Source, StageId } from '@/lib/types';
+import type { Lesson, Source, StageId } from '@/lib/types';
 import { font, radius, size, useTheme } from '@/theme';
 import { Btn, Inline, Txt, focusRing } from '@/ui';
 import { ExplainStage } from './ExplainStage';
@@ -51,7 +51,7 @@ function Opened({ lesson, stage, update }: OpenedProps) {
   const next = STAGES[at + 1];
   const [busy, setBusy] = useState(false);
   const [failed, setFailed] = useState('');
-  const scroller = useRef<ScrollView>(null);
+  const scroller = useRef<React.ComponentRef<typeof ScrollView>>(null);
 
   const go = (to: StageId) => {
     setFailed('');
@@ -105,7 +105,7 @@ function Opened({ lesson, stage, update }: OpenedProps) {
           </View>
           {stage === 'doan' && lesson.goals.length > 0 && (
             <View style={{ gap: 8, maxWidth: 720, paddingBottom: 20, borderBottomWidth: 1, borderColor: c.grid }}>
-              <Txt v="h3">Học xong bài này</Txt>
+              <Txt v="h3">Mục tiêu của bài</Txt>
               <List items={lesson.goals} />
             </View>
           )}
@@ -124,7 +124,7 @@ function Opened({ lesson, stage, update }: OpenedProps) {
             {stage === 'lam-theo' && lesson.sources.length > 0 && <Sources sources={lesson.sources} />}
             {next && (
               <View style={{ gap: 10, alignItems: 'flex-start', borderTopWidth: 1, borderColor: c.grid, paddingTop: 24 }}>
-                <Btn kind="primary" disabled={busy} label={busy ? 'Đang lưu...' : nextLabel(stage, next.name)} onPress={read ? finish : () => go(next.id)} />
+                <Btn kind={read || lesson.progress.stages[stage] ? 'primary' : 'outline'} disabled={busy} label={busy ? 'Đang lưu...' : nextLabel(stage, next.name)} onPress={read ? finish : () => go(next.id)} />
                 {failed ? <InlineError>{failed}</InlineError> : null}
                 {!read && !lesson.progress.stages[stage] ? (
                   <Txt v="small" tone="muted">
@@ -140,11 +140,11 @@ function Opened({ lesson, stage, update }: OpenedProps) {
   );
 }
 
-const nextLabel = (stage: StageId, name: string) => (['doan', 'hieu', 'lam-theo'] as StageId[]).includes(stage as ReadStageId) ? `Xong phần này, sang ${name}` : `Sang phần ${name}`;
+const nextLabel = (stage: StageId, name: string) => (stage === 'doan' || stage === 'hieu' || stage === 'lam-theo') ? `Xong phần này, sang ${name}` : `Sang phần ${name}`;
 
 function Stages({ lesson, stage, onGo, compact }: { lesson: Lesson; stage: StageId; onGo: (s: StageId) => void; compact: boolean }) {
   const { c } = useTheme();
-  const strip = useRef<ScrollView>(null);
+  const strip = useRef<React.ComponentRef<typeof ScrollView>>(null);
   const spots = useRef<Record<string, number>>({});
   useEffect(() => {
     if (compact) strip.current?.scrollTo({ x: Math.max(0, (spots.current[stage] ?? 0) - 60), animated: false });
@@ -187,7 +187,7 @@ function Stages({ lesson, stage, onGo, compact }: { lesson: Lesson; stage: Stage
       </View>
     );
   return (
-    <View style={{ width: 236 }}>
+    <View style={{ width: 236, backgroundColor: c.paper }}>
       <View role="navigation" aria-label="Sáu phần của bài" style={{ position: 'sticky' as 'relative', top: 0, padding: 14, paddingTop: 32, gap: 4, margin: 0, backgroundColor: c.paper }}>
         {items}
       </View>

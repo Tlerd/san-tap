@@ -95,7 +95,9 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       o.userData.part = p.id;
       const box = e.boxOf(o);
       const origin = o.getWorldPosition(V());
-      e.label(`part:${p.id}`, p.label.trim(), o, { dy: box.isEmpty() ? 0 : box.max.y - origin.y, prio: 1, part: p.id });
+      const spot = b.labelAt?.[p.id];
+      if (spot) e.label(`part:${p.id}`, p.label.trim(), spot, { prio: 1, part: p.id });
+      else e.label(`part:${p.id}`, p.label.trim(), o, { dy: box.isEmpty() ? 0 : box.max.y - origin.y, prio: 1, part: p.id });
     }
     e.look(b.home?.(now.current) ?? all, b.view, 0);
     e.onPick = (pid) => {
@@ -121,6 +123,9 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
   useEffect(() => {
     if (ready) built.current?.update(s, false);
   }, [s, ready]);
+
+  // Cảnh có nhiều khung nhìn (ví dụ mở nắp, đổi bảng) thì soi lại khi khung đổi.
+  const viewKey = def.viewKey?.(s) ?? '';
 
   // Camera, vạch vàng, nhãn và gói tin theo bước hoặc bộ phận đang chọn.
   const show = useCallback(
@@ -153,7 +158,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
         e.fly(pts, { key: 'step', size: dot * 4.5, ms: Math.min(5200, 1100 + (pts.length - 2) * 380 + span * 25), delay: dur === 0 ? 0 : 700 });
       }
     },
-    [tab, stepNo, part, text],
+    [tab, stepNo, part, text, viewKey],
   );
   useEffect(() => {
     if (ready) show(ready === 1 && !focus ? 0 : undefined);
@@ -168,6 +173,10 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       setS((v) => ({ ...v, ...(JSON.parse(setKey) as Partial<S>) }));
     }
   }, [tab, stepNo, setKey]);
+
+  useEffect(() => {
+    if (tab === 'parts' && part && def.reveal) setS((v) => def.reveal!(v, part));
+  }, [tab, part, def]);
 
   const sim = def.sim;
   const settled = sim ? sim.settled(s) : true;
@@ -184,10 +193,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
 
   const change = useCallback(
     (f: (v: S) => S) => {
-      setS((v) => {
-        const n = f(v);
-        return n;
-      });
+      setS(f);
       if (sim?.auto) setPlaying(true);
     },
     [sim],

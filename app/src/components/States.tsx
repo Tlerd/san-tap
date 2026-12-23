@@ -31,7 +31,7 @@ export function LoadError({ error, onRetry }: { error: Error; onRetry: () => voi
             {START_COMMAND}
           </Text>
         </View>
-        <Txt>Khi thấy dòng "Sân Tập: http://localhost:8080", hãy thử lại.</Txt>
+        <Txt>Khi thấy dòng "Sân Tập: http://localhost:8088", hãy thử lại.</Txt>
         <Btn label="Thử kết nối lại" kind="primary" onPress={onRetry} style={{ alignSelf: 'flex-start' }} />
       </Panel>
     );
