@@ -139,13 +139,13 @@ function Table({ b }: { b: BlockOf<'table'> }) {
   const longest = b.header.map((h, i) => Math.max(h.length, ...b.rows.map((r) => (r[i] ?? '').length)));
   const cap = n <= 3 ? 136 : 160;
   const min = longest.map((x) => Math.max(52, Math.min(cap, x * 9 + 26)));
-  const width = Math.max(w, min.reduce((a, x) => a + x, 0));
+  const width = Math.max(w - 2, min.reduce((a, x) => a + x, 0));
   const spare = width - min.reduce((a, x) => a + x, 0);
   const cell = (i: number) => ({ width: min[i] + (spare * weight[i]) / total, paddingVertical: 11, paddingHorizontal: 12, borderLeftWidth: i ? 1 : 0, borderColor: c.grid });
   return (
     <View onLayout={onLayout} style={{ borderWidth: 1, borderColor: c.line, borderRadius: 4, overflow: 'hidden', maxWidth: n <= 2 ? READING_WIDTH : undefined }}>
       <ScrollView horizontal>
-        <View role="table" style={{ width: Math.max(0, width - 2) }}>
+        <View role="table" style={{ width }}>
           <View role="row" style={{ flexDirection: 'row', backgroundColor: c.sunken }}>
             {b.header.map((h, i) => (
               <View key={i} role="columnheader" style={cell(i)}>
