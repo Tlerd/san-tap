@@ -1,0 +1,983 @@
+{
+ "tracks": [
+  {
+   "id": "may-tinh",
+   "title": "Máy tính chạy code thế nào",
+   "level": "Nền",
+   "summary": "Từ dòng code tới transistor, bộ nhớ, đĩa, mạng. Hiểu phần này thì Docker, cache, database đều dễ.",
+   "lessons": [
+    {
+     "id": "cach-hoc",
+     "title": "Cách học trên Sân Tập và chạy chương trình Go đầu tiên",
+     "minutes": 20,
+     "scenes": [],
+     "sims": [],
+     "outline": "Method: predict, simulate, understand, follow, code, recall, explain, spaced review. go run/build/test. First exercise: Go function.",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "cpu",
+     "title": "Từ dòng code Go tới CPU: compile, lệnh máy, nhân và xung nhịp",
+     "minutes": 30,
+     "scenes": [
+      "computer-anatomy"
+     ],
+     "sims": [],
+     "outline": "source -> compiler -> machine code -> OS loads -> fetch/decode/execute, cores, clock, branch, interpreter vs compiled, CPU-bound vs IO-bound",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "bo-nho",
+     "title": "RAM, cache CPU, stack và heap: dữ liệu nằm ở đâu",
+     "minutes": 35,
+     "scenes": [
+      "memory-tower"
+     ],
+     "sims": [
+      "latency-ladder",
+      "stack-heap"
+     ],
+     "outline": "latency numbers, cache line, locality, stack vs heap, pointer, GC, OOM kill",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "tien-trinh",
+     "title": "Process, thread, goroutine: một máy làm nhiều việc cùng lúc",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "goroutine-scheduler"
+     ],
+     "outline": "process isolation, thread, context switch, goroutine M:N, blocking IO, file descriptors, ports",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "dia-va-file",
+     "title": "Đĩa, file, fsync: vì sao database không mất dữ liệu khi mất điện",
+     "minutes": 30,
+     "scenes": [],
+     "sims": [
+      "latency-ladder"
+     ],
+     "outline": "page cache, fsync, sequential vs random IO, SSD, WAL idea, crash recovery",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "mang",
+     "title": "Mạng: từ URL tới card mạng (DNS, TCP, TLS, HTTP)",
+     "minutes": 40,
+     "scenes": [
+      "request-journey"
+     ],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "IP, port, DNS, TCP handshake, TLS, HTTP/1.1 vs 2, NIC, latency vs bandwidth, keep-alive",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "request-qua-phan-cung",
+     "title": "Một cú bấm \"Đặt sân\" đi qua phần cứng nào",
+     "minutes": 35,
+     "scenes": [
+      "request-journey",
+      "computer-anatomy"
+     ],
+     "sims": [],
+     "outline": "end-to-end synthesis: phone touch -> JS thread -> radio -> router -> datacenter -> NIC interrupt -> kernel socket -> goroutine -> DB page cache/SSD -> back; also how a React Native app runs on phone hardware (Hermes, native views, GPU); laptop vs cloud",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "go-oop",
+   "title": "Go và lập trình hướng đối tượng",
+   "level": "Junior",
+   "summary": "Viết lõi của app đặt sân bằng object: Court, Booking, Match.",
+   "lessons": [
+    {
+     "id": "go-co-ban",
+     "title": "Go đủ dùng: struct, slice, map, error",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "stack-heap"
+     ],
+     "outline": "types, slices sharing backing array, maps, error values, zero value",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "dong-goi",
+     "title": "Object và đóng gói: giữ cho Booking không bao giờ sai",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "booking-state-machine"
+     ],
+     "outline": "state+behaviour, constructor, invariant, unexported fields, pointer receiver, class vs struct (Java/TS comparison)",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "da-hinh",
+     "title": "Interface và đa hình: tính giá nhiều kiểu mà không if/else",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [],
+     "outline": "interface, implicit satisfaction, polymorphism, small interfaces, nil interface trap",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "ke-thua-composition",
+     "title": "Kế thừa và composition: vì sao Go bỏ kế thừa",
+     "minutes": 30,
+     "scenes": [],
+     "sims": [],
+     "outline": "embedding, delegation, fragile base class, Template Method vs composition",
+     "readFrom": [
+      "dpa-06"
+     ],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "solid",
+     "title": "SOLID bằng ví dụ đặt sân",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "each principle with a before/after in Go; when over-applied",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "test-tdd",
+     "title": "Test trong Go: table test và viết test trước",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [],
+     "outline": "testing pkg, table tests, fakes vs mocks, clock injection, red-green-refactor",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "dong-thoi",
+     "title": "Goroutine, channel, mutex và race condition",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "goroutine-scheduler"
+     ],
+     "outline": "race, mutex, channel, WaitGroup, context cancel, worker pool",
+     "readFrom": [
+      "sd2-02"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "web-mvc",
+   "title": "Web và MVC",
+   "level": "Junior",
+   "summary": "Từ HTTP server đầu tiên tới app MVC có database, đăng nhập và giao diện.",
+   "lessons": [
+    {
+     "id": "http-server",
+     "title": "HTTP server đầu tiên: handler, method, status code",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "net/http, ServeMux patterns, JSON, status, middleware, httptest",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "mvc",
+     "title": "MVC: Model, View, Controller tách việc thế nào",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "MVC origin, web MVC, fat controller, server render vs JSON API + SPA view, NestJS controller/service mapping",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "database-quan-he",
+     "title": "Database quan hệ: bảng, khóa, JOIN",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [],
+     "outline": "tables for venue/court/booking, PK/FK, JOIN, GROUP BY, normalization, NULL",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "sql",
+      "sql"
+     ]
+    },
+    {
+     "id": "index",
+     "title": "Index: tìm một dòng trong triệu dòng",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "B-tree, pages, composite index order, covering, EXPLAIN, cost of index on writes",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "sql"
+     ]
+    },
+    {
+     "id": "transaction",
+     "title": "Transaction và lỗi đặt trùng sân",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "EXEMPLAR",
+     "readFrom": [
+      "sd2-02"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "dang-nhap",
+     "title": "Đăng nhập an toàn: mật khẩu, session, cookie, JWT",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [],
+     "outline": "hashing (argon2/bcrypt), session vs JWT, cookie flags, CSRF, IDOR/authorization, logout; MONSPORT sessionsValidFrom, IDOR test",
+     "readFrom": [
+      "sd6-15"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "react-native",
+     "title": "Giao diện React Native: component, state và gọi API",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "component, props, state, reducer, effect, loading/error/empty states, RN on phone vs web, optimistic update, how RN renders to native views",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "to-chuc-code",
+   "title": "Tổ chức code cho dễ sửa",
+   "level": "Middle",
+   "summary": "Pattern và kiến trúc: phần nào sẽ đổi, phần nào đang phụ thuộc phần nào.",
+   "lessons": [
+    {
+     "id": "coupling",
+     "title": "Coupling, cohesion và hướng phụ thuộc",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "change pressure, code smell, dependency direction, seams",
+     "readFrom": [
+      "dpa-02",
+      "dpa-03"
+     ],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "strategy-state",
+     "title": "Strategy và State: gỡ if/else đúng lúc",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "booking-state-machine"
+     ],
+     "outline": "when if/else is enough, function types, transition table for MONSPORT booking statuses",
+     "readFrom": [
+      "dpa-05",
+      "dpa-07"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "adapter-decorator",
+     "title": "Adapter, Decorator, Factory: bọc thư viện ngoài, thêm log và retry",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [],
+     "outline": "adapter for push/OTP provider, decorator order, middleware as decorator, factory",
+     "readFrom": [
+      "dpa-11",
+      "dpa-12"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "observer-command",
+     "title": "Observer và Command: báo tin và hoàn tác",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [],
+     "outline": "in-process events, leak/unsubscribe, command w/ undo/queue, MONSPORT lobby SSE + Postgres NOTIFY",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "layered-repository",
+     "title": "Layered, Repository, Unit of Work, dependency injection",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "controller/service/repository, DI, composition root, UoW, leaky repository",
+     "readFrom": [
+      "dpa-23",
+      "dpa-24"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "hexagonal-clean",
+     "title": "Hexagonal và Clean Architecture: luật phụ thuộc",
+     "minutes": 45,
+     "scenes": [
+      "dependency-rings"
+     ],
+     "sims": [],
+     "outline": "ports, driving/driven adapters, use case, DIP, fakes + contract tests, folder tree of a Go service",
+     "readFrom": [
+      "dpa-27",
+      "dpa-33"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "modular-monolith",
+     "title": "Modular monolith, vertical slice và khi nào chia tầng là thừa",
+     "minutes": 35,
+     "scenes": [
+      "dependency-rings"
+     ],
+     "sims": [],
+     "outline": "module by capability, public API, data ownership, over-layering, dependency-cruiser rules in MONSPORT",
+     "readFrom": [
+      "dpa-39",
+      "dpa-41"
+     ],
+     "exercises": [
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "api-su-co",
+   "title": "API tốt và dữ liệu đúng khi có sự cố",
+   "level": "Middle",
+   "summary": "Timeout, retry, crash xảy ra mỗi ngày. Dữ liệu vẫn phải đúng.",
+   "lessons": [
+    {
+     "id": "rest-api",
+     "title": "Thiết kế REST API: status code, error model, kiểm tra payload",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "resources, methods semantics, Problem Details RFC 9457, validation, Zod contract in MONSPORT",
+     "readFrom": [
+      "sd6-03",
+      "sd6-04"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "phien-ban-phan-trang",
+     "title": "Phân trang cursor, đổi API không làm hỏng app cũ",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [],
+     "outline": "offset vs keyset, breaking change, versioning, deprecation, contract test",
+     "readFrom": [
+      "sd6-06",
+      "sd6-10"
+     ],
+     "exercises": [
+      "sql",
+      "go"
+     ]
+    },
+    {
+     "id": "grpc-graphql-webhook",
+     "title": "gRPC, GraphQL, webhook: chọn cái nào cho ai",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [],
+     "outline": "protobuf field numbers, deadlines, N+1, webhook signature + replay, choice table",
+     "readFrom": [
+      "sd6-17",
+      "sd6-23"
+     ],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "timeout-retry",
+     "title": "Timeout, retry, backoff và jitter",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "retry-storm"
+     ],
+     "outline": "ambiguous result, which errors retry, exponential backoff + jitter, retry budget, context deadline",
+     "readFrom": [
+      "sd2-01",
+      "sd2-04"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "idempotency",
+     "title": "Idempotency key: retry mà không trừ tiền hai lần",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "idempotency-key"
+     ],
+     "outline": "key scope, stored response, concurrent same key, fingerprint, expiry",
+     "readFrom": [
+      "sd2-05",
+      "sd2-15"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "outbox-inbox",
+     "title": "Outbox và inbox: ghi database và gửi tin không lệch nhau",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "outbox-crash"
+     ],
+     "outline": "dual write problem, relay, at-least-once, dedupe inbox, MONSPORT Notification.pushedAt claim",
+     "readFrom": [
+      "sd2-07",
+      "sd2-08"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "lease-reconcile",
+     "title": "Lease, fencing token, reconciliation và compensation",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "lease-fencing"
+     ],
+     "outline": "zombie worker, SKIP LOCKED, fencing, reconcile, compensation, seat hold (confirmDeadline)",
+     "readFrom": [
+      "sd2-09",
+      "sd2-10"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "docker-k8s-cloud",
+   "title": "Docker, Kubernetes và cloud",
+   "level": "Middle",
+   "summary": "App chạy trên máy ai, ở đâu, tự hồi phục thế nào.",
+   "lessons": [
+    {
+     "id": "container",
+     "title": "Container là gì: khác máy ảo ở chỗ nào",
+     "minutes": 35,
+     "scenes": [
+      "vm-vs-container"
+     ],
+     "sims": [],
+     "outline": "namespaces, cgroups, overlayfs, hypervisor, OCI, container is a process, WSL2 on Windows",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "dockerfile",
+     "title": "Dockerfile, image layer và build nhanh",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "image-layers"
+     ],
+     "outline": "layers, cache order, multi-stage, non-root, .dockerignore, distroless; dissect MONSPORT Dockerfile; Dockerfile of this app",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "file"
+     ]
+    },
+    {
+     "id": "compose",
+     "title": "Docker Compose: chạy app, database, cache cùng lúc",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [],
+     "outline": "service DNS, bridge network, port mapping, volume, healthcheck, env/secrets, state in container is lost",
+     "readFrom": [],
+     "exercises": [
+      "file"
+     ]
+    },
+    {
+     "id": "kubernetes",
+     "title": "Kubernetes: Pod, Deployment, Service và vòng lặp tự sửa",
+     "minutes": 50,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [],
+     "outline": "desired state, control plane, scheduler, kubelet, etcd, reconcile loop, labels/selectors, service/ingress; kubectl lab with Docker Desktop",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "go"
+     ]
+    },
+    {
+     "id": "k8s-van-hanh",
+     "title": "Vận hành trên Kubernetes: probe, resource, HPA, rolling update",
+     "minutes": 45,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "liveness/readiness, graceful shutdown, requests/limits + cgroup throttling/OOM, HPA, rollback, configmap/secret, statefulset",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "go"
+     ]
+    },
+    {
+     "id": "cloud",
+     "title": "Bên dưới cloud: datacenter, region, máy ảo, serverless",
+     "minutes": 45,
+     "scenes": [
+      "cloud-datacenter"
+     ],
+     "sims": [],
+     "outline": "rack, hypervisor, AZ/region, block vs object storage, managed DB, Cloud Run model, cost, shared responsibility; MONSPORT on Cloud Run + Cloud SQL in asia-southeast1",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "cicd",
+     "title": "CI/CD, hạ tầng bằng code và giữ bí mật",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "pipeline, artifact, migration order expand/contract, canary/blue-green, IaC, secret manager; MONSPORT GitHub workflow",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "sql"
+     ]
+    },
+    {
+     "id": "quan-sat",
+     "title": "Log, metric, trace, p99 và SLO",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "RED/USE, percentiles, structured logs, trace spans, SLI/SLO/error budget, alerts",
+     "readFrom": [
+      "sd1-23",
+      "sd1-04"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "chiu-tai",
+   "title": "Hệ thống chịu tải",
+   "level": "Senior",
+   "summary": "Ước lượng, tìm điểm nghẽn, rồi mới thêm thành phần.",
+   "lessons": [
+    {
+     "id": "uoc-luong",
+     "title": "Ước lượng tải: Little’s Law, băng thông, dung lượng",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "requirements to numbers, peak vs avg, storage, bandwidth, headroom, constraints",
+     "readFrom": [
+      "sd1-06",
+      "sd1-05"
+     ],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "load-balancer",
+     "title": "Load balancer và app stateless",
+     "minutes": 40,
+     "scenes": [
+      "load-balancer-3d"
+     ],
+     "sims": [],
+     "outline": "L4/L7, round robin vs least conn, health check, N+1, session store, sticky, bottleneck moves to DB (USE)",
+     "readFrom": [
+      "sd1-08",
+      "sd1-16"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cache",
+     "title": "Cache: hit ratio, TTL, xóa cache và cache stampede",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "cache-stampede"
+     ],
+     "outline": "cache-aside, key design, invalidation race, single-flight, jitter, SWR, CDN",
+     "readFrom": [
+      "sd3-11",
+      "sd3-12"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "qua-tai",
+     "title": "Khi quá tải: p99, giới hạn đồng thời, load shedding",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "utilization curve, goodput, concurrency limit, bounded queue, pool sizing, priority shedding",
+     "readFrom": [
+      "sd3-02",
+      "sd3-03"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "rate-limit",
+     "title": "Rate limiting: token bucket và 429",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "token-bucket"
+     ],
+     "outline": "client key, token bucket vs window, shared counter, Retry-After; MONSPORT AuthThrottle fixed window",
+     "readFrom": [
+      "sd3-04"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "circuit-breaker",
+     "title": "Circuit breaker, bulkhead và chia deadline",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "circuit-breaker"
+     ],
+     "outline": "cascading failure, breaker states, bulkhead pools, deadline budget, graceful degradation",
+     "readFrom": [
+      "sd3-17",
+      "sd3-15"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "queue-event",
+     "title": "Queue, pub/sub, event log: partition key, lag, DLQ",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "partition-log"
+     ],
+     "outline": "delivery models, consumer group, ordering, poison message, retention, choosing",
+     "readFrom": [
+      "sd5-02",
+      "sd5-05"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "saga-cqrs",
+     "title": "Saga, CQRS và event sourcing: khi nào đáng dùng",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "saga-flow"
+     ],
+     "outline": "choreography vs orchestration, compensation, read model, event store expected version, CRUD + audit is often enough",
+     "readFrom": [
+      "sd5-12",
+      "sd5-25"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "du-lieu-phan-tan",
+   "title": "Dữ liệu trên nhiều máy",
+   "level": "Senior",
+   "summary": "Replica, bầu leader, shard: bản nào đáng tin và ghi vào đâu.",
+   "lessons": [
+    {
+     "id": "replication",
+     "title": "Replication và lag: đọc lại thứ mình vừa ghi",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "replication-lag"
+     ],
+     "outline": "WAL shipping, sync/async, stale reads, read-your-writes via LSN, monotonic reads, replica is not backup, RPO/RTO/PITR",
+     "readFrom": [
+      "sd4-03",
+      "sd4-05"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "bau-leader",
+     "title": "Quorum, bầu leader và split brain",
+     "minutes": 50,
+     "scenes": [
+      "leader-election"
+     ],
+     "sims": [
+      "quorum-rw"
+     ],
+     "outline": "partial failure, clocks, Lamport, majority, Raft terms, fencing old primary, R+W>N, CAP",
+     "readFrom": [
+      "sd4-08",
+      "sd4-09"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "sharding",
+     "title": "Partition, sharding và consistent hashing",
+     "minutes": 50,
+     "scenes": [
+      "hash-ring"
+     ],
+     "sims": [],
+     "outline": "when not to shard, shard key, co-location, modulo vs ring vs directory, hot key, unique ids, lookup index",
+     "readFrom": [
+      "sd4b-01",
+      "sd4b-05"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "chuyen-du-lieu",
+     "title": "Chuyển dữ liệu khi app vẫn chạy",
+     "minutes": 40,
+     "scenes": [
+      "hash-ring"
+     ],
+     "sims": [],
+     "outline": "backfill, dual write, change capture, verify, cutover with epoch, rollback, expand/contract",
+     "readFrom": [
+      "sd4b-10",
+      "sd4b-11"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "bao-mat",
+     "title": "Bảo mật hệ thống: nghĩ như người tấn công để phòng thủ",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [],
+     "outline": "threat model, OWASP Top 10, injection, IDOR, SSRF, secrets, least privilege, supply chain, audit log; defensive",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "capstone",
+     "title": "Bài cuối: thiết kế lại MONSPORT cho tải gấp 100 lần",
+     "minutes": 60,
+     "scenes": [
+      "cloud-datacenter",
+      "k8s-cluster"
+     ],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "requirements, estimate, staged evolution by symptom, compare two options with numbers, ADR, incident drill; exercises: capacity calculator + mini booking service",
+     "readFrom": [
+      "sd1-22",
+      "sd1-14"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  }
+ ]
+}

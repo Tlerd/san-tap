@@ -1,0 +1,15 @@
+{
+  "summary": "Vì sao hai người cùng đặt được một sân dù code đã kiểm tra trùng, và ba cách chặn: khóa, ràng buộc, cô lập.",
+  "goals": [
+    "Sau bài này bạn đọc được timeline của hai request chạy xen kẽ và chỉ ra chỗ hở.",
+    "Bạn viết được hàm đặt sân không bao giờ cho trùng giờ, kể cả khi 50 người bấm cùng lúc.",
+    "Bạn chọn được giữa khóa dòng, ràng buộc loại trừ và mức cô lập cao hơn."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Transaction Isolation", "url": "https://www.postgresql.org/docs/current/transaction-iso.html", "kind": "docs" },
+    { "title": "PostgreSQL: Explicit Locking", "url": "https://www.postgresql.org/docs/current/explicit-locking.html", "kind": "docs" },
+    { "title": "PostgreSQL: Exclusion Constraints", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "Đọc timeline của hai request chạy song song để tìm race condition", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-02", "kind": "200lab" }
+  ]
+}

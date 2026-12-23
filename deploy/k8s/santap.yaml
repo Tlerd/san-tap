@@ -1,0 +1,42 @@
+# Chạy thử trên Kubernetes của Docker Desktop:
+#   docker build -t santap:local .
+#   kubectl apply -f deploy/k8s/santap.yaml
+#   kubectl port-forward service/santap 8080:8080
+apiVersion: v1
+kind: PersistentVolumeClaim
+metadata: { name: santap-data }
+spec:
+  accessModes: [ReadWriteOnce]
+  resources: { requests: { storage: 1Gi } }
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata: { name: santap }
+spec:
+  # SQLite là một file trên một ổ đĩa, nên chỉ được một bản chạy tại một thời điểm.
+  replicas: 1
+  strategy: { type: Recreate }
+  selector: { matchLabels: { app: santap } }
+  template:
+    metadata: { labels: { app: santap } }
+    spec:
+      automountServiceAccountToken: false
+      securityContext: { runAsNonRoot: true, runAsUser: 10001, fsGroup: 10001 }
+      containers:
+        - name: santap
+          image: santap:local
+          imagePullPolicy: IfNotPresent
+          ports: [{ containerPort: 8080 }]
+          readinessProbe: { httpGet: { path: /api/health, port: 8080, httpHeaders: [{ name: Host, value: localhost }] }, periodSeconds: 5 }
+          livenessProbe: { httpGet: { path: /api/health, port: 8080, httpHeaders: [{ name: Host, value: localhost }] }, initialDelaySeconds: 10, periodSeconds: 20 }
+          resources: { requests: { cpu: 250m, memory: 256Mi }, limits: { memory: 2Gi } }
+          securityContext: { allowPrivilegeEscalation: false, capabilities: { drop: [ALL] } }
+          volumeMounts: [{ name: data, mountPath: /data }]
+      volumes: [{ name: data, persistentVolumeClaim: { claimName: santap-data } }]
+---
+apiVersion: v1
+kind: Service
+metadata: { name: santap }
+spec:
+  selector: { app: santap }
+  ports: [{ port: 8080, targetPort: 8080 }]

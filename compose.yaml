@@ -1,0 +1,19 @@
+# Chỉ mở cổng cho chính máy này. Bộ chấm chạy code bất kỳ, đừng đổi thành "8080:8080".
+services:
+  santap:
+    build: .
+    ports: ["127.0.0.1:8080:8080"]
+    volumes: ["santap-data:/data"]
+    read_only: true
+    tmpfs: ["/tmp:exec,size=1g", "/home/hoc:exec,uid=10001,size=1g"]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    mem_limit: 2g
+    pids_limit: 512
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost:8080/api/health"]
+      interval: 10s
+      timeout: 3s
+      retries: 5
+volumes:
+  santap-data:

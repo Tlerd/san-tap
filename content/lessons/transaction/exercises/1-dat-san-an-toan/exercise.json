@@ -1,0 +1,10 @@
+{
+  "title": "Đặt sân không bao giờ trùng, nhưng không bắt sân khác chờ",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 2,
+  "prompt": "Service này chạy một bản duy nhất, nên khóa trong bộ nhớ là đủ. `Repo` của bài **chậm có chủ đích**: giữa kiểm tra và ghi luôn có chỗ cho người khác chen vào.\n\nSửa `Book` sao cho:\n\n- 50 người cùng đặt một khung giờ thì đúng **một** người được. Những người còn lại nhận `ErrTaken`.\n- Hai khung giờ đứng cạnh nhau (19:00–20:00 và 20:00–21:00) đều đặt được.\n- Đặt sân 5 **không phải chờ** một lần đặt sân 3 đang dở.\n\nBạn được thêm field vào `Service` và thêm hàm phụ. Giữ nguyên chữ ký của `NewService` và `Book`.",
+  "hints": [
+    "Khóa phải bao trùm cả `HasOverlap` lẫn `Insert`. Khóa riêng từng câu thì khoảng hở vẫn còn.",
+    "Một mutex chung cho cả service sẽ làm sân 5 chờ sân 3. Bạn cần một mutex cho **mỗi** sân: `map[int]*sync.Mutex`.",
+    "Bản thân map cũng bị nhiều goroutine dùng chung. Viết `lockFor(courtID)`: khóa `s.mu`, lấy hoặc tạo mutex của sân, mở `s.mu`, rồi trả mutex về."
+  ]
+}

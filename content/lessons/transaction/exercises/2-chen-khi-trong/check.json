@@ -1,0 +1,10 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, start_min INTEGER NOT NULL, end_min INTEGER NOT NULL, customer TEXT NOT NULL, status TEXT NOT NULL);",
+  "cases": [
+    { "name": "bảng trống thì đặt được", "seed": "", "after": "SELECT court_id, start_min, end_min, customer, status FROM booking ORDER BY id" },
+    { "name": "đã có 19:30-20:30 CONFIRMED thì không chèn", "seed": "INSERT INTO booking VALUES (1, 3, 1170, 1230, 'An', 'CONFIRMED');", "after": "SELECT customer, status FROM booking ORDER BY id" },
+    { "name": "đơn cũ đã CANCELLED thì vẫn đặt được", "seed": "INSERT INTO booking VALUES (1, 3, 1140, 1200, 'An', 'CANCELLED');", "after": "SELECT customer, status FROM booking ORDER BY id" },
+    { "name": "đơn đứng cạnh 20:00-21:00 không tính là trùng", "seed": "INSERT INTO booking VALUES (1, 3, 1200, 1260, 'An', 'PENDING');", "after": "SELECT customer, status FROM booking ORDER BY id" },
+    { "name": "trùng giờ nhưng ở sân 5 thì vẫn đặt được", "seed": "INSERT INTO booking VALUES (1, 5, 1140, 1200, 'An', 'CONFIRMED');", "after": "SELECT customer, status FROM booking ORDER BY id" }
+  ]
+}

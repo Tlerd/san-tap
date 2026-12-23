@@ -1,0 +1,10 @@
+{
+  "title": "Chèn booking chỉ khi khung giờ còn trống, trong một câu SQL",
+  "kind": "sql", "file": "book.sql", "lang": "sql", "level": 2,
+  "prompt": "Viết **một** câu `INSERT` đặt sân `3`, từ `1140` tới `1200` (19:00–20:00), khách `'Bình'`, trạng thái `'PENDING'`.\n\nCâu lệnh chỉ chèn khi không có booking nào **còn hiệu lực** trùng giờ ở sân đó:\n\n- Còn hiệu lực là `PENDING` hoặc `CONFIRMED`. `CANCELLED` và `REJECTED` không giữ chỗ.\n- Hai booking đứng cạnh nhau không tính là trùng.\n\nNếu trùng thì không chèn dòng nào, và cũng không báo lỗi. App sẽ nhìn số dòng bị ảnh hưởng để biết kết quả.",
+  "hints": [
+    "`INSERT INTO ... SELECT ...` cho phép thêm `WHERE`. `INSERT ... VALUES` thì không.",
+    "Hai khoảng `[a, b)` và `[c, d)` giao nhau khi `a < d AND c < b`.",
+    "Khung câu lệnh: `INSERT INTO booking (court_id, start_min, end_min, customer, status) SELECT 3, 1140, 1200, 'Bình', 'PENDING' WHERE NOT EXISTS (SELECT 1 FROM booking WHERE ...);`"
+  ]
+}

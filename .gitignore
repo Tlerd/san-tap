@@ -1,0 +1,17 @@
+node_modules/
+app/dist/
+app/.expo/
+server/data/
+server/bin/
+docs/ghi-chu/
+*.log
+# Riêng của người học: ghi chú bài có bản quyền và file làm việc nội bộ
+docs/HANDOFF.md
+docs/prompts/
+scripts/next-reads.mjs
+.claude/
+.env*
+*.db
+*.db-shm
+*.db-wal
+*.exe

@@ -1,0 +1,8 @@
+[
+  { "front": "Mẫu lỗi *check-then-act* là gì?", "back": "Kiểm tra một điều rồi hành động dựa trên kết quả đã cũ. Có người chen vào giữa hai bước." },
+  { "front": "Vì sao `BEGIN ... COMMIT` ở mức Read Committed không chặn được đặt trùng?", "back": "Mỗi bên không thấy dòng **chưa commit** của bên kia, nên cả hai cùng thấy sân trống." },
+  { "front": "`SELECT ... FOR UPDATE` giữ khóa tới khi nào?", "back": "Tới khi transaction **commit** hoặc **rollback**." },
+  { "front": "Exclusion constraint hơn khóa trong code ở điểm nào?", "back": "Nó áp cho **mọi** đường ghi, kể cả script và service quên khóa." },
+  { "front": "Cách tránh deadlock khi phải khóa nhiều dòng?", "back": "Luôn khóa theo **cùng một thứ tự**, và giữ transaction ngắn." },
+  { "front": "Vì sao `sync.Mutex` không đủ khi app chạy nhiều bản?", "back": "Mutex nằm trong bộ nhớ của một process. Mỗi bản có mutex riêng." }
+]
