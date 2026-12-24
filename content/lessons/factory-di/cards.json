@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao `bool` \"mặc định bật\" là bẫy trong Go?", "back": "Field không gán là `false`. Đặt mặc định trong hàm khởi tạo hoặc đảo tên (`Muted`)." },
+  { "front": "Factory khác Strategy thế nào?", "back": "Strategy là **cách làm**. Factory **chọn và dựng** cách làm đó ở một chỗ." },
+  { "front": "Khi nào cần Abstract Factory (bộ cùng họ)?", "back": "Khi nhiều phần phải khớp nhau, ví dụ cổng thử đi với biên lai thử. Chọn cả bộ một lần." },
+  { "front": "Singleton gộp hai mục tiêu nào, bỏ cái nào?", "back": "\"Chỉ một bản\" và \"ở đâu cũng lấy được\". Giữ cái đầu, bỏ cái sau bằng cách truyền qua hàm khởi tạo." },
+  { "front": "Composition root làm gì mà phần còn lại không làm?", "back": "Đọc cấu hình, nêu tên kiểu cụ thể, lắp chúng lại, và dừng app khi cấu hình sai." }
+]

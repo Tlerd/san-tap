@@ -1,0 +1,10 @@
+{
+  "title": "Một luật, một chỗ: phí giữ chỗ",
+  "kind": "go", "file": "checkout.go", "lang": "go", "level": 2,
+  "prompt": "`Checkout` đang chép luật phí vào từng nhánh và chưa có phương thức ví. Hãy refactor rồi làm yêu cầu mới.\n\n- Viết `HoldFee(subtotal int64) int64`: 10.000 đ, nhưng đơn từ 400.000 đ thì 0 đ. Số `10_000` chỉ được xuất hiện **một lần** trong file.\n- `tien-mat` cộng thêm 5.000 đ phí thu hộ (luôn thu), trạng thái `CHO_THU`.\n- `chuyen-khoan` có trạng thái `CHO_XAC_NHAN`.\n- Thêm `vi`, trạng thái `DA_TRA`.\n- Phương thức lạ trả `ErrUnknownMethod` và `Receipt{}`.\n\nPhí giữ chỗ xét theo `subtotal`, chưa gồm phí thu hộ.",
+  "hints": [
+    "Tính phần chung trước khi vào `switch`: `total := subtotal + HoldFee(subtotal)`.",
+    "Nhánh tiền mặt chỉ thêm việc riêng của nó: `total + 5_000`.",
+    "Đặt hằng `holdFee = 10_000` rồi chỉ dùng tên đó. `HoldFee` trả `0` khi `subtotal >= 400_000`."
+  ]
+}

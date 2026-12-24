@@ -1,0 +1,10 @@
+{
+  "title": "Adapter đối tác và nhánh \"không biết\"",
+  "kind": "go", "file": "partner.go", "lang": "go", "level": 3,
+  "prompt": "Viết adapter hỏi đối tác và use case dùng nó.\n\n**`Partner.Check(ctx, court, hour)`** gọi `GET {BaseURL}/slots?court=1&hour=18` bằng `ctx`:\n\n- 200 với `{\"free\":true}` là `Free`, `{\"free\":false}` là `Busy`.\n- Hết thời gian chờ (deadline) là `Unknown`, **không** kèm lỗi.\n- Status khác 200, JSON hỏng, thiếu field `free`, hay không kết nối được: trả lỗi.\n\n**`Place(ctx, checker, orders, court, hour)`** trả trạng thái của đơn:\n\n- `Free`: lưu đơn `PENDING`.\n- `Unknown`: lưu đơn `CHECKING`.\n- `Busy`: trả `ErrTaken`, không lưu.\n- Lỗi: trả lỗi, không lưu.",
+  "hints": [
+    "Dùng `http.NewRequestWithContext(ctx, ...)`. Khi `Do` lỗi, kiểm tra `errors.Is(err, context.DeadlineExceeded)`.",
+    "Khai `var body struct{ Free *bool }`. `nil` nghĩa là thiếu field, không phải `false`.",
+    "Trong `Place`, dùng `switch` trên kết quả. Kiểm tra `err` trước `switch`."
+  ]
+}

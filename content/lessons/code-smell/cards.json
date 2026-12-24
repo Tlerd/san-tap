@@ -1,0 +1,7 @@
+[
+  { "front": "Code smell có phải là lỗi không?", "back": "Không. Nó là dấu hiệu **chỗ cần nhìn**. Có sửa hay không còn tùy áp lực thay đổi." },
+  { "front": "Hai câu hỏi cần trả lời trước khi chọn pattern?", "back": "Phần nào sẽ đổi (bằng chứng gì)? Phần nào đang phụ thuộc vào nó?" },
+  { "front": "Bằng chứng nào cho thấy một chỗ đang chịu áp lực thay đổi?", "back": "Lịch sử git và danh sách yêu cầu **thật**. \"Sau này biết đâu cần\" chỉ là đoán." },
+  { "front": "Primitive obsession là gì, sửa bằng gì?", "back": "Dùng `int`, `string` trần cho khái niệm có luật. Tạo kiểu riêng chỉ sinh ra qua hàm kiểm tra." },
+  { "front": "Vì sao refactor và đổi luật phải ở hai commit?", "back": "Test đỏ sẽ chỉ rõ bước nào sai. Trong bước refactor, test cũ không được sửa." }
+]

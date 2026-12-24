@@ -1,0 +1,10 @@
+{
+  "title": "Bỏ kho toàn cục, lắp app ở một chỗ",
+  "kind": "go", "file": "app.go", "lang": "go", "level": 3,
+  "prompt": "`Service` đang dùng kho toàn cục `sharedStore` và luôn thu tiền bằng cổng thử. Sửa để mọi phụ thuộc được truyền vào.\n\n- `NewService(store, kit)`: service chỉ dùng đúng `store` và `kit` nhận được.\n- `Book(court, amount)`: thu tiền bằng `kit.Charge`. Lỗi thu tiền thì trả lỗi và **không lưu gì**. Thu được thì lưu `Booking`, rồi trả số biên lai `kit.ReceiptNo(store.Count())`, đếm sau khi lưu.\n- `Wire(env, key, store)` là composition root. `production` cần `key` và dùng `LiveKit{Key: key}`.\n- `sandbox` dùng `TestKit{}`. Thiếu khóa hoặc môi trường lạ thì trả lỗi.\n\nKhông được còn biến toàn cục giữ kho.",
+  "hints": [
+    "Thêm field `store Store` và `kit Kit` vào `Service`, gán trong `NewService`.",
+    "Trong `Book`: `txn, err := s.kit.Charge(amount)`, lỗi thì `return \"\", err` trước khi `Save`.",
+    "`Wire` là `switch env` chọn kit, sau đó `return NewService(store, kit), nil`."
+  ]
+}

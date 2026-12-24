@@ -1,0 +1,10 @@
+{
+  "title": "Hết ám ảnh int trần: kiểu Slot tự kiểm tra",
+  "kind": "go", "file": "slot.go", "lang": "go", "level": 2,
+  "prompt": "Giờ chơi đang là hai `int` (phút tính từ 00:00) truyền khắp nơi, và mỗi nơi kiểm tra một kiểu. Gom chúng vào `Slot`.\n\n- `NewSlot(start, end)` chỉ chấp nhận khi: cả hai chia hết cho 30, `0 <= start`, `end <= 1440`, và dài ít nhất 60 phút. Sai thì trả `ErrBadSlot`.\n- `Price(rate Rate) int64`: tính **từng nửa giờ**. Nửa giờ bắt đầu trong khoảng 17:00 (1020) tới trước 22:00 (1320) dùng `rate.Peak`, còn lại dùng `rate.Normal`. Giá trong `Rate` là giá **một giờ**.\n- `Overlaps(other Slot) bool`: hai lượt nối đuôi nhau (18:00-19:00 và 19:00-20:00) **không** trùng.\n\nVí dụ (số ví dụ): 16:30-17:30, giá thường 80.000, giá cao điểm 120.000, thành tiền 100.000.",
+  "hints": [
+    "Lặp `for m := s.start; m < s.end; m += 30`, cộng giá giờ của từng nửa giờ rồi chia 2 ở cuối.",
+    "Trùng nhau khi mỗi lượt bắt đầu trước khi lượt kia kết thúc: dùng `<`, không dùng `<=`.",
+    "`return s.start < o.end && o.start < s.end`"
+  ]
+}

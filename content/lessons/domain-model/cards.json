@@ -1,0 +1,8 @@
+[
+  { "front": "Câu hỏi nào giúp đặt một luật vào đúng chỗ?", "back": "**Luật này cần dữ liệu nào?** Chỉ của object thì object giữ. Cần thêm nguồn ngoài thì domain service." },
+  { "front": "Anemic domain model là gì?", "back": "Object chỉ có getter, setter. Luật vẫn ở ngoài, nên trả giá của model mà vẫn chép luật." },
+  { "front": "Active Record khác Data Mapper thế nào?", "back": "Active Record: object tự lưu. Data Mapper: object không biết database, mapper đổi qua lại." },
+  { "front": "Use case giữ gì, domain giữ gì?", "back": "Use case giữ **thứ tự các bước**. Domain giữ **thế nào là hợp lệ**." },
+  { "front": "Humble Object giải quyết gì?", "back": "Chuyển quyết định ra hàm thuần, để phần khó test chỉ còn lấy và gắn dữ liệu." },
+  { "front": "Aggregate mang `version` để làm gì?", "back": "Lưu có điều kiện: không ghi đè thay đổi người khác đã làm sau lúc bạn nạp." }
+]

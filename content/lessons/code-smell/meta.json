@@ -1,0 +1,19 @@
+{
+  "summary": "Đọc code theo câu hỏi \"cái gì sẽ đổi\": nhận ra code smell, lấy bằng chứng từ lịch sử git, rồi sửa từng bước nhỏ có test canh.",
+  "goals": [
+    "Sau bài này bạn gọi tên được sáu code smell và nói được mỗi smell làm thay đổi nào đắt lên.",
+    "Bạn dùng được lịch sử git và danh sách yêu cầu thật để chọn chỗ đáng sửa và chỗ để yên.",
+    "Bạn nói được áp lực thay đổi trước khi nhắc tên bất kỳ pattern nào.",
+    "Bạn làm được một lần refactor mà hành vi không đổi, có test chứng minh."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: CodeSmell", "url": "https://martinfowler.com/bliki/CodeSmell.html", "kind": "docs" },
+    { "title": "Refactoring catalog: Extract Function", "url": "https://refactoring.com/catalog/extractFunction.html", "kind": "docs" },
+    { "title": "Git: git log", "url": "https://git-scm.com/docs/git-log", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "bookings.service.ts", "url": "apps/api/src/modules/bookings/bookings.service.ts", "kind": "monsport" },
+    { "title": "DPA-00: From design patterns to architecture", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-00", "kind": "200lab" },
+    { "title": "DPA-01: Code smells and change pressure", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-01", "kind": "200lab" },
+    { "title": "DPA-02: Dependency direction and change propagation", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-02", "kind": "200lab" }
+  ]
+}

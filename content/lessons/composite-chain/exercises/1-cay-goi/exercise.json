@@ -1,0 +1,10 @@
+{
+  "title": "Cây gói: giá, chặn vòng lặp, duyệt lá",
+  "kind": "go", "file": "bundle.go", "lang": "go", "level": 3,
+  "prompt": "Một `*Bundle` chứa món lẻ (`Item`) và gói con, sâu bao nhiêu tầng cũng được.\n\n- `Price()`: tổng giá các con trừ `Discount`, không âm. Gói con áp giảm giá của nó trước.\n- `Add(child)`: thêm con. Nếu việc thêm tạo **vòng lặp** (thêm chính nó, hoặc thêm một gói đang chứa nó ở bất kỳ tầng nào) thì trả `ErrCycle` và không thêm.\n- `Items()`: iterator `iter.Seq[Item]` đi qua mọi món lẻ ở mọi tầng, theo thứ tự thêm vào. Bên duyệt `break` thì phải dừng ngay.",
+  "hints": [
+    "Viết một hàm phụ `contains(n Node, target *Bundle) bool` đệ quy qua các gói con.",
+    "Trong `Add`: nếu `contains(child, b)` thì `return ErrCycle`.",
+    "Cho hàm duyệt đệ quy trả `bool`: `false` khi `yield` trả `false`, và mọi tầng trên dừng theo."
+  ]
+}

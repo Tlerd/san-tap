@@ -1,0 +1,27 @@
+{
+  "summary": "Đi từ code chia tầng sang ports and adapters bằng các bước nhỏ có test canh, thêm kênh mới, giữ ranh giới bằng kiểm tra import, và biết chỗ nên dừng.",
+  "goals": [
+    "Sau bài này bạn viết được test đặc tả trước khi đổi cấu trúc code cũ.",
+    "Bạn chia một lần đổi kiến trúc thành ba diff: cấu trúc, hành vi, nguồn dữ liệu.",
+    "Bạn thêm được kênh CLI hoặc job mà không chép luật, và dịch đúng ba kết quả của một lời gọi ra ngoài.",
+    "Bạn chọn được mức ranh giới đủ dùng và ghi lại tín hiệu để làm tiếp."
+  ],
+  "sources": [
+    { "title": "Alistair Cockburn: Hexagonal architecture", "url": "https://alistair.cockburn.us/hexagonal-architecture/", "kind": "docs" },
+    { "title": "Jeffrey Palermo: The Onion Architecture, part 1", "url": "https://jeffreypalermo.com/2008/07/the-onion-architecture-part-1/", "kind": "docs" },
+    { "title": "Robert C. Martin: The Clean Architecture", "url": "https://blog.cleancoder.com/uncle-bob/2012/08/13/the-clean-architecture.html", "kind": "docs" },
+    { "title": "Martin Fowler: Contract Test", "url": "https://martinfowler.com/bliki/ContractTest.html", "kind": "docs" },
+    { "title": "Martin Fowler: Test Double", "url": "https://martinfowler.com/bliki/TestDouble.html", "kind": "docs" },
+    { "title": "Go: cmd/go (go list)", "url": "https://pkg.go.dev/cmd/go#hdr-List_packages_or_modules", "kind": "docs" },
+    { "title": "oracle-target.ts", "url": "apps/api/test/oracle-target.ts", "kind": "monsport" },
+    { "title": "DPA-20: Import graph and architecture check", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-20", "kind": "200lab" },
+    { "title": "DPA-28: Driving adapters", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-28", "kind": "200lab" },
+    { "title": "DPA-29: Driven adapters and test doubles", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-29", "kind": "200lab" },
+    { "title": "DPA-32: Onion architecture", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-32", "kind": "200lab" },
+    { "title": "DPA-34: Use case interactor", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-34", "kind": "200lab" },
+    { "title": "DPA-36: Partial boundaries", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-36", "kind": "200lab" },
+    { "title": "DPA-37: Hexagonal, Onion, Clean", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-37", "kind": "200lab" },
+    { "title": "DPA-38: Vertical slices", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-38", "kind": "200lab" },
+    { "title": "DPA-42: Layered to Hexagonal", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-42", "kind": "200lab" }
+  ]
+}

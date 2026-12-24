@@ -1,0 +1,10 @@
+{
+  "title": "Booking tự giữ luật giảm giá và lưu có version",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 3,
+  "prompt": "`Booking` cần giữ invariant, và kho cần chặn ghi đè.\n\n- `ApplyVoucher(off)` và `StaffDiscount(off)`: đơn đã trả tiền thì `ErrPaid`. `off <= 0`, hoặc **tổng** giảm vượt 30% giá, thì `ErrBadDiscount`. Lỗi thì không đổi gì.\n- `Repo.Save(b)`: chỉ ghi khi version đang lưu **bằng** `b.version`. Khác thì trả `ErrConflict`. Ghi thành công thì tăng version của bản lưu **và** của `b`.\n\nĐơn mới qua `NewBooking` có version 0 và chưa có trong kho; lần `Save` đầu được chấp nhận.",
+  "hints": [
+    "Viết một method riêng `addDiscount` và để cả hai method công khai gọi nó.",
+    "Trần tính trên `b.discount + off`, không phải chỉ `off`.",
+    "Trong `Save`: `old, ok := r.rows[b.id]`; nếu `ok && old.version != b.version` thì `ErrConflict`; rồi `b.version++` và lưu `*b`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Humble Object: presenter cho trang chi tiết đơn",
+  "kind": "go", "file": "present.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Present(d Detail) View`, một hàm thuần. Handler chỉ việc gọi nó rồi gắn chữ lên trang.\n\n- `View.When`: giờ Việt Nam (UTC+7), dạng `19:30 24/12/2026`, dù `d.Start` đang ở múi giờ nào.\n- `View.Price`: `0` hiện `Miễn phí`. Còn lại hiện dấu chấm hàng nghìn và chữ `đ`, ví dụ `1.200.000đ`. Giá không âm.\n- `View.Status`: `PENDING` là `Chờ xác nhận`, `CONFIRMED` là `Đã xác nhận`, `CANCELLED` là `Đã hủy`, mã khác là `Không rõ`.\n- `View.ShowCancel`: đúng bằng `d.CanCancel`. Presenter **không** tự suy luật hủy.",
+  "hints": [
+    "`vn := time.FixedZone(\"ICT\", 7*3600)` rồi `d.Start.In(vn).Format(\"15:04 02/01/2006\")`.",
+    "Đổi số thành chuỗi bằng `strconv.FormatInt`, rồi chèn dấu chấm mỗi 3 chữ số tính từ bên phải.",
+    "`for i := len(s) - 3; i > 0; i -= 3 { s = s[:i] + \".\" + s[i:] }`"
+  ]
+}

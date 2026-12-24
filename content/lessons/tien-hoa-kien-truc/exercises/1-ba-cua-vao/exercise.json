@@ -1,0 +1,10 @@
+{
+  "title": "Thêm cửa CSV mà không chép luật",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 2,
+  "prompt": "Luật giờ đang nằm trong HTTP handler. Hãy đưa nó vào use case, để mọi kênh cùng tuân theo.\n\n- `PlaceBooking(repo, o)`: chấp nhận khi `Hours` từ 1 tới 3, `Start >= 0`, và `Start+Hours <= 24`. Sai thì `ErrBadHours` và không lưu.\n- HTTP: thành công 201. JSON hỏng hoặc `ErrBadHours` là 400. Lỗi khác là 500.\n- `ImportCSV(repo, r)`: mỗi dòng là `court,start,hours`. Trả số đơn nhập được và số thứ tự (từ 1) các dòng bị bỏ vì không đọc được hoặc sai luật. Lỗi của `repo` thì dừng và trả lỗi.",
+  "hints": [
+    "Chuyển câu `if` kiểm tra giờ từ handler sang đầu `PlaceBooking`.",
+    "Trong handler và CSV, dùng `errors.Is(err, ErrBadHours)` để phân biệt lỗi luật với lỗi lưu.",
+    "Trong CSV: dòng không tách được thành 3 số thì ghi vào `skipped`. Lỗi không phải `ErrBadHours` thì `return`."
+  ]
+}

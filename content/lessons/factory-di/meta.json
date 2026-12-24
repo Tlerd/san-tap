@@ -1,0 +1,22 @@
+{
+  "summary": "Quyết định \"tạo cái gì\" nên nằm ở đâu: hàm khởi tạo, functional options, factory, bộ cùng họ, và vì sao một biến toàn cục làm test khổ.",
+  "goals": [
+    "Sau bài này bạn chọn được giữa literal, hàm khởi tạo, functional options và Builder cho một struct.",
+    "Bạn viết được factory theo cấu hình, thất bại ngay khi cấu hình lạ hoặc nguy hiểm.",
+    "Bạn nhận ra Singleton ẩn trong biến package và thay bằng dependency injection viết tay.",
+    "Bạn lắp được app ở một composition root cho test, dev và production mà không mở file luật."
+  ],
+  "sources": [
+    { "title": "Effective Go: Constructors and composite literals", "url": "https://go.dev/doc/effective_go#composite_literals", "kind": "docs" },
+    { "title": "Dave Cheney: Functional options for friendly APIs", "url": "https://dave.cheney.net/2014/10/17/functional-options-for-friendly-apis", "kind": "docs" },
+    { "title": "Go: package sync (OnceValue)", "url": "https://pkg.go.dev/sync#OnceValue", "kind": "docs" },
+    { "title": "Martin Fowler: Inversion of Control Containers and the Dependency Injection pattern", "url": "https://martinfowler.com/articles/injection.html", "kind": "docs" },
+    { "title": "main.ts", "url": "apps/api/src/main.ts", "kind": "monsport" },
+    { "title": "otp-config.ts", "url": "apps/api/src/modules/otp/otp-config.ts", "kind": "monsport" },
+    { "title": "push.module.ts", "url": "apps/api/src/modules/push/push.module.ts", "kind": "monsport" },
+    { "title": "DPA-13: Factory and Builder", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-13", "kind": "200lab" },
+    { "title": "DPA-14: Abstract Factory", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-14", "kind": "200lab" },
+    { "title": "DPA-15: Singleton and dependency injection", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-15", "kind": "200lab" },
+    { "title": "DPA-30: Composition root", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-30", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Test đặc tả (characterization test) ghi lại cái gì?", "back": "Hành vi **đang có** của code cũ, kể cả chỗ kỳ, để biết khi nào mình lỡ đổi nó." },
+  { "front": "Thứ tự ba diff khi tách một cổng?", "back": "Cấu trúc, rồi hành vi, rồi nguồn dữ liệu. Mỗi diff test đỏ chỉ có một nguyên nhân." },
+  { "front": "Phân biệt luật với việc dịch của adapter bằng câu nào?", "back": "**Mọi kênh** phải tuân theo thì là luật. Chỉ một kênh quan tâm thì là dịch." },
+  { "front": "Một lời gọi ra ngoài có ít nhất ba kết quả nào?", "back": "Được, không được, **không biết** (hết giờ chờ)." },
+  { "front": "Ba tên Hexagonal, Onion, Clean chung luật gì?", "back": "Import qua ranh giới chỉ hướng **vào trong**." },
+  { "front": "Khi dựng ranh giới từng phần, phải ghi lại gì?", "back": "Chỗ còn hở và tín hiệu nào thì nâng mức." }
+]

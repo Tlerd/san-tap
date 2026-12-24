@@ -1,0 +1,7 @@
+[
+  { "front": "Composite trả lời câu hỏi của nhóm bằng cách nào?", "back": "Hỏi mỗi con cùng câu đó. Lá tự trả lời và dừng đệ quy." },
+  { "front": "Cây gói nạp từ database cần chặn lỗi gì?", "back": "**Vòng lặp** (A chứa B, B chứa A). Đệ quy không dừng và tràn stack." },
+  { "front": "Một chốt trong chuỗi có đúng hai lựa chọn nào?", "back": "Trả lời rồi dừng, hoặc gọi chốt tiếp theo. Quên `return` là làm cả hai." },
+  { "front": "Mediator khác Observer ở đâu?", "back": "Observer chỉ **báo tin**. Mediator **giữ luật** và quyết định việc tiếp theo." },
+  { "front": "Trước khi gỡ một pattern, hỏi ba câu nào?", "back": "Thêm cho thay đổi nào? Nó đã tới hoặc có kế hoạch chưa? Hôm nay nó còn làm việc gì khác?" }
+]

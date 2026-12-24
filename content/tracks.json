@@ -351,6 +351,25 @@
    "summary": "Pattern và kiến trúc: phần nào sẽ đổi, phần nào đang phụ thuộc phần nào.",
    "lessons": [
     {
+     "id": "code-smell",
+     "title": "Code smell và áp lực thay đổi: đọc code trước khi chọn pattern",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "why each request gets harder; smells as evidence of change pressure (long function, shotgun surgery, feature envy, primitive obsession, duplicated rule); use git history and a list of real requests; name the pressure before naming a pattern; safe refactor steps with tests",
+     "readFrom": [
+      "dpa-00",
+      "dpa-01",
+      "dpa-02"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "coupling",
      "title": "Coupling, cohesion và hướng phụ thuộc",
      "minutes": 35,
@@ -404,6 +423,26 @@
      ]
     },
     {
+     "id": "factory-di",
+     "title": "Factory, Builder, Singleton và dependency injection",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "where creation is decided; constructor, literal, functional options, Builder; factory by config; families of parts (Abstract Factory); Singleton as hidden global state and why tests suffer; DI by hand; composition root in main for test, dev, production",
+     "readFrom": [
+      "dpa-13",
+      "dpa-14",
+      "dpa-15",
+      "dpa-30"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "observer-command",
      "title": "Observer và Command: báo tin và hoàn tác",
      "minutes": 35,
@@ -414,6 +453,48 @@
      "outline": "in-process events, leak/unsubscribe, command w/ undo/queue, MONSPORT lobby SSE + Postgres NOTIFY",
      "readFrom": [],
      "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "composite-chain",
+     "title": "Composite, chuỗi xử lý và pattern có sẵn trong ngôn ngữ",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "tree of price rules or venue areas (Composite); middleware as Chain of Responsibility; Null Object; Mediator; patterns Go already gives (iterators with range over func, closures, copy for Prototype); how to remove a pattern that no longer earns its place",
+     "readFrom": [
+      "dpa-10",
+      "dpa-16",
+      "dpa-17",
+      "dpa-18"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "domain-model",
+     "title": "Transaction Script, Domain Model và nơi đặt luật",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "booking-state-machine"
+     ],
+     "outline": "Transaction Script vs Domain Model and when each wins; Active Record vs Data Mapper; service layer and use case; three kinds of service; Humble Object: move decisions out of code that is hard to test; optimistic lock in the aggregate",
+     "readFrom": [
+      "dpa-21",
+      "dpa-22",
+      "dpa-24",
+      "dpa-25",
+      "dpa-31",
+      "dpa-35"
+     ],
+     "exercises": [
+      "go",
       "go"
      ]
     },
@@ -447,6 +528,31 @@
      "readFrom": [
       "dpa-27",
       "dpa-33"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tien-hoa-kien-truc",
+     "title": "Từ nhiều tầng tới Hexagonal: đi từng bước và biết dừng",
+     "minutes": 45,
+     "scenes": [
+      "dependency-rings"
+     ],
+     "sims": [],
+     "outline": "characterization tests first; extract port, move adapter, move wiring; several driving adapters (web, CLI, job); test doubles vs contract tests; vertical slices; partial boundaries and the signal to revisit; import check in CI; Onion, Clean, Hexagonal share one rule; when to stop",
+     "readFrom": [
+      "dpa-20",
+      "dpa-28",
+      "dpa-29",
+      "dpa-32",
+      "dpa-34",
+      "dpa-36",
+      "dpa-37",
+      "dpa-38",
+      "dpa-42"
      ],
      "exercises": [
       "go",

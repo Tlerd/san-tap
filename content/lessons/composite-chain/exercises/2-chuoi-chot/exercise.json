@@ -1,0 +1,10 @@
+{
+  "title": "Chuỗi chốt: đăng nhập, vai trò, thứ tự",
+  "kind": "go", "file": "chain.go", "lang": "go", "level": 2,
+  "prompt": "Ba hàm cho route của chủ sân.\n\n- `Chain(h, a, b, c)`: request đi qua `a` **trước**, rồi `b`, rồi `c`, rồi tới `h`.\n- `RequireUser`: header `X-User` rỗng thì trả 401 và dừng.\n- `RequireRole(role)`: header `X-Role` khác `role` thì trả 403 và dừng.\n\nBản cũ có hai lỗi kinh điển. Test kiểm tra cả việc handler **không** được chạy khi bị chặn.",
+  "hints": [
+    "Bọc từ trong ra ngoài: duyệt danh sách middleware **từ cuối về đầu**.",
+    "Sau khi ghi 401 hoặc 403 phải `return`.",
+    "`for i := len(mws) - 1; i >= 0; i-- { h = mws[i](h) }`"
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "summary": "Cây gói dịch vụ (Composite), chuỗi middleware, Mediator, Null Object, những pattern Go đã viết sẵn, và cách gỡ pattern không còn đáng.",
+  "goals": [
+    "Sau bài này bạn viết được cây gói nhiều tầng bằng một interface, và chặn được vòng lặp trong cây.",
+    "Bạn đọc được một chuỗi middleware: thứ tự chạy và chỗ request bị dừng.",
+    "Bạn nhận ra Iterator, Prototype, Null Object trong tính năng có sẵn của Go.",
+    "Bạn gỡ được một lớp pattern thừa mà không đổi hành vi."
+  ],
+  "sources": [
+    { "title": "Go blog: Range Over Function Types", "url": "https://go.dev/blog/range-functions", "kind": "docs" },
+    { "title": "Go: package slices (Clone)", "url": "https://pkg.go.dev/slices#Clone", "kind": "docs" },
+    { "title": "Go: package log/slog (DiscardHandler)", "url": "https://pkg.go.dev/log/slog#DiscardHandler", "kind": "docs" },
+    { "title": "Go: package net/http (Handler)", "url": "https://pkg.go.dev/net/http#Handler", "kind": "docs" },
+    { "title": "Martin Fowler: Yagni", "url": "https://martinfowler.com/bliki/Yagni.html", "kind": "docs" },
+    { "title": "security-headers.ts", "url": "apps/api/src/security-headers.ts", "kind": "monsport" },
+    { "title": "session.guard.ts", "url": "apps/api/src/modules/auth/session.guard.ts", "kind": "monsport" },
+    { "title": "DPA-10: Composite", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-10", "kind": "200lab" },
+    { "title": "DPA-16: Iterator, Prototype, Memento, Interpreter, Visitor", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-16", "kind": "200lab" },
+    { "title": "DPA-17: Chain of Responsibility, Mediator, Bridge, Flyweight, Null Object", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-17", "kind": "200lab" },
+    { "title": "DPA-18: Removing patterns", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-18", "kind": "200lab" }
+  ]
+}

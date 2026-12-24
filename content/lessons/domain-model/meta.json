@@ -1,0 +1,25 @@
+{
+  "summary": "Luật nên nằm ở đâu: Transaction Script hay Domain Model, Active Record hay Data Mapper, use case, ba loại \"service\", và Humble Object.",
+  "goals": [
+    "Sau bài này bạn gọi đúng tên phong cách của code đang có và biết khi nào đáng đổi.",
+    "Bạn viết được một Booking tự giữ invariant, không để hai thao tác chép luật của nhau.",
+    "Bạn xếp được một dòng code vào use case, domain hay hạ tầng bằng câu hỏi \"luật này cần dữ liệu nào\".",
+    "Bạn tách được quyết định ra khỏi code khó test theo kiểu Humble Object."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: Transaction Script", "url": "https://martinfowler.com/eaaCatalog/transactionScript.html", "kind": "docs" },
+    { "title": "Martin Fowler: Domain Model", "url": "https://martinfowler.com/eaaCatalog/domainModel.html", "kind": "docs" },
+    { "title": "Martin Fowler: Data Mapper", "url": "https://martinfowler.com/eaaCatalog/dataMapper.html", "kind": "docs" },
+    { "title": "Martin Fowler: Service Layer", "url": "https://martinfowler.com/eaaCatalog/serviceLayer.html", "kind": "docs" },
+    { "title": "Martin Fowler: Anemic Domain Model", "url": "https://martinfowler.com/bliki/AnemicDomainModel.html", "kind": "docs" },
+    { "title": "Martin Fowler: Humble Object", "url": "https://martinfowler.com/bliki/HumbleObject.html", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "bookings.service.ts", "url": "apps/api/src/modules/bookings/bookings.service.ts", "kind": "monsport" },
+    { "title": "DPA-21: Transaction Script versus Domain Model", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-21", "kind": "200lab" },
+    { "title": "DPA-22: Active Record versus Data Mapper", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-22", "kind": "200lab" },
+    { "title": "DPA-24: Unit of Work and Optimistic Offline Lock", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-24", "kind": "200lab" },
+    { "title": "DPA-25: Service Layer and use cases", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-25", "kind": "200lab" },
+    { "title": "DPA-31: DDD layered architecture", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-31", "kind": "200lab" },
+    { "title": "DPA-35: Humble Object", "url": "https://learn.200lab.io/courses/nen-tang-ve-design-patterns-layered-architecture-hexagonal-va-clean-architecture/lessons/dpa-35", "kind": "200lab" }
+  ]
+}

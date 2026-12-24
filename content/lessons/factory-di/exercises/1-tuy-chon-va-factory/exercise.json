@@ -1,0 +1,10 @@
+{
+  "title": "Options có mặc định và factory biết từ chối",
+  "kind": "go", "file": "reminder.go", "lang": "go", "level": 2,
+  "prompt": "Viết hai thứ.\n\n**1. `NewReminder(sender, opts...)`**\n\n- Mặc định: nhắc trước 120 phút, âm thanh **bật**.\n- `WithLead(minutes)` đổi số phút. `Silent()` tắt âm thanh.\n- `sender` là `nil`, hoặc số phút `<= 0`, thì trả lỗi và `nil`.\n- Option của reminder này không được ảnh hưởng reminder khác.\n\n**2. `NewSender(env, key)`**\n\n- `production` cần `key`, trả `*SMSSender` mang khóa đó. Thiếu khóa thì lỗi.\n- `staging` và `dev` trả `*LogSender`.\n- Môi trường khác, kể cả chuỗi rỗng, trả lỗi và sender `nil`.",
+  "hints": [
+    "Tạo `r := &Reminder{...}` với mặc định **bên trong** hàm, mỗi lần gọi một cái mới.",
+    "Chạy `for _, o := range opts { o(r) }` rồi mới kiểm tra `lead`.",
+    "Dùng `switch env` và để nhánh cuối cùng trả lỗi. Không có `default` trả sender nào."
+  ]
+}
