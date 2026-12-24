@@ -1,0 +1,23 @@
+{
+  "summary": "Job nhiều bước phải ghi ý định và kết quả từng bước, để sau khi sập biết bỏ qua, hỏi lại, gửi lại hay bù.",
+  "goals": [
+    "Sau bài này bạn thiết kế được bảng checkpoint để một job chạy lại từ đầu mà không làm lại bước đã xong.",
+    "Bạn đọc một timeline lỗi và chọn đúng giữa gửi lại, đối soát, bù và gọi người trực.",
+    "Bạn biến mỗi lần chạy theo lịch, và mỗi lời gọi công cụ của AI agent, thành một dòng có ràng buộc duy nhất."
+  ],
+  "sources": [
+    { "title": "Temporal: Workflow Definition (deterministic constraints)", "url": "https://docs.temporal.io/workflow-definition", "kind": "docs" },
+    { "title": "Microsoft Azure Architecture: Compensating Transaction pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/compensating-transaction", "kind": "docs" },
+    { "title": "PostgreSQL: Partial Indexes", "url": "https://www.postgresql.org/docs/current/indexes-partial.html", "kind": "docs" },
+    { "title": "Model Context Protocol: Tools", "url": "https://modelcontextprotocol.io/specification/2025-06-18/server/tools", "kind": "docs" },
+    { "title": "mcp.service.ts (request_booking, MaybeRanError)", "url": "apps/api/src/modules/mcp/mcp.service.ts", "kind": "monsport" },
+    { "title": "After a timeout or crash, did the external command run?", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-00", "kind": "200lab" },
+    { "title": "The client timed out but the server keeps working", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-03", "kind": "200lab" },
+    { "title": "Where does a crashed multi-step job resume?", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-11", "kind": "200lab" },
+    { "title": "After a crash, ask the partner before retrying", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-12", "kind": "200lab" },
+    { "title": "An agent re-calls the refund tool and pays twice", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-13", "kind": "200lab" },
+    { "title": "Undo completed steps when a later step fails", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-14", "kind": "200lab" },
+    { "title": "Read the failure timeline: retry, reconcile or compensate", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-17", "kind": "200lab" },
+    { "title": "Every scheduled run is a row", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-18", "kind": "200lab" }
+  ]
+}

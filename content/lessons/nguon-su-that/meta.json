@@ -1,0 +1,21 @@
+{
+  "summary": "Biết dữ liệu nào là gốc, dữ liệu nào dựng lại được, rồi đặt bảng khổng lồ, file ảnh và link ngắn vào đúng chỗ.",
+  "goals": [
+    "Sau bài này bạn vẽ được đường đi của một request và chỉ ra trạng thái đang nằm ở đâu.",
+    "Bạn dựng lại được một bản dữ liệu dẫn xuất từ nguồn sự thật, và nói trước nó được cũ bao lâu.",
+    "Bạn chọn được giữa chia partition, sharding và object storage, và cho client tải file lên bằng link ký sẵn."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Table Partitioning", "url": "https://www.postgresql.org/docs/current/ddl-partitioning.html", "kind": "docs" },
+    { "title": "Amazon S3: presigned URL", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/using-presigned-url.html", "kind": "docs" },
+    { "title": "Amazon S3: POST policy (content-length-range)", "url": "https://docs.aws.amazon.com/AmazonS3/latest/API/sigv4-HTTPPOSTConstructPolicy.html", "kind": "docs" },
+    { "title": "Cloud Run: Container runtime contract", "url": "https://cloud.google.com/run/docs/container-contract", "kind": "docs" },
+    { "title": "finance.service.ts (getDashboard)", "url": "apps/api/src/modules/finance/finance.service.ts", "kind": "monsport" },
+    { "title": "The request path and where state lives", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-01", "kind": "200lab" },
+    { "title": "Source of truth: which data is original, which can be rebuilt", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-07", "kind": "200lab" },
+    { "title": "Read replicas take read load off the primary", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-11", "kind": "200lab" },
+    { "title": "Partition a huge table; shard when one machine cannot keep up", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-12", "kind": "200lab" },
+    { "title": "Move files out of the database: object storage and CDN", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-13", "kind": "200lab" },
+    { "title": "URL shortener from requirements to architecture", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-15", "kind": "200lab" }
+  ]
+}

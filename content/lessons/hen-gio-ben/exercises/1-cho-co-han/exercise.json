@@ -1,0 +1,10 @@
+{
+  "title": "Chờ chuyển khoản: có hạn, có token, không hủy nhầm",
+  "kind": "go", "file": "wait.go", "lang": "go", "level": 3,
+  "prompt": "Sửa ba hàm. Giờ hiện tại luôn được truyền vào qua `now`. Một wait còn hạn khi `now` **trước** `ExpiresAt`.\n\n**`Open`**: chỉ mở khi booking đang `pending`, ngược lại trả `ErrNotPending`. Wait `waiting` cũ của booking đó đổi thành `cancelled`.\n\n**`Callback`** trả một trong:\n\n- `confirmed`: wait còn `waiting` và còn hạn; wait thành `resolved`, booking thành `confirmed`.\n- `duplicate`: wait đã `resolved`.\n- `superseded`: wait đã `cancelled`.\n- `late`: đã `expired`, hoặc quá hạn dù timer chưa chạy.\n- `unknown`: không có token.\n\n**`FireDue`**: xử lý các wait `waiting` đã quá hạn, cũ nhất trước, **tối đa `limit`** dòng mỗi lần gọi. Gọi `release(bookingID)`; thành công thì wait và booking thành `expired`, lỗi thì để nguyên cho lần sau. Trả số dòng đã hết hạn xong.",
+  "hints": [
+    "`Callback` cần xét theo thứ tự: không có token, rồi `resolved`, rồi `cancelled`, rồi quá hạn. `!now.Before(w.ExpiresAt)` nghĩa là đã quá hạn.",
+    "`Open` duyệt mọi wait và đổi dòng `waiting` cùng `BookingID` thành `cancelled` trước khi thêm dòng mới.",
+    "`FireDue`: gom các wait đến hạn vào một slice, `slices.SortFunc` theo `ExpiresAt`, cắt còn `limit`, rồi chỉ đổi trạng thái khi `release` trả `nil`."
+  ]
+}

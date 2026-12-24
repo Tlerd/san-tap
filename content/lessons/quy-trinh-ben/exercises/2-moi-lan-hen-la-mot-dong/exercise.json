@@ -1,0 +1,10 @@
+{
+  "title": "Scheduler sống lại: chèn đủ mọi lần hẹn đã lỡ",
+  "kind": "sql", "file": "schedule.sql", "lang": "sql", "level": 3,
+  "prompt": "Hai bảng: `job(name, every_sec)` và `job_run(job, scheduled_for, status)` có `UNIQUE (job, scheduled_for)`. Thời gian là số giây, bây giờ là `3600`. Mỗi job đã có ít nhất một dòng trong `job_run`.\n\nViết **một** câu lệnh chèn, cho mỗi job, **mọi** lần hẹn sau dòng muộn nhất đã ghi và không quá `3600`:\n\n- lần hẹn kế tiếp bằng lần trước cộng `every_sec`;\n- dòng mới có `status = 'pending'`;\n- dòng đã có giữ nguyên, hai scheduler cùng chạy không gây lỗi.",
+  "hints": [
+    "Bạn cần sinh một dãy giờ. Dùng `WITH RECURSIVE`: hàng đầu là `MAX(scheduled_for) + every_sec` của mỗi job.",
+    "Phần đệ quy cộng thêm `every_sec` khi giá trị mới còn không quá 3600. Lọc `WHERE at <= 3600` lần nữa ở câu chèn, cho job chưa tới hẹn.",
+    "`WITH RECURSIVE slot(job, every_sec, at) AS (SELECT ... GROUP BY j.name UNION ALL SELECT job, every_sec, at + every_sec FROM slot WHERE at + every_sec <= 3600) INSERT INTO job_run(...) SELECT job, at, 'pending' FROM slot WHERE at <= 3600 ON CONFLICT DO NOTHING;`"
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Hàng đợi giao lại job. Nó giao lại cái gì, không giao lại cái gì?", "back": "Giao lại **tin nhắn**, không giao lại **tiến độ**. Tiến độ phải nằm trong database." },
+  { "front": "Vì sao phần điều phối của quy trình bền phải tất định?", "back": "Để replay đi đúng đường cũ. Giờ, số ngẫu nhiên, UUID phải sinh trong một bước đã lưu." },
+  { "front": "Thấy checkpoint `started` thì làm gì?", "back": "**Hỏi đối tác** theo mã tham chiếu trước. Họ không thấy thì gửi lại với cùng key." },
+  { "front": "Gửi lại, đối soát, bù: mỗi cái làm gì?", "back": "Gửi lại: cùng key, cùng tham số. Đối soát: chỉ đọc rồi sửa sổ mình. Bù: làm hành động ngược." },
+  { "front": "Ràng buộc nào chặn hai dòng cho một giờ hẹn, và ràng buộc nào chặn chạy chồng?", "back": "`UNIQUE (job, scheduled_for)`. Partial unique index: mỗi job một dòng `running`." },
+  { "front": "Vì sao tool-call ID không làm được idempotency key?", "back": "Model gọi lại thì sinh ID mới. Key phải do runtime ghi trước khi gọi." }
+]

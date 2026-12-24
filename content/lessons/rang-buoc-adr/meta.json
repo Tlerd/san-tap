@@ -1,0 +1,21 @@
+{
+  "summary": "Đi từ câu yêu cầu tới quyết định: ghi ràng buộc trước, giữ hai phương án thật, so bằng số và ghi ADR có điều kiện đảo ngược.",
+  "goals": [
+    "Sau bài này bạn tách được yêu cầu chức năng, phi chức năng và ràng buộc, rồi gạch phương án kèm lý do có nguồn.",
+    "Bạn so hai phương án bằng con số có điều kiện, qua ngưỡng bắt buộc trước rồi mới tới thứ tự ưu tiên.",
+    "Bạn viết được một ADR mà sáu tháng sau người khác biết khi nào cần mở lại."
+  ],
+  "sources": [
+    { "title": "Michael Nygard: Documenting Architecture Decisions", "url": "https://cognitect.com/blog/2011/11/15/documenting-architecture-decisions", "kind": "docs" },
+    { "title": "PostgreSQL: Hot Standby", "url": "https://www.postgresql.org/docs/current/hot-standby.html", "kind": "docs" },
+    { "title": "PostgreSQL: EXPLAIN", "url": "https://www.postgresql.org/docs/current/using-explain.html", "kind": "docs" },
+    { "title": "ADR 0004: sự kiện phòng chờ qua Postgres NOTIFY", "url": "docs/en/adr/2026/10/2026-10-18-0004-su-kien-phong-cho-qua-postgres-notify.md", "kind": "monsport" },
+    { "title": "Design starts from requirements, peak load and constraints", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-00", "kind": "200lab" },
+    { "title": "All tests pass, feature still unusable: missing non-functional requirements", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-02", "kind": "200lab" },
+    { "title": "Write constraints first and drop options before comparing", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-03", "kind": "200lab" },
+    { "title": "Keeping reports from slowing order placement", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-18", "kind": "200lab" },
+    { "title": "Two real design options for one requirement", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-19", "kind": "200lab" },
+    { "title": "Compare design options with numbers, not pros and cons", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-20", "kind": "200lab" },
+    { "title": "Record architecture decisions so the reason survives", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-uoc-luong-tai-load-balancer-cache-queue-replication-va-partitioning/lessons/sd1-21", "kind": "200lab" }
+  ]
+}

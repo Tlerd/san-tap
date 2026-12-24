@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao `time.AfterFunc` không đủ để hết hạn đơn?", "back": "Nó chỉ sống trong RAM. Deploy hay crash làm mất, không lỗi nào. Lời hẹn phải là một dòng trong database." },
+  { "front": "Cửa sổ rải giờ tối thiểu tính thế nào?", "back": "`số việc / tốc độ được phép`. Vẫn cần worker tự hãm." },
+  { "front": "Vì sao webhook mang token dùng một lần, không chỉ mã đơn?", "back": "Để trả lời cho yêu cầu **cũ** không được nhận cho yêu cầu mới của cùng đơn." },
+  { "front": "Thanh toán đua với hết hạn: hai lớp bảo vệ là gì?", "back": "Đổi trạng thái bằng câu **có điều kiện**, và timer hủy hẹn sau một khoảng **ân hạn**." },
+  { "front": "Khi nào được gỡ code của một phiên bản quy trình?", "back": "Khi bản đó không nhận lần chạy mới **và** số lần chạy chưa xong bằng 0. Không tính theo tuổi deploy." },
+  { "front": "Quy trình lặp vô hạn làm replay chậm dần. Sửa thế nào?", "back": "Sau một số vòng, đóng lần chạy và mở lần mới trong cùng transaction (continue-as-new)." }
+]

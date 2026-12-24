@@ -1,0 +1,23 @@
+{
+  "summary": "Hẹn giờ phải nằm trong bảng, việc chờ bên ngoài phải có hạn và token, và code cũ chỉ được gỡ khi không còn lần chạy nào cần nó.",
+  "goals": [
+    "Sau bài này bạn thiết kế được bảng timer, câu nhận timer đến hạn, và cửa sổ rải giờ cho hàng nghìn đơn cùng lúc.",
+    "Bạn xử lý đúng webhook tới muộn, tới hai lần, tới bằng token cũ, và cuộc đua giữa thanh toán với hết hạn.",
+    "Bạn biết khi nào được gỡ code bản cũ, và khi nào bảng Postgres không còn đủ."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: SELECT (FOR UPDATE SKIP LOCKED)", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE", "kind": "docs" },
+    { "title": "PostgreSQL: Date/Time Functions (now, clock_timestamp)", "url": "https://www.postgresql.org/docs/current/functions-datetime.html", "kind": "docs" },
+    { "title": "PostgreSQL: Partial Indexes", "url": "https://www.postgresql.org/docs/current/indexes-partial.html", "kind": "docs" },
+    { "title": "Temporal: Workflow Execution limits", "url": "https://docs.temporal.io/workflow-execution/limits", "kind": "docs" },
+    { "title": "AWS Step Functions: service quotas", "url": "https://docs.aws.amazon.com/step-functions/latest/dg/service-quotas.html", "kind": "docs" },
+    { "title": "availability.service.ts", "url": "apps/api/src/modules/venues/availability.service.ts", "kind": "monsport" },
+    { "title": "booking-time.ts (confirmDeadline)", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" },
+    { "title": "Durable timers in Postgres", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-19", "kind": "200lab" },
+    { "title": "Bounded waits for external events", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-20", "kind": "200lab" },
+    { "title": "One timer table and worker for 100,000 pending orders", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-21", "kind": "200lab" },
+    { "title": "Version pinning for waiting workflows", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-22", "kind": "200lab" },
+    { "title": "When may old workflow code be retired", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-23", "kind": "200lab" },
+    { "title": "Postgres tables or a workflow engine?", "url": "https://learn.200lab.io/courses/xu-ly-timeout-retry-va-crash-idempotency-outbox-lease-va-reconciliation/lessons/sd2-24", "kind": "200lab" }
+  ]
+}

@@ -674,6 +674,24 @@
      ]
     },
     {
+     "id": "so-cai-tien",
+     "title": "Sổ cái và lệnh có điều kiện: tiền không tự mất",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "a command that runs once can still be wrong on stale data: conditional UPDATE with version and row count; wallet balance vs append-only ledger, balanced entries, one transaction, reconciliation query that returns 0 rows; ledger does not replace idempotency keys",
+     "readFrom": [
+      "sd2-06",
+      "sd2-16"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
      "id": "outbox-inbox",
      "title": "Outbox và inbox: ghi database và gửi tin không lệch nhau",
      "minutes": 40,
@@ -707,6 +725,52 @@
      "exercises": [
       "go",
       "go"
+     ]
+    },
+    {
+     "id": "quy-trinh-ben",
+     "title": "Quy trình nhiều bước: chạy tiếp sau khi sập",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "outbox-crash"
+     ],
+     "outline": "client timed out but server keeps working; record intent, checkpoint each step, ask the partner before retrying, compensate completed steps in reverse, choose retry vs reconcile vs compensate from a failure timeline; every scheduled run is a row; an AI agent calling a refund tool twice",
+     "readFrom": [
+      "sd2-00",
+      "sd2-03",
+      "sd2-11",
+      "sd2-12",
+      "sd2-13",
+      "sd2-14",
+      "sd2-17",
+      "sd2-18"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "hen-gio-ben",
+     "title": "Hẹn giờ bền: đơn chờ thanh toán không bị quên",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "booking-state-machine"
+     ],
+     "outline": "durable timers in a table instead of in-memory timers; due query, SKIP LOCKED worker; bounded wait for an external event with one-off token, payment vs expiry race; many pending orders; version pinning and when old workflow code may be retired; Postgres tables vs a workflow engine",
+     "readFrom": [
+      "sd2-19",
+      "sd2-20",
+      "sd2-21",
+      "sd2-22",
+      "sd2-23",
+      "sd2-24"
+     ],
+     "exercises": [
+      "go",
+      "sql"
      ]
     }
    ]
@@ -848,6 +912,29 @@
    "summary": "Ước lượng, tìm điểm nghẽn, rồi mới thêm thành phần.",
    "lessons": [
     {
+     "id": "rang-buoc-adr",
+     "title": "Từ yêu cầu tới quyết định: ràng buộc, hai phương án, ADR",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "functional vs non-functional requirements; write constraints first and drop options; two real options; compare with numbers; ADR with reversal condition; keep reports from slowing bookings as the worked case",
+     "readFrom": [
+      "sd1-00",
+      "sd1-02",
+      "sd1-03",
+      "sd1-18",
+      "sd1-19",
+      "sd1-20",
+      "sd1-21"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "uoc-luong",
      "title": "Ước lượng tải: Little’s Law, băng thông, dung lượng",
      "minutes": 40,
@@ -898,6 +985,28 @@
      "exercises": [
       "go",
       "go"
+     ]
+    },
+    {
+     "id": "nguon-su-that",
+     "title": "Nguồn sự thật, bảng khổng lồ và file: đặt dữ liệu ở đâu",
+     "minutes": 45,
+     "scenes": [
+      "cloud-datacenter"
+     ],
+     "sims": [],
+     "outline": "which data is original and which can be rebuilt; stated staleness; partition a huge table by month vs shard; move images to object storage and CDN with signed upload; short booking link from requirements to architecture; request path and where state lives",
+     "readFrom": [
+      "sd1-01",
+      "sd1-07",
+      "sd1-11",
+      "sd1-12",
+      "sd1-13",
+      "sd1-15"
+     ],
+     "exercises": [
+      "go",
+      "sql"
      ]
     },
     {

@@ -1,0 +1,10 @@
+{
+  "title": "Gạch phương án: ghi đủ mọi vi phạm",
+  "kind": "go", "file": "screen.go", "lang": "go", "level": 1,
+  "prompt": "Viết `Screen`. Với mỗi phương án, theo đúng thứ tự đầu vào, trả:\n\n- `Violations`: nguồn (`Source`) của **mọi** ràng buộc bị vi phạm, theo thứ tự ràng buộc;\n- `Kept`: `true` khi không vi phạm gì.\n\nBa luật: `MaxCost` là tiền thêm tối đa mỗi tháng (bằng đúng mức vẫn đạt); `MaxWeeks` là hạn giao; `NoNewOnCall` bằng `true` thì phương án có `NewOnCall` bị loại. Giá trị `0` của `MaxCost` hoặc `MaxWeeks` nghĩa là dòng đó **không** đặt giới hạn loại này. Một phương án chỉ ghi mỗi nguồn một lần.",
+  "hints": [
+    "Đừng `break` hay `continue` ở vi phạm đầu tiên.",
+    "Gom ba luật vào một biểu thức `broken` cho mỗi ràng buộc, rồi thêm `c.Source` nếu chưa có.",
+    "`broken := c.MaxCost > 0 && o.Cost > c.MaxCost || c.MaxWeeks > 0 && o.Weeks > c.MaxWeeks || c.NoNewOnCall && o.NewOnCall`"
+  ]
+}

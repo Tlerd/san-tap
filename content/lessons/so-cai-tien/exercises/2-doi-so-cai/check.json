@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE wallet (id INTEGER PRIMARY KEY, name TEXT NOT NULL, balance INTEGER NOT NULL); CREATE TABLE transfer (id INTEGER PRIMARY KEY, status TEXT NOT NULL); CREATE TABLE entry (id INTEGER PRIMARY KEY, transfer_id INTEGER NOT NULL, wallet_id INTEGER NOT NULL, amount INTEGER NOT NULL);",
+  "cases": [
+    { "name": "sổ đúng, có cả pending và archived, thì trả 0 dòng", "seed": "INSERT INTO wallet VALUES (1,'An',500), (2,'San A',-500); INSERT INTO transfer VALUES (1,'posted'), (2,'pending'), (3,'archived'); INSERT INTO entry (transfer_id,wallet_id,amount) VALUES (1,1,500), (1,2,-500), (2,1,-300), (2,2,300), (3,1,-100), (3,2,100);" },
+    { "name": "lần chuyển chỉ ghi một phía", "seed": "INSERT INTO wallet VALUES (1,'An',300), (2,'San A',0); INSERT INTO transfer VALUES (7,'posted'); INSERT INTO entry (transfer_id,wallet_id,amount) VALUES (7,1,300);" },
+    { "name": "balance bị sửa tay", "seed": "INSERT INTO wallet VALUES (1,'An',900), (2,'San A',-500); INSERT INTO transfer VALUES (1,'posted'); INSERT INTO entry (transfer_id,wallet_id,amount) VALUES (1,1,500), (1,2,-500);" },
+    { "name": "ví có số dư nhưng không có bút toán nào", "seed": "INSERT INTO wallet VALUES (1,'An',0), (3,'Binh',200);" },
+    { "name": "pending lỡ được cộng vào balance", "seed": "INSERT INTO wallet VALUES (1,'An',-200), (2,'San A',200); INSERT INTO transfer VALUES (2,'pending'); INSERT INTO entry (transfer_id,wallet_id,amount) VALUES (2,1,-200), (2,2,200);" },
+    { "name": "lệch cả hai loại cùng lúc", "seed": "INSERT INTO wallet VALUES (1,'An',100), (2,'San A',0); INSERT INTO transfer VALUES (9,'posted'); INSERT INTO entry (transfer_id,wallet_id,amount) VALUES (9,1,100), (9,2,-40);" }
+  ]
+}

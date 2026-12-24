@@ -1,0 +1,10 @@
+{
+  "title": "Hoàn tiền chỉ khi lời duyệt còn đúng",
+  "kind": "go", "file": "refund.go", "lang": "go", "level": 2,
+  "prompt": "Viết lại `Refund`. Admin duyệt hoàn tiền khi đơn ở `approvedVersion`. Lệnh chạy **sau đó**, lúc đơn có thể đã đổi.\n\n- Đơn còn `paid` và đúng version: đổi đơn và ghi hai bút toán, ví `venue` trừ, ví `customer` cộng.\n- Đơn đã được luồng khác hoàn, hoặc đã bị sửa sau lúc duyệt: trả `ErrStale`, không ghi bút toán nào.\n- Cùng `key` gọi lại sau khi đã thành công: trả `nil`, không ghi thêm.\n- Ví sân không đủ tiền: trả `ErrInsufficient`, đơn vẫn là `paid`.\n\n`InTx` rollback mọi thay đổi khi hàm của bạn trả lỗi. Luồng khác có thể commit ngay **trước** khi transaction của bạn bắt đầu.",
+  "hints": [
+    "Kiểm tra `order.Status` bên ngoài `InTx` không bảo vệ được gì. Quyết định phải dựa trên kết quả của `tx.MarkRefunded`.",
+    "Thứ tự trong transaction: key đã xong chưa, nhận quyền hoàn, kiểm tra số dư ví sân, rồi mới `Post`.",
+    "`if tx.Done(key) { return nil }`, rồi `if tx.MarkRefunded(orderID, approvedVersion) == 0 { return ErrStale }`, rồi `if tx.Balance(\"venue\") < order.Amount { return ErrInsufficient }`."
+  ]
+}

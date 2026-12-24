@@ -1,0 +1,10 @@
+{
+  "schema": "CREATE TABLE job (name TEXT PRIMARY KEY, every_sec INTEGER NOT NULL); CREATE TABLE job_run (job TEXT NOT NULL, scheduled_for INTEGER NOT NULL, status TEXT NOT NULL, UNIQUE (job, scheduled_for));",
+  "cases": [
+    { "name": "máy tắt lỡ ba lần hẹn", "seed": "INSERT INTO job VALUES ('report', 600); INSERT INTO job_run VALUES ('report', 1800, 'done');", "after": "SELECT job, scheduled_for, status FROM job_run ORDER BY job, scheduled_for" },
+    { "name": "đã đủ thì không chèn gì", "seed": "INSERT INTO job VALUES ('report', 600); INSERT INTO job_run VALUES ('report', 3000, 'done'), ('report', 3600, 'running');", "after": "SELECT job, scheduled_for, status FROM job_run ORDER BY job, scheduled_for" },
+    { "name": "giờ hẹn lệch nhịp vẫn tính từ lần trước", "seed": "INSERT INTO job VALUES ('settle', 600); INSERT INTO job_run VALUES ('settle', 2150, 'done');", "after": "SELECT job, scheduled_for, status FROM job_run ORDER BY job, scheduled_for" },
+    { "name": "hai job khác chu kỳ, một job chưa tới hẹn", "seed": "INSERT INTO job VALUES ('remind', 300), ('nightly', 86400); INSERT INTO job_run VALUES ('remind', 2700, 'done'), ('nightly', 0, 'done');", "after": "SELECT job, scheduled_for, status FROM job_run ORDER BY job, scheduled_for" },
+    { "name": "scheduler kia đã chèn một phần", "seed": "INSERT INTO job VALUES ('report', 600); INSERT INTO job_run VALUES ('report', 1800, 'done'), ('report', 2400, 'pending');", "after": "SELECT job, scheduled_for, status FROM job_run ORDER BY job, scheduled_for" }
+  ]
+}

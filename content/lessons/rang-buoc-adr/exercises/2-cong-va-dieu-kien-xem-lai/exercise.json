@@ -1,0 +1,10 @@
+{
+  "title": "Qua cổng, chọn theo ưu tiên, và biết khi nào mở lại",
+  "kind": "go", "file": "decide.go", "lang": "go", "level": 3,
+  "prompt": "Viết hai hàm.\n\n**`Choose(gates, priority, candidates)`**: số đo nào cũng là loại **càng nhỏ càng tốt**.\n\n1. Loại ứng viên có số đo lớn hơn ngưỡng trong `gates`, hoặc **thiếu** số đo đó.\n2. Trong số còn lại, so lần lượt từng tiêu chí trong `priority`: nhỏ hơn thì thắng, bằng nhau mới xét tiêu chí sau. Tiêu chí không có trong `priority` không được tính. Đã qua cổng rồi thì không thưởng thêm.\n3. Hòa hết thì lấy ứng viên đứng trước. Không ai qua thì trả `\"\"`.\n\n**`Revisit(triggers, days)`**: `days` là số đo từng ngày, cũ trước mới sau. Trigger nổ khi trong `Days` ngày **cuối**, ngày nào số đo cũng lớn hơn `Above`. Chưa đủ số ngày thì chưa nổ. Ngày thiếu số đo làm chuỗi không liền, và tên số đo đó được đưa vào `missing`. Trả `fired` và `missing` theo thứ tự trigger.",
+  "hints": [
+    "Cổng: `v, ok := c.Metrics[m]; if !ok || v > limit`. Đọc thẳng từ map sẽ ra 0 khi thiếu, và 0 thì qua mọi cổng.",
+    "So theo ưu tiên: duyệt `priority`, gặp tiêu chí đầu tiên khác nhau thì quyết và `break`. Không cộng dồn các số đo.",
+    "`Revisit`: nếu `len(days) < tr.Days` thì bỏ qua; ngược lại duyệt `days[len(days)-tr.Days:]`, nhớ cờ thiếu và cờ có ngày không vượt."
+  ]
+}

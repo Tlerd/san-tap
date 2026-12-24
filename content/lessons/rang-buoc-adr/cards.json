@@ -1,0 +1,7 @@
+[
+  { "front": "Yêu cầu chức năng và phi chức năng khác nhau thế nào?", "back": "Chức năng: làm **gì**. Phi chức năng: làm **tốt tới đâu**, có ngưỡng đo được." },
+  { "front": "Một ràng buộc cần kèm gì?", "back": "Nguồn: người hoặc tài liệu đặt ra nó, để biết hỏi ai khi muốn nới." },
+  { "front": "Thế nào là một phương án **thật**?", "back": "Qua hết ràng buộc, và đội chịu làm nó nếu nó thắng." },
+  { "front": "So hai phương án bằng số theo hai bước nào?", "back": "Cổng: trượt ngưỡng là loại. Sau đó thứ tự ưu tiên đã chốt trước khi đo." },
+  { "front": "Giả định khác điều kiện đảo ngược thế nào?", "back": "Giả định là điều đang tin. Điều kiện đảo ngược là sự kiện đo được cho thấy phải xem lại." }
+]

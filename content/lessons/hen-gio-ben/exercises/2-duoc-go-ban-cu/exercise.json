@@ -1,0 +1,10 @@
+{
+  "title": "Bản nào đã gỡ được: đếm đơn chưa xong, không đếm ngày",
+  "kind": "sql", "file": "retire.sql", "lang": "sql", "level": 3,
+  "prompt": "Bốn bảng:\n\n- `def_version(version, accepts_new)`: `accepts_new = 1` nghĩa là bản đó còn nhận đơn mới.\n- `run(id, version, status)`: `done` và `failed` là đã xong, trạng thái khác là chưa xong.\n- `timer(run_id, wake_at)` và `wait(run_id, expires_at)`: các mốc hẹn, một đơn có thể có nhiều dòng.\n\nViết **một** câu `SELECT` trả mỗi bản một dòng, theo `version` tăng dần, bốn cột:\n\n1. `version`;\n2. số đơn chưa xong;\n3. mốc muộn nhất trong `wake_at` và `expires_at` của các đơn chưa xong, `NULL` nếu không có;\n4. `1` nếu gỡ được (không nhận đơn mới và không còn đơn chưa xong), ngược lại `0`.",
+  "hints": [
+    "Bắt đầu từ `def_version` và `LEFT JOIN` sang đơn chưa xong, để bản không còn đơn nào vẫn có dòng. Đặt điều kiện trạng thái trong `ON`.",
+    "Gộp hai bảng mốc bằng `UNION ALL` trong một `WITH`, rồi `LEFT JOIN` vào đơn.",
+    "Một đơn có nhiều mốc sẽ lặp dòng, nên đếm bằng `COUNT(DISTINCT r.id)`. Cột cuối: `COUNT(r.id) = 0 AND v.accepts_new = 0`."
+  ]
+}

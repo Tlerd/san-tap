@@ -1,0 +1,10 @@
+{
+  "title": "Link tải ảnh ký sẵn: sửa một chữ là hỏng",
+  "kind": "go", "file": "upload.go", "lang": "go", "level": 3,
+  "prompt": "`Grant` mô tả đúng một lượt tải được phép. Viết hai hàm.\n\n**`Sign(secret, g)`** trả chữ ký HMAC-SHA256 dạng hex trên **cả bốn** field của `g`, sao cho hai `Grant` khác nhau không thể ghép thành cùng một chuỗi.\n\n**`Accept(secret, g, sig, up, now)`** kiểm tra theo thứ tự và trả lỗi đầu tiên:\n\n1. chữ ký không khớp: `ErrSignature`;\n2. `now` không còn **trước** `g.Expires`: `ErrExpired`;\n3. `up.Key` hoặc `up.ContentType` khác với `g`: `ErrMismatch`;\n4. `up.Size` lớn hơn `g.MaxSize` hoặc bằng 0: `ErrSize`.",
+  "hints": [
+    "Dùng `hmac.New(sha256.New, secret)`. Ghép field bằng dấu phân cách không xuất hiện trong chúng, ví dụ `fmt.Fprintf(mac, \"%q %q %d %d\", ...)`.",
+    "So chữ ký bằng `hmac.Equal`, và **tính lại** chữ ký từ `g` nhận được.",
+    "Hạn tính bằng `g.Expires.Unix()` trong chuỗi ký, và so `!now.Before(g.Expires)`."
+  ]
+}

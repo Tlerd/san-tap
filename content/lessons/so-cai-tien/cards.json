@@ -1,0 +1,8 @@
+[
+  { "front": "Idempotency key và ghi có điều kiện khác nhau ở câu hỏi nào?", "back": "Key hỏi \"lệnh này đã chạy chưa?\". Điều kiện hỏi \"lệnh này còn đúng không?\". Cần cả hai." },
+  { "front": "`UPDATE` có điều kiện sửa 0 dòng nghĩa là gì?", "back": "Điều kiện không còn đúng. Không lỗi, nhưng phải **dừng** tác dụng phụ." },
+  { "front": "Lệnh được duyệt trước mang theo version nào khi chạy?", "back": "Version **lúc được duyệt**. Đọc lại version mới là bỏ mất phép kiểm tra." },
+  { "front": "Một lần chuyển tiền trong sổ cái phải thỏa luật gì?", "back": "Các bút toán cùng ghi trong một transaction và **tổng bằng 0**. Sai thì ghi đảo ngược, không sửa." },
+  { "front": "Số dư khả dụng tính thế nào?", "back": "Tổng bút toán `posted` trừ phần tiền ra đang `pending`." },
+  { "front": "Đối soát sổ cái **không** bắt được gì?", "back": "Chuyển nhầm người, sai số tiền cả hai phía, thiếu hẳn một lần chuyển, hoặc làm đúp một lần chuyển đầy đủ." }
+]

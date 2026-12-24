@@ -1,0 +1,10 @@
+{
+  "title": "Dựng lại doanh thu một ngày, chạy mấy lần cũng đúng",
+  "kind": "sql", "file": "rebuild.sql", "lang": "sql", "level": 2,
+  "prompt": "Nguồn sự thật là `booking(id, venue_id, play_date, price_total, status, paid)`. Bản dẫn xuất là `daily_revenue(day, venue_id, amount)`, khóa chính `(day, venue_id)`.\n\nViết các câu lệnh dựng lại **ngày `'2026-12-20'`**:\n\n- doanh thu chỉ tính đơn `status = 'CONFIRMED'` và `paid = 1`;\n- cụm sân không còn đơn nào đạt thì **không còn dòng** cho ngày đó;\n- ngày khác giữ nguyên;\n- bảng đang sai kiểu gì, sau khi chạy đều đúng.",
+  "hints": [
+    "Đừng cố sửa từng dòng. Xóa hết dòng của ngày đó rồi tính lại.",
+    "Câu thứ hai là `INSERT INTO daily_revenue SELECT ... FROM booking WHERE ... GROUP BY venue_id`.",
+    "`DELETE FROM daily_revenue WHERE day = '2026-12-20';` rồi chèn `play_date, venue_id, SUM(price_total)` với ba điều kiện."
+  ]
+}

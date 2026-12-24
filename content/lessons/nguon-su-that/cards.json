@@ -1,0 +1,7 @@
+[
+  { "front": "Phép thử nào phân biệt dữ liệu gốc và bản dẫn xuất?", "back": "Xóa đi có dựng lại được **y hệt** từ nơi khác không. Được thì là dẫn xuất." },
+  { "front": "Mỗi bản dẫn xuất cần ghi ra ba điều gì?", "back": "Nguồn, độ cũ tối đa, và lệnh dựng lại." },
+  { "front": "Partition khác sharding ở đâu?", "back": "Partition: nhiều bảng con trong **một** database. Sharding: dữ liệu trên **nhiều máy**." },
+  { "front": "Ba bước tải file bằng link ký sẵn?", "back": "API cấp link (tự đặt khóa, hạn ngắn), client tải thẳng lên kho, API kiểm tra rồi đánh dấu `ready`." },
+  { "front": "Vì sao thay ảnh thì dùng khóa mới?", "back": "CDN và trình duyệt còn giữ bản cũ theo khóa cũ. Khóa mới thì không ai thấy nhầm." }
+]

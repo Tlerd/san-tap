@@ -1,0 +1,10 @@
+{
+  "title": "Đặt sân giải đấu: sập ở đâu cũng chạy tiếp đúng",
+  "kind": "go", "file": "tour.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Run`: ba bước `hold`, `charge`, `confirm`. Hàng đợi có thể gọi `Run` nhiều lần cho cùng một `runID`.\n\n- Ghi `started` trước khi gọi đối tác, ghi `done` kèm id sau khi có trả lời.\n- Bước `done` thì bỏ qua. Bước `started` thì hỏi `Find` trước. `Find` trả `found = false` nghĩa là đối tác chắc chắn chưa làm, được gọi `Do`.\n- Đối tác **không** tự bỏ request trùng key.\n- `Do` trả `ErrTimeout`: trả lỗi đó, không bù.\n- `confirm` trả `ErrRejected`: lưu trạng thái `rejected`, rồi bù `refund` (cho `charge`) và `release` (cho `hold`), theo thứ tự đó. Trả `ErrRejected`.\n- Lệnh bù cũng có checkpoint, tên bước là `refund` và `release`.\n- Key gửi đối tác là `runID + \":\" + tên bước`.\n\n`Save` trả lỗi thì dừng ngay, coi như process đã sập.",
+  "hints": [
+    "Viết một hàm `step(name)` làm đúng ba trường hợp: `done`, `started`, chưa có. Dùng nó cho cả bước tiến và bước bù.",
+    "Khi `step(\"confirm\")` trả `ErrRejected`, `Save(\"confirm\", Record{Status: \"rejected\"})`. Ở đầu `step`, trạng thái `rejected` trả lại `ErrRejected` mà không gọi ai.",
+    "Sau `ErrRejected`: gọi `step(\"refund\")`, có lỗi thì trả ngay; rồi `step(\"release\")`; cuối cùng `return ErrRejected`."
+  ]
+}

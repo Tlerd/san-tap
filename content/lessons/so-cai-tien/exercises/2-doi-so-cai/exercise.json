@@ -1,0 +1,10 @@
+{
+  "title": "Một câu đối soát tìm mọi chỗ sổ lệch",
+  "kind": "sql", "file": "reconcile.sql", "lang": "sql", "level": 2,
+  "prompt": "Có ba bảng:\n\n- `wallet(id, name, balance)`: `balance` là số dư tính sẵn.\n- `transfer(id, status)`: `status` là `pending`, `posted` hoặc `archived`.\n- `entry(id, transfer_id, wallet_id, amount)`: dương là tiền vào ví.\n\nViết **một** câu `SELECT` trả ba cột `(loai, id, lech)`:\n\n- `'transfer'`, id của lần chuyển có tổng bút toán khác 0, và tổng đó.\n- `'wallet'`, id của ví có `balance` khác tổng bút toán **`posted`**, và `balance` trừ tổng đó.\n\nSổ đúng thì câu trả 0 dòng. Ví chưa có bút toán nào cũng phải được kiểm tra. Thứ tự dòng không quan trọng.",
+  "hints": [
+    "Viết hai câu `SELECT` riêng rồi nối bằng `UNION ALL`.",
+    "Ví không có bút toán sẽ biến mất nếu dùng `JOIN`. Dùng `LEFT JOIN` và `COALESCE(..., 0)`.",
+    "Phần ví: `COALESCE(SUM(e.amount) FILTER (WHERE t.status = 'posted'), 0)`, rồi `HAVING w.balance <>` biểu thức đó."
+  ]
+}
