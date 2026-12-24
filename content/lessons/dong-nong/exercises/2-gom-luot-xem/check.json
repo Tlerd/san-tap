@@ -1,0 +1,25 @@
+{
+  "schema": "CREATE TABLE view_event (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL, batch INTEGER); CREATE TABLE venue_stat (venue_id INTEGER PRIMARY KEY, views INTEGER NOT NULL);",
+  "cases": [
+    {
+      "name": "cộng thêm vào tổng cũ và tạo dòng cho cụm mới",
+      "seed": "INSERT INTO venue_stat VALUES (1,100); INSERT INTO view_event(venue_id) VALUES (1),(1),(1),(2),(2);",
+      "after": "SELECT 'tong' AS loai, venue_id, views AS n FROM venue_stat UNION ALL SELECT 'cho', venue_id, COUNT(*) FROM view_event GROUP BY venue_id"
+    },
+    {
+      "name": "không có lượt chờ thì tổng giữ nguyên",
+      "seed": "INSERT INTO venue_stat VALUES (1,100),(2,7);",
+      "after": "SELECT 'tong' AS loai, venue_id, views AS n FROM venue_stat UNION ALL SELECT 'cho', venue_id, COUNT(*) FROM view_event GROUP BY venue_id"
+    },
+    {
+      "name": "lượt xem tới giữa lúc job chạy không được mất",
+      "seed": "INSERT INTO venue_stat VALUES (1,100); INSERT INTO view_event(venue_id) VALUES (1),(1); CREATE TRIGGER late_i AFTER INSERT ON venue_stat BEGIN INSERT INTO view_event(venue_id) VALUES (NEW.venue_id); END; CREATE TRIGGER late_u AFTER UPDATE ON venue_stat BEGIN INSERT INTO view_event(venue_id) VALUES (NEW.venue_id); END;",
+      "after": "SELECT 'tong' AS loai, venue_id, views AS n FROM venue_stat UNION ALL SELECT 'cho', venue_id, COUNT(*) FROM view_event GROUP BY venue_id"
+    },
+    {
+      "name": "cụm mới có lượt tới giữa chừng",
+      "seed": "INSERT INTO view_event(venue_id) VALUES (3),(3),(3); CREATE TRIGGER late_i AFTER INSERT ON venue_stat BEGIN INSERT INTO view_event(venue_id) VALUES (NEW.venue_id); END; CREATE TRIGGER late_u AFTER UPDATE ON venue_stat BEGIN INSERT INTO view_event(venue_id) VALUES (NEW.venue_id); END;",
+      "after": "SELECT 'tong' AS loai, venue_id, views AS n FROM venue_stat UNION ALL SELECT 'cho', venue_id, COUNT(*) FROM view_event GROUP BY venue_id"
+    }
+  ]
+}

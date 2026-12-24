@@ -1,0 +1,10 @@
+{
+  "title": "ID 64 bit: thời gian, shard, số đếm",
+  "kind": "go", "file": "id.go", "lang": "go", "level": 2,
+  "prompt": "Viết bộ sinh ID theo bố cục: `ms<<22 | shard<<12 | seq`.\n\n- `ms`: giá trị `now()` (mili giây từ mốc của app), `shard` 10 bit, `seq` 12 bit.\n- ID của một bộ sinh luôn **tăng và không trùng**, kể cả khi nhiều goroutine cùng gọi.\n- Mili giây mới thì `seq` về 0.\n- Đồng hồ lùi: tiếp tục dùng mili giây lớn nhất đã dùng.\n- Hết 4096 số trong một mili giây: mượn mili giây kế tiếp, đừng để `seq` tràn sang phần shard.\n- `Decode` trả lại ba phần.",
+  "hints": [
+    "Giữ `last` (mili giây đã dùng) và `seq`, bảo vệ bằng `sync.Mutex`.",
+    "`if t > last { last, seq = t, 0 } else { seq++; if seq > 4095 { last++; seq = 0 } }`. Nhánh `else` lo cả đồng hồ lùi.",
+    "`Decode`: `id >> 22`, `(id >> 12) & 1023`, `id & 4095`."
+  ]
+}

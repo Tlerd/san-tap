@@ -1,0 +1,18 @@
+{
+  "summary": "Khi cả nghìn người cùng sửa một dòng, database rảnh CPU mà app vẫn chậm: đo, rút ngắn khóa, gom ghi và chia ngăn.",
+  "goals": [
+    "Sau bài này bạn phân biệt được chậm vì chờ khóa với chậm vì thiếu CPU.",
+    "Bạn tính được một dòng chịu tối đa bao nhiêu lượt ghi mỗi giây.",
+    "Bạn tách được bộ đếm lượt xem khỏi dòng dữ liệu và gom nó mà không đếm đôi.",
+    "Bạn bán được hàng tồn có hạn bằng khóa ngắn và nhiều ngăn kho, không bán lố, không báo hết oan."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Explicit Locking (row-level locks)", "url": "https://www.postgresql.org/docs/current/explicit-locking.html", "kind": "docs" },
+    { "title": "PostgreSQL: The Cumulative Statistics System (wait events)", "url": "https://www.postgresql.org/docs/current/monitoring-stats.html", "kind": "docs" },
+    { "title": "PostgreSQL: WITH Queries (data-modifying statements)", "url": "https://www.postgresql.org/docs/current/queries-with.html", "kind": "docs" },
+    { "title": "match-players.service.ts (join, lockMatchForPlayer)", "url": "apps/api/src/modules/matches/match-players.service.ts", "kind": "monsport" },
+    { "title": "When one database can no longer keep up with writes", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-00", "kind": "200lab" },
+    { "title": "One view-counter row slows every product page", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-03", "kind": "200lab" },
+    { "title": "Hot SKU: shorten the lock, then split the stock", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-04", "kind": "200lab" }
+  ]
+}

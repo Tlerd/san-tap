@@ -1,0 +1,10 @@
+{
+  "title": "Nhận lô email kế tiếp bằng một câu SQL",
+  "kind": "sql", "file": "claim.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `outbox(id, email, priority, status)` và `suppression(email)`. `priority` nhỏ hơn là gấp hơn: `0` là xác nhận đặt sân, `1` là ưu đãi.\n\nViết **một** câu `UPDATE` cho worker nhận tối đa **3** dòng:\n\n- Chỉ dòng `status = 'pending'`. Dòng `sending`, `sent`, `unknown` không được đụng tới.\n- Bỏ qua địa chỉ có trong `suppression`.\n- Ưu tiên `priority` nhỏ trước. Cùng ưu tiên thì `id` nhỏ trước.\n- Đặt các dòng đã nhận thành `status = 'sending'`.\n\nPostgres sẽ thêm `FOR UPDATE SKIP LOCKED` để nhiều worker không nhận trùng. SQLite của bài không có nên bỏ qua.",
+  "hints": [
+    "`UPDATE ... WHERE id IN (SELECT id FROM ... ORDER BY ... LIMIT 3)`.",
+    "Lọc suppression trong câu con bằng `NOT EXISTS (SELECT 1 FROM suppression s WHERE s.email = o.email)`.",
+    "`UPDATE outbox SET status = 'sending' WHERE id IN (SELECT o.id FROM outbox o WHERE o.status = 'pending' AND NOT EXISTS (...) ORDER BY o.priority, o.id LIMIT 3);`"
+  ]
+}

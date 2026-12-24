@@ -1,0 +1,8 @@
+[
+  { "front": "Câu hỏi nào giúp chọn thành phần của khóa cache?", "back": "Với **từng field** trong response: tham số nào làm nó đổi? Đúng những tham số đó vào khóa." },
+  { "front": "`no-cache` khác `no-store` thế nào?", "back": "`no-cache`: được lưu, phải hỏi lại trước khi dùng. `no-store`: không được lưu." },
+  { "front": "Vì sao thêm `user_id` vào khóa cache chung thường vô dụng?", "back": "Mỗi bản chỉ được một người đọc, nên hit ratio gần 0." },
+  { "front": "Vì sao file có hash trong tên được đặt `immutable`?", "back": "Nội dung đổi thì **tên đổi**, nên nội dung dưới một tên không bao giờ đổi." },
+  { "front": "Vì sao hit ratio chung cao vẫn có thể giấu một origin quá tải?", "back": "File tĩnh nhiều và rẻ kéo con số lên. Loại đắt như HTML có thể trúng rất ít." },
+  { "front": "Origin shield làm gì?", "back": "Một tầng cache giữa các PoP và origin, gộp miss từ nhiều PoP." }
+]

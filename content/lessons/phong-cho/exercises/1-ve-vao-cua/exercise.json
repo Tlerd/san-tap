@@ -1,0 +1,10 @@
+{
+  "title": "Vé vào cửa có chữ ký",
+  "kind": "go", "file": "ticket.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter tạo vé dạng chữ thường, ai cũng tự viết được.\n\nViết lại:\n\n- `Sign(secret, event, user, exp)` trả chuỗi vé chứa hạn và chữ ký HMAC-SHA256.\n- `Verify(secret, token, event, user, now)` trả `nil` khi vé đúng chữ ký, đúng `event`, đúng `user` và `now` còn **trước** `exp`.\n- Hết hạn trả `ErrExpired`. Mọi lỗi khác trả `ErrBadToken`.\n\nChú ý: hai bộ `(event, user)` khác nhau không được ra cùng chữ ký, ví dụ `(\"a|b\", \"c\")` và `(\"a\", \"b|c\")`. Vé hạn tính theo giây Unix. `event` và `user` không nằm trong vé cũng được, vì người kiểm tra đã biết chúng.",
+  "hints": [
+    "Vé có thể là `<exp>.<hex của HMAC>`. Chữ ký phải bao `event`, `user` và `exp`.",
+    "Đừng nối trần bằng một ký tự ngăn cách. Ghi độ dài trước mỗi trường, ví dụ `fmt.Fprintf(mac, \"%d:%s\", len(event), event)`.",
+    "Kiểm chữ ký bằng `hmac.Equal` **trước**, rồi mới xét `now.Unix() >= exp`. Tách `token` bằng `strings.Cut(token, \".\")`."
+  ]
+}

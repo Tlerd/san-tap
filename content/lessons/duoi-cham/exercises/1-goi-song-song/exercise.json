@@ -1,0 +1,10 @@
+{
+  "title": "Gọi song song: phần phụ chậm không được kéo cả trang",
+  "kind": "go", "file": "page.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter gọi lần lượt và không có hạn nào.\n\nSửa `Load(ctx, parts)`:\n\n- Mọi phần chạy **song song**.\n- Mỗi phần chỉ được chờ tối đa `Timeout` của nó. `Fetch` nhận một context có hạn đó.\n- `Load` trả về đúng hạn **kể cả khi `Fetch` phớt lờ context**.\n- Phần thành công vào `data[name]`. Phần **tùy chọn** lỗi hoặc quá hạn thì tên nó vào `missing`.\n- Phần **bắt buộc** lỗi hoặc quá hạn: trả lỗi (bọc lỗi gốc bằng `%w`) và hủy context của các phần khác.\n\nQuá hạn thì lỗi là `context.DeadlineExceeded`.",
+  "hints": [
+    "Mỗi phần một goroutine, gửi kết quả vào một channel có buffer. Goroutine chạy `Fetch` phải tách khỏi goroutine đang chờ hạn.",
+    "Trong goroutine của một phần: tạo `c, stop := context.WithTimeout(ctx, p.Timeout)`, chạy `Fetch` ở goroutine con gửi vào channel buffer 1, rồi `select` giữa channel đó và `<-c.Done()`.",
+    "Vòng nhận: `for range parts { r := <-results; if r.err != nil { if r.required { cancel(); return ... } missing = append(...) } }`. Channel `results` cần buffer `len(parts)` để goroutine không kẹt khi bạn thoát sớm."
+  ]
+}

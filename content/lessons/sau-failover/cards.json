@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao một replica sync duy nhất nguy hiểm cho việc ghi?", "back": "Nó dừng thì mọi `COMMIT` chờ nó đều treo, dù primary khỏe. `ANY 1` trên hai máy bỏ được điểm chết đó." },
+  { "front": "Failover chọn replica theo số nào?", "back": "`pg_last_wal_receive_lsn()`: vị trí đã **nhận** xa nhất. Không theo thứ tự cấu hình hay số giây trễ." },
+  { "front": "Vì sao đổi DNS không phải fencing?", "back": "Nó không đóng kết nối đang mở và không đổi IP mà client đã nhớ. Phải chặn chính máy cũ." },
+  { "front": "Đón primary cũ về: việc gì phải làm trước `pg_rewind`?", "back": "Giữ một bản sao và **xuất** các ghi chỉ nó có, vì rewind sẽ bỏ chúng." },
+  { "front": "Sửa một đợt ghi sai mà không mất dữ liệu đúng đến sau?", "back": "Khôi phục sang máy khác tới ngay trước lỗi, rồi chỉ sửa dòng vẫn mang giá trị sai." }
+]

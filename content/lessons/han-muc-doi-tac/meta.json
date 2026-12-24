@@ -1,0 +1,18 @@
+{
+  "summary": "Hạn mức của đối tác là của chung mọi worker: chia phần cho từng khách hàng, giữ trước rồi quyết toán, và gửi hàng loạt có ghi lại từng người.",
+  "goals": [
+    "Sau bài này bạn chia được một hạn mức chung sao cho một khách hàng lớn không làm người khác đói.",
+    "Bạn viết được cách giữ trước phần xấu nhất rồi hoàn phần thừa khi biết chi phí thật.",
+    "Bạn thiết kế được luồng gửi hàng loạt không gửi trùng, bỏ địa chỉ bị chặn và chạy tiếp sau crash."
+  ],
+  "sources": [
+    { "title": "Amazon SES: Managing sending quotas", "url": "https://docs.aws.amazon.com/ses/latest/dg/manage-sending-quotas.html", "kind": "docs" },
+    { "title": "Amazon SES: Suppression list", "url": "https://docs.aws.amazon.com/ses/latest/dg/sending-email-suppression-list.html", "kind": "docs" },
+    { "title": "RFC 8058: One-Click Unsubscribe", "url": "https://www.rfc-editor.org/rfc/rfc8058.html", "kind": "docs" },
+    { "title": "RFC 6585: mã 429 Too Many Requests", "url": "https://www.rfc-editor.org/rfc/rfc6585.html", "kind": "docs" },
+    { "title": "PostgreSQL: SELECT (FOR UPDATE SKIP LOCKED)", "url": "https://www.postgresql.org/docs/current/sql-select.html", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "Per-partner token budgets on an LLM gateway", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-05", "kind": "200lab" },
+    { "title": "Campaign email pipeline: no duplicates, no blocked addresses, under quota", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-09", "kind": "200lab" }
+  ]
+}

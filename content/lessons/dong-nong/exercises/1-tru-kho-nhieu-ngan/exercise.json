@@ -1,0 +1,10 @@
+{
+  "title": "Mua suất: khóa ngắn, không báo hết oan",
+  "kind": "go", "file": "checkout.go", "lang": "go", "level": 2,
+  "prompt": "Kho suất giờ vàng đã chia thành `buckets` ngăn. Viết lại `Checkout`.\n\n- Gọi `Quote` **trước** khi mở transaction. `Quote` lỗi thì trả lỗi đó, không mở gì.\n- Trong transaction: `InsertOrder` trước, `Take` sau, để khóa dòng kho sống ngắn nhất.\n- Thử ngăn `start` trước, rồi các ngăn kế tiếp, quay vòng, mỗi ngăn tối đa một lần.\n- Lấy được đúng **một** suất thì commit.\n- Mọi ngăn đều hết: trả `ErrSoldOut`, không còn đơn nào.\n\n`InTx` rollback khi hàm của bạn trả lỗi.",
+  "hints": [
+    "Ba việc theo thứ tự: hỏi phí, mở `InTx`, và trong đó chèn đơn rồi mới trừ kho.",
+    "Vòng `for i := range buckets`, ngăn cần thử là `(start+i)%buckets`.",
+    "Trong `InTx`: `tx.InsertOrder(userID, fee)`, rồi `for ... { if tx.Take(b) { return nil } }`, hết vòng thì `return ErrSoldOut`."
+  ]
+}

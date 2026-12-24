@@ -1,0 +1,20 @@
+{
+  "summary": "Khi biết trước giờ đông, hãy xếp người ở cửa, cho vào theo sức hệ thống, và vẫn để database quyết chỗ cuối cùng.",
+  "goals": [
+    "Sau bài này bạn tính được tốc độ cho vào và thời gian chờ từ số phiên chịu được và thời gian mỗi phiên.",
+    "Bạn viết được vé vào cửa có chữ ký, không sửa được và có hạn.",
+    "Bạn chọn được bỏ request nào, ở tầng nào, và biết phòng chờ không chống bán quá chỗ."
+  ],
+  "sources": [
+    { "title": "AWS: Virtual Waiting Room on AWS", "url": "https://aws.amazon.com/solutions/implementations/virtual-waiting-room-on-aws/", "kind": "docs" },
+    { "title": "Google SRE Book: Handling Overload", "url": "https://sre.google/sre-book/handling-overload/", "kind": "book" },
+    { "title": "Go: package crypto/hmac", "url": "https://pkg.go.dev/crypto/hmac", "kind": "docs" },
+    { "title": "PostgreSQL: UPDATE", "url": "https://www.postgresql.org/docs/current/sql-update.html", "kind": "docs" },
+    { "title": "match-players.service.ts (join)", "url": "apps/api/src/modules/matches/match-players.service.ts", "kind": "monsport" },
+    { "title": "Under overload, shed work instead of collapsing", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-00", "kind": "200lab" },
+    { "title": "Waiting room for scheduled peaks", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-06", "kind": "200lab" },
+    { "title": "Which requests to shed, and where", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-07", "kind": "200lab" },
+    { "title": "Bounded in-memory queue and backpressure", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-08", "kind": "200lab" },
+    { "title": "Livestream flash deal with an unannounced spike", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-14", "kind": "200lab" }
+  ]
+}

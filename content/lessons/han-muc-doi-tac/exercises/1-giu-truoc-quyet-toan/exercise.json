@@ -1,0 +1,10 @@
+{
+  "title": "Giữ trước rồi quyết toán, trên hai trần cùng lúc",
+  "kind": "go", "file": "budget.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Budget` cho một hạn mức tính theo đơn vị (token, email) mỗi phút.\n\n- `New(global, perCustomer, now)`: một bucket chung và một bucket cho **mỗi** khách. Mỗi bucket chứa tối đa đúng số đó, nạp đều `số đó / 60` mỗi giây, bắt đầu đầy.\n- `Reserve(customer, n)`: nếu `n` lớn hơn một trong hai trần thì trả `ErrTooLarge`.\n- Nếu một bucket không đủ: trả `*WaitError` với thời gian chờ tới khi **cả hai** đủ. Không trừ bucket nào.\n- Nếu đủ cả hai: trừ cả hai, trả `*Reservation`.\n- `Settle(used)`: hoàn `n − used` vào cả hai, không vượt sức chứa. `used` lớn hơn `n` thì trừ thêm, bucket được phép âm. Gọi lần hai không có tác dụng.\n\nGọi được từ nhiều goroutine. Lấy giờ chỉ qua `now()`.",
+  "hints": [
+    "Mỗi bucket giữ `tokens float64`, `last time.Time` và `cap float64`. Viết `refill(now)` rồi mới đọc.",
+    "Kiểm **cả hai** bucket trước, rồi mới trừ cả hai, trong cùng một lần khóa mutex.",
+    "Thời gian chờ của một bucket: `(n - tokens) / (cap/60)` giây, lấy số lớn hơn của hai bucket. `Settle`: khóa, refill, `tokens = min(cap, tokens + float64(r.n-used))`, đặt cờ đã quyết toán."
+  ]
+}

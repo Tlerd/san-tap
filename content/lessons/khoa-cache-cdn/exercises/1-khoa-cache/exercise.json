@@ -1,0 +1,10 @@
+{
+  "title": "Lập khóa cache: đủ để không lộ, gọn để còn trúng",
+  "kind": "go", "file": "key.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter lấy nguyên đường dẫn làm khóa, nên khách thường thấy giá hội viên.\n\nViết lại `Key(r)`. Nó trả khóa cache và cho biết response có được cache chung không.\n\n- Đường dẫn bắt đầu bằng `/api/me` là dữ liệu riêng: trả `\"\", false`.\n- Khóa phụ thuộc vào: đường dẫn, tham số `court` và `date`, ngôn ngữ, hạng giá `Tier`.\n- Mọi tham số khác (`utm_source`, `fbclid`, ...) bị bỏ qua. Thiếu `date` thì tính như `date` rỗng.\n- Ngôn ngữ chỉ có `en` (header bắt đầu bằng `en`, không kể hoa thường) và `vi` (mọi trường hợp còn lại).\n- `Tier` rỗng là `guest`.\n- `UserID` **không** được ảnh hưởng tới khóa.\n- Hai request khác nhau không được ra cùng một khóa, kể cả khi giá trị chứa `&` hay `=`.",
+  "hints": [
+    "Chỉ lấy những gì bạn biết. Đừng bắt đầu từ cả query rồi xóa bớt.",
+    "Bỏ các giá trị đã chuẩn hóa vào một `url.Values`. `Encode()` sắp theo tên và mã hóa `&`, `=`.",
+    "`q := url.Values{}; q.Set(\"court\", r.Query.Get(\"court\")); ...; return r.Path + \"?\" + q.Encode(), true`"
+  ]
+}

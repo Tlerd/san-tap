@@ -1,0 +1,7 @@
+[
+  { "front": "Công thức xác suất gặp ít nhất một lời gọi chậm khi fan-out `n`?", "back": "`1 − (1 − p)^n`, khi các lời gọi độc lập." },
+  { "front": "Vì sao đối tác chậm làm cạn pool dù không lỗi?", "back": "Little: số đang giữ = tốc độ × **thời gian giữ**. Thời gian giữ tăng thì pool đầy." },
+  { "front": "Hai điều kiện để dùng hedging an toàn?", "back": "Lệnh lặp lại được (thường là đọc), và có **ngân sách** cho tỉ lệ hedge." },
+  { "front": "Vì sao không gọi dịch vụ ngoài trong transaction?", "back": "Kết nối và khóa bị giữ suốt thời gian mạng của người khác." },
+  { "front": "Dấu hiệu sớm nhất của pool sắp cạn?", "back": "Thời gian **chờ lấy kết nối** tăng." }
+]

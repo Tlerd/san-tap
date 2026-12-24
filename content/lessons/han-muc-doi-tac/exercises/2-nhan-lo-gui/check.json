@@ -1,0 +1,25 @@
+{
+  "schema": "CREATE TABLE outbox (id INTEGER PRIMARY KEY, email TEXT NOT NULL, priority INTEGER NOT NULL, status TEXT NOT NULL); CREATE TABLE suppression (email TEXT PRIMARY KEY);",
+  "cases": [
+    {
+      "name": "việc gấp đi trước dù tạo sau",
+      "seed": "INSERT INTO outbox VALUES (1,'a@x',1,'pending'),(2,'b@x',1,'pending'),(3,'c@x',1,'pending'),(4,'d@x',1,'pending'),(5,'e@x',0,'pending');",
+      "after": "SELECT id, status FROM outbox ORDER BY id"
+    },
+    {
+      "name": "không gửi cho địa chỉ bị chặn",
+      "seed": "INSERT INTO outbox VALUES (1,'a@x',1,'pending'),(2,'huy@x',1,'pending'),(3,'c@x',1,'pending'),(4,'d@x',1,'pending'),(5,'e@x',1,'pending');INSERT INTO suppression VALUES ('huy@x');",
+      "after": "SELECT id, status FROM outbox ORDER BY id"
+    },
+    {
+      "name": "không nhận lại dòng đang gửi, đã gửi hay không rõ",
+      "seed": "INSERT INTO outbox VALUES (1,'a@x',1,'sending'),(2,'b@x',1,'unknown'),(3,'c@x',1,'sent'),(4,'d@x',1,'pending'),(5,'e@x',1,'pending');",
+      "after": "SELECT id, status FROM outbox ORDER BY id"
+    },
+    {
+      "name": "hết việc thì không đổi gì",
+      "seed": "INSERT INTO outbox VALUES (1,'a@x',1,'sent'),(2,'b@x',0,'unknown');",
+      "after": "SELECT id, status FROM outbox ORDER BY id"
+    }
+  ]
+}

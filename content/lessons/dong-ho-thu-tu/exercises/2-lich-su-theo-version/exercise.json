@@ -1,0 +1,10 @@
+{
+  "title": "Lịch sử đơn theo version: bỏ tin lặp, chờ tin thiếu",
+  "kind": "go", "file": "view.go", "lang": "go", "level": 3,
+  "prompt": "Database đặt sân là chủ duy nhất của đơn. Mỗi lần đổi trạng thái, nó tăng `Version` đúng 1 (bắt đầu từ 1) và phát một `Event`. Màn hỗ trợ nhận các tin này **lộn xộn**: có tin lặp, tin đến muộn, và `At` của chúng có thể sai.\n\nViết `View`:\n\n- `Apply(e)`: chỉ đưa vào lịch sử khi `Version` là số kế tiếp. Số đã áp dụng thì bỏ. Số nhảy cóc thì giữ lại, và áp dụng khi các tin còn thiếu đã tới.\n- `History(id)`: các `Status` đã áp dụng, theo version.\n- `Status(id)`: trạng thái mới nhất đã áp dụng, chưa có thì chuỗi rỗng.\n- `Missing()`: với mỗi đơn đang có tin phải chờ, cho biết version đầu tiên còn thiếu. Đơn không chờ gì thì không có trong map.",
+  "hints": [
+    "Mỗi đơn cần hai thứ: lịch sử đã áp dụng và một map `version -> status` đang chờ. Độ dài lịch sử chính là version hiện tại.",
+    "Trong `Apply`: nếu `e.Version <= len(history)` thì bỏ. Ngược lại cất vào map chờ, rồi lấy dần số kế tiếp ra khỏi map.",
+    "Vòng lặp: `for { s, ok := b.pending[len(b.history)+1]; if !ok { break }; delete(b.pending, len(b.history)+1); b.history = append(b.history, s) }`. `Missing` là `len(history)+1` cho đơn có `len(pending) > 0`."
+  ]
+}

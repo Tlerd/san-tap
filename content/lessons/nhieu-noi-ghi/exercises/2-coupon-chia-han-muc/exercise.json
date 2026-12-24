@@ -1,0 +1,10 @@
+{
+  "title": "Mã giảm giá hai nơi nhận: không bao giờ vượt trần",
+  "kind": "go", "file": "coupon.go", "lang": "go", "level": 3,
+  "prompt": "Một mã giới hạn `limit` lượt được nhận ở nhiều nơi, mạng giữa chúng hay đứt. Mỗi `Site` được chia sẵn `quota` lượt; tổng các quota bằng `limit`.\n\nViết:\n\n- `Redeem(orderID)`: nhận một lượt nếu nơi này **còn quota**, hết thì `ErrSoldOut`. Cùng `orderID` gọi lại tại nơi đó thì trả `nil` và không tính thêm.\n- `Counts()`: bản sao bộ đếm G-counter. `Merge(c)`: trộn bộ đếm của nơi khác, trộn lặp lại không đổi kết quả. `Total()`: tổng lượt đã biết.\n- `Give(to, n)`: chuyển `n` lượt **chưa dùng** đi, trừ quota ngay, trả `Grant` có `Seq` riêng. Không đủ thì `ErrSoldOut`.\n- `Receive(g)`: cộng quota đúng **một lần** cho mỗi grant gửi cho mình. Grant cho nơi khác thì bỏ.\n\nMọi hàm phải an toàn khi gọi cùng lúc.",
+  "hints": [
+    "`Redeem` không được nhìn `Total()`. Chỉ so `used[s.name]` với `s.quota`.",
+    "`Merge`: `s.used[k] = max(s.used[k], v)`. Chống lặp: một map `orderID` đã nhận, và một map grant đã nhận theo `From` cộng `Seq`.",
+    "`Give`: `if n > s.quota-s.used[s.name] { return Grant{}, ErrSoldOut }`, rồi `s.quota -= n; s.seq++`. `Receive`: khóa chống lặp là `fmt.Sprint(g.From, \"/\", g.Seq)`."
+  ]
+}

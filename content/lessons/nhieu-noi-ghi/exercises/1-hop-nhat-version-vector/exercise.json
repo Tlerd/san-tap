@@ -1,0 +1,10 @@
+{
+  "title": "Đồng bộ đơn: chỉ đè khi bên kia đã thấy mình",
+  "kind": "go", "file": "sync.go", "lang": "go", "level": 2,
+  "prompt": "Một đơn có ghi chú, cờ `Deleted` (tombstone) và version vector `V`. Đồng hồ `UpdatedAt` của hai nơi có thể sai.\n\nViết:\n\n- `Compare(a, b)`: trả `Equal`, `Before` (b đã thấy a và đi xa hơn), `After` hoặc `Concurrent`. Ô thiếu là 0.\n- `Sync(local, remote)`: trả bản cần lưu và cờ `needHuman`.\n\n| Quan hệ local so với remote | Kết quả |\n|---|---|\n| `Before` | lấy `remote` |\n| `After`, `Equal` | giữ `local` |\n| `Concurrent`, cùng `Note` và `Deleted` | giữ nội dung, `V` là max từng ô |\n| `Concurrent`, khác nội dung | giữ `local` nguyên vẹn, `needHuman = true` |\n\nĐừng sửa các map `V` của đầu vào.",
+  "hints": [
+    "Trong `Compare` dùng hai cờ: có ô nào của `a` lớn hơn, có ô nào của `b` lớn hơn. Phải duyệt cả hai map.",
+    "`Sync` chỉ là một `switch` trên `Compare(local.V, remote.V)`. Không cần nhìn `UpdatedAt`.",
+    "Trộn vector: `v := maps.Clone(local.V)` rồi `for k, n := range remote.V { v[k] = max(v[k], n) }`. Gán `local.V = v` trước khi trả."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Đóng vai CDN: được giữ response này không, bao lâu",
+  "kind": "go", "file": "policy.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Decide(cacheControl, vary, hasAuth)` cho một **cache chung**, với response mã 200. `hasAuth` cho biết request có header `Authorization`. Bản starter chỉ đọc `max-age`.\n\nTrả `Policy{Store, TTL, Stale}`. `TTL` là thời gian còn tươi. `Stale` là thời gian được trả bản cũ trong lúc hỏi lại.\n\n- `no-store`, `private` hoặc `Vary: *`: không lưu.\n- Không có `max-age` và không có `s-maxage`: không lưu (bài này không đoán TTL).\n- `TTL` lấy `s-maxage` nếu có, nếu không thì `max-age`.\n- Request có `Authorization`: chỉ lưu khi có `public`, `s-maxage` hoặc `must-revalidate`.\n- `no-cache`: lưu, nhưng `TTL = 0` và `Stale = 0`.\n- `stale-while-revalidate` cho `Stale`. Nó bị bỏ (bằng 0) khi có `s-maxage`, `must-revalidate` hoặc `proxy-revalidate`.\n\nTên chỉ thị không phân biệt hoa thường. Các chỉ thị cách nhau bằng dấu phẩy, có thể có khoảng trắng. Số viết sau dấu `=`.",
+  "hints": [
+    "Tách chuỗi theo `,`, `TrimSpace`, rồi `strings.Cut` theo `=`. Bỏ vào một `map[string]string`.",
+    "Dùng `_, ok := d[\"private\"]` để hỏi một chỉ thị có mặt không. Kiểm tra các lý do **từ chối** trước, tính thời gian sau.",
+    "`sm, hasS := d[\"s-maxage\"]`. `hasS` vừa đổi TTL, vừa mở khóa cho request có Authorization, vừa tắt `Stale`."
+  ]
+}

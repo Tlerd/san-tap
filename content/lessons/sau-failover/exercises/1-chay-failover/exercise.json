@@ -1,0 +1,10 @@
+{
+  "title": "Failover: chặn máy cũ, chọn đúng bản, biết lúc dừng",
+  "kind": "go", "file": "failover.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Failover(c, lastPrimary, maxLoss)`. `lastPrimary` là vị trí WAL cuối của primary mà hệ giám sát còn nhớ. Nó có thể cũ hơn replica.\n\n1. `c.Fence()` tắt primary cũ. Lỗi thì dừng ngay.\n2. Sau đó mới hỏi `c.Replicas()`. Chỉ xét máy `Reachable`, chọn `Received` lớn nhất, bằng nhau thì `Replayed` lớn hơn. Không có máy nào: `ErrNoCandidate`.\n3. Nếu `lastPrimary` hơn vị trí của máy đó quá `maxLoss` byte: trả tên máy và `ErrNeedHuman`, không làm gì thêm.\n4. `c.WaitReplay(name, received)`, rồi `c.Promote(name)`, rồi `c.Repoint(name)`. Bước nào lỗi thì dừng ở đó.\n\nThành công trả tên primary mới. Lỗi của `Cluster` thì trả nguyên lỗi đó.",
+  "hints": [
+    "Thứ tự là phần chính của bài: chặn, rồi đọc vị trí, rồi quyết, rồi mới promote và đổi đường.",
+    "Đừng dùng thứ tự trong danh sách, `LagSeconds` hay `Replayed` để chọn chính. So `Received`.",
+    "Điều kiện gọi người: `lastPrimary > best.Received && lastPrimary-best.Received > maxLoss`. Sau đó ba lệnh, mỗi lệnh `if err := ...; err != nil { return \"\", err }`."
+  ]
+}

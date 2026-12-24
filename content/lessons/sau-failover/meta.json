@@ -1,0 +1,23 @@
+{
+  "summary": "Failover đúng là chặn mọi đường ghi vào máy cũ, chọn bản sao theo vị trí WAL đã nhận, đón máy cũ về làm replica, và sửa dữ liệu sai mà không tua lại cả database.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao một replica sync duy nhất làm mọi lệnh ghi treo, và cấu hình được lựa chọn một trong hai.",
+    "Bạn viết được quy trình failover: chặn máy cũ, chọn theo LSN, dừng cho người quyết khi mất quá nhiều.",
+    "Bạn sửa được dữ liệu bị ghi sai từ một bản khôi phục bên cạnh, không đè lên thay đổi đúng đến sau."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Log-Shipping Standby Servers (synchronous replication)", "url": "https://www.postgresql.org/docs/current/warm-standby.html", "kind": "docs" },
+    { "title": "PostgreSQL: Write Ahead Log settings (synchronous_commit, recovery_target)", "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html", "kind": "docs" },
+    { "title": "PostgreSQL: System Administration Functions", "url": "https://www.postgresql.org/docs/current/functions-admin.html", "kind": "docs" },
+    { "title": "PostgreSQL: pg_rewind", "url": "https://www.postgresql.org/docs/current/app-pgrewind.html", "kind": "docs" },
+    { "title": "PostgreSQL: Continuous Archiving and Point-in-Time Recovery", "url": "https://www.postgresql.org/docs/current/continuous-archiving.html", "kind": "docs" },
+    { "title": "owner-bookings.service.ts (forOwner)", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" },
+    { "title": "Dockerfile", "url": "Dockerfile", "kind": "monsport" },
+    { "title": "All writes hang when the synchronous replica restarts", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-04", "kind": "200lab" },
+    { "title": "Which replica to promote when the primary dies", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-10", "kind": "200lab" },
+    { "title": "Bringing the old primary back without overwriting new data", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-11", "kind": "200lab" },
+    { "title": "Repair wrong writes without sending the whole database back in time", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-12", "kind": "200lab" },
+    { "title": "Case: restarting the old primary creates two primaries", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-13", "kind": "200lab" }
+  ]
+}

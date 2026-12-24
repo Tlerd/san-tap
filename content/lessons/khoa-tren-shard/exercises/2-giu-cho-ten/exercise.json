@@ -1,0 +1,10 @@
+{
+  "title": "Giữ tên duy nhất qua hai database",
+  "kind": "go", "file": "slug.go", "lang": "go", "level": 3,
+  "prompt": "`Names` là bảng tên chung, `Venues` là các shard. Viết hai hàm.\n\n`Register(names, venues, c)`:\n\n- giữ chỗ trước; tên đã có người giữ thì trả `ErrTaken` và không tạo gì;\n- tạo cụm sân; `Create` lỗi thì trả lỗi đó và **giữ nguyên chỗ**, vì lỗi timeout có thể là đã ghi xong;\n- kích hoạt; không kích hoạt được thì xóa cụm vừa tạo và trả `ErrExpired`.\n\n`Sweep(names, venues, now, ttl)`: với mỗi chỗ giữ cũ hơn `now - ttl`, cụm đã tồn tại thì kích hoạt, chưa thì nhả chỗ.\n\n`Activate` trả `true` khi tên vẫn mang token đó, kể cả đã `active`. `Release` chỉ xóa chỗ còn `reserved` và đúng token.",
+  "hints": [
+    "Ba lần ghi theo thứ tự: `Reserve`, `Create`, `Activate`. Đọc giá trị trả về của cả ba.",
+    "`Sweep` duyệt `names.Expired(now - ttl)` và hỏi `venues.Exists(c.VenueID)` trước khi quyết.",
+    "Trong `Register`: `if !n.Activate(c.Slug, c.Token) { v.Delete(c.VenueID); return ErrExpired }`."
+  ]
+}

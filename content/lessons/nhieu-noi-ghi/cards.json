@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao đồng hồ đúng vẫn không cứu được last-write-wins?", "back": "Hai sửa đồng thời đều hợp lệ. LWW giữ một và bỏ một, không báo lỗi." },
+  { "front": "Khi nào hai version vector là **đồng thời**?", "back": "Mỗi bên có ít nhất một ô lớn hơn ô tương ứng của bên kia. Ô thiếu tính là 0." },
+  { "front": "Tombstone để làm gì?", "back": "Ghi lại việc xóa, để đồng bộ không chép bản cũ sống lại." },
+  { "front": "Bộ đếm CRDT trộn đúng mà mã vẫn vượt trần, vì sao?", "back": "Mỗi nơi kiểm tra bằng tổng **thiếu** phần chưa đồng bộ. Hội tụ không phải là giữ luật toàn cục." },
+  { "front": "Escrow giữ trần bằng cách nào, giá là gì?", "back": "Chia hạn mức trước, mỗi nơi chỉ tiêu phần mình. Có thể từ chối dù nơi khác còn dư." }
+]

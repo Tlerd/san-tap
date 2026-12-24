@@ -1,0 +1,7 @@
+[
+  { "front": "Tốc độ cho vào của phòng chờ tính thế nào?", "back": "Số phiên chịu được **chia** thời gian trung bình của một phiên." },
+  { "front": "Vì sao cần cả giới hạn tốc độ và giới hạn số phiên mở?", "back": "Phiên dài hơn thì cùng tốc độ sẽ mở nhiều phiên hơn. Chỉ đếm trực tiếp mới chặn." },
+  { "front": "Vé vào cửa cần ký những gì?", "back": "Sự kiện, người dùng và **hạn**, bằng HMAC. So chữ ký bằng `hmac.Equal`." },
+  { "front": "Phòng chờ có chống bán quá chỗ không?", "back": "**Không.** Chỗ cuối cùng vẫn do một câu ghi có điều kiện quyết." },
+  { "front": "Vì sao ngưỡng tắt phòng chờ thấp hơn ngưỡng bật?", "back": "Để nó không nhấp nháy bật tắt khi tải dao động quanh ngưỡng." }
+]

@@ -1,0 +1,18 @@
+{
+  "summary": "Chọn đúng những gì nằm trong khóa cache, đặt header cho cache riêng và cache chung, và đổi nội dung trên CDN mà không dội cả tải về origin.",
+  "goals": [
+    "Sau bài này bạn lập được khóa cache cho một endpoint: đủ để không lộ dữ liệu, gọn để còn trúng cache.",
+    "Bạn đọc được header Cache-Control và nói trình duyệt, CDN được giữ response bao lâu.",
+    "Bạn chọn được giữa đổi tên file, purge đúng chỗ và để hết hạn tự nhiên, rồi ước lượng số request dội về origin."
+  ],
+  "sources": [
+    { "title": "RFC 9111: HTTP Caching", "url": "https://www.rfc-editor.org/rfc/rfc9111.html", "kind": "docs" },
+    { "title": "RFC 5861: stale-while-revalidate và stale-if-error", "url": "https://www.rfc-editor.org/rfc/rfc5861.html", "kind": "docs" },
+    { "title": "RFC 8246: HTTP Immutable Responses", "url": "https://www.rfc-editor.org/rfc/rfc8246.html", "kind": "docs" },
+    { "title": "Amazon CloudFront: Origin Shield", "url": "https://docs.aws.amazon.com/AmazonCloudFront/latest/DeveloperGuide/origin-shield.html", "kind": "docs" },
+    { "title": "serve-web.ts", "url": "apps/api/src/serve-web.ts", "kind": "monsport" },
+    { "title": "well-known.controller.ts", "url": "apps/api/src/modules/oauth/well-known.controller.ts", "kind": "monsport" },
+    { "title": "Cache keys and TTL: high hit ratio without leaking data", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-10", "kind": "200lab" },
+    { "title": "Updating CDN content without overloading the origin", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-13", "kind": "200lab" }
+  ]
+}

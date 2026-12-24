@@ -1,0 +1,20 @@
+{
+  "summary": "Vì sao một lời gọi chậm trong 5% trường hợp làm cả API chậm theo, và cách bỏ, gọi dự phòng hoặc chặn nó.",
+  "goals": [
+    "Sau bài này bạn tính được xác suất một request gặp ít nhất một lời gọi chậm khi gọi nhiều dịch vụ.",
+    "Bạn dùng Little's Law để tính khi nào một đối tác hơi chậm làm cạn pool kết nối.",
+    "Bạn viết được lời gọi song song có hạn, và không giữ kết nối database khi chờ bên ngoài."
+  ],
+  "sources": [
+    { "title": "Dean và Barroso: The Tail at Scale", "url": "https://research.google/pubs/the-tail-at-scale/", "kind": "paper" },
+    { "title": "Google SRE Book: Addressing Cascading Failures", "url": "https://sre.google/sre-book/addressing-cascading-failures/", "kind": "book" },
+    { "title": "AWS Builders' Library: Timeouts, retries, and backoff with jitter", "url": "https://aws.amazon.com/builders-library/timeouts-retries-and-backoff-with-jitter/", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "otp.service.ts", "url": "apps/api/src/modules/otp/otp.service.ts", "kind": "monsport" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "Tail amplification in fan-out APIs", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-01", "kind": "200lab" },
+    { "title": "One slightly slow third party slows the whole API", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-19", "kind": "200lab" },
+    { "title": "Bulkheads: stop one heavy request type taking every connection", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-16", "kind": "200lab" },
+    { "title": "Graceful degradation for a critical flow", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-chiu-tai-cao-rate-limiting-load-shedding-va-circuit-breaker/lessons/sd3-18", "kind": "200lab" }
+  ]
+}

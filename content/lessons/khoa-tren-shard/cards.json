@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao shard key theo thời gian làm một máy quá tải?", "back": "Mọi dòng mới có giá trị lớn nhất, nên vào cùng một khoảng. Thêm máy chỉ dời điểm nóng." },
+  { "front": "ID chứa shard logic được gì, mất gì?", "back": "Được: có ID là biết máy. Mất: công thức ra shard logic bị đóng đinh vào ID đã phát." },
+  { "front": "Scatter-gather mất bao lâu?", "back": "Bằng shard **chậm nhất**, kể cả khi shard đó không có dữ liệu cần tìm." },
+  { "front": "Vì sao `UNIQUE` trên từng shard chưa đủ cho tên link?", "back": "Mỗi shard chỉ thấy dòng của nó. Cần một bảng chung có khóa chính là tên." },
+  { "front": "Ba lần ghi để giữ một tên toàn hệ?", "back": "Giữ chỗ kèm token, tạo trên shard, kích hoạt nếu token còn đúng." },
+  { "front": "Một database đầy gấp đôi các máy kia dù băm đúng. Làm gì?", "back": "Chuyển vài bucket nặng nhất sang máy rảnh qua danh bạ. Không đổi hàm băm." }
+]

@@ -1,0 +1,21 @@
+{
+  "summary": "Khi hai nơi cùng ghi, tránh xung đột trước, rồi mới dùng version vector, tombstone, CRDT và hạn mức chia sẵn.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được dữ liệu nào chỉ nên có một nơi ghi, và viết điều kiện ghi theo chủ của dòng.",
+    "Bạn so được hai version vector để biết sửa nào đã thấy sửa nào, và xử lý xóa bằng tombstone.",
+    "Bạn biết vì sao bộ đếm CRDT hội tụ mà vẫn vượt trần, và chia được hạn mức để giữ trần."
+  ],
+  "sources": [
+    { "title": "Dynamo: Amazon's Highly Available Key-value Store", "url": "https://www.allthingsdistributed.com/files/amazon-dynamo-sosp2007.pdf", "kind": "paper" },
+    { "title": "Preguiça, Baquero, Shapiro: Conflict-free Replicated Data Types", "url": "https://arxiv.org/abs/1805.06358", "kind": "paper" },
+    { "title": "Apache Cassandra: Tombstones", "url": "https://cassandra.apache.org/doc/latest/cassandra/managing/operating/compaction/tombstones.html", "kind": "docs" },
+    { "title": "prisma.service.ts", "url": "apps/api/src/modules/database/prisma.service.ts", "kind": "monsport" },
+    { "title": "sw.js", "url": "apps/web/public/sw.js", "kind": "monsport" },
+    { "title": "match-players.service.ts", "url": "apps/api/src/modules/matches/match-players.service.ts", "kind": "monsport" },
+    { "title": "Split data by writing site before enabling multi-leader", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-14", "kind": "200lab" },
+    { "title": "Cart shows a deleted item after a node restart", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-15", "kind": "200lab" },
+    { "title": "Last-write-wins silently overwrites delivery address edits", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-16", "kind": "200lab" },
+    { "title": "A coupon exceeds its limit although the CRDT counter loses nothing", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-17", "kind": "200lab" },
+    { "title": "Case: wrong stock after two warehouses resync", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-18", "kind": "200lab" }
+  ]
+}

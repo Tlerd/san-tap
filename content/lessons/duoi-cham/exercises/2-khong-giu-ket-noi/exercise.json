@@ -1,0 +1,10 @@
+{
+  "title": "Đặt sân mà không giữ kết nối khi chờ đối tác",
+  "kind": "go", "file": "book.go", "lang": "go", "level": 3,
+  "prompt": "Bản starter gọi đối tác xuất phiếu thu **bên trong** transaction. Đối tác chậm thì pool cạn.\n\nViết lại `Book`:\n\n- Transaction 1: `Insert` booking (trạng thái phiếu thu là `pending` sẵn), commit.\n- Gọi `Issue` khi **không** có transaction nào đang mở, với context có hạn `timeout`.\n- Thành công: transaction 2 ghi `SetReceipt(id, receipt)`.\n- Đối tác lỗi hoặc quá hạn: booking vẫn thành công, `Book` trả `id, nil`, phiếu thu để `pending`.\n- Tối đa `maxCalls` lời gọi `Issue` cùng lúc. Hết chỗ thì **không chờ**: bỏ qua việc gọi, để `pending`.\n- `Insert` lỗi thì trả lỗi đó và không gọi đối tác.\n\n`Partner` trong bài nghe context. Giữ nguyên chữ ký của `New` và `Book`.",
+  "hints": [
+    "Chia thành ba đoạn rõ ràng. `InTx` chỉ bao `Insert`, không bao `Issue`.",
+    "Một channel buffer `maxCalls` làm số chỗ. `select` với `default` để thử lấy chỗ mà không chờ.",
+    "`select { case s.slots <- struct{}{}: defer func() { <-s.slots }() ; default: return id, nil }`, rồi `c, cancel := context.WithTimeout(ctx, s.timeout)`."
+  ]
+}

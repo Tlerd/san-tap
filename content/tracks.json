@@ -988,6 +988,24 @@
      ]
     },
     {
+     "id": "khoa-cache-cdn",
+     "title": "Khóa cache và CDN: nhanh mà không lộ dữ liệu người khác",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "cache-stampede"
+     ],
+     "outline": "what belongs in a cache key (user, role, language, version) and what ruins the hit ratio; private vs shared cache headers; versioned file names vs purge; updating CDN content without sending every edge to the origin; hit ratio can look good while the origin suffers",
+     "readFrom": [
+      "sd3-10",
+      "sd3-13"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "nguon-su-that",
      "title": "Nguồn sự thật, bảng khổng lồ và file: đặt dữ liệu ở đâu",
      "minutes": 45,
@@ -1028,6 +1046,47 @@
      ]
     },
     {
+     "id": "duoi-cham",
+     "title": "Đuôi chậm: một dịch vụ hơi chậm kéo chậm cả API",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "fan-out multiplies the tail (1-(1-p)^n); parallel vs sequential calls; a slightly slow third party holds connections (Little law on the pool); why averages, CPU and error rate look healthy; hold time and pool wait as signals; remove, hedge, or bound the slow call; do not hold a transaction across a remote call",
+     "readFrom": [
+      "sd3-01",
+      "sd3-19",
+      "sd3-16",
+      "sd3-18"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "phong-cho",
+     "title": "Mở bán lúc đông người: phòng chờ và chọn việc để từ chối",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "token-bucket"
+     ],
+     "outline": "known peak vs sudden spike; waiting room with signed admission token and admission rate tied to capacity; which requests to shed and where (edge, gateway, app); bounded queue and backpressure; the last seat is still decided by one atomic update; fairness and retry behaviour of clients",
+     "readFrom": [
+      "sd3-00",
+      "sd3-06",
+      "sd3-07",
+      "sd3-08",
+      "sd3-14"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "rate-limit",
      "title": "Rate limiting: token bucket và 429",
      "minutes": 35,
@@ -1038,6 +1097,24 @@
      "outline": "client key, token bucket vs window, shared counter, Retry-After; MONSPORT AuthThrottle fixed window",
      "readFrom": [
       "sd3-04"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "han-muc-doi-tac",
+     "title": "Gửi hàng loạt trong hạn mức của đối tác",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "token-bucket"
+     ],
+     "outline": "a partner quota is shared by all your workers; budget per customer so one cannot use it all; reserve then settle when cost is known only afterwards; campaign email pipeline: unique row per recipient, suppression check right before the send, pace, resume after a crash; urgent messages ahead of bulk",
+     "readFrom": [
+      "sd3-05",
+      "sd3-09"
      ],
      "exercises": [
       "go",
@@ -1145,6 +1222,86 @@
      ]
     },
     {
+     "id": "dong-ho-thu-tu",
+     "title": "Đồng hồ và thứ tự: việc nào xảy ra trước",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "quorum-rw"
+     ],
+     "outline": "partial failure: timeout is a guess, not proof of death; wall clocks drift and jump, monotonic clock for durations; happens-before, Lamport counter (persisted, per entity, updated on receive) and what it cannot tell; version per booking instead of timestamps when a history shows events in the wrong order",
+     "readFrom": [
+      "sd4-00",
+      "sd4-01",
+      "sd4-02"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "sau-failover",
+     "title": "Sau failover: chọn bản sao, đón máy cũ về, sửa dữ liệu sai",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "lease-fencing"
+     ],
+     "outline": "synchronous vs asynchronous replicas and what hangs when the sync one stops; choose the promotion candidate by received log position, not by wall-clock lag; fence every write path (cron and admin sessions too), DNS change is not fencing; rejoin the old primary as a replica after saving its unreplicated writes; repair wrong writes from a restored side copy instead of rewinding the whole database; drills",
+     "readFrom": [
+      "sd4-04",
+      "sd4-10",
+      "sd4-11",
+      "sd4-12",
+      "sd4-13"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "nhieu-noi-ghi",
+     "title": "Nhiều nơi cùng ghi: xung đột, version vector và CRDT",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "avoid the conflict first: one home site per row; last-write-wins loses edits silently; version vector finds concurrent writes; deletes need tombstones; CRDT counter converges but does not protect a limit (coupon cap), so split the quota (escrow); how two sites resync stock",
+     "readFrom": [
+      "sd4-14",
+      "sd4-15",
+      "sd4-16",
+      "sd4-17",
+      "sd4-18"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "dong-nong",
+     "title": "Dòng nóng: cả nghìn người cùng sửa một dòng",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "measure first: write share, lock waits vs CPU; a row lock turns parallel requests into a line (max rate = 1 / hold time); a view counter must not share a row with product data: append or batch then sum; limited stock: shorten the lock (hot update last), then split the stock into buckets and what happens when one bucket is empty; exact vs approximate reads",
+     "readFrom": [
+      "sd4b-00",
+      "sd4b-03",
+      "sd4b-04"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
      "id": "sharding",
      "title": "Partition, sharding và consistent hashing",
      "minutes": 50,
@@ -1156,6 +1313,29 @@
      "readFrom": [
       "sd4b-01",
       "sd4b-05"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "khoa-tren-shard",
+     "title": "ID, tra cứu và tính duy nhất khi dữ liệu nằm trên nhiều shard",
+     "minutes": 50,
+     "scenes": [
+      "hash-ring"
+     ],
+     "sims": [],
+     "outline": "time as shard key sends all writes to one shard; IDs that do not collide across shards (sequence blocks, UUIDv7, time+shard+counter) and their trade-offs; find by phone number: scatter-gather vs lookup index and how it goes stale; unique within a shard is not unique overall: a table that owns the name; even key count but uneven size; when one database is still enough",
+     "readFrom": [
+      "sd4b-02",
+      "sd4b-06",
+      "sd4b-07",
+      "sd4b-08",
+      "sd4b-09",
+      "sd4b-12",
+      "sd4b-13"
      ],
      "exercises": [
       "go",

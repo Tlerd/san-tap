@@ -1,0 +1,18 @@
+{
+  "summary": "Đồng hồ của các máy không cho biết việc nào gây ra việc nào: dùng bộ đếm Lamport hoặc số version được lưu cùng dữ liệu.",
+  "goals": [
+    "Sau bài này bạn tính được thời gian phát hiện máy chết từ chu kỳ ping và số lần hỏng, và biết timeout chỉ là lời đoán.",
+    "Bạn chỉ ra được hai sự kiện nào có quan hệ nhân quả, sự kiện nào đồng thời, và đánh số Lamport bằng tay.",
+    "Bạn viết được bộ đếm lưu cùng đơn, và một lịch sử đơn theo version không sai thứ tự khi tin đến lộn xộn."
+  ],
+  "sources": [
+    { "title": "Lamport: Time, Clocks, and the Ordering of Events in a Distributed System", "url": "https://lamport.azurewebsites.net/pubs/time-clocks.pdf", "kind": "paper" },
+    { "title": "Go: package time, Monotonic Clocks", "url": "https://pkg.go.dev/time#hdr-Monotonic_Clocks", "kind": "docs" },
+    { "title": "RFC 9562: UUID version 7", "url": "https://www.rfc-editor.org/rfc/rfc9562", "kind": "docs" },
+    { "title": "clock.ts", "url": "apps/api/src/modules/database/clock.ts", "kind": "monsport" },
+    { "title": "owner-bookings.service.ts (decide)", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" },
+    { "title": "When data lives on several machines, which copy do you trust", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-00", "kind": "200lab" },
+    { "title": "Health check says the replica is dead while it runs", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-01", "kind": "200lab" },
+    { "title": "Order history shows the refund before the cancel", "url": "https://learn.200lab.io/courses/thiet-ke-du-lieu-phan-tan-consistency-quorum-leader-election-va-failover/lessons/sd4-02", "kind": "200lab" }
+  ]
+}

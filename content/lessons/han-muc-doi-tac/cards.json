@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao mỗi worker tự giới hạn là chưa đủ?", "back": "Hạn mức của đối tác là **chung**. Tổng các worker mới là thứ bị đếm." },
+  { "front": "Làm sao một khách lớn không làm khách nhỏ đói?", "back": "Trần riêng cho mỗi khách, và lấy việc luân phiên giữa các hàng." },
+  { "front": "Giữ trước rồi quyết toán là gì?", "back": "Trừ phần **xấu nhất** trước khi gọi, rồi hoàn phần thừa khi biết chi phí thật." },
+  { "front": "`429` và timeout khác nhau thế nào với hàng gửi?", "back": "`429`: chưa nhận, gửi lại sau. Timeout: **không biết**, không tự gửi lại." },
+  { "front": "Danh sách chặn gồm những ai?", "back": "Người hủy nhận, địa chỉ bị trả về và người báo spam." }
+]

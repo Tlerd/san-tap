@@ -1,0 +1,7 @@
+[
+  { "front": "Tăng số lần ping hỏng N trước khi loại máy thì được gì và mất gì?", "back": "Bớt loại oan khi máy chỉ chậm. Phát hiện máy chết thật chậm hơn: thêm một chu kỳ cho mỗi đơn vị của N." },
+  { "front": "Vì sao giờ đọc từ database không đo được khoảng thời gian an toàn?", "back": "Nó chỉ còn **wall clock**, thứ có thể nhảy. Số monotonic của Go bị bỏ khi lưu hay mã hóa." },
+  { "front": "Luật cập nhật Lamport khi nhận một tin?", "back": "`max(số đang giữ, số trong tin) + 1`, lưu cùng transaction với bước nghiệp vụ." },
+  { "front": "Số Lamport của A nhỏ hơn của B. Suy ra được gì?", "back": "Chỉ là B **không** gây ra A. Không suy ra A gây ra B, hai việc có thể đồng thời." },
+  { "front": "Version do một chủ cấp hơn số Lamport ở điểm nào?", "back": "Tăng đúng 1 mỗi lần, nên bên nhận thấy được **tin lặp** và **tin thiếu**." }
+]

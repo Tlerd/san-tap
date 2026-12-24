@@ -1,0 +1,8 @@
+[
+  { "front": "Trần ghi của một dòng tính thế nào?", "back": "1 / thời gian giữ khóa. Khóa 5 ms thì tối đa 200 lượt mỗi giây." },
+  { "front": "Database CPU thấp nhưng request chậm và chờ `Lock`. Nghĩ tới gì?", "back": "Dòng nóng: các request xếp hàng sau một khóa. Thêm CPU hay instance không giúp." },
+  { "front": "Vì sao một dòng nóng làm chậm cả trang không liên quan?", "back": "Request đang chờ khóa vẫn giữ kết nối trong pool. Pool hết thì trang khác cũng phải đợi." },
+  { "front": "Trừ kho nên đặt ở đâu trong transaction?", "back": "Câu **cuối** trước commit. Việc chậm làm trước khi mở transaction." },
+  { "front": "Kho chia ngăn: khi nào được báo hết?", "back": "Chỉ khi **mọi** ngăn đều trừ được 0 dòng." },
+  { "front": "Job cộng dồn lượt xem phải xóa những dòng nào?", "back": "Đúng những dòng nó đã cộng. Lượt đến giữa chừng để lại cho đợt sau." }
+]

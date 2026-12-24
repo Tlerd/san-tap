@@ -1,0 +1,10 @@
+{
+  "title": "Đồng hồ Lamport không quên sau khi restart",
+  "kind": "go", "file": "lamport.go", "lang": "go", "level": 2,
+  "prompt": "Ba service ghi các bước của một đơn. Mỗi service có database riêng (`DB`). Đồng hồ `Now` của chúng lệch nhau.\n\nViết:\n\n- `Record(bookingID, step, received)`: ghi một bước. Số Lamport của bước là số lớn hơn giữa số đang lưu của **đơn đó** và `received`, cộng 1. Việc nội bộ truyền `received = 0`.\n- Đọc số, lưu số và `Append` phải nằm trong **một** `InTx`. `Append` lỗi thì trả lỗi và số không được tăng.\n- `History(events)`: trả **bản sao** đã xếp theo số Lamport, bằng nhau thì theo tên service. Không xếp theo `At`.\n\nService có thể bị tạo lại bất cứ lúc nào trên cùng database, và nhiều goroutine có thể gọi cùng lúc.",
+  "hints": [
+    "Không giữ gì trong `Service` cả. Mỗi lần gọi, hỏi `tx.Clock(bookingID)`.",
+    "Trong `InTx`: tính `next`, gọi `tx.SetClock`, rồi `return tx.Append(e)`. Lỗi trả ra thì transaction tự rollback.",
+    "`next := max(tx.Clock(bookingID), received) + 1`. `History`: `out := slices.Clone(events)` rồi `slices.SortFunc(out, ...)` với `cmp.Or(cmp.Compare(a.Lamport, b.Lamport), cmp.Compare(a.Service, b.Service))`."
+  ]
+}

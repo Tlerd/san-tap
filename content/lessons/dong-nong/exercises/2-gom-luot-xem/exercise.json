@@ -1,0 +1,10 @@
+{
+  "title": "Cộng dồn lượt xem mà không mất lượt nào",
+  "kind": "sql", "file": "rollup.sql", "lang": "sql", "level": 3,
+  "prompt": "Mỗi lượt xem là một dòng trong `view_event(id, venue_id, batch)`, `batch` ban đầu là `NULL`. Bảng `venue_stat(venue_id, views)` giữ tổng.\n\nViết các câu lệnh của **một đợt cộng dồn**:\n\n- cộng số lượt đang chờ vào `venue_stat`, cụm sân chưa có dòng thì tạo mới;\n- xóa đúng những lượt đã cộng.\n\nBản hiện tại sai hai chỗ. Trong lúc job chạy vẫn có lượt xem mới được chèn: bài kiểm tra chèn thêm một lượt ngay khi bạn ghi `venue_stat`. Lượt đó phải còn lại cho đợt sau.\n\nDùng cột `batch` để đánh dấu. Bài chạy trên SQLite, nên không dùng `DELETE` bên trong `WITH`.",
+  "hints": [
+    "Chốt tập dòng của đợt này **trước** khi cộng: `UPDATE view_event SET batch = 1 WHERE batch IS NULL`.",
+    "Cả cộng lẫn xóa đều lọc `WHERE batch = 1`. Bọc ba câu trong `BEGIN` và `COMMIT`.",
+    "`INSERT INTO venue_stat (...) SELECT venue_id, COUNT(*) ... GROUP BY venue_id ON CONFLICT (venue_id) DO UPDATE SET views = venue_stat.views + excluded.views;`"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Sửa giá sai từ bản khôi phục, không đè việc người khác đã làm",
+  "kind": "sql", "file": "repair.sql", "lang": "sql", "level": 2,
+  "prompt": "Một script đã chia 10 (chia số nguyên) giá của nhiều khung giờ. Nó đặt `updated_at` của mỗi dòng bị chạm bằng giờ chạy. Bạn đã khôi phục một bản database ở ngay trước đó và chép bảng giá cũ sang.\n\n- `court_price(id, price, updated_at)`: bảng thật, đang chạy.\n- `restored_price(id, price)`: giá đúng trước script.\n- `incident(script_at)`: một dòng, giờ script chạy.\n\nViết **một** câu `UPDATE` trả lại giá cũ. Chỉ sửa dòng **vẫn mang giá sai** và **chưa ai sửa** từ khi script chạy. Chỉ đổi cột `price`. Chủ sân có thể đã sửa qua app (đổi `updated_at`) hoặc bằng SQL tay (không đổi). Chạy câu của bạn hai lần phải cho cùng kết quả.",
+  "hints": [
+    "`UPDATE court_price SET price = r.price FROM restored_price AS r WHERE court_price.id = r.id` là khung. Nó còn đè quá nhiều.",
+    "Chưa ai sửa qua app: `updated_at` còn bằng `script_at`. Vẫn mang giá sai: `price` còn bằng `r.price / 10`.",
+    "Thêm `incident AS i` vào `FROM`, rồi `AND court_price.updated_at = i.script_at AND court_price.price = r.price / 10`."
+  ]
+}

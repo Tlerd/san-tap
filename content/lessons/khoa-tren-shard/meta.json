@@ -1,0 +1,22 @@
+{
+  "summary": "Khi dữ liệu nằm trên nhiều shard: sinh ID không trùng, tìm theo cột không phải shard key, giữ tên duy nhất và cân lại dung lượng.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được vì sao shard key theo thời gian dồn mọi lượt ghi vào một máy.",
+    "Bạn chọn được cách sinh ID và viết được ID 64 bit ghép thời gian, shard và số đếm.",
+    "Bạn thiết kế được bảng tra theo số điện thoại và nói được nó cũ theo những cách nào.",
+    "Bạn giữ được một tên duy nhất toàn hệ qua ba lần ghi, kể cả khi tiến trình chết giữa chừng."
+  ],
+  "sources": [
+    { "title": "RFC 9562: Universally Unique IDentifiers (UUIDv7)", "url": "https://www.rfc-editor.org/rfc/rfc9562", "kind": "docs" },
+    { "title": "PostgreSQL: CREATE SEQUENCE (CACHE)", "url": "https://www.postgresql.org/docs/current/sql-createsequence.html", "kind": "docs" },
+    { "title": "Dean, Barroso: The Tail at Scale", "url": "https://research.google/pubs/the-tail-at-scale/", "kind": "paper" },
+    { "title": "schema.prisma (User, Court, Booking)", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" },
+    { "title": "Sharding by month sends every write to one shard", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-02", "kind": "200lab" },
+    { "title": "Primary keys across shards", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-06", "kind": "200lab" },
+    { "title": "Lookup index instead of scatter-gather", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-07", "kind": "200lab" },
+    { "title": "Global uniqueness across shards", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-08", "kind": "200lab" },
+    { "title": "Case: split orders into two shards before a sale", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-09", "kind": "200lab" },
+    { "title": "Hash sharding, yet one database fills twice as fast", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-12", "kind": "200lab" },
+    { "title": "Case: move one livestream chat channel to its own database", "url": "https://learn.200lab.io/courses/thiet-ke-database-nhieu-shard-shard-key-hot-key-lookup-index-va-reshard/lessons/sd4b-13", "kind": "200lab" }
+  ]
+}

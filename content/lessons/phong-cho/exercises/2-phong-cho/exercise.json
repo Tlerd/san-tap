@@ -1,0 +1,10 @@
+{
+  "title": "Phòng chờ: cho vào theo tốc độ và số chỗ",
+  "kind": "go", "file": "room.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Room`. Người dùng vào hàng, rồi `Admit(now)` trả những người được vào ở lần gọi đó.\n\n- `New(rate, maxActive, ttl, now)`: tối đa `rate` người mỗi giây, tối đa `maxActive` phiên đang mở, phiên hết sau `ttl`.\n- `Join(user)` trả vị trí trong hàng, bắt đầu từ 1. Đã ở trong hàng thì trả đúng vị trí cũ. Đang có phiên mở thì trả 0.\n- `Admit(now)`: trước hết gỡ phiên đã quá `ttl`. Rồi cho vào theo thứ tự vào trước, không quá số lượt tích được và không quá số chỗ trống.\n- Lượt tích được tăng theo thời gian, tối đa `rate` (một giây). Thời gian rảnh lâu **không** dồn thành một đợt lớn. Lượt không dùng được vì hết chỗ cũng bị chặn ở mức đó.\n- `Release(user)` trả chỗ ngay.\n- `SoldOut()`: `Admit` không cho vào ai nữa.\n\nPhòng mới có 0 lượt. Lấy thời gian chỉ từ tham số `now`.",
+  "hints": [
+    "Cần: slice `queue` (thứ tự), map `active` user -> hạn, số thực `credit` và `last`.",
+    "Đầu `Admit`: `credit = min(rate, credit + now.Sub(last).Seconds()*rate)`, `last = now`. Xóa phiên có `!now.Before(hạn)`.",
+    "`for credit >= 1 && len(active) < maxActive && len(queue) > 0` thì lấy phần tử đầu, ghi vào `active`, trừ 1 lượt."
+  ]
+}
