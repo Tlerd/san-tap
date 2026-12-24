@@ -1,0 +1,10 @@
+{
+  "title": "Bản sao trận ghép: chốt version và lấp chỗ thủng",
+  "kind": "go", "file": "apply.go", "lang": "go", "level": 2,
+  "prompt": "Bạn giữ bản sao số người của mỗi trận ghép. Nguồn tăng `Version` đúng 1 sau mỗi thay đổi. Tin có hai loại:\n\n- `\"snapshot\"`: `Joined` là số người hiện tại.\n- `\"delta\"`: `Joined` là phần thay đổi, ví dụ `+1` hoặc `-1`.\n\n`Store` chỉ cho ghi bằng `Swap(id, oldVersion, row)`: thành công khi dòng vẫn ở `oldVersion` (chưa có dòng là 0). Thất bại nghĩa là có người vừa ghi, hãy đọc lại.\n\nViết `Apply(store, source, e)`:\n\n- tin không mới hơn dòng đang giữ: trả `Stale`;\n- snapshot mới hơn: ghi, trả `Applied`, kể cả khi nhảy cóc;\n- delta đúng version kế tiếp: cộng, trả `Applied`;\n- delta nhảy cóc: lấy dòng hiện tại bằng `source(id)`, ghi nó nếu mới hơn, trả `Reloaded`. `source` lỗi thì trả lỗi và không ghi gì.",
+  "hints": [
+    "Đặt mọi thứ trong một vòng `for`: `cur := s.Get(id)`, quyết định `next`, rồi `if s.Swap(id, cur.Version, next) { return ... }`. Không được thì quay lại đầu vòng.",
+    "Kiểm tra theo thứ tự: cũ (`e.Version <= cur.Version`), rồi snapshot, rồi delta kế tiếp (`e.Version == cur.Version+1`), còn lại là thủng.",
+    "Sau khi `source` trả `fresh`: nếu `fresh.Version > cur.Version` thì `Swap`, ngược lại trả `Stale`."
+  ]
+}

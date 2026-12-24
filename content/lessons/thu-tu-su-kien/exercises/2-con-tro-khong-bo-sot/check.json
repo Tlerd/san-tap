@@ -1,0 +1,9 @@
+{
+  "schema": "CREATE TABLE events (id INTEGER PRIMARY KEY, xact_id INTEGER, booking_id INTEGER, type TEXT); CREATE TABLE snapshot (xmin INTEGER); CREATE TABLE cursor_pos (name TEXT PRIMARY KEY, last_xact INTEGER, last_id INTEGER);",
+  "cases": [
+    { "name": "còn giao dịch cũ đang mở thì chưa đọc qua nó", "seed": "INSERT INTO events VALUES (42, 501, 7, 'paid'); INSERT INTO snapshot VALUES (500); INSERT INTO cursor_pos VALUES ('mailer', 499, 40);", "ordered": true },
+    { "name": "giao dịch cũ commit xong thì đọc cả hai theo thứ tự giao dịch", "seed": "INSERT INTO events VALUES (41, 500, 6, 'paid'), (42, 501, 7, 'paid'); INSERT INTO snapshot VALUES (502); INSERT INTO cursor_pos VALUES ('mailer', 499, 40);", "ordered": true },
+    { "name": "giao dịch mới hơn nhưng id nhỏ hơn con trỏ vẫn được đọc", "seed": "INSERT INTO events VALUES (50, 600, 1, 'held'), (49, 601, 2, 'held'); INSERT INTO snapshot VALUES (700); INSERT INTO cursor_pos VALUES ('mailer', 600, 50);", "ordered": true },
+    { "name": "một giao dịch nhiều dòng không bị cắt mất phần sau", "seed": "INSERT INTO events VALUES (7, 500, 1, 'held'), (8, 500, 2, 'held'), (9, 500, 3, 'held'), (10, 510, 4, 'paid'), (11, 520, 5, 'paid'); INSERT INTO snapshot VALUES (900); INSERT INTO cursor_pos VALUES ('mailer', 500, 7); INSERT INTO cursor_pos VALUES ('report', 0, 0);", "ordered": true }
+  ]
+}

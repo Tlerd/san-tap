@@ -1,0 +1,10 @@
+{
+  "title": "Tính số partition và thời gian xả hàng tồn",
+  "kind": "go", "file": "capacity.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter quên dự phòng và coi mọi consumer đều giúp xả hàng tồn.\n\n**`Partitions(peakPerSec, msPerMsg, headroomPct)`**: số partition tối thiểu. Lấy `peak × ms / 1000 × headroomPct / 100`, làm tròn **lên**, ít nhất 1. `headroomPct = 150` nghĩa là dự phòng 1,5 lần.\n\n**`DrainSeconds(lag, consumers, msPerMsg, arrivePerSec)`**: số giây (làm tròn lên) để cả group xả hết hàng tồn.\n\n- `lag[p]` là số tin tồn ở partition `p`. Partition `p` thuộc consumer `p % consumers`.\n- Tin mới đến chia đều cho các partition.\n- Mỗi consumer xử lý lần lượt, `1000/msPerMsg` tin mỗi giây.\n- Group xong khi consumer **chậm nhất** xong.\n- Trả `false` nếu có consumer không bao giờ xả hết: còn hàng tồn mà tin đến không ít hơn năng lực, hoặc tin đến nhiều hơn năng lực. Cũng trả `false` khi `consumers < 1`.\n\nDùng số nguyên để tránh sai số dấu phẩy động.",
+  "hints": [
+    "Làm tròn lên bằng số nguyên: `(a + b - 1) / b`.",
+    "Tính riêng từng consumer: cộng lag và đếm số partition nó giữ. Consumer không giữ partition nào thì bỏ qua.",
+    "Gọi `P = len(lag)`, `k` là số partition của consumer. `spare := 1000*P - k*arrivePerSec*msPerMsg`. Thời gian là `lagSum*msPerMsg*P / spare`, làm tròn lên."
+  ]
+}

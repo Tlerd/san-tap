@@ -1158,6 +1158,87 @@
      ]
     },
     {
+     "id": "su-kien-hay-lenh",
+     "title": "Sự kiện hay lệnh: khi nào nên tách bằng tin nhắn",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "outbox-crash"
+     ],
+     "outline": "a queue alone does not decouple: a command names its receiver, an event states a fact; when a direct call is still better; what an event carries (id only vs state snapshot vs changed fields) and the cost of each; envelope with event id, type, time, correlation id and causation id; use causation to find an event loop and stop it",
+     "readFrom": [
+      "sd5-00",
+      "sd5-01",
+      "sd5-04",
+      "sd5-13"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "thu-tu-su-kien",
+     "title": "Tin đến muộn, đến ngược: chốt version ở bên nhận",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "partition-log"
+     ],
+     "outline": "partition order covers one key in one topic only; retry topics and cross-topic events break it; version guard with a conditional write and what to do with a gap; reading an event table by id skips transactions that commit late; key change when an anonymous profile joins an account; reservation expires while the payment event is on its way; search results that differ from the detail page",
+     "readFrom": [
+      "sd5-03",
+      "sd5-06",
+      "sd5-07",
+      "sd5-14",
+      "sd5-16"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "partition-luu-tru",
+     "title": "Bao nhiêu partition, giữ tin bao lâu, chọn broker nào",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "partition count from peak rate and time per message with headroom; consumers beyond partitions stay idle; adding partitions moves keys; time to drain a backlog; retention must outlive the longest outage and alert on time left before loss, not only lag; urgent messages (OTP) need their own lane with an expiry; choose a broker by how consumers read and who operates it",
+     "readFrom": [
+      "sd5-08",
+      "sd5-10",
+      "sd5-11",
+      "sd5-21"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "phat-lai-su-kien",
+     "title": "Đổi cấu trúc sự kiện, phát lại và xóa dữ liệu một người",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "partition-log"
+     ],
+     "outline": "compatible and breaking schema changes, checked in CI; same field with a new meaning is a breaking change: new name or version, upcast old events; replay to repair wrong data without sending emails again; rebuild into a new table with a new consumer group, compare, then switch; erase one person from a log that cannot be edited: keep personal data outside or encrypt per person and delete the key, and list every copy",
+     "readFrom": [
+      "sd5-15",
+      "sd5-17",
+      "sd5-18",
+      "sd5-19"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "saga-cqrs",
      "title": "Saga, CQRS và event sourcing: khi nào đáng dùng",
      "minutes": 45,

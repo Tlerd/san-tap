@@ -1,0 +1,10 @@
+{
+  "title": "Làn OTP riêng, có hạn dùng",
+  "kind": "go", "file": "dispatch.go", "lang": "go", "level": 3,
+  "prompt": "Bản starter cho mọi worker đọc cả hai làn và không xét hạn. Một đợt gửi hàng loạt bị chậm là OTP đứng chờ.\n\nViết lại `Dispatch`:\n\n- `urgent` chỉ do `urgentWorkers` worker đọc. `bulk` chỉ do `bulkWorkers` worker đọc.\n- Ngay trước khi gửi, so `now()` với `ExpiresAt`. Nếu `now()` đã tới hoặc qua hạn thì **không gửi**, ghi ID vào `Expired`.\n- `ExpiresAt` bằng zero nghĩa là không có hạn.\n- `send` lỗi thì ghi ID vào `Failed`, thành công thì ghi vào `Sent`.\n- Trả về sau khi cả hai channel đã đóng và mọi worker đã xong.\n\nGiữ nguyên các kiểu và chữ ký. `send` được gọi từ nhiều goroutine, và danh sách trong `Report` phải được bảo vệ.",
+  "hints": [
+    "Viết một hàm nhỏ nhận một channel và số worker, rồi gọi nó hai lần với hai channel khác nhau.",
+    "Mỗi worker là `for m := range ch`. Dùng `sync.WaitGroup` để chờ và `sync.Mutex` khi `append`.",
+    "Trong worker: `if !m.ExpiresAt.IsZero() && !now().Before(m.ExpiresAt) { ghi Expired; continue }`, rồi mới `send(m)`."
+  ]
+}

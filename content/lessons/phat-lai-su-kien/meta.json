@@ -1,0 +1,23 @@
+{
+  "summary": "Đổi cấu trúc sự kiện mà không làm hỏng bên đọc, phát lại để sửa dữ liệu mà không gửi lại thư, và làm cho dữ liệu của một người không còn đọc được.",
+  "goals": [
+    "Sau bài này bạn phân biệt được thay đổi tương thích, thay đổi phá vỡ và thay đổi chỉ ở ý nghĩa.",
+    "Bạn viết được upcaster để code mới đọc đúng sự kiện cũ.",
+    "Bạn phát lại được vào một bảng mới, đối chiếu rồi mới chuyển, không gửi lại thư nào.",
+    "Bạn xóa được dữ liệu của một người bằng cách hủy khóa riêng, và liệt kê được mọi bản sao."
+  ],
+  "sources": [
+    { "title": "Confluent: Schema Evolution and Compatibility", "url": "https://docs.confluent.io/platform/current/schema-registry/fundamentals/schema-evolution.html", "kind": "docs" },
+    { "title": "Protocol Buffers: Language Guide (proto 3)", "url": "https://protobuf.dev/programming-guides/proto3/", "kind": "docs" },
+    { "title": "Apache Kafka: Design (log compaction)", "url": "https://kafka.apache.org/44/design/design/", "kind": "docs" },
+    { "title": "Apache Kafka: Consumer Configs", "url": "https://kafka.apache.org/44/configuration/consumer-configs/", "kind": "docs" },
+    { "title": "Martin Fowler: Event Sourcing", "url": "https://martinfowler.com/eaaDev/EventSourcing.html", "kind": "docs" },
+    { "title": "Confluent: Handling GDPR with Apache Kafka", "url": "https://www.confluent.io/blog/handling-gdpr-log-forget/", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "f014_web_push/migration.sql", "url": "apps/api/prisma/migrations/20261020000000_f014_web_push/migration.sql", "kind": "monsport" },
+    { "title": "Recomputing days of wrong data by replaying events", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-15", "kind": "200lab" },
+    { "title": "Changing an event field without breaking other teams' consumers", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-17", "kind": "200lab" },
+    { "title": "Old events read with the new meaning during replay", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-18", "kind": "200lab" },
+    { "title": "Erasing one customer from the event log and every copy", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-19", "kind": "200lab" }
+  ]
+}

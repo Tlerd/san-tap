@@ -1,0 +1,20 @@
+{
+  "summary": "Thứ tự của partition bị phá ở đâu, và bên nhận chốt version, xử lý chỗ thủng, đọc bảng sự kiện mà không bỏ sót.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được các đường làm tin đến muộn hoặc đảo, dù partition key đúng.",
+    "Bạn viết được bên nhận ghi có điều kiện theo version, và chọn đúng cách xử lý khi version nhảy cóc.",
+    "Bạn đọc được bảng sự kiện theo con trỏ mà không bỏ sót giao dịch commit muộn."
+  ],
+  "sources": [
+    { "title": "Apache Kafka: Introduction", "url": "https://kafka.apache.org/intro", "kind": "docs" },
+    { "title": "PostgreSQL: Sequence Manipulation Functions", "url": "https://www.postgresql.org/docs/current/functions-sequence.html", "kind": "docs" },
+    { "title": "PostgreSQL: System Information Functions (transaction ID and snapshot)", "url": "https://www.postgresql.org/docs/current/functions-info.html", "kind": "docs" },
+    { "title": "useLobbyMatches.ts", "url": "apps/web/src/features/matches/useLobbyMatches.ts", "kind": "monsport" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "Reading an event table by id skips late commits", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-03", "kind": "200lab" },
+    { "title": "Version guard against late events", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-06", "kind": "200lab" },
+    { "title": "Merging the anonymous profile into the account profile at login", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-07", "kind": "200lab" },
+    { "title": "Event-driven ordering ships orders already cancelled for failed payment", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-14", "kind": "200lab" },
+    { "title": "Price and stock in search differ from the product page", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-16", "kind": "200lab" }
+  ]
+}

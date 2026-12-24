@@ -1,0 +1,8 @@
+[
+  { "front": "Broker hứa thứ tự trong phạm vi nào?", "back": "**Một partition của một topic**. Retry topic, DLQ và topic khác nằm ngoài." },
+  { "front": "Vì sao điều kiện version phải nằm trong câu ghi?", "back": "Đọc rồi ghi để hở khe: bản khác chen vào và tin cũ ghi đè tin mới." },
+  { "front": "Version nhảy cóc: khi nào ghi luôn được?", "back": "Khi tin mang **ảnh chụp trạng thái**. Tin chỉ mang phần thay đổi thì phải chờ hoặc tải lại." },
+  { "front": "Vì sao con trỏ theo `id` bỏ sót dòng?", "back": "Số được cấp lúc **chèn**. Dòng số nhỏ có thể commit sau dòng số lớn." },
+  { "front": "Hai luồng tin, hết hạn và trả tiền, lệch thứ tự: ai quyết?", "back": "Nơi làm chủ đơn, bằng **ghi có điều kiện** trên trạng thái. Tiền đến muộn thì hoàn, không vứt." },
+  { "front": "Đổi key khi khách đăng nhập thì làm gì?", "back": "Ghi bảng **alias** và tra nó lúc chọn key. Không xóa dòng cũ." }
+]

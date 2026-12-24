@@ -1,0 +1,10 @@
+{
+  "title": "Gán cha cho sự kiện và cắt vòng lặp",
+  "kind": "go", "file": "chain.go", "lang": "go", "level": 3,
+  "prompt": "Service giá nghe `SlotChanged` và phát `PriceChanged`. Service khuyến mãi nghe `PriceChanged` và sửa 2 khung giờ. Hai luật này tạo vòng lặp. Hàm `Run` cho sẵn phát tin, đừng sửa.\n\n- `Root(id, d)`: sự kiện gốc. `CorrelationID` là chính `id`, không có `CausationID`, `Depth` 0.\n- `Caused(parent, id, d)`: sự kiện con. Chép `CorrelationID`, đặt `CausationID` là ID của cha, `Depth` cha cộng 1. Trả `false` khi độ sâu mới lớn hơn `MaxDepth`.\n- `Pricing(e)`: vẫn định giá lại khi chủ sân sửa khung giờ, nhưng **không** định giá lại khi thay đổi do khuyến mãi (`Reason` là `\"promotion\"`). Nhờ vậy vòng lặp đóng lại.\n- `Path(log, id)`: trả `Type` của các sự kiện từ gốc tới `id`, theo chuỗi `CausationID`.\n\n`Type` và `Reason` của con lấy từ `Draft`.",
+  "hints": [
+    "`Caused` chỉ lấy từ cha ba thứ: correlation, ID (làm causation) và depth. Đừng chép `CausationID` của cha.",
+    "`Pricing`: thêm điều kiện `e.Reason != \"promotion\"` cạnh điều kiện về `Type`.",
+    "`Path`: dựng `map[string]Event` theo ID, lần theo `CausationID` tới khi không tìm thấy, rồi `slices.Reverse`."
+  ]
+}

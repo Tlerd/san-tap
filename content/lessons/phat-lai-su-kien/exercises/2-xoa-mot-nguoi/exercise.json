@@ -1,0 +1,10 @@
+{
+  "title": "Xóa một người bằng cách hủy khóa",
+  "kind": "go", "file": "vault.go", "lang": "go", "level": 3,
+  "prompt": "Bản starter ghi số điện thoại **rõ chữ** vào sự kiện, và nuốt mọi lỗi của kho khóa.\n\n`KeyStore.Get` trả khóa 32 byte, hoặc `ErrNoKey` (chưa từng có), `ErrForgotten` (đã hủy), hoặc lỗi khác (kho đang trục trặc).\n\n**`Seal(ks, userID, phone)`**\n\n- Mã hóa bằng AES-GCM với khóa riêng của người đó, nonce ngẫu nhiên đặt ở đầu kết quả.\n- `ErrNoKey`: tạo khóa ngẫu nhiên 32 byte rồi `Put`.\n- Mọi lỗi khác, kể cả `ErrForgotten`: trả lỗi đó, không tạo khóa.\n\n**`Rebuild(ks, events)`** trả map `userID` sang số điện thoại, sự kiện sau thắng sự kiện trước.\n\n- `ErrForgotten`: bỏ qua người đó.\n- Lỗi khác, hoặc giải mã hỏng: trả lỗi (bọc bằng `%w`) và map `nil`.",
+  "hints": [
+    "`aes.NewCipher(key)` rồi `cipher.NewGCM(block)`. Nonce dài `gcm.NonceSize()`, sinh bằng `crypto/rand.Read`.",
+    "`gcm.Seal(nonce, nonce, []byte(phone), nil)` nối bản mã sau nonce. Khi mở: tách `sealed[:n]` và `sealed[n:]`.",
+    "Dùng `switch { case errors.Is(err, ErrForgotten): continue; case err != nil: return nil, fmt.Errorf(\"...: %w\", err) }`."
+  ]
+}

@@ -1,0 +1,18 @@
+{
+  "summary": "Phân biệt lệnh với sự kiện, chọn dữ liệu sự kiện mang theo, và dùng phong bì có causation để chặn vòng lặp.",
+  "goals": [
+    "Sau bài này bạn nhận ra một lệnh đội lốt sự kiện, và biết khi nào nên gọi trực tiếp.",
+    "Bạn chọn được sự kiện mang ID, ảnh chụp trạng thái hay phần thay đổi, và tính được cái giá.",
+    "Bạn gán đúng correlation_id, causation_id, depth, rồi dùng chúng tìm và chặn vòng lặp sự kiện."
+  ],
+  "sources": [
+    { "title": "CloudEvents specification", "url": "https://github.com/cloudevents/spec/blob/main/cloudevents/spec.md", "kind": "docs" },
+    { "title": "Martin Fowler: What do you mean by \"Event-Driven\"?", "url": "https://martinfowler.com/articles/201701-event-driven.html", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" },
+    { "title": "useLobbyMatches.ts", "url": "apps/web/src/features/matches/useLobbyMatches.ts", "kind": "monsport" },
+    { "title": "When a system should move to event-driven", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-00", "kind": "200lab" },
+    { "title": "A queue did not decouple: commands vs events", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-01", "kind": "200lab" },
+    { "title": "What data an event should carry", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-04", "kind": "200lab" },
+    { "title": "Tracing an event chain back to the event that started a loop", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-13", "kind": "200lab" }
+  ]
+}

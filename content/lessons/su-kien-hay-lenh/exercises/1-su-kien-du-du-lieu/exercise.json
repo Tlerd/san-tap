@@ -1,0 +1,10 @@
+{
+  "title": "Sự kiện đủ dữ liệu để khỏi gọi lại",
+  "kind": "go", "file": "event.go", "lang": "go", "level": 2,
+  "prompt": "Hai bên nghe sự kiện đặt sân. **Báo cáo doanh thu** cần cộng tiền theo sân (`venue_id`) và **ngày chơi** theo giờ Việt Nam. **Service nhắc lịch** cần sân con (`court_id`) và giờ bắt đầu. Cả hai không được gọi lại database.\n\nBản starter chỉ phát ID.\n\n- `BuildEvent(eventID, typ, b, occurredAt)`: trả sự kiện với `Data` là JSON có đúng các khóa `booking_id`, `venue_id`, `court_id`, `start_at` (RFC 3339), `price_vnd`. Không đưa tên hay số điện thoại. `Time` là `occurredAt`.\n- `Revenue.Handle(e)`: `BookingConfirmed` thì cộng giá, `BookingCancelled` thì trừ giá, theo khóa `venue_id/2026-03-01`. Cùng một sự kiện giao lại không được tính hai lần. Loại sự kiện lạ thì bỏ qua, không lỗi. `Data` hỏng thì trả lỗi.\n\nGiờ Việt Nam là UTC+7.",
+  "hints": [
+    "Khai báo một struct riêng cho dữ liệu, có tag `json`, rồi `json.Marshal` nó. Đừng marshal cả `Booking`.",
+    "Một đơn có hai sự kiện khác nhau (xác nhận và hủy). Vậy chống lặp theo `e.ID`, không theo `booking_id`.",
+    "Ngày chơi: `start.In(time.FixedZone(\"ICT\", 7*3600)).Format(\"2006-01-02\")`. Giữ `seen map[string]bool`, chỉ đánh dấu sau khi đọc được dữ liệu."
+  ]
+}

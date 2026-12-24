@@ -1,0 +1,7 @@
+[
+  { "front": "Tương thích lùi là gì?", "back": "Code **mới** đọc được tin **cũ**. Cần cho replay." },
+  { "front": "Vì sao registry không chặn được việc đổi đơn vị của `amount`?", "back": "Nó chỉ so tên, kiểu, bắt buộc. Nghĩa không nằm trong schema." },
+  { "front": "Upcaster là gì?", "back": "Hàm đổi sự kiện phiên bản cũ sang dạng mới nhất trước khi nghiệp vụ xử lý." },
+  { "front": "Vì sao replay phải tách khỏi việc gửi thư?", "back": "Replay lặp mọi tác dụng của handler, và thư đã gửi không thu lại được." },
+  { "front": "Crypto-shredding làm gì?", "back": "Mã hóa dữ liệu mỗi người bằng khóa riêng, hủy khóa để mọi bản mã không đọc được." }
+]

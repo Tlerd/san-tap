@@ -1,0 +1,7 @@
+[
+  { "front": "Lệnh khác sự kiện ở đâu?", "back": "Lệnh bảo **một bên cụ thể** làm. Sự kiện kể một việc **đã xảy ra**, bên nghe tự quyết." },
+  { "front": "Vì sao hàng đợi chưa chắc tách được hai service?", "back": "Nó tách **thời điểm**. Nếu tin là lệnh, bên gửi vẫn biết ai nhận và họ cần gì." },
+  { "front": "Hai cái giá của sự kiện chỉ mang ID?", "back": "Tải **gọi lại** nguồn, và đọc **sai thời điểm** khi phát lại." },
+  { "front": "Đặt `causation_id` và `correlation_id` thế nào?", "back": "`causation_id` = `event_id` của cha. `correlation_id` **chép** nguyên từ cha." },
+  { "front": "Giới hạn `depth` giải quyết được gì?", "back": "Chỉ chặn thiệt hại. Phải sửa **luật đóng vòng** nữa." }
+]

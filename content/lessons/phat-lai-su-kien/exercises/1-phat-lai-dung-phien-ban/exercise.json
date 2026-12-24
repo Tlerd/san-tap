@@ -1,0 +1,10 @@
+{
+  "title": "Phát lại đúng phiên bản, không gửi lại thư",
+  "kind": "go", "file": "replay.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter nhân 1.000 mọi sự kiện và lúc nào cũng gửi thư.\n\nSự kiện là JSON, ví dụ `{\"id\":\"e1\",\"schemaVersion\":2,\"day\":\"2026-03-01\",\"amount\":200}`.\n\n- Không có `schemaVersion` hoặc bằng 1: `amount` tính bằng **đồng**.\n- Bằng 2: `amount` tính bằng **nghìn đồng**.\n- Phiên bản khác, JSON hỏng hoặc thiếu `id`: trả lỗi.\n\nViết **`Upcast(raw)`** trả `Event` với số tiền bằng đồng.\n\nViết **`Apply(s, raw, replaying, mail)`**:\n\n- Sự kiện đã có trong `s.Seen` thì không làm gì.\n- Cộng tiền vào `s.Total[day]` và đánh dấu đã thấy.\n- Chỉ gọi `mail(id)` khi `replaying` là `false`.\n- Sự kiện lỗi thì `s` không đổi, để sau khi sửa code còn xử lý được.",
+  "hints": [
+    "Giải mã vào một struct có `ID`, `SchemaVersion`, `Day`, `Amount`. Trường vắng mặt nhận giá trị 0.",
+    "`switch w.SchemaVersion { case 0, 1: ...; case 2: ...; default: return lỗi }`.",
+    "Trong `Apply`: gọi `Upcast` trước, lỗi thì return ngay. Rồi kiểm tra `s.Seen[e.ID]`, cộng, đánh dấu, `if !replaying { mail(e.ID) }`."
+  ]
+}

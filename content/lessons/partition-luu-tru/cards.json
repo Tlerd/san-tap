@@ -1,0 +1,8 @@
+[
+  { "front": "Công thức số partition tối thiểu?", "back": "Tải đỉnh × thời gian mỗi tin × dự phòng, rồi làm tròn lên." },
+  { "front": "Vì sao thêm partition có thể làm lệch thứ tự?", "back": "`hash(key) % n` đổi khi `n` đổi, nên tin mới của một key sang partition khác tin cũ." },
+  { "front": "Thời gian xả hàng tồn tính thế nào?", "back": "Hàng tồn / (tốc độ xử lý − tốc độ đến). Không dương thì không bao giờ xả hết." },
+  { "front": "Nên cảnh báo gì ngoài lag để không mất tin?", "back": "Thời gian còn lại: retention − tuổi tin cũ nhất chưa đọc." },
+  { "front": "Vì sao tin khẩn có hạn cần làn riêng?", "back": "Tin trong partition đọc theo thứ tự. Phải tách worker và hạn mức, và bỏ tin quá hạn." },
+  { "front": "Thứ tự chọn broker?", "back": "Ghi cách mỗi consumer đọc, loại cái không đáp ứng, rồi chọn cái có người vận hành." }
+]

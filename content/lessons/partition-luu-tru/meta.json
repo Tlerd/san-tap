@@ -1,0 +1,25 @@
+{
+  "summary": "Tính số partition từ tải đỉnh, ước lượng thời gian xả hàng tồn, giữ tin đủ lâu, tách làn tin khẩn và chọn broker theo cách đọc.",
+  "goals": [
+    "Sau bài này bạn tính được số partition cần từ tải đỉnh, thời gian mỗi tin và phần dự phòng.",
+    "Bạn ước lượng được bao lâu thì xả hết hàng tồn, và biết khi nào không bao giờ xả hết.",
+    "Bạn đặt được retention và cảnh báo theo thời gian còn lại trước khi mất tin.",
+    "Bạn tách được làn OTP có hạn dùng và chọn broker theo cách consumer đọc."
+  ],
+  "sources": [
+    { "title": "Apache Kafka: Basic Kafka Operations (thêm partition)", "url": "https://kafka.apache.org/44/operations/basic-kafka-operations/", "kind": "docs" },
+    { "title": "Apache Kafka: Topic Configs (retention)", "url": "https://kafka.apache.org/44/configuration/topic-configs/", "kind": "docs" },
+    { "title": "Apache Kafka: Consumer Configs (auto.offset.reset)", "url": "https://kafka.apache.org/44/configuration/consumer-configs/", "kind": "docs" },
+    { "title": "Apache Kafka: KafkaShareConsumer", "url": "https://kafka.apache.org/44/javadoc/org/apache/kafka/clients/consumer/KafkaShareConsumer.html", "kind": "docs" },
+    { "title": "RabbitMQ: Streams and Superstreams", "url": "https://www.rabbitmq.com/docs/streams", "kind": "docs" },
+    { "title": "RabbitMQ: Time-To-Live", "url": "https://www.rabbitmq.com/docs/ttl", "kind": "docs" },
+    { "title": "NATS JetStream: Retention policies", "url": "https://docs.nats.io/learn/jetstream/retention-policies", "kind": "docs" },
+    { "title": "RFC 8030: Generic Event Delivery Using HTTP Push", "url": "https://www.rfc-editor.org/rfc/rfc8030", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "otp.service.ts", "url": "apps/api/src/modules/otp/otp.service.ts", "kind": "monsport" },
+    { "title": "Choosing a partition count so a consumer group keeps up at peak", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-08", "kind": "200lab" },
+    { "title": "Unread events are deleted when a consumer stops longer than retention", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-10", "kind": "200lab" },
+    { "title": "OTP arrives late during a mass notification send", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-11", "kind": "200lab" },
+    { "title": "Choosing a broker by how consumers read and who operates it", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-21", "kind": "200lab" }
+  ]
+}
