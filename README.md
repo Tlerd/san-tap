@@ -38,6 +38,14 @@ node scripts/start.mjs
 
 Mở http://localhost:8088. Lần đầu mất vài phút để build giao diện.
 
+Hoặc chạy bằng Docker, không cần cài Go và Node:
+
+```
+docker compose up --build
+```
+
+Tiến độ học khi chạy bằng Docker nằm trong volume riêng, không chung với bản chạy trực tiếp.
+
 Kiểm tra mọi thứ: `node scripts/check.mjs`.
 
 ## Cấu trúc

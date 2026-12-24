@@ -37,14 +37,17 @@ func (v *Verifier) Lessons(ctx context.Context, ids ...string) ([]string, error)
 		return lines(err), nil
 	}
 	known, sims, scenes := map[string]bool{}, map[string]bool{}, map[string]bool{}
+	listed := map[string][]string{}
 	for _, t := range tracks {
 		for _, l := range t.Lessons {
 			known[l.ID] = true
 			for _, s := range l.Sims {
 				sims[s] = true
+				listed[l.ID] = append(listed[l.ID], embedKey("sim", s))
 			}
 			for _, s := range l.Scenes {
 				scenes[s] = true
+				listed[l.ID] = append(listed[l.ID], embedKey("scene", s))
 			}
 		}
 	}
@@ -88,7 +91,7 @@ func (v *Verifier) Lessons(ctx context.Context, ids ...string) ([]string, error)
 			findings[i] = append(findings[i], lines(err)...)
 			continue
 		}
-		v.structure(lesson, sims, scenes, report)
+		v.structure(lesson, sims, scenes, listed[lesson.ID], report)
 
 		perExercise[i] = make([][]string, len(lesson.Exercises))
 		for n := range lesson.Exercises {
@@ -118,13 +121,16 @@ func at(file string, line int) string { return fmt.Sprintf("%s:%d", file, line) 
 // lines splits a joined error into one finding per line.
 func lines(err error) []string { return strings.Split(err.Error(), "\n") }
 
-func (v *Verifier) structure(l *content.Lesson, sims, scenes map[string]bool, report func(file, format string, args ...any)) {
+func embedKey(kind, id string) string { return fmt.Sprintf("%s %q", kind, id) }
+
+func (v *Verifier) structure(l *content.Lesson, sims, scenes map[string]bool, listed []string, report func(file, format string, args ...any)) {
 	dir := content.LessonDir(v.ContentDir, l.ID)
 	md := filepath.Join(dir, "lesson.md")
 	_, err := os.Stat(v.MonsportDir)
 	checkPaths := v.MonsportDir != "" && err == nil
 
 	count := map[string]int{}
+	embedded := map[string]bool{}
 	for _, stage := range l.Stages {
 		content.Walk(stage.Blocks, func(b content.Block) {
 			count[b.BlockType()]++
@@ -133,6 +139,7 @@ func (v *Verifier) structure(l *content.Lesson, sims, scenes map[string]bool, re
 			}
 			switch x := b.(type) {
 			case *content.EmbedBlock:
+				embedded[embedKey(x.Type, x.ID)] = true
 				known := sims
 				if x.Type == "scene" {
 					known = scenes
@@ -163,6 +170,11 @@ func (v *Verifier) structure(l *content.Lesson, sims, scenes map[string]bool, re
 	}
 	if count["sim"]+count["scene"] == 0 {
 		report(md, "needs at least one :::sim or :::scene block")
+	}
+	for _, want := range listed {
+		if !embedded[want] {
+			report(md, "tracks.json lists %s, but no block embeds it", want)
+		}
 	}
 	if count["key"] > 2 {
 		report(md, "at most 2 :::key blocks, found %d", count["key"])

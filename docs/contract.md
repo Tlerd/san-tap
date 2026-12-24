@@ -242,7 +242,7 @@ Quality floor for sims and scenes:
 
 ## Settled details (from the server)
 
-- JSON files are strict: an unknown field is an error. `verify` also enforces 5 to 9 parsons lines and at most 2 `:::key` blocks. A walk range outside the code makes the lesson unavailable.
+- JSON files are strict: an unknown field is an error. `verify` also enforces that each sim and scene listed in `tracks.json` is embedded, 5 to 9 parsons lines and at most 2 `:::key` blocks. A walk range outside the code makes the lesson unavailable.
 - `pct` is 0..100, `quizBest` is 0..1, quiz `score` counts right answers.
 - Cards are due right after the first quiz. Grade 1 comes back in 10 minutes.
 - `prev` and `next` skip unavailable lessons. `lessonsTotal` counts the whole syllabus, `exercisesTotal` only available lessons.

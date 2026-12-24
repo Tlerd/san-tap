@@ -52,12 +52,12 @@ func TestFindings(t *testing.T) {
 		t.Fatal(err)
 	}
 	got := strings.Join(findings, "\n")
-	for _, want := range []string{`unknown sim id "no-such-sim"`, `monsport path "apps/nope.ts" does not exist`, "starter must fail but passes"} {
+	for _, want := range []string{`unknown sim id "no-such-sim"`, `tracks.json lists sim "double-booking", but no block embeds it`, `monsport path "apps/nope.ts" does not exist`, "starter must fail but passes"} {
 		if !strings.Contains(got, want) {
 			t.Errorf("missing %q in:\n%s", want, got)
 		}
 	}
-	if len(findings) != 3 {
-		t.Errorf("want 3 findings:\n%s", got)
+	if len(findings) != 4 {
+		t.Errorf("want 4 findings:\n%s", got)
 	}
 }
