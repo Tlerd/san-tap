@@ -1,0 +1,17 @@
+{
+  "summary": "Nhận việc dài bằng 202, cho client chỗ hỏi tiến độ, và xử lý file lớn theo khúc để chết giữa chừng vẫn làm tiếp được.",
+  "goals": [
+    "Sau bài này bạn thiết kế được ba lời gọi của một việc chạy lâu: tạo, hỏi trạng thái, hủy.",
+    "Bạn viết được worker đọc file từng dòng, lưu mốc theo khúc và làm tiếp đúng chỗ sau khi chết.",
+    "Bạn ghi được vào hợp đồng chuyện gì xảy ra khi một phần dòng bị lỗi."
+  ],
+  "sources": [
+    { "title": "RFC 9110: 202 Accepted và Retry-After", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-15.3.3", "kind": "docs" },
+    { "title": "AIP-151: Long-running operations", "url": "https://google.aip.dev/151", "kind": "docs" },
+    { "title": "Go: encoding/csv Reader", "url": "https://pkg.go.dev/encoding/csv#Reader", "kind": "docs" },
+    { "title": "PostgreSQL: SELECT, SKIP LOCKED", "url": "https://www.postgresql.org/docs/current/sql-select.html#SQL-FOR-UPDATE-SHARE", "kind": "docs" },
+    { "title": "owner-bookings.service.ts (đặt lịch cố định nhiều tuần)", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" },
+    { "title": "202 plus a status resource for long-running work", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-07", "kind": "200lab" },
+    { "title": "Designing a 300,000-product CSV import API", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-08", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao hai bộ test xanh mà hai service vẫn hỏng nhau?", "back": "Mock của bên dùng là bản chép hợp đồng. Không ai so nó với response **thật** của bên cung cấp." },
+  { "front": "Trong JSON Schema, `required` khác `type` cho phép null thế nào?", "back": "`required`: field luôn **có mặt**. `type`: giá trị có được **null** không." },
+  { "front": "Đổi field bắt buộc thành tùy chọn phá vỡ ở request hay response?", "back": "Ở **response**. Trong request thì an toàn. Server nhận rộng hơn, hứa chặt hơn." },
+  { "front": "Trong consumer-driven contract test, ai viết yêu cầu và ai chạy kiểm?", "back": "**Consumer** ghi điều mình đọc. CI của **provider** chạy lại trên handler thật." },
+  { "front": "Kiểm tra cấu trúc bỏ lọt loại lỗi nào?", "back": "Đổi **nghĩa** hoặc **đơn vị** khi tên và kiểu giữ nguyên. Cần ví dụ có số mong đợi." }
+]

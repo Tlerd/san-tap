@@ -1,0 +1,10 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL, status TEXT NOT NULL, updated_at INTEGER NOT NULL, deleted_at INTEGER); CREATE TABLE sync_state (partner TEXT PRIMARY KEY, venue_id INTEGER NOT NULL, last_updated_at INTEGER NOT NULL);",
+  "cases": [
+    { "name": "đơn commit muộn có updated_at nhỏ hơn mốc vẫn được lấy", "seed": "INSERT INTO sync_state VALUES ('erp', 1, 1000); INSERT INTO booking VALUES (1, 1, 'CONFIRMED', 1000, NULL), (2, 1, 'CONFIRMED', 950, NULL), (3, 1, 'PENDING', 1030, NULL);", "ordered": true },
+    { "name": "lùi đúng 120 giây: lấy 880, bỏ 879", "seed": "INSERT INTO sync_state VALUES ('erp', 1, 1000); INSERT INTO booking VALUES (1, 1, 'PENDING', 879, NULL), (2, 1, 'PENDING', 880, NULL);", "ordered": true },
+    { "name": "đơn đã xóa mềm vẫn được báo với deleted = 1", "seed": "INSERT INTO sync_state VALUES ('erp', 1, 1000); INSERT INTO booking VALUES (1, 1, 'CANCELLED', 1010, 1010), (2, 1, 'CONFIRMED', 1020, NULL);", "ordered": true },
+    { "name": "không lộ đơn của cơ sở khác, và mốc lấy theo đối tác erp", "seed": "INSERT INTO sync_state VALUES ('erp', 2, 5000), ('crm', 1, 0); INSERT INTO booking VALUES (1, 1, 'PENDING', 5000, NULL), (2, 2, 'PENDING', 5000, NULL), (3, 2, 'PENDING', 1000, NULL);", "ordered": true },
+    { "name": "cùng updated_at thì xếp theo id", "seed": "INSERT INTO sync_state VALUES ('erp', 1, 1000); INSERT INTO booking VALUES (7, 1, 'PENDING', 1000, NULL), (3, 1, 'PENDING', 1000, NULL), (5, 1, 'PENDING', 990, NULL);", "ordered": true }
+  ]
+}

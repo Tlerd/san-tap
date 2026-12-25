@@ -1,0 +1,16 @@
+{
+  "summary": "Đếm theo giờ xảy ra thay vì giờ đến, đếm người không trùng, và làm cho dashboard với hóa đơn ra cùng một số.",
+  "goals": [
+    "Sau bài này bạn chia được sự kiện vào cửa sổ theo event time, và xử lý sự kiện đến muộn bằng bản điều chỉnh.",
+    "Bạn chọn được giữa đếm chính xác và HyperLogLog, và ước lượng được sai số.",
+    "Bạn viết được một luật đếm chung, chốt kỳ, và đối soát theo từng khách hàng."
+  ],
+  "sources": [
+    { "title": "Apache Flink: Timely Stream Processing", "url": "https://nightlies.apache.org/flink/flink-docs-stable/docs/concepts/time/", "kind": "docs" },
+    { "title": "Redis: HyperLogLog", "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/", "kind": "docs" },
+    { "title": "finance.service.ts", "url": "apps/api/src/modules/finance/finance.service.ts", "kind": "monsport" },
+    { "title": "Count events by when they happened, not when they arrived", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-22", "kind": "200lab" },
+    { "title": "Count distinct visitors without keeping billions of rows", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-23", "kind": "200lab" },
+    { "title": "Seller dashboard clicks differ from the invoice", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-24", "kind": "200lab" }
+  ]
+}

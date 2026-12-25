@@ -1,0 +1,10 @@
+{
+  "title": "Link xác nhận mà máy quét mail không phá được",
+  "kind": "go", "file": "confirm.go", "lang": "go", "level": 3,
+  "prompt": "Chủ sân nhận mail có link `/confirm/{token}`. Viết `NewHandler(store, now)` trả `http.Handler`.\n\n`GET /confirm/{token}`:\n\n- token lạ: 404;\n- còn lại: 200, HTML có `<form method=\"post\">` và một nút bấm, header `Referrer-Policy: no-referrer`;\n- **không ghi gì**.\n\n`POST /confirm/{token}`:\n\n- token lạ: 404;\n- quá `ExpiresAt`: 410;\n- đơn đang `pending`: đổi sang `confirmed`, gọi `store.Notify` đúng một lần, trả 200;\n- đơn đã `confirmed` (bấm lại): 200, không báo thêm;\n- đơn đã `cancelled`: 409, giữ nguyên.\n\nHai mươi lần `POST` cùng lúc vẫn chỉ báo khách một lần. Method khác trả 405.",
+  "hints": [
+    "`http.NewServeMux` với mẫu `\"GET /confirm/{token}\"` và `\"POST /confirm/{token}\"` tự trả 405 cho method khác. Lấy token bằng `r.PathValue(\"token\")`.",
+    "Đừng đọc `Status` rồi mới gọi `SetStatus`: hai request chen được vào giữa. Dùng `ConfirmIfPending`.",
+    "Khi `ConfirmIfPending` trả `false`, mới đọc `Status` để chọn 200 (`confirmed`) hay 409 (`cancelled`)."
+  ]
+}

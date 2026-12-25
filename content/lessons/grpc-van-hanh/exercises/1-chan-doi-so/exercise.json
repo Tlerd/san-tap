@@ -1,0 +1,10 @@
+{
+  "title": "Cổng CI chặn thay đổi .proto phá vỡ",
+  "kind": "go", "file": "breaking.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Breaking(old, new)` cho một message, như bản thu nhỏ của `buf breaking`. Kết quả sắp theo `Number` tăng dần, cùng số thì theo `Code`. Không có vi phạm thì trả danh sách rỗng hoặc `nil`.\n\nVới mỗi field **cũ**:\n\n1. Tên của nó xuất hiện ở bản mới với số khác: `RENUMBERED`. Xong field này, không xét tiếp.\n2. Số của nó vẫn có field: khác tên thì `NAME_CHANGED`, khác kiểu thì `TYPE_CHANGED`. Có thể cả hai.\n3. Số của nó không còn field nào: số chưa `reserved` thì `NUMBER_NOT_RESERVED`, tên chưa `reserved` thì `NAME_NOT_RESERVED`.\n\nVới mỗi số đã `reserved` ở bản cũ mà bản mới không còn giữ: `RESERVATION_REMOVED`.\n\n`Number` của vi phạm là số **cũ**. Bài này coi mọi thay đổi kiểu là phá vỡ, chặt hơn protobuf thật.",
+  "hints": [
+    "Đừng ghép field cũ và mới chỉ bằng tên. Bạn cần cả hai bảng tra: theo tên và theo số.",
+    "Dựng `byName := map[string]Field` và `byNumber := map[int]Field` từ bản mới. Dùng `slices.Contains` cho danh sách reserved.",
+    "Thứ tự trong vòng lặp: `if f, ok := byName[o.Name]; ok && f.Number != o.Number` thì ghi RENUMBERED và `continue`. Sau đó mới tra `byNumber[o.Number]`. Cuối cùng `slices.SortFunc` với `cmp.Or`."
+  ]
+}

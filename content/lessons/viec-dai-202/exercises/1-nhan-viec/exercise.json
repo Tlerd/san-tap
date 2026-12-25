@@ -1,0 +1,10 @@
+{
+  "title": "API nhận việc: 202, trạng thái và hủy",
+  "kind": "go", "file": "jobs.go", "lang": "go", "level": 2,
+  "prompt": "Viết `NewAPI(jobs)` cho ba endpoint. Worker không phải viết.\n\n`POST /imports`, header `Idempotency-Key`, body là JSON bất kỳ:\n\n- thiếu khóa: 400;\n- khóa mới: tạo job bằng `jobs.Create`, trả 202, `Location: /imports/{id}`, `Retry-After: 10`;\n- khóa cũ, cùng body: 202 với **cùng** `Location`, không tạo thêm job;\n- khóa cũ, body khác: 422.\n\n`GET /imports/{id}`: 200 với JSON của job (`id`, `status`), id lạ: 404.\n\n`POST /imports/{id}/cancellation`:\n\n- `queued`: thành `cancelled`, 200;\n- `running`: thành `cancel_requested`, 202;\n- đã kết thúc (`succeeded`, `failed`, `cancelled`): 409;\n- id lạ: 404.\n\nHai mươi `POST` cùng khóa đến cùng lúc vẫn chỉ tạo một job.",
+  "hints": [
+    "Giữ `map[string]struct{ body, id string }` cho khóa, bảo vệ bằng một `sync.Mutex` trong closure.",
+    "Khóa mutex bao cả việc tra khóa **và** `jobs.Create`. Tra xong mở khóa rồi mới tạo thì hai request cùng tạo.",
+    "Đổi trạng thái bằng `jobs.Transition(id, from, to)`, giống `UPDATE ... WHERE status = from`. Thử `queued` trước, rồi `running`, còn lại là 409."
+  ]
+}

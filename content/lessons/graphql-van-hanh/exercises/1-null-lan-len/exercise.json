@@ -1,0 +1,10 @@
+{
+  "title": "Cho null lan lên đúng chỗ",
+  "kind": "go", "file": "execute.go", "lang": "go", "level": 2,
+  "prompt": "Viết phần cốt lõi của bộ thực thi GraphQL. `Execute(fields)` trả `data` và danh sách lỗi.\n\nMỗi `Field` là một trong ba loại: **object** (`Fields` khác `nil`), **danh sách** (`Items` khác `nil`, tên phần tử bị bỏ qua), hoặc **giá trị** (`Value`). `Err` khác rỗng nghĩa là resolver của field đó lỗi.\n\n- Field lỗi, hoặc field `NonNull` có giá trị `nil`: thêm **một** lỗi với `Path` như `myBookings.0.payment`, giá trị thành `nil`.\n- Cái `nil` của field `NonNull` làm cha của nó (object hoặc danh sách) thành `nil`. Lan tiếp nếu cha cũng `NonNull`.\n- Lan tới gốc thì `data` là `nil`.\n- Field nullable giá trị `nil`, không có `Err`, là bình thường, không phải lỗi.\n- Một lỗi gốc chỉ được ghi một lần, không ghi thêm ở các tầng cha.",
+  "hints": [
+    "Viết hàm đệ quy trả hai thứ: giá trị, và `bubble` cho biết cha có phải thành null không.",
+    "`bubble` đúng khi giá trị là nil **vì lỗi** và chính field đó `NonNull`. Nil hợp lệ của field nullable không bao giờ lan.",
+    "Với object và danh sách: chạy hết các con, nếu có con `bubble` thì đặt `value = nil, bad = true`. Cuối hàm: `return value, bad && f.NonNull`."
+  ]
+}

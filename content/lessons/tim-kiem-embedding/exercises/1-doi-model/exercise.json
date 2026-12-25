@@ -1,0 +1,10 @@
+{
+  "title": "Đổi model embedding khi tài liệu vẫn đang thay đổi",
+  "kind": "go", "file": "search.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Service` tìm tài liệu theo nghĩa. `Embedder` giả lập model; mỗi model có hệ tọa độ riêng.\n\n- `NewService(e)`: index rỗng dùng model `e`.\n- `Upsert(doc)`, `Delete(id)`: áp vào **mọi** index đang có (đang phục vụ, đang dựng, cũ).\n- `Search(query, venueID, k)`: trả tối đa `k` id, giống nhất đứng trước, xếp theo cosine. Chỉ thấy tài liệu công khai (`VenueID` 0) và của `venueID`.\n- `Reindex(e)`: dựng index mới cho model `e`, **chưa** phục vụ. Trong lúc đó `Search`, `Upsert`, `Delete` vẫn chạy.\n- `Switch()`: index mới thành đang phục vụ, giữ index cũ.\n- `Rollback()`: quay về index cũ.\n\nGọi `Embed` là gọi mạng: **đừng giữ khóa** trong lúc đó. Trong một test, tài liệu bị sửa hoặc xóa đúng lúc `Reindex` đang embed nó.",
+  "hints": [
+    "Giữ `docs map[string]versioned` làm nguồn sự thật, mỗi lần `Upsert` tăng một số phiên bản. Mỗi index gồm `embedder` và `map[id]entry`.",
+    "Viết `write(idx, id, version)`: embed ngoài khóa, khóa lại, chỉ ghi khi `docs[id]` còn đúng `version`. `Upsert` và `Reindex` cùng dùng nó.",
+    "`Reindex` đăng ký index mới **trước**, rồi mới chụp danh sách tài liệu dưới cùng một khóa. Nhờ vậy không thay đổi nào lọt giữa. `Search` đọc con trỏ `active` một lần rồi dùng embedder của chính nó."
+  ]
+}

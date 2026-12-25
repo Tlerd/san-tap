@@ -1,0 +1,18 @@
+{
+  "summary": "Đổi kiểu field khi app cũ còn cài, tắt API cũ theo số đo, và đồng bộ cho đối tác mà không sót đơn.",
+  "goals": [
+    "Sau bài này bạn lập được kế hoạch thêm cạnh, ghi cả hai, đọc mới, rồi xóa cho một field đổi kiểu.",
+    "Bạn viết được lớp bọc API cũ: đếm theo key, gắn header, và tắt thử theo cửa sổ.",
+    "Bạn chỉ ra được vì sao mốc `updated_at` sót đơn và sửa bằng khoảng lùi, ghi đè theo id, tombstone."
+  ],
+  "sources": [
+    { "title": "RFC 9745: The Deprecation HTTP Response Header Field", "url": "https://www.rfc-editor.org/rfc/rfc9745.html", "kind": "docs" },
+    { "title": "RFC 8594: The Sunset HTTP Header Field", "url": "https://www.rfc-editor.org/rfc/rfc8594.html", "kind": "docs" },
+    { "title": "PostgreSQL: Date/Time Functions (current_timestamp)", "url": "https://www.postgresql.org/docs/current/functions-datetime.html", "kind": "docs" },
+    { "title": "PostgreSQL: transaction_timeout", "url": "https://www.postgresql.org/docs/current/runtime-config-client.html", "kind": "docs" },
+    { "title": "check-migration.mjs", "url": ".agents/skills/db-migration-safety/scripts/check-migration.mjs", "kind": "monsport" },
+    { "title": "Changing a field type while old apps are still installed", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-11", "kind": "200lab" },
+    { "title": "Retire an old API version by per-key usage", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-12", "kind": "200lab" },
+    { "title": "Partner syncs orders through the API and still misses some", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-14", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Field `!` bị lỗi thì chuyện gì xảy ra?", "back": "`null` lan lên cha gần nhất **được phép null**. Không có thì `data` là `null`." },
+  { "front": "Câu hỏi để chọn nullability?", "back": "Thiếu field này, **màn hình còn dùng được không?** Còn thì để nullable." },
+  { "front": "Vì sao cảnh báo theo status code bỏ sót lỗi GraphQL?", "back": "Lỗi resolver vẫn trả **HTTP 200**, nằm trong `errors`." },
+  { "front": "Vì sao loader phải tạo mới cho mỗi request?", "back": "Nó nhớ kết quả. Dùng chung thì **lộ dữ liệu** người khác và giữ dữ liệu cũ." },
+  { "front": "Vì sao giới hạn độ sâu chưa đủ?", "back": "Truy vấn **nông mà rộng** (danh sách nhân danh sách) vẫn đắt. Cần điểm chi phí." },
+  { "front": "Điều kiện để xóa một field GraphQL?", "back": "Đã `@deprecated`, và **không truy vấn nào chọn nó** trong đủ lâu, đếm theo phiên bản client." }
+]

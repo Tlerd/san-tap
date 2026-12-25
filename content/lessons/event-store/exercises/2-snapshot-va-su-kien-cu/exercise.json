@@ -1,0 +1,10 @@
+{
+  "title": "Dựng số dư từ snapshot, sự kiện cũ và sự kiện đính chính",
+  "kind": "go", "file": "load.go", "lang": "go", "level": 3,
+  "prompt": "Sổ ví của một cơ sở là một stream. Viết `Load(snaps, eventsAfter, codeVersion)` trả về `State` hiện tại.\n\n- Chọn snapshot **mới nhất** trong những cái có `CodeVersion` bằng `codeVersion`. Không có cái nào thì bắt đầu từ `State{}`.\n- Lấy phần còn lại bằng `eventsAfter(version)`, gọi đúng một lần.\n- `ToppedUp` cộng tiền, `Spent` trừ tiền, `Corrected` cộng `Amount` (có thể âm).\n- Sự kiện `Schema` 1 ghi `Amount` theo **nghìn đồng**. `Schema` 2 ghi theo **đồng**. Đổi khi đọc (**upcast**), không sửa sự kiện đã lưu.\n- `State.Version` là version của sự kiện cuối cùng đã áp, vì lần ghi sau dùng nó làm expected version.\n\nDanh sách `snaps` không có thứ tự.",
+  "hints": [
+    "Duyệt `snaps`, bỏ cái khác `codeVersion`, giữ cái có `State.Version` lớn nhất.",
+    "Viết `upcast(e Event) Event` nhận bản sao và trả bản sao: nếu `Schema == 1` thì nhân `Amount` với 1000. Gán vào `events[i]` sẽ sửa luôn sự kiện đã lưu.",
+    "Sau khi chọn `s := best.State`, chạy `for _, e := range eventsAfter(s.Version) { e = upcast(e); switch e.Type {...}; s.Version = e.Version }`."
+  ]
+}

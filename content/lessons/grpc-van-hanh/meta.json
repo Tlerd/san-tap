@@ -1,0 +1,23 @@
+{
+  "summary": "Ba lỗi của gRPC khi chạy thật: đổi số field, thiếu deadline, tải dồn vào một bản. Rồi cách chuyển một lời gọi nóng từ REST mà vẫn lùi được.",
+  "goals": [
+    "Sau bài này bạn phân loại được một thay đổi file .proto là an toàn hay phá vỡ, và chặn nó bằng CI.",
+    "Bạn viết được chuỗi lời gọi truyền đúng phần thời gian còn lại xuống từng chặng.",
+    "Bạn chẩn đoán được vì sao thêm bản mà gRPC vẫn chỉ gọi một bản, và chọn được cách sửa."
+  ],
+  "sources": [
+    { "title": "Protocol Buffers: Language Guide (proto3)", "url": "https://protobuf.dev/programming-guides/proto3/", "kind": "docs" },
+    { "title": "Protocol Buffers: Encoding", "url": "https://protobuf.dev/programming-guides/encoding/", "kind": "docs" },
+    { "title": "Buf: Breaking change detection", "url": "https://buf.build/docs/breaking/", "kind": "docs" },
+    { "title": "Buf: Breaking change rules", "url": "https://buf.build/docs/breaking/rules/", "kind": "docs" },
+    { "title": "gRPC: Deadlines", "url": "https://grpc.io/docs/guides/deadlines/", "kind": "docs" },
+    { "title": "gRPC: Service Config", "url": "https://grpc.io/docs/guides/service-config/", "kind": "docs" },
+    { "title": "gRPC Load Balancing", "url": "https://grpc.io/blog/grpc-load-balancing/", "kind": "docs" },
+    { "title": "Go: package grpc/keepalive", "url": "https://pkg.go.dev/google.golang.org/grpc/keepalive", "kind": "docs" },
+    { "title": "rust-proxy.ts", "url": "apps/api/src/rust-proxy.ts", "kind": "monsport" },
+    { "title": "Renumbering .proto fields corrupts invoice tax", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-18", "kind": "200lab" },
+    { "title": "A gRPC call without a deadline hangs the caller", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-19", "kind": "200lab" },
+    { "title": "Added replicas, but gRPC calls still hit one", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-20", "kind": "200lab" },
+    { "title": "Move one hot internal call from REST to gRPC", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-24", "kind": "200lab" }
+  ]
+}

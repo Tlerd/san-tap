@@ -1,0 +1,7 @@
+[
+  { "front": "Cosine similarity đo gì?", "back": "Góc giữa hai vector: tích vô hướng chia tích hai độ dài. Không phụ thuộc độ lớn." },
+  { "front": "Vì sao không so được vector của hai model?", "back": "Mỗi model có hệ tọa độ riêng. Cùng số chiều vẫn chạy được phép tính nhưng kết quả vô nghĩa." },
+  { "front": "Đổi model embedding không gián đoạn gồm gì?", "back": "Index mới bên cạnh, bắt thay đổi, backfill, đo bằng bộ câu hỏi, chuyển alias, giữ đường về." },
+  { "front": "Lọc quyền xem đặt ở đâu trong RAG?", "back": "Trong lúc truy xuất, trước khi lấy k. Đoạn cấm không được vào prompt." },
+  { "front": "Backfill tránh đè bản mới và hồi sinh bản đã xóa bằng cách nào?", "back": "Trước khi ghi, kiểm tra phiên bản tài liệu vẫn đúng bản vừa embed." }
+]

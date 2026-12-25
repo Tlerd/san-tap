@@ -603,6 +603,43 @@
      ]
     },
     {
+     "id": "api-theo-man-hinh",
+     "title": "API theo việc người dùng làm, không theo bảng",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "an API is a promise to code you cannot change; one screen that needs ten calls because endpoints mirror tables; shape resources by task, embed vs link vs a screen endpoint and the cost of each; safe and idempotent methods: a link scanner or prefetch follows GET, so a confirm link must not change state on GET; confirm page + POST with one-time token",
+     "readFrom": [
+      "sd6-00",
+      "sd6-01",
+      "sd6-02"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "viec-dai-202",
+     "title": "Việc chạy lâu: trả 202, theo dõi tiến độ, nhập file lớn",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "lease-fencing"
+     ],
+     "outline": "202 plus a status resource, Location, Retry-After, terminal states and result; same request key returns the same job; importing a huge CSV: upload separately, stream rows, chunks with checkpoint, per-row errors, partial success stated in the contract; worker dies and another continues, owner fence; cancel; how long results stay",
+     "readFrom": [
+      "sd6-07",
+      "sd6-08"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
      "id": "phien-ban-phan-trang",
      "title": "Phân trang cursor, đổi API không làm hỏng app cũ",
      "minutes": 40,
@@ -621,6 +658,44 @@
      ]
     },
     {
+     "id": "hop-dong-api",
+     "title": "Hợp đồng API: một file, kiểm tra ở cửa vào, contract test",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "OpenAPI file reviewed with the code and checked in CI for breaking changes; strict payload validation (unknown fields, types, limits, units) before the database; consumer-driven contract test: two green suites can still disagree; what a structural check cannot see: meaning and units",
+     "readFrom": [
+      "sd6-05",
+      "sd6-09",
+      "sd6-13"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "doi-va-tat-phien-ban",
+     "title": "Đổi kiểu field, tắt API cũ, đồng bộ cho đối tác",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "change a field type while old apps stay installed: add beside, write both, read new, remove; measure usage per key and per field before retiring; Deprecation and Sunset headers, brownouts, contacting the last callers; partner sync that misses records: cursor on updated_at with ties and late commits, change feed with sequence, deletes, reconciliation",
+     "readFrom": [
+      "sd6-11",
+      "sd6-12",
+      "sd6-14"
+     ],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
      "id": "grpc-graphql-webhook",
      "title": "gRPC, GraphQL, webhook: chọn cái nào cho ai",
      "minutes": 35,
@@ -634,6 +709,44 @@
       "sd6-23"
      ],
      "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "grpc-van-hanh",
+     "title": "gRPC khi chạy thật: số field, deadline, chia tải",
+     "minutes": 45,
+     "scenes": [
+      "load-balancer-3d"
+     ],
+     "sims": [],
+     "outline": "renumbered proto fields decode silently into wrong values, reserved and a breaking check in CI; no deadline means waiting forever, propagate the remaining budget; one HTTP/2 connection pins to one replica: client-side or L7 balancing; moving one hot internal call from REST to gRPC: measure first, run both, compare, keep a way back",
+     "readFrom": [
+      "sd6-18",
+      "sd6-19",
+      "sd6-20",
+      "sd6-24"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "graphql-van-hanh",
+     "title": "GraphQL khi chạy thật: null lan lên và N+1",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "HTTP 200 with errors; a failed non-null field nulls its parent, choose nullability by what the screen can lose; N+1 resolvers and a per-request batching loader (order, missing keys, no sharing between users); depth and cost limits, persisted queries; field-level usage before removal",
+     "readFrom": [
+      "sd6-21",
+      "sd6-22"
+     ],
+     "exercises": [
+      "go",
       "go"
      ]
     },
@@ -1239,6 +1352,41 @@
      ]
     },
     {
+     "id": "dem-su-kien",
+     "title": "Đếm sự kiện: đúng giờ xảy ra, đếm người, và số tính tiền",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "partition-log"
+     ],
+     "outline": "event time vs processing time, windows, watermark, late data and corrections; distinct visitors: exact set vs HyperLogLog, its error, mergeable per day; an estimate is fine for a chart, not for an invoice; dashboard and invoice differ: one shared counting rule, one time zone, dedupe, reconciliation per customer, frozen closed periods",
+     "readFrom": [
+      "sd5-22",
+      "sd5-23",
+      "sd5-24"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tim-kiem-embedding",
+     "title": "Tìm kiếm theo nghĩa: embedding, RAG và đổi model",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "exact lookup vs similarity; what an embedding and cosine similarity are; RAG: chunk, embed, retrieve, answer with sources; vectors of two models cannot be compared, so rebuild into a new index beside the old one, catch changes during the rebuild, compare on a question set, switch with an alias, keep a way back; deleted documents and access rights in the index",
+     "readFrom": [
+      "sd5-20"
+     ],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
      "id": "saga-cqrs",
      "title": "Saga, CQRS và event sourcing: khi nào đáng dùng",
      "minutes": 45,
@@ -1250,6 +1398,25 @@
      "readFrom": [
       "sd5-12",
       "sd5-25"
+     ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "event-store",
+     "title": "Event store: expected version, snapshot, sự kiện cũ",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "two commands on one aggregate: append with expected version and a unique key, retry by re-deciding; snapshots only when replay is measured slow, snapshot is disposable and carries the version of the fold code; stored events never change: upcast on read, new event type for new meaning, corrective events; when not to use it",
+     "readFrom": [
+      "sd5-26",
+      "sd5-27",
+      "sd5-28"
      ],
      "exercises": [
       "go",

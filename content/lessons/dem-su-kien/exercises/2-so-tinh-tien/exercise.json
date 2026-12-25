@@ -1,0 +1,10 @@
+{
+  "title": "Một luật đếm cho hóa đơn: giờ Việt Nam, lọc trùng, chốt kỳ, đối soát",
+  "kind": "go", "file": "billing.go", "lang": "go", "level": 3,
+  "prompt": "Viết hai hàm.\n\n`Statement(events, year, month, closedAt)` trả hai map theo chủ sân: `billed` và `adjust`.\n\n- Sự kiện thuộc tháng nếu `At` tính theo giờ Việt Nam (`vn`) rơi vào tháng đó.\n- Cùng `ID` chỉ tính một lần, theo bản có `Received` **sớm nhất**. Kết quả không phụ thuộc thứ tự mảng.\n- Bản đó nhận được không muộn hơn `closedAt` thì vào `billed`, muộn hơn thì vào `adjust`.\n\n`Mismatch(dashboard, invoice)` trả danh sách chủ sân có hai số khác nhau, sắp theo tên. Chủ sân chỉ có ở một bên cũng tính là lệch.",
+  "hints": [
+    "`At` lưu theo UTC. Dùng `e.At.In(vn)` trước khi lấy năm và tháng.",
+    "Làm hai lượt: lượt một giữ cho mỗi ID bản có `Received` sớm nhất. Lượt hai mới phân loại.",
+    "Với `Mismatch`, gom tên từ **cả hai** map, so `dashboard[v] != invoice[v]`, rồi `slices.Sort`."
+  ]
+}

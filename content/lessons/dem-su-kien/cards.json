@@ -1,0 +1,8 @@
+[
+  { "front": "Event time khác processing time ở đâu khi phát lại log?", "back": "Event time **giữ nguyên**, processing time đổi. Chia theo event time thì số ổn định." },
+  { "front": "Watermark là gì?", "back": "Lời khẳng định đã nhận đủ sự kiện tới mốc T. Ví dụ: event time lớn nhất trừ độ chờ." },
+  { "front": "Sự kiện tới sau khi cửa sổ đã chốt?", "back": "Ghi **bản điều chỉnh**. Không sửa lặng lẽ, không vứt." },
+  { "front": "Vì sao không cộng số người theo ngày?", "back": "Người quay lại bị đếm nhiều lần. Phải gộp **tập** hoặc HLL." },
+  { "front": "Vì sao không tính hóa đơn bằng HLL?", "back": "Nó là **ước lượng**, không kiểm lại được từng dòng." },
+  { "front": "Vì sao đối soát theo từng khách mà không theo tổng?", "back": "Phần thừa của người này bù phần thiếu của người kia, tổng vẫn khớp." }
+]

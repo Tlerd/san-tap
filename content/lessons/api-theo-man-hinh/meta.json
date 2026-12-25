@@ -1,0 +1,18 @@
+{
+  "summary": "Gom dữ liệu theo việc người dùng đang làm để bớt vòng đi về, và không bao giờ để một lần GET tự đổi trạng thái.",
+  "goals": [
+    "Sau bài này bạn đếm được số request, số vòng phụ thuộc nhau và thời gian chờ của một màn hình.",
+    "Bạn chọn được giữa nhúng, gắn link và endpoint riêng cho màn hình, và nói được giá của mỗi cách.",
+    "Bạn viết được link xác nhận mà máy quét mail mở bao nhiêu lần cũng không đổi gì."
+  ],
+  "sources": [
+    { "title": "RFC 9110: HTTP Semantics (safe và idempotent methods)", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#section-9.2", "kind": "docs" },
+    { "title": "Go: net/http ServeMux patterns", "url": "https://pkg.go.dev/net/http#ServeMux", "kind": "docs" },
+    { "title": "Referrer-Policy (MDN)", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Referrer-Policy", "kind": "docs" },
+    { "title": "booking-views.ts (dữ liệu cho màn Đơn của tôi)", "url": "apps/api/src/modules/bookings/booking-views.ts", "kind": "monsport" },
+    { "title": "oauth.controller.ts", "url": "apps/api/src/modules/oauth/oauth.controller.ts", "kind": "monsport" },
+    { "title": "Why changing an API is much harder than changing code inside a service", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-00", "kind": "200lab" },
+    { "title": "One screen needs ten requests because the API mirrors tables", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-01", "kind": "200lab" },
+    { "title": "Choose HTTP methods so a link scanner cannot confirm orders", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-02", "kind": "200lab" }
+  ]
+}

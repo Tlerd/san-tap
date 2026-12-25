@@ -1,0 +1,10 @@
+{
+  "title": "Cửa vào không đoán: kiểm payload đặt sân",
+  "kind": "go", "file": "decode.go", "lang": "go", "level": 2,
+  "prompt": "Đối tác gửi đơn đặt sân bằng JSON. Viết `DecodeBooking(body)` trả về đơn và danh sách **tên field sai**, xếp theo ABC.\n\nHợp đồng:\n\n- `courtId`: chuỗi, không rỗng.\n- `startAt`: chuỗi theo RFC 3339, có múi giờ, ví dụ `\"2026-12-25T19:00:00+07:00\"`.\n- `minutes`: số nguyên từ 60 tới 180, chia hết cho 30.\n- `priceVnd`: số nguyên từ 10000 tới 5000000, đơn vị đồng.\n- Cả bốn field đều bắt buộc. `null` tính là sai. Field lạ cũng là sai.\n- Tên field phân biệt hoa thường.\n\nVí dụ: `{\"courtId\":\"s3\",\"startAt\":\"2026-12-25T19:00:00+07:00\",\"minutes\":90,\"priceVnd\":\"180.000\"}` phải trả `[\"priceVnd\"]`. Body không phải object JSON thì trả `[\"body\"]`. Khi có lỗi, trả `Booking{}` rỗng. Khi đúng, danh sách lỗi là rỗng.",
+  "hints": [
+    "Giải mã thẳng vào struct thì bạn không biết field nào **vắng mặt**, và chỉ thấy lỗi kiểu đầu tiên. Hãy giải mã vào `map[string]json.RawMessage` trước.",
+    "Với mỗi field: kiểm tra có trong map, khác `null`, rồi `json.Unmarshal` riêng giá trị đó. Lấy xong thì `delete` khỏi map. Thứ còn lại là field lạ.",
+    "Viết một closure `read(name, dst) bool` làm ba việc trên và ghi tên vào `bad`. Sau đó kiểm luật miền giá trị khi `read` trả `true`. Cuối cùng `slices.Sort(bad)`."
+  ]
+}

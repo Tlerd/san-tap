@@ -1,0 +1,10 @@
+{
+  "title": "Ghi kèm expected version, thua thì quyết định lại",
+  "kind": "go", "file": "store.go", "lang": "go", "level": 2,
+  "prompt": "Mỗi stream là lịch một sân trong một ngày. Version của stream là **số sự kiện** trong đó.\n\nViết hai thứ:\n\n- `MemStore.Append(stream, expected, e)`: chỉ nối `e` khi stream đang có đúng `expected` sự kiện, nếu không trả `ErrConflict`. Phải an toàn khi nhiều goroutine cùng gọi.\n- `Book(s, stream, slot, user)`: đọc stream, kiểm khung giờ còn trống, rồi ghi `SlotBooked`. Khung đã có người thì trả `ErrTaken`. Gặp `ErrConflict` thì **đọc lại và quyết định lại**. Sau 3 lần ghi đều xung đột thì trả `ErrBusy`.\n\nMột khung đã `SlotCancelled` thì đặt lại được.",
+  "hints": [
+    "Trong `Append`, việc so độ dài và việc `append` phải nằm trong cùng một lần khóa `s.mu`.",
+    "Đừng chỉ tăng `expected` rồi ghi lại sự kiện cũ. Khung giờ có thể vừa bị người khác lấy.",
+    "`for range 3 { events := s.Load(stream); if taken(events, slot) { return ErrTaken }; err := s.Append(stream, len(events), ...); if !errors.Is(err, ErrConflict) { return err } }; return ErrBusy`. Hàm `taken` đi từ đầu tới cuối: `SlotBooked` đặt `true`, `SlotCancelled` đặt `false`."
+  ]
+}

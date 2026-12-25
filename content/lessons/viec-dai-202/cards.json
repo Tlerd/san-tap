@@ -1,0 +1,7 @@
+[
+  { "front": "`202 Accepted` hứa gì và không hứa gì?", "back": "Đã nhận để xử lý. Chưa nói gì về thành công. Kèm `Location` để hỏi trạng thái." },
+  { "front": "Vì sao phải có trạng thái **kết thúc**?", "back": "Để client biết khi nào ngừng hỏi và kết quả không đổi nữa." },
+  { "front": "Một khúc của việc nhập file ghi gì trong một transaction?", "back": "Dữ liệu dòng tốt, lỗi dòng xấu, và checkpoint có kiểm tra chủ." },
+  { "front": "Checkpoint chống được lặp nào, không chống được lặp nào?", "back": "Chống ghi lại khi một job chạy tiếp. Không chống hai job cùng nội dung: cần khóa nghiệp vụ." },
+  { "front": "Hủy một job đang chạy nên trả gì?", "back": "202. Worker dừng ở ranh giới khúc. Dữ liệu đã ghi vẫn còn, trừ khi hợp đồng nói khác." }
+]

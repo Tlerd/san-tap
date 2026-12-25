@@ -1,0 +1,10 @@
+{
+  "title": "Một endpoint cho màn Chi tiết đơn",
+  "kind": "go", "file": "detail.go", "lang": "go", "level": 2,
+  "prompt": "Viết `BuildDetail(store, userID, bookingID)` trả đúng dữ liệu cho màn Chi tiết đơn.\n\nJSON của kết quả (struct đã khai sẵn):\n\n- `id`, `status`;\n- `court`: `name`, `venueName`, `address`;\n- `players`: mảng `{ \"name\" }` theo đúng thứ tự `PlayerIDs`, rỗng thì là `[]`, không phải `null`.\n\nQuy tắc:\n\n- `status` là chuỗi ổn định: `0` là `\"pending\"`, `1` là `\"confirmed\"`, `2` là `\"cancelled\"`.\n- Chỉ chủ của đơn được xem. Người khác nhận `ErrNotFound`, giống đơn không tồn tại.\n- Lấy mọi người chơi bằng **một** lần gọi `store.Users`.\n- Không để lộ số điện thoại, tiền hoa hồng hay id nội bộ của người chơi.\n\nGiữ nguyên các kiểu đã khai, không thêm field vào JSON.",
+  "hints": [
+    "Kiểm tra chủ đơn ngay sau khi lấy đơn, trước khi lấy bất cứ thứ gì khác.",
+    "`store.Users` không hứa thứ tự. Đổ kết quả vào `map[int]User`, rồi duyệt `PlayerIDs`.",
+    "`Players: make([]PlayerView, 0, len(b.PlayerIDs))` để mảng rỗng thành `[]`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Nhập file lớn: theo khúc, chết giữa chừng vẫn làm tiếp",
+  "kind": "go", "file": "import.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Import(store, owner, file)`. File là CSV không có dòng tiêu đề, mỗi dòng `sân,giờ` (hai số nguyên, ví dụ `3,19`).\n\n- Bắt đầu sau `store.Checkpoint()`: bỏ qua số dòng đã xong.\n- **Đọc từng dòng.** Không đọc cả file rồi mới xử lý.\n- Cứ đủ `ChunkSize` dòng thì gọi `store.Commit` một lần. Phần dư cuối file là một khúc nữa.\n- Dòng sai (không đủ 2 cột hoặc không phải số) vào `Chunk.Failed` với số dòng, đếm từ 1. Không dừng file.\n- `Chunk.From` là mốc trước khúc, `Chunk.To` là số dòng cuối của khúc.\n- `Commit` trả lỗi thì dừng ngay và trả lỗi đó.\n- Sau mỗi `Commit`, nếu `store.CancelRequested()` thì dừng và trả `ErrCancelled`.",
+  "hints": [
+    "`csv.NewReader(file)` rồi gọi `Read()` trong vòng lặp tới `io.EOF`. Đặt `FieldsPerRecord = -1` để dòng lệch cột không thành lỗi đọc.",
+    "Đếm `n` cho mọi dòng, kể cả dòng bỏ qua. `if n <= start { continue }`.",
+    "Viết một hàm con `flush()` gọi `Commit`, rồi tạo khúc mới có `From` bằng `To` cũ. Gọi nó khi đủ `ChunkSize` và một lần sau vòng lặp nếu còn dòng."
+  ]
+}

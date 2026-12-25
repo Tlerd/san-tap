@@ -1,0 +1,10 @@
+{
+  "title": "Lớp bọc cho API cũ: đếm, báo trước, tắt thử",
+  "kind": "go", "file": "retire.go", "lang": "go", "level": 2,
+  "prompt": "Bạn sắp tắt `/v1`. Viết `Retire(p, now, record, next)` bọc mọi handler của v1.\n\n- Mỗi request gọi `record(key)` đúng một lần, với `key` là header `X-Api-Key-Id` (header rỗng thì ghi `\"unknown\"`). Request bị từ chối cũng phải được đếm.\n- Mọi response có header `Deprecation` dạng `@<giây unix của p.DeprecatedAt>`, theo RFC 9745.\n- Mọi response có header `Sunset` dạng HTTP-date của `p.Sunset`, ví dụ `Tue, 30 Jun 2026 17:00:00 GMT`.\n- Trong một cửa sổ **brownout** (tính cả `From`, không tính `To`): trả `410`, header `Cache-Control: no-store`, và **không** gọi `next`.\n- Ngoài cửa sổ thì chuyển cho `next`.\n\n`now` được truyền vào để test chỉnh được giờ.",
+  "hints": [
+    "Đặt header trước, rồi mới quyết định trả 410 hay gọi `next`. Header đặt sau khi đã `WriteHeader` sẽ bị bỏ.",
+    "HTTP-date luôn là GMT: `p.Sunset.UTC().Format(http.TimeFormat)`. Nửa khoảng `[From, To)` viết là `!t.Before(w.From) && t.Before(w.To)`.",
+    "Khung: trả về `http.HandlerFunc`; `record(key)`; `w.Header().Set(...)` hai lần; vòng `for` qua `p.Brownouts`; cuối cùng `next.ServeHTTP(w, r)`."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Năm bước đổi kiểu một field mà không làm hỏng bản cũ?", "back": "Thêm cạnh, ghi cả hai, backfill, đọc mới, rồi mới xóa cũ." },
+  { "front": "Vì sao phải đo theo từng API key, không theo tỷ lệ lưu lượng?", "back": "Tỷ lệ nhỏ có thể là **toàn bộ** hoạt động của một đối tác." },
+  { "front": "Brownout là gì, và để làm gì?", "back": "Tắt thử ngắn có báo trước, để người chưa chuyển thấy lỗi khi còn đường lùi." },
+  { "front": "Vì sao đồng bộ theo `updated_at = now()` sót đơn?", "back": "`now()` là giờ **bắt đầu** transaction. Đơn commit muộn nằm sau mốc đã lưu." },
+  { "front": "Đối tác làm sao biết một đơn đã bị xóa?", "back": "Xóa mềm hoặc **tombstone**. Dòng đã `DELETE` không còn để trả về." }
+]

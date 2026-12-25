@@ -1,0 +1,17 @@
+{
+  "summary": "Một field bắt buộc bị thiếu làm trắng cả màn hình, một truy vấn đẹp sinh hàng chục câu SQL, và cách chặn cả hai.",
+  "goals": [
+    "Sau bài này bạn lần được một null sẽ lan lên tới đâu, và chọn field nào được phép thiếu.",
+    "Bạn viết được loader gom theo request, đúng thứ tự, chịu được key thiếu và không lẫn dữ liệu giữa người dùng.",
+    "Bạn biết đặt giới hạn độ sâu, chi phí, persisted query, và đếm field còn ai dùng trước khi xóa."
+  ],
+  "sources": [
+    { "title": "GraphQL Specification: Handling Field Errors", "url": "https://spec.graphql.org/October2021/#sec-Handling-Field-Errors", "kind": "docs" },
+    { "title": "GraphQL: Response", "url": "https://graphql.org/learn/response/", "kind": "docs" },
+    { "title": "GraphQL: Security", "url": "https://graphql.org/learn/security/", "kind": "docs" },
+    { "title": "DataLoader", "url": "https://github.com/graphql/dataloader", "kind": "docs" },
+    { "title": "bookings.service.ts", "url": "apps/api/src/modules/bookings/bookings.service.ts", "kind": "monsport" },
+    { "title": "A GraphQL non-null field nulls its parent", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-21", "kind": "200lab" },
+    { "title": "One GraphQL query, hundreds of database queries", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-22", "kind": "200lab" }
+  ]
+}

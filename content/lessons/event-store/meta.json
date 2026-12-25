@@ -1,0 +1,18 @@
+{
+  "summary": "Giữ luật trong event store bằng expected version, chỉ thêm snapshot khi đo thấy chậm, và đổi sự kiện cũ mà không sửa lịch sử.",
+  "goals": [
+    "Sau bài này bạn viết được lệnh ghi có expected version, và quyết định lại khi xung đột.",
+    "Bạn tính được ngưỡng snapshot từ số đo, và dựng trạng thái đúng từ snapshot cộng phần đuôi.",
+    "Bạn chọn được giữa upcast, loại sự kiện mới và sự kiện đính chính."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: Event Sourcing", "url": "https://martinfowler.com/eaaDev/EventSourcing.html", "kind": "docs" },
+    { "title": "Azure Architecture Center: Event Sourcing pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/event-sourcing", "kind": "docs" },
+    { "title": "PostgreSQL: Unique Constraints and Primary Keys", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html", "kind": "docs" },
+    { "title": "PostgreSQL: Error Codes", "url": "https://www.postgresql.org/docs/current/errcodes-appendix.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "Expected version when two commands write one aggregate", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-26", "kind": "200lab" },
+    { "title": "Snapshots so a write need not replay the whole stream", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-27", "kind": "200lab" },
+    { "title": "Changing event schema when stored events must not change", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-28", "kind": "200lab" }
+  ]
+}

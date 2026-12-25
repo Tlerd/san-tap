@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao đếm **vòng phụ thuộc** chứ không chỉ đếm request?", "back": "Request trong một đợt chạy song song. Thời gian chờ mạng xấp xỉ số đợt × RTT." },
+  { "front": "Nhúng (embed) hay gắn link: quy tắc thực dụng?", "back": "Nhúng thứ nhỏ và gần như luôn cần. Link cho thứ to, hiếm xem, đổi nhanh." },
+  { "front": "*Safe* khác *idempotent* thế nào?", "back": "Safe: không yêu cầu đổi gì. Idempotent: lặp lại có tác dụng như một lần. Safe thì idempotent, ngược lại không." },
+  { "front": "Vì sao link trong mail không được đổi trạng thái bằng `GET`?", "back": "Máy quét, khung xem trước và prefetch tự mở link. Ngay lần đầu đã gây hại." },
+  { "front": "Link xác nhận an toàn gồm những bước nào?", "back": "GET hiện trang có nút. Nút gửi POST với token một lần, có hạn. Server đổi trạng thái có điều kiện." }
+]

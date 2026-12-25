@@ -1,0 +1,23 @@
+{
+  "summary": "Giữ hợp đồng API trong một file, kiểm payload ở cửa vào, và để bên dùng kiểm được bên cung cấp trước khi deploy.",
+  "goals": [
+    "Sau bài này bạn đọc được một file OpenAPI và phân biệt thay đổi phá vỡ ở request với ở response.",
+    "Bạn viết được cửa vào từ chối field lạ, field thiếu, sai kiểu và sai miền giá trị.",
+    "Bạn viết được bước kiểm handler thật theo contract của bên dùng, và nói được nó bỏ lọt gì."
+  ],
+  "sources": [
+    { "title": "OpenAPI Specification 3.1.0", "url": "https://spec.openapis.org/oas/v3.1.0.html", "kind": "docs" },
+    { "title": "JSON Schema: object", "url": "https://json-schema.org/understanding-json-schema/reference/object", "kind": "docs" },
+    { "title": "JSON Schema: type and format", "url": "https://json-schema.org/understanding-json-schema/reference/type", "kind": "docs" },
+    { "title": "oasdiff", "url": "https://github.com/oasdiff/oasdiff", "kind": "docs" },
+    { "title": "Pact: Introduction", "url": "https://docs.pact.io/", "kind": "docs" },
+    { "title": "Pact Broker: can-i-deploy", "url": "https://docs.pact.io/pact_broker/can_i_deploy", "kind": "docs" },
+    { "title": "Go: encoding/json", "url": "https://pkg.go.dev/encoding/json", "kind": "docs" },
+    { "title": "schema-parity.test.mjs", "url": "harness/contract-parity/schema-parity.test.mjs", "kind": "monsport" },
+    { "title": "vectors.json", "url": "harness/contract-parity/vectors.json", "kind": "monsport" },
+    { "title": "booking.ts (contract Zod dùng chung)", "url": "packages/shared/src/booking.ts", "kind": "monsport" },
+    { "title": "Validate payloads against a schema so wrong types never reach the database", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-05", "kind": "200lab" },
+    { "title": "Put the API contract in a file reviewed with the code", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-09", "kind": "200lab" },
+    { "title": "Both test suites green, checkout still charges wrong", "url": "https://learn.200lab.io/courses/thiet-ke-api-giua-cac-service-error-model-versioning-va-contract-test/lessons/sd6-13", "kind": "200lab" }
+  ]
+}

@@ -1,0 +1,16 @@
+{
+  "summary": "Tìm theo nghĩa bằng embedding và RAG, rồi đổi model mà không trộn vector, không hồi sinh tài liệu đã xóa, không lộ tài liệu riêng.",
+  "goals": [
+    "Sau bài này bạn phân biệt được tra đúng khóa với tìm gần nghĩa, và tính được cosine similarity của hai vector nhỏ.",
+    "Bạn vẽ được luồng RAG: cắt đoạn, embed, truy xuất theo quyền, trả lời kèm nguồn.",
+    "Bạn viết được việc đổi model bằng index mới dựng bên cạnh, chuyển bằng alias và quay lại được."
+  ],
+  "sources": [
+    { "title": "Claude Platform Docs: Embeddings (Voyage AI)", "url": "https://platform.claude.com/docs/en/build-with-claude/embeddings", "kind": "docs" },
+    { "title": "pgvector: vector similarity search for Postgres", "url": "https://github.com/pgvector/pgvector", "kind": "docs" },
+    { "title": "Elasticsearch: Aliases", "url": "https://www.elastic.co/docs/manage-data/data-store/aliases", "kind": "docs" },
+    { "title": "Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks (Lewis et al.)", "url": "https://arxiv.org/abs/2005.11401", "kind": "paper" },
+    { "title": "venues.service.ts (tìm sân theo tên)", "url": "apps/api/src/modules/venues/venues.service.ts", "kind": "monsport" },
+    { "title": "Reloading RAG documents when the embedding model changes", "url": "https://learn.200lab.io/courses/thiet-ke-he-thong-event-driven-message-queue-pub-sub-saga-cqrs-va-event-sourcing/lessons/sd5-20", "kind": "200lab" }
+  ]
+}

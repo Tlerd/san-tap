@@ -1,0 +1,10 @@
+{
+  "title": "Loader: gom id, ghép đúng, không nhớ quá một request",
+  "kind": "go", "file": "loader.go", "lang": "go", "level": 3,
+  "prompt": "Viết loader sân cho **một** request. Chạy trong một goroutine, không cần mutex.\n\n- `NewLoader(fetch)` tạo loader. `fetch(ids)` trả các sân tìm được, **thứ tự tùy ý** và có thể thiếu.\n- `Load(id)` không gọi `fetch`. Nó trả một hàm; gọi hàm đó mới lấy kết quả.\n- Lần đầu gọi một hàm như vậy, loader gọi `fetch` **một lần** với mọi id đang chờ, mỗi id một lần.\n- Id đã lấy rồi thì không hỏi lại. Id mới đăng ký sau đó đi vào lô tiếp theo, không kèm id cũ.\n- Id không có sân trả `ErrNotFound`, các id khác vẫn đúng.\n- `fetch` lỗi thì mọi id trong lô đó trả đúng lỗi ấy.\n- Hai loader không được chia sẻ dữ liệu.",
+  "hints": [
+    "Cần hai map trong struct: `pending` (id đang chờ) và `done` (id đã có kết quả hoặc lỗi).",
+    "Trong `dispatch`: gom key của `pending` thành slice, xóa `pending`, gọi `fetch`, rồi ghi `done[c.ID]` cho từng sân nhận được.",
+    "Trước khi ghi sân vào, đặt `done[id] = result{err: ErrNotFound}` (hoặc lỗi của `fetch`) cho mọi id trong lô. Sân nào tìm thấy sẽ ghi đè."
+  ]
+}

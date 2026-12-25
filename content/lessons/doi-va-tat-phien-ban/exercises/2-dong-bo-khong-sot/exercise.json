@@ -1,0 +1,10 @@
+{
+  "title": "Truy vấn mở đầu một lượt đồng bộ không sót đơn",
+  "kind": "sql", "file": "sync.sql", "lang": "sql", "level": 2,
+  "prompt": "Đối tác `'erp'` kéo đơn của cơ sở mình. Bảng `sync_state` ghi `updated_at` lớn nhất họ đã nhận (`last_updated_at`, tính bằng giây).\n\nViết **một** câu `SELECT` cho đầu lượt mới, trả các cột `id`, `status`, `updated_at`, `deleted`:\n\n- Chỉ đơn thuộc `venue_id` của `'erp'` trong `sync_state`.\n- **Lùi lại 120 giây**: lấy mọi đơn có `updated_at >= last_updated_at - 120`.\n- Đơn đã xóa mềm (`deleted_at` khác `NULL`) vẫn phải trả, với `deleted = 1`. Đơn còn sống có `deleted = 0`.\n- Sắp theo `updated_at` rồi `id`, tăng dần.\n\nTrùng lặp với lượt trước là chủ ý: đối tác ghi đè theo `id`.",
+  "hints": [
+    "`JOIN sync_state s ON s.venue_id = b.venue_id` rồi lọc `s.partner = 'erp'`.",
+    "Đừng viết `b.updated_at > s.last_updated_at`. Đơn commit muộn có `updated_at` **nhỏ hơn** mốc.",
+    "Trong SQLite, `b.deleted_at IS NOT NULL` cho ra 0 hoặc 1. Kết thúc bằng `ORDER BY b.updated_at, b.id`."
+  ]
+}

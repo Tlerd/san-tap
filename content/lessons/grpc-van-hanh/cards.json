@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao đổi số field protobuf không gây lỗi giải mã mà vẫn hỏng dữ liệu?", "back": "Đường truyền chỉ mang **số field và wire type**. Cùng wire type thì bản cũ đọc ngon lành theo nghĩa cũ." },
+  { "front": "Xóa một field thì phải làm gì thêm?", "back": "`reserved` cả số lẫn tên, và để CI chạy `buf breaking` so với nhánh chính." },
+  { "front": "Deadline mặc định của gRPC?", "back": "**Không có.** Người gọi phải tự đặt." },
+  { "front": "`DEADLINE_EXCEEDED` cho biết gì về việc ghi?", "back": "Không cho biết gì: kết quả **chưa rõ**, server có thể đã commit." },
+  { "front": "Vì sao thêm bản mà gRPC vẫn dồn một bản?", "back": "L4 chọn bản theo **kết nối**. HTTP/2 nhét mọi lời gọi vào ít kết nối sống lâu." },
+  { "front": "Bước đầu tiên trước khi chuyển REST sang gRPC?", "back": "**Đo** phần thời gian do đóng gói dữ liệu. Nhỏ thì dừng." }
+]

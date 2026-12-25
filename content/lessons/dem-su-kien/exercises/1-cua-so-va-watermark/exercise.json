@@ -1,0 +1,10 @@
+{
+  "title": "Đếm theo giờ xảy ra, chốt bằng watermark",
+  "kind": "go", "file": "window.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Counter` đếm lượt đặt theo giờ. Thời điểm là số **giây** (`int`), không âm. Cửa sổ của `at` bắt đầu ở `at - at%3600` và không chứa giây kết thúc.\n\n- `NewCounter(wait)`: độ chờ tính bằng giây.\n- Watermark bằng `at` lớn nhất đã thấy trừ `wait`. Nó không bao giờ lùi.\n- Cửa sổ đã **chốt** khi giây kết thúc của nó `<=` watermark.\n- `Add(e)`: trùng `ID` thì bỏ. Cửa sổ còn mở thì tăng `Count`, đã chốt thì tăng `Late`.\n- `Window(start)` trả `count`, `late`, `closed`.",
+  "hints": [
+    "Đừng chốt giờ cũ ngay khi thấy sự kiện của giờ mới. Đó là độ chờ bằng 0.",
+    "Chỉ cần giữ một số `maxAt`. Cửa sổ đã chốt khi `start+3600 <= maxAt-wait`.",
+    "Trong `Add`: kiểm `seen`, rồi quyết định late hay count bằng `maxAt` **hiện có**, sau đó mới `maxAt = max(maxAt, e.At)`."
+  ]
+}

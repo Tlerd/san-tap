@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm handler thật theo hợp đồng của bên dùng",
+  "kind": "go", "file": "verify.go", "lang": "go", "level": 3,
+  "prompt": "Dịch vụ giá trả lời `GET /quote`. Mỗi bên dùng đã ghi ra một `Contract`: những field **họ thật sự đọc**. CI của dịch vụ giá gọi handler thật và kiểm từng hợp đồng.\n\nViết `Verify(h, contracts)` trả về danh sách vi phạm. Mỗi dòng có dạng `\"tên bên dùng: path: lý do\"`. Không vi phạm thì trả rỗng.\n\nLuật:\n\n- Gọi handler một lần cho mỗi hợp đồng, bằng `GET` tới `c.URL`.\n- Status khác 200 thì ghi một dòng với path là `status`, rồi sang hợp đồng tiếp theo.\n- `Path` có thể lồng nhau bằng dấu chấm, ví dụ `price.amountVnd`.\n- Field vắng mặt, `null`, hoặc sai `Type` là vi phạm. `Type` là `string`, `integer` hoặc `boolean`. `199.5` không phải `integer`.\n- `Equals` khác rỗng thì chuỗi phải đúng bằng nó.\n- Response có **thêm** field thì không sao.\n- Báo **mọi** vi phạm của **mọi** bên dùng.\n\nDùng `httptest.NewRecorder()` và `httptest.NewRequest(...)`, không cần mở cổng.",
+  "hints": [
+    "Đừng so cả JSON với một mẫu. Response được phép có thêm field. Hãy đi theo từng `Field` trong hợp đồng.",
+    "Giải mã body vào `map[string]any`. Với path lồng nhau, `strings.Split(path, \".\")` rồi đi xuống từng tầng bằng type assertion `.(map[string]any)`.",
+    "Số trong `any` là `float64`. Số nguyên khi `n == math.Trunc(n)`. Viết `problem(v any, f Field) string` trả `\"\"` khi ổn: `switch f.Type` với ba nhánh."
+  ]
+}

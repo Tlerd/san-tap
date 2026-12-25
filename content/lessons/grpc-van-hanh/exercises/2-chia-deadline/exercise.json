@@ -1,0 +1,10 @@
+{
+  "title": "Một ngân sách thời gian cho cả chuỗi lời gọi",
+  "kind": "go", "file": "budget.go", "lang": "go", "level": 3,
+  "prompt": "Đặt sân gọi lần lượt nhiều chặng: tính giá, giữ chỗ, ghi đơn. Viết `Run(ctx, def, steps)`:\n\n- `ctx` không có deadline thì cả chuỗi dùng deadline `def`. Đã có thì **giữ** deadline của người gọi.\n- Trước mỗi chặng: `ctx` đã hủy hoặc hết hạn thì trả `ctx.Err()`. Thời gian còn lại nhỏ hơn `step.Min` thì trả lỗi bọc `ErrNoBudget`. Cả hai trường hợp đều **không gọi** chặng đó và dừng chuỗi.\n- Context của chặng không được sống lâu hơn `step.Cap` (`Cap` bằng 0 là không giới hạn riêng), cũng không lâu hơn ngân sách chung.\n- Chặng trả lỗi thì dừng, trả lỗi bọc lỗi đó (`%w`). Không gọi lại.\n- Context của một chặng phải được hủy ngay khi chặng xong.",
+  "hints": [
+    "Mọi context của chặng phải là **con** của context chung. `context.Background()` làm mất deadline và lệnh hủy.",
+    "Đặt deadline mặc định một lần ở đầu hàm: `if _, ok := ctx.Deadline(); !ok { ... }`. Trong vòng lặp dùng `time.Until(deadline)`.",
+    "Với mỗi chặng: `sctx, cancel := context.WithCancel(ctx)`, nếu `Cap > 0` thì thay bằng `context.WithTimeout(ctx, step.Cap)`. Gọi xong thì `cancel()` ngay, đừng `defer` trong vòng lặp."
+  ]
+}

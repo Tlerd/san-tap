@@ -1,0 +1,7 @@
+[
+  { "front": "Database chặn hai lệnh cùng ghi một stream bằng gì?", "back": "Khóa duy nhất trên **(stream, version)**. Cả hai cùng nhắm một vị trí, một bên bị từ chối." },
+  { "front": "Gặp xung đột version thì làm gì?", "back": "Đọc lại, tính lại trạng thái, **kiểm luật lại**, rồi mới ghi. Giới hạn số lần." },
+  { "front": "Vì sao snapshot phải kèm version của code tính?", "back": "Đổi cách tính thì snapshot cũ sai. Version khác nhau giúp code mới bỏ qua nó." },
+  { "front": "Khi nào upcast, khi nào đính chính?", "back": "**Upcast**: đổi hình dạng, cùng ý nghĩa. **Đính chính**: sự việc đã ghi nhầm." },
+  { "front": "Nên chọn cỡ stream theo gì?", "back": "Theo **luật** phải giữ: vừa đủ rộng để thấy trọn luật, không rộng hơn." }
+]
