@@ -1,0 +1,7 @@
+[
+  { "front": "*Blast radius* là gì?", "back": "Phạm vi thiệt hại nếu một thành phần bị chiếm: những gì quyền và đường mạng của nó cho phép làm." },
+  { "front": "Vì sao metadata endpoint đáng lo khi app có SSRF?", "back": "Nó phát token của service account. App gọi hộ kẻ tấn công thì token bị lộ." },
+  { "front": "Trong `from`, hai phần tử danh sách và hai selector trong một phần tử khác nhau thế nào?", "back": "Hai phần tử là **HOẶC**. Hai selector trong một phần tử là **VÀ**." },
+  { "front": "Bốn thiết lập container mà mức Restricted đòi?", "back": "`runAsNonRoot`, `allowPrivilegeEscalation: false`, drop `ALL` capabilities, seccomp `RuntimeDefault` hoặc `Localhost`." },
+  { "front": "Vì sao phải thử một kết nối bị cấm sau khi áp NetworkPolicy?", "back": "Plugin mạng không thực thi thì policy được nhận mà không chặn gì." }
+]

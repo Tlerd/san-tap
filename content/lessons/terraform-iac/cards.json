@@ -1,0 +1,8 @@
+[
+  { "front": "Plan so ba thứ nào?", "back": "Cấu hình (đích), state (sổ nối code với ID thật), và hạ tầng thật qua refresh." },
+  { "front": "`-/+` trong plan nghĩa là gì?", "back": "Xóa rồi tạo lại. Dữ liệu trong vật cũ mất nếu không sao lưu." },
+  { "front": "`sensitive = true` có giữ bí mật khỏi state không?", "back": "Không. Chỉ che màn hình. Dùng `ephemeral` và write-only argument, và khóa quyền đọc state." },
+  { "front": "Lỗ hổng của `prevent_destroy`?", "back": "Xóa cả khối resource thì luật mất theo, vật vẫn bị xóa." },
+  { "front": "Drift là gì?", "back": "Hạ tầng thật khác cấu hình, thường do sửa tay." },
+  { "front": "Đưa vật tạo tay vào Terraform thế nào?", "back": "Khối `import` với `to` và `id`, kèm khối `resource` khớp. Plan không được đề xuất sửa gì." }
+]

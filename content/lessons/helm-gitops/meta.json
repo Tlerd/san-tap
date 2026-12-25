@@ -1,0 +1,19 @@
+{
+  "summary": "Helm và Kustomize sinh manifest. GitOps để một bộ điều khiển trong cluster liên tục kéo cluster về đúng thứ đang ghi trong Git.",
+  "goals": [
+    "Sau bài này bạn chọn được giữa template của Helm và overlay của Kustomize, và đoán được giá trị nào thắng.",
+    "Bạn giải thích được vòng lặp đồng bộ của Argo CD, gồm prune, self-heal và sync wave.",
+    "Bạn đưa bản mới qua các môi trường và quay lại bằng Git, mà không để bí mật trong repo."
+  ],
+  "sources": [
+    { "title": "Helm: Values files", "url": "https://helm.sh/docs/chart_template_guide/values_files/", "kind": "docs" },
+    { "title": "Helm: Using Helm", "url": "https://helm.sh/docs/intro/using_helm/", "kind": "docs" },
+    { "title": "Kubernetes: Declarative management with Kustomize", "url": "https://kubernetes.io/docs/tasks/manage-kubernetes-objects/kustomization/", "kind": "docs" },
+    { "title": "OpenGitOps: Principles", "url": "https://opengitops.dev/", "kind": "docs" },
+    { "title": "Argo CD: Automated sync policy", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/auto_sync/", "kind": "docs" },
+    { "title": "Argo CD: Sync phases and waves", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/sync-waves/", "kind": "docs" },
+    { "title": "Argo CD: Helm", "url": "https://argo-cd.readthedocs.io/en/stable/user-guide/helm/", "kind": "docs" },
+    { "title": "Argo CD: Secret management", "url": "https://argo-cd.readthedocs.io/en/stable/operator-manual/secret-management/", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

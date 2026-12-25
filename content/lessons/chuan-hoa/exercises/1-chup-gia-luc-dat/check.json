@@ -1,0 +1,10 @@
+{
+  "schema": "CREATE TABLE court_price (court_id INTEGER NOT NULL, valid_from TEXT NOT NULL, price INTEGER NOT NULL, PRIMARY KEY (court_id, valid_from)); CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, created_at TEXT NOT NULL, price INTEGER); INSERT INTO court_price VALUES (1,'2026-12-01',250000),(1,'2026-01-01',200000),(2,'2026-06-01',300000);",
+  "cases": [
+    { "name": "đơn trước khi tăng giá giữ giá cũ", "seed": "INSERT INTO booking VALUES (1,1,'2026-11-30',NULL);", "after": "SELECT id, price FROM booking ORDER BY id", "ordered": true },
+    { "name": "đơn đúng ngày đổi giá lấy giá mới", "seed": "INSERT INTO booking VALUES (1,1,'2026-12-01',NULL),(2,1,'2026-12-20',NULL);", "after": "SELECT id, price FROM booking ORDER BY id", "ordered": true },
+    { "name": "mỗi sân dùng lịch sử giá của riêng nó", "seed": "INSERT INTO booking VALUES (1,2,'2026-12-20',NULL),(2,1,'2026-02-01',NULL);", "after": "SELECT id, price FROM booking ORDER BY id", "ordered": true },
+    { "name": "giá đã ghi thì không được ghi đè", "seed": "INSERT INTO booking VALUES (1,1,'2026-12-20',180000),(2,1,'2026-12-20',NULL);", "after": "SELECT id, price FROM booking ORDER BY id", "ordered": true },
+    { "name": "đơn có trước mọi giá thì để trống", "seed": "INSERT INTO booking VALUES (1,2,'2026-01-15',NULL);", "after": "SELECT id, price FROM booking ORDER BY id", "ordered": true }
+  ]
+}

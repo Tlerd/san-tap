@@ -34,7 +34,10 @@ func (s *Service) Catalog(ctx context.Context) (Catalog, error) {
 	if err != nil {
 		return Catalog{}, err
 	}
-	out := Catalog{Tracks: []Track{}}
+	out := Catalog{Tracks: []Track{}, Paths: snap.Paths}
+	if out.Paths == nil {
+		out.Paths = []content.Path{}
+	}
 	for _, t := range snap.Tracks {
 		track := Track{ID: t.ID, Title: t.Title, Level: t.Level, Summary: t.Summary, Lessons: []LessonRef{}}
 		for _, entry := range t.Lessons {

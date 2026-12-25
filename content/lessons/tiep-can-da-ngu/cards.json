@@ -1,0 +1,7 @@
+[
+  { "front": "Tương phản tối thiểu mức AA cho chữ thường và chữ lớn?", "back": "4,5:1 và 3:1." },
+  { "front": "Quy tắc đầu tiên khi dùng ARIA?", "back": "Có thẻ HTML sẵn làm được thì dùng thẻ đó. ARIA không thêm hành vi." },
+  { "front": "Hộp thoại phải làm gì với focus?", "back": "Vào trong, quay vòng bên trong, Esc đóng, trả về nút đã mở." },
+  { "front": "Lưu và hiện thời gian thế nào?", "back": "Lưu thời điểm UTC, hiện theo **tên** múi giờ như `Asia/Ho_Chi_Minh`." },
+  { "front": "Vì sao bỏ dấu tiếng Việt cần xử lý riêng chữ `đ`?", "back": "`đ` là chữ cái riêng, NFD không tách nó thành `d` cộng dấu." }
+]

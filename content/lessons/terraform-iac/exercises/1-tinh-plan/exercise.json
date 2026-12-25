@@ -1,0 +1,10 @@
+{
+  "title": "Tự viết bộ lập kế hoạch: cấu hình, state, thực tế",
+  "kind": "go", "file": "plan.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Plan(desired, state, real)` như `terraform plan` thu nhỏ.\n\n- `desired`: cấu hình, `map[địa chỉ]Resource`.\n- `state`: các địa chỉ Terraform đang quản.\n- `real`: thứ đang có thật, `map[địa chỉ]map[string]string`.\n\nLuật cho mỗi địa chỉ:\n\n- Có trong `desired`, không trong `state`: `create`.\n- Trong `state` nhưng **không còn trong thực tế** và vẫn được muốn: `create`.\n- Trong `state` và thực tế, giá trị thực khác `desired`: `update`. Nếu khóa khác nhau nằm trong `ForceNew` thì là `replace`.\n- Trong `state`, không còn trong `desired`: `delete` nếu còn thật. Luật `PreventDestroy` mất theo khối nên không chặn.\n- Không đụng vật có trong `real` mà không có trong `state`.\n\nChỉ so các thuộc tính có khai trong `desired`. Nếu cần `replace` mà resource có `PreventDestroy`, trả lỗi và không trả kế hoạch. Không có gì phải làm thì không ghi. Kết quả xếp theo địa chỉ.",
+  "hints": [
+    "Gom địa chỉ từ `desired` và `state`. Không duyệt `real`: nhờ vậy vật tạo tay được để yên.",
+    "Giá trị hiện tại lấy từ `real`, không lấy từ state. Đó là bước refresh.",
+    "Với mỗi khóa trong `r.Attrs` khác `real[addr][k]`: đánh dấu `update`, và nếu `slices.Contains(r.ForceNew, k)` thì `replace`. Cuối cùng `slices.SortFunc` theo địa chỉ."
+  ]
+}

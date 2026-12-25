@@ -1,0 +1,10 @@
+{
+  "title": "Autoscaler nhớ đơn đã đặt và không cắt vội",
+  "kind": "go", "file": "scale.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Controller.Decide(load, ready, pending)`. Nó được gọi mỗi phút. `ready` là số máy đang chạy, `pending` là số máy đã đặt chưa tới. Giá trị trả về: số dương là đặt thêm, số âm là bỏ bớt, 0 là giữ nguyên.\n\n- Số máy cần `want = ceil(load / PerMachine)`, không nhỏ hơn `Min`.\n- **Tăng ngay**: nếu `want > ready + pending`, đặt đúng phần còn thiếu.\n- **Giảm chậm**: chỉ giảm khi `pending == 0` và đã có đủ `Window` lần quan sát. Giảm xuống `want` **lớn nhất** trong `Window` lần gần nhất, tính cả lần này.\n- Còn lại trả 0.",
+  "hints": [
+    "Phần thiếu phải so với `ready + pending`. So với `ready` là đặt trùng.",
+    "Lưu `history []int` các giá trị `want`, chỉ giữ `Window` phần tử cuối. Ghi vào đó ở **mọi** lần gọi.",
+    "`peak := slices.Max(c.history); if len(c.history) == c.Window && pending == 0 && peak < ready { return peak - ready }`"
+  ]
+}

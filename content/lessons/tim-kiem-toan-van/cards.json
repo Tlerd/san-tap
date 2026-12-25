@@ -1,0 +1,8 @@
+[
+  { "front": "Inverted index lưu gì?", "back": "Mỗi **từ** kèm danh sách tài liệu chứa nó (posting list)." },
+  { "front": "Vì sao câu tìm và dữ liệu phải qua cùng bộ chuẩn hóa?", "back": "Index khớp **đúng từng từ**. Lệch dấu hay dạng Unicode là không thấy." },
+  { "front": "Ba ý của BM25?", "back": "Từ hiếm nặng hơn, lặp lại bão hòa, tài liệu dài bị giảm điểm." },
+  { "front": "Bỏ dấu tiếng Việt được gì, mất gì?", "back": "Được: gõ không dấu vẫn thấy. Mất: \"cầu\" và \"cau\" thành một. Cộng điểm cho khớp đúng dấu." },
+  { "front": "Facet đếm trên tập nào?", "back": "Trên **tập kết quả hiện tại**, không phải cả bảng." },
+  { "front": "Vì sao phải dựng lại được index tìm kiếm?", "back": "Nó là bản sao: có thể lệch, và đổi bộ phân tích thì phải lập lại." }
+]

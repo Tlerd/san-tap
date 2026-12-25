@@ -1,0 +1,8 @@
+[
+  { "front": "RPO và RTO khác nhau thế nào?", "back": "**RPO**: mất tối đa bao nhiêu dữ liệu (theo thời gian). **RTO**: ngừng tối đa bao lâu." },
+  { "front": "PITR cần hai thứ gì?", "back": "Một **base backup** xong trước mốc và **WAL liền mạch** từ lúc nó bắt đầu tới mốc." },
+  { "front": "Vì sao replica không phải backup?", "back": "Nó chép cả lỗi: xóa nhầm, ghi sai, mã độc." },
+  { "front": "Quy tắc 3-2-1?", "back": "3 bản dữ liệu, 2 loại phương tiện, 1 bản ở nơi khác." },
+  { "front": "Khôi phục sau xóa nhầm nên đổ vào đâu?", "back": "Một **instance mới**, rồi chép phần thiếu về. Không đè lên production." },
+  { "front": "Cái gì chứng minh backup dùng được?", "back": "Một lần **khôi phục thử** có câu kiểm tra và đo thời gian." }
+]

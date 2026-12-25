@@ -1,0 +1,18 @@
+{
+  "summary": "Gọi model ngôn ngữ như một dependency chậm, tốn tiền và không chắc chắn: đếm token, đọc stream đúng, kiểm đầu ra, giới hạn retry.",
+  "goals": [
+    "Sau bài này bạn giải thích được token, context window, sampling và tính được tiền của một tính năng.",
+    "Bạn đọc được stream SSE và không coi câu trả lời bị cắt là câu trả lời đủ.",
+    "Bạn viết được lời gọi có đầu ra theo schema, kiểm nghiệp vụ và retry có trần, test bằng model giả."
+  ],
+  "sources": [
+    { "title": "Claude Platform Docs: Context windows (đọc ngày 2026-12-25)", "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows", "kind": "docs" },
+    { "title": "Claude Platform Docs: Streaming messages", "url": "https://platform.claude.com/docs/en/build-with-claude/streaming", "kind": "docs" },
+    { "title": "Claude Platform Docs: Stop reasons and fallback", "url": "https://platform.claude.com/docs/en/build-with-claude/handling-stop-reasons", "kind": "docs" },
+    { "title": "Claude Platform Docs: Structured outputs", "url": "https://platform.claude.com/docs/en/build-with-claude/structured-outputs", "kind": "docs" },
+    { "title": "Claude Platform Docs: API errors", "url": "https://platform.claude.com/docs/en/api/errors", "kind": "docs" },
+    { "title": "Claude Platform Docs: Prompt caching", "url": "https://platform.claude.com/docs/en/build-with-claude/prompt-caching", "kind": "docs" },
+    { "title": "Claude Platform Docs: Migrating to API version 2026-10-21", "url": "https://platform.claude.com/docs/en/api/migration-2026-10-21", "kind": "docs" },
+    { "title": "mcp.service.ts", "url": "apps/api/src/modules/mcp/mcp.service.ts", "kind": "monsport" }
+  ]
+}

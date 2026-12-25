@@ -1,0 +1,10 @@
+{
+  "title": "Vòng agent có trần",
+  "kind": "go", "file": "loop.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Run`. Model là interface, test cắm model giả theo kịch bản.\n\n- Gọi `m.Next` **tối đa `maxCalls` lần**. Hết lượt mà model vẫn đòi công cụ thì trả `ErrStepLimit`.\n- `StopReason` khác `\"tool_use\"`: nếu là `\"end_turn\"` trả `Text`, khác nữa trả `ErrStopped`.\n- Trước khi gọi lần sau, nối vào lịch sử một `Message{Role: \"assistant\", Calls: turn.Calls}` rồi một `Message{Role: \"user\", Results: ...}` có đúng một `Result` cho mỗi `Call`, cùng thứ tự, cùng `ID`.\n- Công cụ không có trong `tools`, hoặc công cụ trả lỗi: `Result` có `IsError: true` và `Content` nói lỗi gì. Không dừng vòng.\n- Ở lượt gọi cuối cùng, không chạy công cụ nữa: kết quả của nó không còn ai đọc.",
+  "hints": [
+    "`for call := 1; call <= maxCalls; call++`. Ở cuối vòng, nếu `call == maxCalls` thì `break` trước khi chạy công cụ.",
+    "Tra công cụ bằng `fn, ok := tools[c.Name]`. Lỗi của `fn` cho vào `Content` bằng `err.Error()`.",
+    "Tạo `results := make([]Result, 0, len(turn.Calls))`, mỗi call thêm đúng một phần tử, kể cả khi lỗi."
+  ]
+}

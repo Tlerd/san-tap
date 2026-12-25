@@ -1,0 +1,16 @@
+{
+  "summary": "Ba cấu trúc chịu sai một chút để tốn ít bộ nhớ hơn hẳn: Bloom filter hỏi có hay không, HyperLogLog đếm người khác nhau, count-min đếm tần suất.",
+  "goals": [
+    "Sau bài này bạn tính được số bit và số hàm hash của một Bloom filter theo tỉ lệ sai cho phép.",
+    "Bạn nói được mỗi cấu trúc sai theo hướng nào, và vì sao hướng đó chấp nhận được hay không.",
+    "Bạn tự viết được Bloom filter và count-min sketch bằng Go."
+  ],
+  "sources": [
+    { "title": "Redis: Bloom filter", "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/bloom-filter/", "kind": "docs" },
+    { "title": "Redis: HyperLogLog", "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/hyperloglogs/", "kind": "docs" },
+    { "title": "Redis: Count-min sketch", "url": "https://redis.io/docs/latest/develop/data-types/probabilistic/count-min-sketch/", "kind": "docs" },
+    { "title": "Redis: CMS.INITBYPROB", "url": "https://redis.io/docs/latest/commands/cms.initbyprob/", "kind": "docs" },
+    { "title": "Flajolet và cộng sự: HyperLogLog, the analysis of a near-optimal cardinality estimation algorithm", "url": "https://algo.inria.fr/flajolet/Publications/FlFuGaMe07.pdf", "kind": "paper" },
+    { "title": "accounts.service.ts", "url": "apps/api/src/modules/auth/accounts.service.ts", "kind": "monsport" }
+  ]
+}

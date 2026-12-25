@@ -1,0 +1,17 @@
+{
+  "summary": "Định RPO và RTO, chọn kiểu sao lưu, khôi phục về một thời điểm, và diễn tập để biết backup dùng được thật.",
+  "goals": [
+    "Sau bài này bạn đổi được câu \"mất bao nhiêu thì chịu được\" thành RPO và RTO đo được.",
+    "Bạn phân biệt được dump, base backup và WAL archive, và lập được kế hoạch khôi phục về một thời điểm.",
+    "Bạn biết vì sao replica không phải backup và viết được quy trình diễn tập khôi phục."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: SQL Dump", "url": "https://www.postgresql.org/docs/current/backup-dump.html", "kind": "docs" },
+    { "title": "PostgreSQL: Continuous Archiving and Point-in-Time Recovery", "url": "https://www.postgresql.org/docs/current/continuous-archiving.html", "kind": "docs" },
+    { "title": "Cloud SQL for PostgreSQL: Point-in-time recovery", "url": "https://cloud.google.com/sql/docs/postgres/backup-recovery/pitr", "kind": "docs" },
+    { "title": "CISA: Back Up Business Data (3-2-1)", "url": "https://www.cisa.gov/audiences/small-and-medium-businesses/secure-your-business/back-up-business-data", "kind": "docs" },
+    { "title": "CISA: StopRansomware Guide", "url": "https://www.cisa.gov/stopransomware/ransomware-guide", "kind": "docs" },
+    { "title": "Amazon S3: Object Lock", "url": "https://docs.aws.amazon.com/AmazonS3/latest/userguide/object-lock.html", "kind": "docs" },
+    { "title": "Hướng dẫn triển khai lên GCP", "url": "docs/vi/van-hanh/2026/10/2026-10-17-deploy-gcp.md", "kind": "monsport" }
+  ]
+}

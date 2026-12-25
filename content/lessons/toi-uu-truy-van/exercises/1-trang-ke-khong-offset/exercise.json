@@ -1,0 +1,10 @@
+{
+  "title": "Trang kế của lịch sử đơn, không dùng OFFSET",
+  "kind": "sql", "file": "page.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `booking(id, court_id, start_at, customer)` có index `(court_id, start_at, id)`.\n\nDanh sách đơn của sân `3` sắp **mới nhất trước**: `start_at` giảm dần, rồi `id` giảm dần. Trang vừa xem kết thúc ở đơn có `start_at = '2026-12-10 19:00'` và `id = 50`.\n\nViết câu trả về **3 đơn kế tiếp**, hai cột `id`, `customer`.\n\n- Không dùng `OFFSET`.\n- Kế hoạch chạy phải đi theo index bằng cả `court_id` và `start_at`.",
+  "hints": [
+    "\"Kế tiếp\" nghĩa là cặp `(start_at, id)` nhỏ hơn cặp của đơn cuối trang.",
+    "SQLite và PostgreSQL đều so được cả cặp: `(start_at, id) < ('...', 50)`.",
+    "`SELECT id, customer FROM booking WHERE court_id = 3 AND (start_at, id) < ('2026-12-10 19:00', 50) ORDER BY start_at DESC, id DESC LIMIT 3;`"
+  ]
+}

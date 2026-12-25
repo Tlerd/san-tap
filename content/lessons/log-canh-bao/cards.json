@@ -1,0 +1,7 @@
+[
+  { "front": "Một sự kiện bảo mật cần trả lời những gì?", "back": "Ai, làm gì, trên đối tượng nào, lúc nào, kết quả, từ đâu, kèm `request_id`." },
+  { "front": "Hash chain phát hiện được gì và bỏ sót gì?", "back": "Phát hiện sửa, xóa giữa, đảo thứ tự. Bỏ sót cắt đuôi, nếu không lưu mã cuối ở nơi khác." },
+  { "front": "*Fail closed* là gì?", "back": "Khi lỗi hoặc không chắc, từ chối và hoàn tác, thay vì cho qua." },
+  { "front": "Precision và recall của cảnh báo?", "back": "Precision: bao nhiêu phần cảnh báo là đáng. Recall: bao nhiêu phần sự việc đáng báo đã bắt được." },
+  { "front": "Vì sao cần cảnh báo khi **không có** log?", "back": "Đường log đứt hoặc bị tắt thì mọi luật khác cũng im theo." }
+]

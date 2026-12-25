@@ -1,0 +1,18 @@
+{
+  "summary": "HTML được tạo lúc build, lúc có request hay trong trình duyệt, hydration tốn gì, và cách gửi khung trang trước phần chậm.",
+  "goals": [
+    "Sau bài này bạn so được SPA, SSR, SSG và streaming bằng mốc thấy nội dung và mốc bấm được.",
+    "Bạn giải thích được hydration là gì và vì sao HTML server khác client thì sinh lỗi.",
+    "Bạn viết được trình gửi trang theo từng mảnh có hạn thời gian.",
+    "Bạn chọn được cách render và cache cho từng route, kể cả khi SPA là đủ."
+  ],
+  "sources": [
+    { "title": "web.dev: Rendering on the Web", "url": "https://web.dev/articles/rendering-on-the-web", "kind": "docs" },
+    { "title": "React: hydrateRoot", "url": "https://react.dev/reference/react-dom/client/hydrateRoot", "kind": "docs" },
+    { "title": "React: Server Components", "url": "https://react.dev/reference/rsc/server-components", "kind": "docs" },
+    { "title": "Next.js: Caching (Cache Components)", "url": "https://nextjs.org/docs/app/getting-started/caching", "kind": "docs" },
+    { "title": "Next.js 16.5", "url": "https://nextjs.org/blog/next-16-5", "kind": "docs" },
+    { "title": "Google Search Central: JavaScript SEO basics", "url": "https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics", "kind": "docs" },
+    { "title": "serve-web.ts", "url": "apps/api/src/serve-web.ts", "kind": "monsport" }
+  ]
+}

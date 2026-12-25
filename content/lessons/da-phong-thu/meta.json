@@ -1,0 +1,15 @@
+{
+  "summary": "Dự án ghép: rà một dịch vụ nhỏ cố tình viết sai, vá năm loại lỗi, chứng minh bằng test và viết báo cáo phát hiện.",
+  "goals": [
+    "Sau bài này bạn rà được một API theo danh sách câu hỏi thay vì đọc code theo cảm giác.",
+    "Bạn vá được lỗi phân quyền, gán field, phiên yếu, injection và thiếu giới hạn, mỗi lỗi kèm một test.",
+    "Bạn viết được báo cáo phát hiện để người khác hiểu, lặp lại trên máy mình và kiểm bản vá."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10 API Security Risks 2023", "url": "https://owasp.org/API-Security/editions/2023/en/0x11-t10/", "kind": "docs" },
+    { "title": "OWASP Cheat Sheet: Session Management", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Cheat Sheet: Authentication", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authentication_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Cheat Sheet: SQL Injection Prevention", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "idor.e2e.test.ts", "url": "apps/api/src/modules/idor.e2e.test.ts", "kind": "monsport" }
+  ]
+}

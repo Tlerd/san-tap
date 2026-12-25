@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao code không chống được DDoS tầng mạng?", "back": "Đường truyền đầy **trước** khi gói tin tới code. Phải hấp thụ ở phía ngoài." },
+  { "front": "Giữ chỗ ảo cần biện pháp gì?", "back": "Trần đơn chờ mỗi người, hạn giữ tự hết, đặt cọc khi cần." },
+  { "front": "SMS pumping là gì?", "back": "Cho form gửi OTP nhắn tới dải số mà kẻ gian được chia doanh thu." },
+  { "front": "Phản ứng theo bậc gồm gì?", "back": "Ghi log, làm chậm, thử thách thêm, chặn tạm, chờ người xem." },
+  { "front": "Trước khi bật luật chặn mới, làm gì?", "back": "Chạy **chỉ ghi log** và đo xem nó chặn nhầm ai." }
+]

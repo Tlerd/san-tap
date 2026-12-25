@@ -214,6 +214,9 @@ func TestLessonFlow(t *testing.T) {
 	if len(catalog["tracks"].([]any)) < 7 || catalog["today"] == nil {
 		t.Fatal(catalog["today"])
 	}
+	if paths, ok := catalog["paths"].([]any); !ok || len(paths) == 0 {
+		t.Fatalf("paths: %v", catalog["paths"])
+	}
 }
 
 func TestMinutesToday(t *testing.T) {

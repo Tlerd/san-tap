@@ -1,0 +1,19 @@
+{
+  "summary": "Nhận file từ người lạ mà không bị đầy đĩa, chạy code lạ hay lộ file: giới hạn cỡ, kiểm nội dung, mã hóa lại ảnh, lưu riêng và link có hạn.",
+  "goals": [
+    "Sau bài này bạn thiết kế được đường tải file với giới hạn ở mọi chỗ.",
+    "Bạn kiểm kiểu file bằng nội dung, mã hóa lại ảnh và tự đặt tên file.",
+    "Bạn giải nén file nén mà không bị ghi ra ngoài thư mục hay nổ dung lượng.",
+    "Bạn chọn được cách cho tải xuống riêng tư và hiểu rủi ro của link ký sẵn."
+  ],
+  "sources": [
+    { "title": "OWASP File Upload Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/File_Upload_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP ASVS 5.0.0, V5 File Handling", "url": "https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x14-V5-File-Handling.md", "kind": "docs" },
+    { "title": "Go: net/http DetectContentType và MaxBytesReader", "url": "https://pkg.go.dev/net/http#DetectContentType", "kind": "docs" },
+    { "title": "Go: package image, Security Considerations", "url": "https://pkg.go.dev/image", "kind": "docs" },
+    { "title": "Go: package archive/zip", "url": "https://pkg.go.dev/archive/zip", "kind": "docs" },
+    { "title": "Cloud Storage: Signed URLs", "url": "https://docs.cloud.google.com/storage/docs/access-control/signed-urls", "kind": "docs" },
+    { "title": "Cloud Storage: Signatures and policy documents", "url": "https://docs.cloud.google.com/storage/docs/authentication/signatures", "kind": "docs" },
+    { "title": "serve-web.ts", "url": "apps/api/src/serve-web.ts", "kind": "monsport" }
+  ]
+}

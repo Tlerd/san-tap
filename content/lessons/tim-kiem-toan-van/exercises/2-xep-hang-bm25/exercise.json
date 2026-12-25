@@ -1,0 +1,10 @@
+{
+  "title": "Xếp hạng bằng BM25",
+  "kind": "go", "file": "rank.go", "lang": "go", "level": 2,
+  "prompt": "`docs` là id sang danh sách từ **đã tách và chuẩn hóa**. Viết `Rank(docs, query)`:\n\n- Chỉ trả tài liệu chứa ít nhất một từ của câu tìm.\n- Điểm là tổng trên **các từ khác nhau** của câu tìm: `idf × tf × (k1+1) / (tf + k1 × (1 − b + b × dài/dài_trung_bình))`.\n- `idf = ln(1 + (N − n + 0.5) / (n + 0.5))`, với `N` số tài liệu, `n` số tài liệu chứa từ.\n- `k1 = 1.2`, `b = 0.75`. Độ dài là số từ, trung bình tính trên mọi tài liệu.\n- Sắp điểm giảm dần, bằng điểm thì id nhỏ trước.",
+  "hints": [
+    "Tính trước hai thứ: độ dài trung bình, và với mỗi từ số tài liệu chứa nó.",
+    "`n` là số **tài liệu**, không phải tổng số lần xuất hiện. Từ lặp trong câu tìm chỉ tính một lần.",
+    "Với mỗi tài liệu: đếm `tf` bằng một vòng qua các từ, cộng điểm cho từ có `tf > 0`, chỉ thêm vào kết quả khi có ít nhất một từ khớp."
+  ]
+}

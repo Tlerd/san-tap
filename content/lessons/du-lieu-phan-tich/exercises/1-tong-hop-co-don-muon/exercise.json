@@ -1,0 +1,10 @@
+{
+  "title": "Cập nhật bảng tổng hợp khi có đơn sửa muộn",
+  "kind": "sql", "file": "refresh.sql", "lang": "sql", "level": 2,
+  "prompt": "Nguồn là `booking(id, venue_id, play_date, amount, status, updated_at)`. `play_date` của một đơn không bao giờ đổi. Bản tổng hợp là `daily_revenue(day, venue_id, amount)`. Bảng `etl_state(watermark)` có đúng một dòng.\n\nViết các câu lệnh để:\n\n- Tính lại **những ngày** có đơn thay đổi sau `watermark` (`updated_at > watermark`). Doanh thu chỉ gồm đơn `CONFIRMED`.\n- Ngày không còn đơn xác nhận thì không còn dòng.\n- Ngày không bị chạm thì **giữ nguyên**, kể cả số đã chốt tay.\n- Cuối cùng nâng `watermark` lên `updated_at` lớn nhất. Không có gì mới thì giữ nguyên.",
+  "hints": [
+    "Ngày bị chạm: `SELECT play_date FROM booking WHERE updated_at > (SELECT watermark FROM etl_state)`. Dùng nó ở cả `DELETE` và `INSERT`.",
+    "Khi tính lại một ngày phải cộng **mọi** đơn của ngày đó, không chỉ đơn vừa đổi.",
+    "Nâng mốc sau cùng: `UPDATE etl_state SET watermark = COALESCE((SELECT MAX(updated_at) FROM booking), watermark);`"
+  ]
+}

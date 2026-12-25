@@ -1,0 +1,47 @@
+{
+  "schema": "PRAGMA foreign_keys = ON; CREATE TABLE court (id INTEGER PRIMARY KEY); INSERT INTO court VALUES (1),(2);",
+  "cases": [
+    {
+      "name": "chồng một phần hay bao trùm đều bị bỏ qua",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1140,1200,100,'PENDING','a'); INSERT OR IGNORE INTO booking VALUES (2,1,8,1170,1230,100,'CONFIRMED','b'); INSERT OR IGNORE INTO booking VALUES (3,1,8,1110,1260,100,'PENDING','c'); INSERT OR IGNORE INTO booking VALUES (4,1,8,1140,1200,100,'PENDING','d'); SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "đơn đứng cạnh và đơn ở sân khác thì được",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1140,1200,100,'PENDING','a'); INSERT OR IGNORE INTO booking VALUES (2,1,8,1200,1260,100,'PENDING','b'); INSERT OR IGNORE INTO booking VALUES (3,1,8,1080,1140,100,'CONFIRMED','c'); INSERT OR IGNORE INTO booking VALUES (4,2,8,1140,1200,100,'PENDING','d'); SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "đơn đã hủy không giữ sân",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1140,1200,100,'CANCELLED','a'); INSERT OR IGNORE INTO booking VALUES (2,1,8,1140,1200,100,'PENDING','b'); INSERT OR IGNORE INTO booking VALUES (3,1,9,1140,1200,100,'CANCELLED','c'); SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "không bật lại đơn đã hủy khi giờ đã có người, vẫn xác nhận được đơn đang giữ",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1140,1200,100,'CANCELLED','a'); INSERT OR IGNORE INTO booking VALUES (2,1,8,1140,1200,100,'PENDING','b'); UPDATE booking SET status = 'CONFIRMED' WHERE id = 1; UPDATE booking SET status = 'CONFIRMED' WHERE id = 2; SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "dữ liệu sai bị từ chối",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1200,1200,100,'PENDING','a'); INSERT OR IGNORE INTO booking VALUES (2,1,7,1200,1140,100,'PENDING','b'); INSERT OR IGNORE INTO booking VALUES (3,1,7,600,660,-1,'PENDING','c'); INSERT OR IGNORE INTO booking VALUES (4,1,7,700,760,100,'DONE','d'); INSERT OR IGNORE INTO booking VALUES (5,1,NULL,800,860,100,'PENDING','e'); INSERT OR IGNORE INTO booking VALUES (6,1,7,900,960,100,'PENDING',NULL); INSERT OR IGNORE INTO booking VALUES (7,1,7,1000,1060,0,'PENDING','g'); SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "một khách không dùng một khóa hai lần, khách khác dùng được",
+      "seed": "",
+      "after": "INSERT OR IGNORE INTO booking VALUES (1,1,7,1140,1200,100,'PENDING','a'); INSERT OR IGNORE INTO booking VALUES (2,1,7,1300,1360,100,'PENDING','a'); INSERT OR IGNORE INTO booking VALUES (3,1,8,1400,1460,100,'PENDING','a'); SELECT id, court_id, customer_id, start_min, end_min, status FROM booking ORDER BY id",
+      "ordered": true
+    },
+    {
+      "name": "court_id là khóa ngoại tới court",
+      "seed": "",
+      "after": "SELECT \"table\", \"from\" FROM pragma_foreign_key_list('booking')",
+      "ordered": true
+    }
+  ]
+}

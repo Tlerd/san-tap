@@ -1,0 +1,7 @@
+[
+  { "front": "Big-O bỏ qua cái gì?", "back": "Hằng số và phần tăng chậm hơn. Nó chỉ tả **bậc tăng** theo cỡ dữ liệu." },
+  { "front": "`n` gấp đôi thì O(n²) tăng mấy lần?", "back": "Bốn lần." },
+  { "front": "Điều kiện của binary search?", "back": "Danh sách **đã sắp**. Chưa sắp thì sai mà không báo lỗi." },
+  { "front": "Vì sao map tìm trung bình O(1)?", "back": "Hàm băm của khóa chỉ thẳng tới nhóm ô cần xem." },
+  { "front": "Dấu hiệu O(n²) ẩn?", "back": "`slices.Contains` hay một vòng dò khác nằm trong `for`." }
+]

@@ -1,0 +1,8 @@
+[
+  { "front": "Chữ ký JWT bảo vệ tính chất gì, không bảo vệ gì?", "back": "Chống **sửa**. Không giấu nội dung: ai cũng đọc được payload." },
+  { "front": "Vì sao không để token chọn `alg`?", "back": "Header do người gửi viết. Server phải **chốt** thuật toán và khóa." },
+  { "front": "`aud` dùng để làm gì?", "back": "Token chỉ được nhận bởi đúng bên nó được cấp cho." },
+  { "front": "Phát hiện refresh token bị dùng lại thì làm gì?", "back": "Thu hồi **cả dòng** token và bắt đăng nhập lại." },
+  { "front": "Vì sao không để token trong localStorage?", "back": "Mọi script trên trang đọc được, một XSS là mất." },
+  { "front": "Thứ tự xoay khóa ký?", "back": "Thêm khóa mới để kiểm, chuyển sang ký bằng nó, chờ token cũ hết hạn, bỏ khóa cũ." }
+]

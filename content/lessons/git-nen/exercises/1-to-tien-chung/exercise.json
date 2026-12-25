@@ -1,0 +1,10 @@
+{
+  "title": "Tìm merge base như git",
+  "kind": "go", "file": "mergebase.go", "lang": "go", "level": 2,
+  "prompt": "Đồ thị commit được cho dưới dạng map: `parents[\"D\"]` là danh sách cha của commit D. Commit đầu tiên không có cha.\n\nViết `MergeBases(parents, a, b)` trả **mọi** merge base của `a` và `b`, sắp theo bảng chữ cái.\n\n- Tổ tiên của một commit gồm cả chính nó.\n- Merge base là tổ tiên chung mà **không** tổ tiên chung nào khác là con cháu của nó.\n- Thường có một kết quả. Lịch sử merge chéo có thể có hai.\n\nHàm `Ancestors` (đã đọc ở phần Làm theo) có sẵn trong file. Đọc Go: `for id := range m` duyệt các khóa của map, `for _, x := range list` duyệt danh sách. `slices.Sort(list)` sắp xếp.",
+  "hints": [
+    "Làm hai bước: trước tiên gom mọi tổ tiên chung (có trong cả hai tập), sau đó loại những cái \"cũ hơn\".",
+    "Một tổ tiên chung X bị loại nếu có tổ tiên chung Y khác X mà `Ancestors(parents, Y)[X]` là true.",
+    "Hai vòng lặp: `for x := range common { best := true; for y := range common { if x != y && Ancestors(parents, y)[x] { best = false } }; if best { out = append(out, x) } }`, rồi `slices.Sort(out)`."
+  ]
+}

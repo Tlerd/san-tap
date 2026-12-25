@@ -1,0 +1,41 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: api
+          image: registry.example/booking:1.4.0
+          env:
+            - name: APP_ENV
+              value: production
+            - name: APP_DEBUG
+              value: "true"
+            - name: DB_PASSWORD
+              value: mat-khau-vi-du
+            - name: SESSION_KEY
+              value: khoa-vi-du
+          ports:
+            - containerPort: 8080
+            - containerPort: 6060
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+spec:
+  selector: {app: booking}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080
+    - name: debug
+      port: 6060
+      targetPort: 6060

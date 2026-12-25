@@ -1,0 +1,10 @@
+{
+  "title": "Gửi, hoãn hay bỏ",
+  "kind": "go", "file": "plan.go", "lang": "go", "level": 2,
+  "prompt": "Viết `(p *Planner) Decide(m, prefs, now)` trả hành động và, nếu hoãn, thời điểm gửi.\n\nTheo đúng thứ tự:\n\n1. `m.Expires` khác zero và `now` không còn trước nó: `drop`.\n2. `marketing` mà `!prefs.Marketing`: `drop`.\n3. `m.Key` đã được nhận gửi trước đó: `drop`.\n4. `security`: `send`.\n5. Giờ yên tĩnh là từ 22:00 tới trước 7:00 theo `prefs.Zone`. Trong giờ đó: `marketing` thì `drop`; `transaction` thì `delay` tới 7:00 gần nhất, nhưng nếu tin hết hạn trước hoặc đúng lúc đó thì `send` ngay.\n6. Còn lại: `send`.\n\nChỉ ghi nhớ `m.Key` khi kết quả là `send` hoặc `delay`.",
+  "hints": [
+    "`local := now.In(prefs.Zone)`; yên tĩnh khi `local.Hour() >= 22 || local.Hour() < 7`.",
+    "7 giờ gần nhất: nếu giờ >= 22 thì cộng một ngày, rồi `time.Date(y, m, d, 7, 0, 0, 0, prefs.Zone)`.",
+    "Tin bị bỏ không được chiếm khóa. Ghi `p.seen[m.Key] = true` chỉ ở các nhánh send và delay."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Index chỉ chứa đơn đang chờ",
+  "kind": "sql", "file": "index.sql", "lang": "sql", "level": 2,
+  "prompt": "Job hết hạn chạy câu này mỗi phút:\n\n```sql\nSELECT id FROM booking\nWHERE status = 'PENDING' AND confirm_deadline < '2026-12-25 12:00'\nORDER BY confirm_deadline;\n```\n\nBảng `booking(id, court_id, status, confirm_deadline)` rất lớn, đơn `PENDING` chỉ chiếm một phần rất nhỏ.\n\nViết **một** câu `CREATE INDEX` sao cho:\n\n- Câu trên tìm qua index theo `confirm_deadline`, không quét cả bảng.\n- Index **không chứa** các đơn đã qua trạng thái chờ.",
+  "hints": [
+    "`CREATE INDEX` nhận thêm mệnh đề `WHERE`.",
+    "Cột của index là cột bạn so khoảng và sắp xếp. Điều kiện cố định đặt vào `WHERE` của index.",
+    "`CREATE INDEX booking_pending_deadline ON booking (confirm_deadline) WHERE status = 'PENDING';`"
+  ]
+}

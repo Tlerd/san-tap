@@ -1,0 +1,20 @@
+{
+  "summary": "Trình duyệt cho trang nào đọc gì, gửi gì: origin và site, preflight, credentials, SameSite, chống CSRF và các header bảo vệ.",
+  "goals": [
+    "Sau bài này bạn phân biệt được origin với site và đoán được request nào có preflight.",
+    "Bạn cấu hình được CORS theo danh sách origin, và biết CORS không phải kiểm soát truy cập.",
+    "Bạn chặn được CSRF bằng token gắn với phiên và kiểm tra Sec-Fetch-Site hoặc Origin.",
+    "Bạn biết frame-ancestors, nosniff và Referrer-Policy chặn việc gì."
+  ],
+  "sources": [
+    { "title": "Fetch Standard (WHATWG): CORS protocol, preflight, CORS check", "url": "https://fetch.spec.whatwg.org/", "kind": "docs" },
+    { "title": "MDN: Cross-Origin Resource Sharing", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CORS", "kind": "docs" },
+    { "title": "MDN: Site", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Site", "kind": "docs" },
+    { "title": "OWASP CSRF Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP HTTP Headers Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTTP_Headers_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "Go: net/http CrossOriginProtection", "url": "https://pkg.go.dev/net/http#CrossOriginProtection", "kind": "docs" },
+    { "title": "security-headers.ts", "url": "apps/api/src/security-headers.ts", "kind": "monsport" },
+    { "title": "oauth.controller.ts", "url": "apps/api/src/modules/oauth/oauth.controller.ts", "kind": "monsport" },
+    { "title": "session.ts", "url": "apps/api/src/modules/auth/session.ts", "kind": "monsport" }
+  ]
+}

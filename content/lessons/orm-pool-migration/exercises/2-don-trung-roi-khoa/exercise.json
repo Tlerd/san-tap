@@ -1,0 +1,10 @@
+{
+  "title": "Dọn dữ liệu trùng rồi mới thêm UNIQUE",
+  "kind": "sql", "file": "migrate.sql", "lang": "sql", "level": 3,
+  "prompt": "Bảng `device(id, user_id, endpoint)` giữ thiết bị nhận thông báo. Do một lỗi cũ, một `endpoint` có nhiều dòng. Từ nay mỗi `endpoint` chỉ được một dòng.\n\nViết migration gồm **hai** lệnh:\n\n1. Xóa các dòng thừa. Với mỗi `endpoint`, giữ dòng có `id` **lớn nhất** (lần đăng ký mới nhất).\n2. Tạo unique index trên `endpoint`.\n\nDòng có `endpoint` là `NULL` là thiết bị chưa đăng ký xong. **Giữ nguyên** tất cả.",
+  "hints": [
+    "Xóa trước, tạo index sau. Ngược lại thì lệnh tạo index thất bại.",
+    "Dòng cần giữ: `SELECT MAX(id) FROM device GROUP BY endpoint`. Nhớ loại trường hợp `endpoint IS NULL` khỏi phần xóa.",
+    "`DELETE FROM device WHERE endpoint IS NOT NULL AND id NOT IN (...);` rồi `CREATE UNIQUE INDEX device_endpoint_key ON device (endpoint);`"
+  ]
+}

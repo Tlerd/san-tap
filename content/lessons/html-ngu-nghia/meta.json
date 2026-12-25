@@ -1,0 +1,19 @@
+{
+  "summary": "HTML nói cho trình duyệt biết mỗi phần của trang là gì. Viết đúng thì bàn phím, trình đọc màn hình và form chạy được mà chưa cần JavaScript.",
+  "goals": [
+    "Sau bài này bạn tự viết được một trang HTML có tiêu đề, vùng chính và form đặt sân.",
+    "Bạn chọn đúng thẻ theo ý nghĩa, và nối được nhãn với ô nhập.",
+    "Bạn biết trình duyệt gửi gì lên server khi bấm gửi, và vì sao server vẫn phải kiểm lại."
+  ],
+  "sources": [
+    { "title": "MDN: Structuring content with HTML", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Structuring_content", "kind": "docs" },
+    { "title": "MDN: HTML, a good basis for accessibility", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Accessibility/HTML", "kind": "docs" },
+    { "title": "MDN: Sending form data", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Sending_and_retrieving_form_data", "kind": "docs" },
+    { "title": "MDN: Client-side form validation", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation", "kind": "docs" },
+    { "title": "WHATWG HTML: Form submission", "url": "https://html.spec.whatwg.org/multipage/form-control-infrastructure.html", "kind": "docs" },
+    { "title": "WHATWG URL: application/x-www-form-urlencoded", "url": "https://url.spec.whatwg.org/#application/x-www-form-urlencoded", "kind": "docs" },
+    { "title": "W3C: Using ARIA", "url": "https://www.w3.org/TR/using-aria/", "kind": "docs" },
+    { "title": "web.dev: Learn HTML", "url": "https://web.dev/learn/html", "kind": "docs" },
+    { "title": "LoginSheet.tsx của MONSPORT", "url": "apps/mobile/src/features/auth/LoginSheet.tsx", "kind": "monsport" }
+  ]
+}

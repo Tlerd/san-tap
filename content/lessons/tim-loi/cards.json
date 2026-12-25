@@ -1,0 +1,7 @@
+[
+  { "front": "Sáu việc khi tìm lỗi?", "back": "Tái hiện, thu nhỏ, giả thuyết, kiểm, sửa gốc, khóa bằng test." },
+  { "front": "Đọc stack trace Go bắt đầu từ đâu?", "back": "Dòng panic (cái gì sai), rồi dòng đầu tiên thuộc code của mình (ở đâu)." },
+  { "front": "Mã thoát của `git bisect run`?", "back": "0 tốt, 1-127 xấu, riêng 125 là bỏ qua." },
+  { "front": "Vì sao test phải đỏ trước?", "back": "Để chứng minh nó bắt được đúng lỗi đó." },
+  { "front": "Sự cố đang diễn ra: làm gì trước?", "back": "Khôi phục dịch vụ (quay bản cũ), điều tra sau." }
+]

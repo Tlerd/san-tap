@@ -1,0 +1,10 @@
+{
+  "title": "Xóa theo yêu cầu mà không phá sổ sách",
+  "kind": "sql", "file": "erase.sql", "lang": "sql", "level": 2,
+  "prompt": "Khách `7` yêu cầu xóa dữ liệu, lúc `'2026-12-25T09:00:00Z'`.\n\nBảng:\n\n- `customer(id, name, phone UNIQUE, email, deleted_at)`\n- `booking(id, customer_id, contact_phone, amount)`\n- `push_subscription(id, customer_id, endpoint)`\n- `consent(id, customer_id, purpose, granted_at, withdrawn_at)`\n- `erasure_log(customer_id PRIMARY KEY, erased_at)`\n- `outbox(id, event, customer_id)`\n\nViết các câu lệnh (cách nhau bằng `;`) để, theo quy ước của bài này:\n\n- `customer`: `name` thành `'Đã xóa'`, `phone` và `email` thành `NULL`, ghi `deleted_at`;\n- `booking` của khách: giữ dòng và `amount`, bỏ `contact_phone`;\n- xóa mọi `push_subscription` của khách;\n- `consent` chưa rút thì ghi `withdrawn_at`, giữ dòng làm bằng chứng;\n- thêm vào `erasure_log` và thêm event `'customer.erased'` vào `outbox`.\n\nChạy lần hai không được lỗi, không thêm dòng trùng, không đổi thời điểm đã ghi.",
+  "hints": [
+    "Mọi câu đều phải có điều kiện theo khách `7`. `COALESCE(deleted_at, '2026-12-25T09:00:00Z')` giữ thời điểm cũ.",
+    "`INSERT OR IGNORE INTO erasure_log ...` không lỗi khi đã có. Với `consent`, thêm `AND withdrawn_at IS NULL`.",
+    "`outbox` không có khóa chặn trùng: `INSERT INTO outbox (event, customer_id) SELECT 'customer.erased', 7 WHERE NOT EXISTS (SELECT 1 FROM outbox WHERE event = 'customer.erased' AND customer_id = 7);`"
+  ]
+}

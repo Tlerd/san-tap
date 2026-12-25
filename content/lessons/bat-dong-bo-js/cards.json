@@ -1,0 +1,8 @@
+[
+  { "front": "Thứ tự của event loop trong trình duyệt?", "back": "Một task, rồi **mọi** microtask, rồi mới có dịp vẽ." },
+  { "front": "Ba trạng thái của Promise?", "back": "Pending, fulfilled, rejected. Đã xong thì không đổi nữa." },
+  { "front": "`all` khác `allSettled` khi có lỗi?", "back": "`all` rejected ở lỗi đầu. `allSettled` đợi hết và trả từng kết quả." },
+  { "front": "`abort()` có chắc chắn làm server không ghi không?", "back": "Không. Request có thể đã tới server." },
+  { "front": "Debounce khác throttle?", "back": "Debounce đợi ngừng tay. Throttle chạy tối đa một lần mỗi khoảng." },
+  { "front": "Vì sao `await` trong `try` quan trọng?", "back": "Không `await` thì lỗi tới sau khi đã rời `try`." }
+]

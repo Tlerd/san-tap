@@ -1,0 +1,10 @@
+{
+  "title": "Xác minh webhook thanh toán bằng HMAC",
+  "kind": "go", "file": "webhook.go", "lang": "go", "level": 2,
+  "prompt": "Cổng thanh toán (giả định) gửi hai header: `ts` là giây Unix, `sig` là hex của `HMAC-SHA256(secret, ts + \".\" + body)`.\n\nViết `Verify(secret, body, ts, sig, now)`:\n\n- chữ ký sai, `ts` hay `sig` hỏng: trả `ErrBadSignature`;\n- `ts` lệch `now` quá **5 phút** về bất kỳ phía nào: trả `ErrStale`. Đúng 5 phút vẫn được;\n- còn lại trả `nil`.\n\nSo MAC bằng hàm so có thời gian không đổi của thư viện chuẩn.",
+  "hints": [
+    "`strconv.ParseInt` cho `ts`, `hex.DecodeString` cho `sig`, `hmac.New(sha256.New, secret)` để tính.",
+    "Ghi vào MAC cả `ts + \".\"` rồi mới tới `body`. So bằng `hmac.Equal`.",
+    "`age := now.Sub(time.Unix(sec, 0)); if age > 5*time.Minute || age < -5*time.Minute { return ErrStale }`."
+  ]
+}

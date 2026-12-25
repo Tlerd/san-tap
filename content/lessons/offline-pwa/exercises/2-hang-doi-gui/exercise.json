@@ -1,0 +1,10 @@
+{
+  "title": "Hàng đợi gửi lại mà không check-in hai lần",
+  "kind": "js", "file": "outbox.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `createOutbox({ storage, send, newKey })`. `storage` là kho bền: `load()` trả `{ pending, failed }` hoặc `null`, `save(state)` lưu. `send({ key, command })` trả promise `{ status }`, reject khi lỗi mạng. `newKey()` sinh khóa.\n\nTrả `{ add(command), flush(), pending(), failed() }`.\n\n- `add` tạo khóa **một lần**, lưu ngay.\n- `flush` gửi lần lượt theo thứ tự, mỗi lúc một lệnh. `2xx`: bỏ khỏi hàng. `4xx` trừ `408` và `429`: chuyển sang `failed` kèm `status`, đi tiếp. Lỗi mạng, `408`, `429`, `5xx`: **dừng**, giữ nguyên.\n- Gọi `flush` khi đang flush thì trả lại chính promise đó, không gửi trùng.\n- Lưu sau **mỗi** lệnh, để app bị tắt giữa chừng không mất hàng đợi. Lệnh `add` trong lúc đang flush không được mất.\n- `pending()` và `failed()` trả mảng `{ key, command }` (`failed` thêm `status`).",
+  "hints": [
+    "Giữ `state = storage.load() ?? { pending: [], failed: [] }`.",
+    "Vòng lặp `while (state.pending.length)`: luôn gửi phần tử đầu, chỉ `shift()` **sau** khi có kết quả.",
+    "`flush() { running ??= run().finally(() => (running = null)); return running; }`"
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Mảnh 2: luật khung giờ và giá",
+  "kind": "go", "file": "quote.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Quote(court, now, start, end)` trả giá (đồng) hoặc lỗi:\n\n- `ErrPast`: `start` không sau `now`.\n- `ErrBadSlot`: giờ không rơi đúng phút 00 hoặc 30, hoặc ngắn hơn 60 phút.\n- `ErrClosed`: không nằm trọn trong `[Open, Close]` của **một ngày theo giờ Việt Nam** (`vn`). `Open`, `Close` là phút trong ngày, `Close` có thể là 1440.\n- Giá: mỗi nửa giờ bắt đầu trong 17:00 tới trước 21:00 tính `Peak/2`, còn lại `Normal/2`.\n\n`start`, `end` có thể ở bất kỳ múi giờ nào.",
+  "hints": [
+    "Đổi sang giờ địa phương trước: `local := start.In(vn)`, rồi `startMin := local.Hour()*60 + local.Minute()`.",
+    "Đừng lấy phút kết thúc từ `end.Hour()`. Tính `endMin := startMin + int(end.Sub(start).Minutes())` thì nửa đêm và qua ngày đều đúng.",
+    "Kiểm slot bằng `start.Unix()%1800 != 0 || start.Nanosecond() != 0`, tương tự cho `end`. Giá: lặp `m` từ `startMin` tới trước `endMin`, mỗi bước 30."
+  ]
+}

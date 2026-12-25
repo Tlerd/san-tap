@@ -1,0 +1,10 @@
+{
+  "title": "Biến trang toàn div thành form đặt sân dùng được",
+  "kind": "file", "file": "booking.html", "lang": "html", "level": 2,
+  "prompt": "Trang này nhìn như form, nhưng bàn phím không dùng được và không gửi được gì. Sửa để đạt:\n\n- Trang khai báo ngôn ngữ `vi`, có `meta` viewport và `title` không trống.\n- Phần đặt sân nằm trong `main`, có đúng một `h1`.\n- Một `form` gửi bằng `post` tới `/bookings`.\n- Bốn ô, đều bắt buộc và có nhãn: chọn sân (`name` là `court`, một `select`), ngày (`date`), giờ bắt đầu (`start`), số điện thoại (`phone`).\n- Ngày, giờ, điện thoại dùng đúng `type`. Điện thoại có `pattern` cho 10 chữ số bắt đầu bằng `0`.\n- Lựa chọn đầu của `select` là lời mời chọn, không được tính là đã chọn.\n- Một nút gửi thật.\n\nBộ chấm đọc cấu trúc file, không so từng chữ. Bạn mở file bằng trình duyệt để thử.",
+  "hints": [
+    "Đổi từng `div` thành thẻ đúng việc: `label`, `input`, `select`, `button`. Đặt cả nhóm trong `form`.",
+    "Mỗi ô cần `id` (cho `label for`) và `name` (cho server). Nhãn bao quanh ô cũng được.",
+    "`<option value=\"\">Chọn sân</option>` đi cùng `required` trên `select`. Điện thoại: `type=\"tel\" pattern=\"0[0-9]{9}\"`."
+  ]
+}

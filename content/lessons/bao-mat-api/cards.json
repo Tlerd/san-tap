@@ -1,0 +1,7 @@
+[
+  { "front": "API1, API3, API5 khác nhau ở mức nào?", "back": "API1: **đối tượng**. API3: **thuộc tính** của đối tượng. API5: **chức năng**." },
+  { "front": "Mass assignment là gì?", "back": "Server tự gán mọi trường client gửi vào bản ghi, kể cả trường họ không được sửa." },
+  { "front": "Vì sao đầu ra phải **liệt kê** trường thay vì loại trừ?", "back": "Thêm cột mới vào bảng sẽ không tự động lộ ra ngoài." },
+  { "front": "API6 khác rate limit thường ở đâu?", "back": "Từng request hợp lệ, cả **luồng nghiệp vụ** bị lạm dụng. Cần luật như trần đơn chờ." },
+  { "front": "Kiểm gì trong trả lời của cổng thanh toán?", "back": "Status 200, cỡ, mã đơn, số tiền, trạng thái. Thiếu gì thì **không** coi là đã trả." }
+]

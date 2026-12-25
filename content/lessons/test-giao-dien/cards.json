@@ -1,0 +1,8 @@
+[
+  { "front": "`getBy`, `queryBy`, `findBy` khác gì?", "back": "Ném lỗi ngay; trả `null`; chờ và trả promise." },
+  { "front": "Truy vấn nào ưu tiên nhất?", "back": "`getByRole` kèm tên." },
+  { "front": "Vì sao không dùng chờ cố định?", "back": "Ngắn thì chập chờn, dài thì chậm." },
+  { "front": "Giả mạng hơn giả hook ở đâu?", "back": "Toàn bộ code phía trên mạng vẫn chạy thật." },
+  { "front": "Đồng hồ giả làm được gì?", "back": "Tua hẹn giờ ngay, kiểm đúng mốc." },
+  { "front": "Flaky luôn do đâu?", "back": "Một thứ test không kiểm soát: giờ, dữ liệu, thứ tự, bên ngoài." }
+]

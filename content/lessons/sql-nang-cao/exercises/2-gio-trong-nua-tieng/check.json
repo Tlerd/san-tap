@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE court (id INTEGER PRIMARY KEY, opens_min INTEGER NOT NULL, closes_min INTEGER NOT NULL); CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, start_min INTEGER NOT NULL, end_min INTEGER NOT NULL, status TEXT NOT NULL);",
+  "cases": [
+    { "name": "sân trống: ô cuối kết thúc đúng giờ đóng", "ordered": true, "seed": "INSERT INTO court VALUES (1,1020,1140);" },
+    { "name": "đơn 90 phút chiếm ba ô và ô ngay sau vẫn trống", "ordered": true, "seed": "INSERT INTO court VALUES (1,1020,1200); INSERT INTO booking VALUES (1,1,1050,1140,'CONFIRMED');" },
+    { "name": "đơn lệch nửa chừng chiếm cả hai ô nó chạm vào", "ordered": true, "seed": "INSERT INTO court VALUES (1,1020,1140); INSERT INTO booking VALUES (1,1,1035,1065,'PENDING');" },
+    { "name": "đơn hủy và đơn sân khác không chiếm ô", "ordered": true, "seed": "INSERT INTO court VALUES (1,1020,1080),(2,1020,1080); INSERT INTO booking VALUES (1,1,1020,1080,'CANCELLED'),(2,2,1020,1050,'CONFIRMED');" },
+    { "name": "mỗi sân theo giờ mở cửa riêng", "ordered": true, "seed": "INSERT INTO court VALUES (1,360,450),(2,1200,1245);" }
+  ],
+  "must": ["with\\s+recursive"]
+}

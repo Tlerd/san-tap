@@ -1,0 +1,7 @@
+[
+  { "front": "State giao diện khác dữ liệu server ở điểm nào?", "back": "Dữ liệu server chỉ là **bản sao**: người khác sửa bản gốc được, nên nó có tuổi." },
+  { "front": "Stale-while-revalidate là gì?", "back": "Hiện ngay bản đã cũ, tải lại ngầm, thay khi có kết quả." },
+  { "front": "Vì sao dedupe phải lưu promise chứ không chỉ kết quả?", "back": "Người hỏi thứ hai đến **trước** khi có kết quả." },
+  { "front": "Sau khi ghi, vì sao cần số thế hệ?", "back": "Response đọc gửi trước lúc ghi có thể về sau. Thế hệ cũ thì bỏ." },
+  { "front": "Hoàn lại một lệnh lạc quan khi còn lệnh khác đang chờ?", "back": "Rút đúng lệnh đó khỏi `pending`, rồi áp lại phần còn lại lên `confirmed`." }
+]

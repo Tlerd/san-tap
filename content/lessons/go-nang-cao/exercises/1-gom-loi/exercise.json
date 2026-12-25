@@ -1,0 +1,10 @@
+{
+  "title": "Gom mọi lỗi của một đợt đặt, không dính bẫy nil",
+  "kind": "go", "file": "validate.go", "lang": "go", "level": 2,
+  "prompt": "Chủ sân gửi lên **nhiều** khung giờ một lúc. API phải báo hết mọi khung sai trong một lần.\n\nSửa hai thứ:\n\n- `Validate` trả `nil` khi mọi khung hợp lệ. Khi có lỗi, nó trả **tất cả** lỗi, theo thứ tự các khung.\n- Người gọi phải dùng được `errors.Is(err, ErrClosed)` và `errors.AsType[*SlotError](err)`.\n\nHàm `check` đã viết sẵn và đúng. Đừng sửa các tên đã có.",
+  "hints": [
+    "Bản starter trả một biến `*SlotError` dưới kiểu `error`. Hãy in `Validate(nil) != nil` trong đầu.",
+    "Gom lỗi vào `var errs []error`, chỉ append khi con trỏ khác nil. `errors.Join` trả nil khi slice rỗng.",
+    "Thêm `func (e *SlotError) Unwrap() error { return e.Err }`. Trong vòng lặp: `if e := check(i, r); e != nil { errs = append(errs, e) }`, rồi `return errors.Join(errs...)`."
+  ]
+}

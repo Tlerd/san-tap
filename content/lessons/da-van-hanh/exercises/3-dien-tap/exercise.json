@@ -1,0 +1,10 @@
+{
+  "title": "Chấm một buổi diễn tập: báo động, budget, canary",
+  "kind": "go", "file": "drill.go", "lang": "go", "level": 3,
+  "prompt": "`history` là số liệu từng phút, chỉ số 0 là phút đầu.\n\n`PageAt(history, slo)` trả chỉ số phút **đầu tiên** mà cảnh báo gọi người kêu, hoặc `-1`. Cảnh báo tại phút `i` dùng các cửa sổ kết thúc ở `i` (thiếu dữ liệu thì lấy phần có). Kêu khi một trong hai tầng đạt:\n\n- burn rate 60 phút **và** 5 phút đều từ `14.4`;\n- burn rate 360 phút **và** 30 phút đều từ `6`.\n\nBurn rate = tổng `Bad` / tổng `Total` / `(1 - slo)`, không có request thì `0`.\n\n`BudgetUsed(history, slo, monthly)`: tổng `Bad` chia cho `monthly × (1 - slo)`.\n\n`Verdict(base, canary, slo, minRequests)` trả `\"wait\"` khi canary chưa đủ `minRequests` request; `\"rollback\"` khi tỉ lệ lỗi canary lớn hơn `1 - slo` **và** lớn hơn 2 lần bản cũ; `\"incident\"` khi tỉ lệ canary trên `14.4 × (1 - slo)`; còn lại `\"promote\"`. Thứ tự kiểm đúng như trên.",
+  "hints": [
+    "Viết `burn(history, i, window, slo)` cộng từ `max(0, i-window+1)` tới `i`.",
+    "`PageAt` là một vòng `for i := range history`, trả `i` ngay khi một tầng đạt. Tính chậm một chút cũng được.",
+    "`Verdict` cần tỉ lệ lỗi an toàn khi `Total == 0`. Kiểm `minRequests` trước hết."
+  ]
+}

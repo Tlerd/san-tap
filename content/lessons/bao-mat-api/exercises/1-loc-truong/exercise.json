@@ -1,0 +1,10 @@
+{
+  "title": "Chỉ nhận trường được sửa, chỉ trả trường được xem",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 2,
+  "prompt": "Viết hai hàm cho `Booking` đã khai báo sẵn.\n\n`ApplyPatch(b, body)` cho **khách** sửa đơn. Body là một object JSON chỉ được có `note` (tối đa 200 byte) và `players` (từ 1 tới 20). Trường nào không gửi thì giữ nguyên. Trả `ErrBadInput` và **không đổi gì** khi: JSON hỏng, có trường khác, giá trị ngoài khoảng, còn dữ liệu sau object, hoặc body dài hơn 1024 byte.\n\n`View(b, role)` trả JSON:\n\n- `customer`: `id`, `note`, `players`, `status`, `priceVnd`.\n- `owner`: thêm `customerPhone`, `internalMemo`.\n- vai khác: lỗi `ErrRole`.",
+  "hints": [
+    "Khai một struct đầu vào với `*string` và `*int`, để biết trường nào được gửi. Đừng giải mã vào `Booking`.",
+    "`len(body) > 1024` thì từ chối. `dec.DisallowUnknownFields()`, rồi gọi `dec.Decode` lần hai và đòi nó trả `io.EOF`.",
+    "Kiểm **mọi** giá trị trước, gán sau. Với `View`, dựng `map[string]any` từng khóa một rồi `json.Marshal`."
+  ]
+}

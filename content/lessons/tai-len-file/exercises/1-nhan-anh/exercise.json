@@ -1,0 +1,10 @@
+{
+  "title": "Nhận ảnh: chặn cỡ, chặn điểm ảnh, mã hóa lại, tự đặt tên",
+  "kind": "go", "file": "upload.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Accept(r, maxBytes, maxPixels)` trả về tên file mới và nội dung đã mã hóa lại.\n\n- Đọc quá `maxBytes` thì trả `ErrTooBig`, không đọc hết phần còn lại.\n- Chỉ nhận PNG và JPEG, xét theo **nội dung**. Loại khác, hoặc ảnh hỏng: `ErrType`.\n- Rộng nhân cao lớn hơn `maxPixels`: `ErrTooBig`, quyết định **trước khi** giải mã điểm ảnh.\n- Kết quả được mã hóa lại đúng định dạng gốc.\n- Tên ngẫu nhiên, mỗi lần một khác, đuôi `.png` hoặc `.jpg`.",
+  "hints": [
+    "`io.ReadAll(io.LimitReader(r, maxBytes+1))`, rồi so độ dài với `maxBytes`.",
+    "`image.DecodeConfig(bytes.NewReader(data))` trả cả tên định dạng. Kiểm xong mới gọi `image.Decode` trên một reader mới.",
+    "`png.Encode(&buf, img)` hoặc `jpeg.Encode(&buf, img, nil)`. Tên: `strings.ToLower(rand.Text()) + \".png\"`."
+  ]
+}

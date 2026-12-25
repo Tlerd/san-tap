@@ -1,0 +1,8 @@
+[
+  { "front": "`b.Loop()` lo giúp bạn điều gì?", "back": "Số vòng, chỉ tính giờ phần trong vòng, và giữ kết quả để compiler không xóa code đang đo." },
+  { "front": "`flat` và `cum` trong pprof khác nhau thế nào?", "back": "`flat`: trong chính hàm. `cum`: hàm đó cộng mọi hàm nó gọi." },
+  { "front": "Trên flame graph, trục nào là thời gian?", "back": "**Bề ngang** (số mẫu). Trái sang phải không phải thứ tự thời gian." },
+  { "front": "`GOMEMLIMIT` là giới hạn cứng hay mềm?", "back": "**Mềm**. GC dọn gắt hơn, nhưng vẫn có thể vượt." },
+  { "front": "Một nguyên nhân rò goroutine hay gặp?", "back": "Gửi vào channel không buffer khi không còn ai nhận." },
+  { "front": "`inuse_space` và `alloc_space` dùng khi nào?", "back": "`inuse`: tìm thứ còn bị giữ. `alloc`: giảm việc cho GC." }
+]

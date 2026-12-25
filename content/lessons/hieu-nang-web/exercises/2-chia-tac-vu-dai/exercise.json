@@ -1,0 +1,10 @@
+{
+  "title": "Chia việc dài và nhường luồng cho cú bấm",
+  "kind": "js", "file": "slices.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Trang của chủ sân tính doanh thu cho hàng nghìn lượt đặt và làm đơ nút bấm. Viết `processInSlices(items, work, { budgetMs, now, yieldToMain, signal })`.\n\n- Chạy `work(item)` theo thứ tự, trả mảng kết quả.\n- Khi khúc hiện tại đã chạy **từ `budgetMs` trở lên** và còn việc, `await yieldToMain()` rồi bắt đầu khúc mới. Mặc định `budgetMs` là 50.\n- `now()` trả ms. `yieldToMain()` trả promise.\n- `signal` là `AbortSignal`, không bắt buộc. Nếu đã bị hủy, dừng **trước** khi làm item tiếp theo và ném `signal.reason`.\n- Không nhường khi không cần, và không nhường sau item cuối.",
+  "hints": [
+    "Ghi `let start = now()` trước vòng lặp.",
+    "Dùng `for` thường với `await`. `forEach` không chờ callback.",
+    "Đầu mỗi vòng gọi `signal?.throwIfAborted()`. Sau khi nhường xong, đặt lại `start`."
+  ]
+}

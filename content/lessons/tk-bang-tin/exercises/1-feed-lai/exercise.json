@@ -1,0 +1,10 @@
+{
+  "title": "Feed lai không trùng, không sót",
+  "kind": "go", "file": "feed.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Publish` và `Page`. Id bài tăng dần theo thời gian.\n\n- `Publish(author, id)`: nếu số người theo dõi **nhỏ hơn** `BigAt`, chép id vào `inbox` của từng người theo dõi và đặt `Pushed`. Luôn chép vào inbox của chính người đăng.\n- `Page(user, before, limit)`: tối đa `limit` id **nhỏ hơn** `before` (0 là từ đầu), mới nhất trước, không trùng. Gồm: bài trong inbox, và bài **chưa ghi sẵn** của những người `user` đang theo dõi.\n- Không trả bài đã xóa, hay bài của người `user` không còn theo dõi (bài của chính mình thì luôn được). Còn bài thì trang phải **đủ** `limit`.",
+  "hints": [
+    "Trong `Publish`, lưu `s.posts[id] = &Post{Author: author, Pushed: push}`. Duyệt người theo dõi bằng `for user, follows := range s.follows`.",
+    "Trong `Page`, gom id từ hai nguồn vào một `map[int]bool` để hết trùng, **lọc trước**, rồi sắp xếp giảm dần, rồi mới cắt `limit`.",
+    "Điều kiện thấy được: `!p.Deleted && (p.Author == user || s.follows[user][p.Author])`. Nguồn thứ hai là mọi bài có `!p.Pushed` và qua điều kiện đó."
+  ]
+}

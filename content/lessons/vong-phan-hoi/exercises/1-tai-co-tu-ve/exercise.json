@@ -1,0 +1,10 @@
+{
+  "title": "Đo sức chứa ẩn: sau cú hích, tải có tự về không?",
+  "kind": "go", "file": "loop.go", "lang": "go", "level": 2,
+  "prompt": "Server làm được `capacity` request mỗi giây. Đang quá tải (`offered > capacity`) thì tỉ lệ lỗi là `f = 1 − (capacity/offered)²`. Không quá tải thì `f = 0`.\n\nViết hai hàm:\n\n- `Settle(cfg, load, start)`: giả sử tải đang tới server là `start` (ví dụ 1000 ngay sau cú hích). Lặp nhiều bước, mỗi bước tính tải mới từ tải trước, rồi trả tải cuối. Tải mới = `load` + retry. Retry = `load × (f + f² + … + f^Retries)`. Nếu `Budget >= 0` thì retry không vượt `Budget × load`.\n- `HiddenCapacity(cfg)`: số nguyên `load` lớn nhất (không quá `capacity`) sao cho từ `start = 10 × capacity` hệ thống vẫn về đúng `load`.\n\nLặp 2000 bước là đủ. Coi là \"đã về\" khi tải cuối lệch `load` dưới 0,5.",
+  "hints": [
+    "Trong vòng lặp của `Settle`, `f` tính từ `offered` của **bước trước**, không phải từ `load`.",
+    "`share, extra := load, 0.0; for range cfg.Retries { share *= f; extra += share }` rồi mới kẹp theo budget.",
+    "`HiddenCapacity`: duyệt `l` từ 1 tới `int(cfg.Capacity)`, gọi `Settle(cfg, float64(l), 10*cfg.Capacity)`, dừng ở `l` đầu tiên không về được và trả `l-1`."
+  ]
+}

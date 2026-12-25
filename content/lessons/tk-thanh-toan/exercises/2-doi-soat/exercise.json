@@ -1,0 +1,10 @@
+{
+  "title": "Đối soát sổ của mình với báo cáo của cổng",
+  "kind": "go", "file": "reconcile.go", "lang": "go", "level": 3,
+  "prompt": "`Reconcile(ours, theirs, cutoff)` trả danh sách chỗ lệch, **sắp theo `Ref` rồi `Kind`**.\n\nMỗi `Line` là một lần thu (`Amount > 0`) hoặc một lần hoàn (`Amount < 0`). Thu và hoàn cùng `Ref` là hai nhóm riêng. Một `Ref` có thể có nhiều lần hoàn.\n\nCộng theo `Ref` ở mỗi bên, riêng thu và riêng hoàn, rồi báo:\n\n- `missing_provider`: mình có, cổng không. Bỏ qua nếu mọi dòng của mình trong nhóm đó có `At` sau `cutoff`.\n- `missing_ours`: cổng có, mình không.\n- `amount`: cả hai có nhưng tổng khác.\n- `double_charge`: cổng có hơn một dòng **thu** cho một `Ref` (báo thêm, ngoài `amount` nếu có).\n\nMỗi cặp `Ref` + `Kind` chỉ báo một lần.",
+  "hints": [
+    "Gom mỗi bên vào `map[key]group` với `key{ref, refund bool}`, `group{sum, n int, allRecent bool}`.",
+    "Duyệt các khóa của cả hai map. Với mỗi khóa, xét có ở bên nào. Dùng `map[Diff]bool` để không báo trùng.",
+    "Cuối cùng `slices.SortFunc` với `cmp.Or(cmp.Compare(a.Ref, b.Ref), cmp.Compare(a.Kind, b.Kind))`. Đừng dựa vào thứ tự duyệt map."
+  ]
+}

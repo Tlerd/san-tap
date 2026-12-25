@@ -1,0 +1,10 @@
+{
+  "title": "Ghép tên sân vào danh sách đơn mà không N+1",
+  "kind": "go", "file": "schedule.go", "lang": "go", "level": 2,
+  "prompt": "`Store.CourtsByID(ids)` là **một** câu SQL, trả map id sang tên. Sân đã bị xóa thì không có trong map.\n\nViết lại `Schedule`:\n\n- Trả một dòng cho mỗi đơn, **đúng thứ tự** đầu vào, dạng `Row{BookingID, Court}`.\n- Id sân không tìm thấy thì `Court` là `\"(không rõ)\"`.\n- Mỗi lần gọi `CourtsByID` nhận tối đa `100` id, **không lặp**.\n- Số lần gọi phải ít nhất có thể. Không có đơn nào thì không gọi.\n- `CourtsByID` lỗi thì trả lỗi đó.",
+  "hints": [
+    "Ba bước: gom id không trùng, gọi theo lô, rồi ghép lại theo thứ tự của `bookings`.",
+    "Một `map[int]bool` hoặc `slices.Compact(slices.Sorted(...))` để bỏ trùng. `slices.Chunk(ids, 100)` chia lô.",
+    "Gộp kết quả các lô vào một map bằng `maps.Copy`, rồi duyệt `bookings` và tra `names[b.CourtID]`."
+  ]
+}

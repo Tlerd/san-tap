@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm JWT HS256 cho chặt",
+  "kind": "go", "file": "jwt.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Verify(token, keys, now)`. `keys` là map `kid` sang khóa HMAC.\n\nTrả `ErrToken` khi:\n\n- không đúng 3 phần hoặc phần nào không phải base64url / JSON hợp lệ;\n- `alg` trong header khác `HS256`;\n- `kid` không có trong `keys`;\n- chữ ký sai;\n- `iss` khác `datsan`, `aud` khác `api`, hoặc `now` đã tới `exp` (không cho lệch).\n\nĐúng hết thì trả `Claims`.",
+  "hints": [
+    "`base64.RawURLEncoding.DecodeString` cho từng phần. Viết hàm phụ `decode(part, &v)` gồm giải mã rồi `json.Unmarshal`.",
+    "Chữ ký là `HMAC-SHA256(key, parts[0] + \".\" + parts[1])`, so bằng `hmac.Equal`.",
+    "Kiểm `alg` và `kid` trước khi tính MAC. Kiểm `now.Unix() >= c.Expires` để loại token hết hạn."
+  ]
+}

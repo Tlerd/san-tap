@@ -1,0 +1,16 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="utf-8">
+  </head>
+  <body>
+    <div class="title">Đặt sân</div>
+    <div class="form">
+      <input placeholder="Sân">
+      <input placeholder="Ngày">
+      <input placeholder="Giờ">
+      <input placeholder="Số điện thoại">
+      <div class="button" onclick="datSan()">Đặt sân</div>
+    </div>
+  </body>
+</html>

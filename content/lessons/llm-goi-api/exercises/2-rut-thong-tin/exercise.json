@@ -1,0 +1,10 @@
+{
+  "title": "Rút đơn đặt sân từ câu chữ, có kiểm và có trần",
+  "kind": "go", "file": "extract.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Extract`. Model nằm sau interface `Model`, test cắm model giả. Tổng số lần gọi `Complete` **không quá 3**.\n\n- Lỗi `*APIError` với status 429, 500 hoặc 529: chờ bằng `sleep` rồi thử lại. Chờ `RetryAfter` nếu lớn hơn 0, không thì 1 giây, lần sau 2 giây. Lỗi khác trả về ngay. Sau lần gọi cuối thì không ngủ.\n- `StopReason` là `\"refusal\"`: trả `ErrRefused`. Khác `\"end_turn\"`: trả `ErrNotUsable`. Hai trường hợp này không hỏi lại.\n- Parse JSON **chặt** (trường lạ là lỗi) vào `Booking`, rồi kiểm: `CourtID` có trong `courts`; `Date` dạng `2006-01-02` và không trước `today`; `Hour` từ 5 đến 21; `Hours` từ 1 đến 3.\n- Sai thì hỏi lại: nối vào hội thoại câu trả lời của model (role `assistant`) và một tin `user` nói lỗi gì. Hết lượt thì trả lỗi bọc `ErrInvalid`.",
+  "hints": [
+    "Một vòng `for call := range 3`. Tách việc parse và kiểm ra hàm `parse(text, courts, today) (Booking, error)`.",
+    "`dec := json.NewDecoder(strings.NewReader(text)); dec.DisallowUnknownFields()`. Ngày dạng `2006-01-02` so sánh được như chuỗi.",
+    "Khi sai: `msgs = append(msgs, Message{\"assistant\", reply.Text}, Message{\"user\", \"JSON chưa hợp lệ: \" + err.Error()})`. Khi hết vòng: `return Booking{}, last` với `last` đã bọc `ErrInvalid` hoặc là lỗi API cuối."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Đường găng: chặng nào đáng tối ưu",
+  "kind": "go", "file": "budget.go", "lang": "go", "level": 2,
+  "prompt": "Một request đi qua cây các bước. Bước `Seq` chạy các con **lần lượt**, bước `Par` gọi các con **cùng lúc**, bước lá có số `Ms`.\n\nViết `Critical(s Step) (int, []string)`:\n\n- tổng thời gian của cây: `Seq` cộng các con, `Par` lấy con **lâu nhất**;\n- tên các **lá trên đường găng**, theo thứ tự chạy. Đường găng là những bước mà rút ngắn thì tổng mới giảm. Trong `Par`, hai nhánh dài bằng nhau thì lấy nhánh đứng trước.\n\nViết thêm `Over(s Step, budget int) []string`: tổng không vượt `budget` thì trả `nil`, vượt thì trả tên các lá trên đường găng.",
+  "hints": [
+    "Đệ quy: lá trả `s.Ms` và `[]string{s.Name}`.",
+    "`Seq`: cộng thời gian và nối danh sách của mọi con. `Par`: giữ con có thời gian lớn nhất, so bằng `>` để hòa thì giữ con trước.",
+    "`for _, k := range s.Kids { ms, p := Critical(k); if s.Kind == Par { if ms > best { best, path = ms, p } } else { best += ms; path = append(path, p...) } }`"
+  ]
+}

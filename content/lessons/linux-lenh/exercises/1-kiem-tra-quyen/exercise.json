@@ -1,0 +1,10 @@
+{
+  "title": "Viết bộ kiểm tra quyền như kernel",
+  "kind": "go", "file": "perm.go", "lang": "go", "level": 2,
+  "prompt": "`path` là chuỗi nút từ gốc tới đích: các thư mục, rồi phần tử cuối (file hoặc thư mục) bạn muốn dùng.\n\nViết `Can(u, path, want)`, với `want` là `Read`, `Write` hoặc `Exec`:\n\n1. Mọi thư mục **trước** phần tử cuối phải cho `u` quyền `Exec`.\n2. Phần tử cuối phải cho quyền `want`.\n3. Với mỗi nút, chỉ xét **một** nhóm bit: chủ nếu `u.Name == Owner`, nếu không thì nhóm nếu `u` thuộc `Group`, nếu không thì others.\n4. `root` được mọi thứ, trừ `Exec` trên **file** không có bit `x` nào.\n5. `path` rỗng: trả `false`.\n\nĐọc Go: `0o640` là số viết theo hệ 8. `mode >> 6` dời bit sang phải 6 chỗ, `& 7` giữ 3 bit cuối. `path[:len(path)-1]` là mọi phần tử trừ phần tử cuối. `slices.Contains(list, x)` kiểm có trong danh sách.",
+  "hints": [
+    "Viết hàm phụ `allowed(u, n Node, want) bool` cho một nút, rồi `Can` chỉ gọi nó nhiều lần.",
+    "Trong `allowed`: chọn `shift` bằng 6, 3 hoặc 0 theo thứ tự `if / else if`, rồi `return n.Mode>>shift&want != 0`.",
+    "`root`: `return want != Exec || n.IsDir || n.Mode&0o111 != 0`. Thư mục cha: `for _, d := range path[:len(path)-1] { if !allowed(u, d, Exec) { return false } }`."
+  ]
+}

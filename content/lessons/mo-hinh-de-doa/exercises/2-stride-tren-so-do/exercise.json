@@ -1,0 +1,10 @@
+{
+  "title": "Sinh câu hỏi STRIDE từ sơ đồ luồng dữ liệu",
+  "kind": "go", "file": "dfd.go", "lang": "go", "level": 3,
+  "prompt": "Sơ đồ gồm các nút và mũi tên. Mỗi nút có `Kind` và `Zone` (vùng tin cậy).\n\nViết `Analyze(nodes, flows)` trả về:\n\n- `letters`: theo `ID` của mỗi nút và mỗi mũi tên, chuỗi chữ STRIDE cần hỏi, theo thứ tự `STRIDE`. `external`: `SR`. `process`: `STRIDE`. `store`: `TID`. `log` (data store chứa log): `TRID`. Mũi tên: `TID`.\n- `crossing`: ID các mũi tên **cắt ranh giới tin cậy**, tức hai đầu khác `Zone`. Giữ thứ tự đầu vào.\n\nTrả lỗi khi một mũi tên trỏ tới nút không tồn tại: sơ đồ thiếu nút là sơ đồ sai.",
+  "hints": [
+    "Lập `map[string]Node` từ `nodes` để tra hai đầu của mũi tên.",
+    "Bảng chữ theo loại có thể là một `map[string]string`. Ranh giới chỉ phụ thuộc `Zone`, không phụ thuộc `Kind`.",
+    "Với mỗi mũi tên: `from, ok1 := byID[f.From]; to, ok2 := byID[f.To]`. Thiếu thì trả lỗi. `from.Zone != to.Zone` thì thêm vào `crossing`."
+  ]
+}

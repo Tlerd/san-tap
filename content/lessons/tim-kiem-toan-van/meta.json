@@ -1,0 +1,18 @@
+{
+  "summary": "Tìm theo từ cần một inverted index, cách tách và chuẩn hóa chữ tiếng Việt, cách xếp hạng, và cách giữ index khớp với database.",
+  "goals": [
+    "Sau bài này bạn tự dựng được inverted index tìm được khi người dùng gõ không dấu.",
+    "Bạn giải thích được BM25 cho điểm theo độ hiếm, số lần xuất hiện và độ dài.",
+    "Bạn chọn được giữa ILIKE, tìm toàn văn của PostgreSQL và Elasticsearch, và biết cái giá của việc đồng bộ."
+  ],
+  "sources": [
+    { "title": "PostgreSQL 19: Controlling Text Search", "url": "https://www.postgresql.org/docs/current/textsearch-controls.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: Preferred Index Types for Text Search", "url": "https://www.postgresql.org/docs/current/textsearch-indexes.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: unaccent", "url": "https://www.postgresql.org/docs/current/unaccent.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: pg_trgm", "url": "https://www.postgresql.org/docs/current/pgtrgm.html", "kind": "docs" },
+    { "title": "Elasticsearch: Similarity settings (BM25)", "url": "https://www.elastic.co/docs/reference/elasticsearch/index-settings/similarity", "kind": "docs" },
+    { "title": "Elasticsearch: Fuzzy query", "url": "https://www.elastic.co/docs/reference/query-languages/query-dsl/query-dsl-fuzzy-query", "kind": "docs" },
+    { "title": "Elasticsearch: Near real-time search", "url": "https://www.elastic.co/docs/manage-data/data-store/near-real-time-search", "kind": "docs" },
+    { "title": "venues.service.ts", "url": "apps/api/src/modules/venues/venues.service.ts", "kind": "monsport" }
+  ]
+}

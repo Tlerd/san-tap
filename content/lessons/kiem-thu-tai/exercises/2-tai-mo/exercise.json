@@ -1,0 +1,10 @@
+{
+  "title": "Bộ phát tải mô hình mở có giới hạn",
+  "kind": "go", "file": "load.go", "lang": "go", "level": 3,
+  "prompt": "Viết lõi của `constant-arrival-rate`. `Run(rate, total, maxInFlight, do)`:\n\n- Lên lịch `rate` lượt mỗi giây trong `total`. Lượt `i` ở mốc `i × (1s / rate)`, chỉ tính các mốc **nhỏ hơn** `total`.\n- Đến mốc thì gọi `do` trong goroutine riêng, **không chờ** lượt trước.\n- Đang có `maxInFlight` lượt chạy thì **bỏ** lượt này và đếm vào `Dropped`. Không xếp hàng.\n- `Failed` đếm lượt `do` trả lỗi. `Latencies` ghi độ trễ mọi lượt đã gửi, tính từ mốc dự kiến.\n- Chỉ trả về khi mọi lượt đã gửi đều xong.\n\nTest chạy trong `synctest`, nên thời gian chính xác.",
+  "hints": [
+    "Giới hạn không chặn: channel buffer `maxInFlight` làm vé, và `select` có `default` để đếm lượt bỏ.",
+    "Vòng lặp: `at := start.Add(time.Duration(i) * interval)`, `time.Sleep(time.Until(at))`, rồi thử lấy vé. Dùng `wg.Go` để chạy `do`.",
+    "Trong goroutine: `err := do()`, `d := time.Since(at)`, trả vé, rồi khóa `mu` để ghi `Latencies` và `Failed`. Cuối cùng `wg.Wait()`."
+  ]
+}

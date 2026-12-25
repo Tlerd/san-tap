@@ -1,0 +1,8 @@
+[
+  { "front": "Ba loại anomaly của bảng gộp?", "back": "**Thêm**, **sửa**, **xóa**: không có chỗ ghi, sửa sót dòng, xóa mất thông tin kèm theo." },
+  { "front": "3NF đòi gì?", "back": "Cột phụ không phụ thuộc khóa **qua** một cột phụ khác." },
+  { "front": "BCNF chặt hơn 3NF ở đâu?", "back": "Vế trái của **mọi** phụ thuộc hàm phải là khóa." },
+  { "front": "Phép thử ảnh chụp lịch sử?", "back": "Nguồn đổi thì giá trị này có phải đổi theo không? Không thì **chụp lại**." },
+  { "front": "PostgreSQL có tự tạo index cho cột khóa ngoại không?", "back": "**Không**. Tự tạo khi cần nối hoặc xóa dòng cha." },
+  { "front": "Ba điều kiện để lưu bộ đếm dư thừa?", "back": "Đã đo thấy chậm, cập nhật cùng transaction ở **mọi** đường ghi, có câu đối soát." }
+]

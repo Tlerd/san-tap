@@ -1,0 +1,32 @@
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+:root {
+  --line: #e2dfd4;
+}
+.board {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr));
+}
+.slot {
+  container-type: inline-size;
+}
+.card {
+  display: flex;
+  gap: 8px;
+  border: 1px solid var(--line);
+}
+.card-name {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.price {
+  flex: none;
+}
+@container (max-width: 260px) {
+  .card {
+    flex-direction: column;
+  }
+}

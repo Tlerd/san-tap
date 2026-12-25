@@ -1,0 +1,8 @@
+[
+  { "front": "Context window gồm những gì?", "back": "Mọi token vào (system, tools, lịch sử, tài liệu) **và cả** đầu ra của lượt đó." },
+  { "front": "HTTP 200 từ API model nghĩa là gì?", "back": "Request được xử lý. Câu trả lời dùng được hay không còn phải xem **`stop_reason`**." },
+  { "front": "Khi nào một stream được coi là đủ?", "back": "Khi đã thấy `message_stop` và `stop_reason` cho phép dùng. Đứt giữa chừng là chưa đủ." },
+  { "front": "Structured output bảo đảm gì, không bảo đảm gì?", "back": "Bảo đảm **hình dạng** khi trả lời bình thường. Không bảo đảm giá trị đúng nghiệp vụ." },
+  { "front": "Vì sao đặt phần cố định ở đầu prompt?", "back": "Prompt cache chỉ khớp **phần đầu giống hệt**." },
+  { "front": "Test code gọi LLM không cần mạng bằng cách nào?", "back": "Đặt model sau một **interface** và cắm model giả trả kịch bản, lỗi, câu bị cắt." }
+]

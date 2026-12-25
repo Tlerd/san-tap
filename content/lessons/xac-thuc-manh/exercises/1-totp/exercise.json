@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm mã TOTP, không cho dùng lại",
+  "kind": "go", "file": "totp.go", "lang": "go", "level": 2,
+  "prompt": "`Code(secret, counter, digits)` đã viết sẵn theo RFC 4226 (HMAC-SHA-1 và cắt động). Bạn viết phần còn lại.\n\n`Verifier.Verify(code, now)` trả `true` khi mã đúng với bước thời gian hiện tại, bước trước, hoặc bước sau (bước 30 giây, `counter = unix / 30`), **và** bước đó chưa được dùng.\n\nQuy tắc không dùng lại: sau khi nhận mã của bước `c`, mọi bước `<= c` đều bị từ chối.\n\nSố chữ số là `Verifier.Digits`.",
+  "hints": [
+    "Thêm vào `Verifier` một field nhớ bước cuối đã dùng, ví dụ `last uint64`.",
+    "Duyệt `c` từ `now/30-1` tới `now/30+1`. Bỏ qua `c <= v.last`.",
+    "Khi `subtle.ConstantTimeCompare([]byte(Code(v.Secret, c, v.Digits)), []byte(code)) == 1`, gán `v.last = c` rồi trả `true`. Nhớ khóa bằng mutex nếu dùng chung."
+  ]
+}

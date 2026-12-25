@@ -1,0 +1,16 @@
+{
+  "summary": "Tìm ranh giới hệ thống bằng nghĩa của từ, bất biến và lịch sử thay đổi, rồi dịch ở biên.",
+  "goals": [
+    "Sau bài này bạn nhận ra khi nào một từ đã mang hai nghĩa và cần hai context.",
+    "Bạn chọn được đường cắt bằng bất biến và tỷ lệ đổi cùng, và nói được cái giá của đường bị bỏ.",
+    "Bạn vẽ được context map và viết một lớp chống nhiễm không đoán mò."
+  ],
+  "sources": [
+    { "title": "Eric Evans: DDD Reference (CC BY 4.0)", "url": "https://www.domainlanguage.com/ddd/reference/", "kind": "docs" },
+    { "title": "Martin Fowler: Bounded Context", "url": "https://martinfowler.com/bliki/BoundedContext.html", "kind": "docs" },
+    { "title": "Martin Fowler: DDD Aggregate", "url": "https://martinfowler.com/bliki/DDD_Aggregate.html", "kind": "docs" },
+    { "title": "Microsoft: Anti-Corruption Layer pattern", "url": "https://learn.microsoft.com/en-us/azure/architecture/patterns/anti-corruption-layer", "kind": "docs" },
+    { "title": "EventStorming", "url": "https://www.eventstorming.com/", "kind": "docs" },
+    { "title": "venue-scope.ts: từ vai trò tới phạm vi cụm sân", "url": "apps/api/src/modules/bookings/venue-scope.ts", "kind": "monsport" }
+  ]
+}

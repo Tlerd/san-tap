@@ -1,0 +1,35 @@
+{
+  "schema": "CREATE TABLE customer (id INTEGER PRIMARY KEY, name TEXT NOT NULL, phone TEXT UNIQUE, email TEXT, deleted_at TEXT); CREATE TABLE booking (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, contact_phone TEXT, amount INTEGER NOT NULL); CREATE TABLE push_subscription (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, endpoint TEXT NOT NULL); CREATE TABLE consent (id INTEGER PRIMARY KEY, customer_id INTEGER NOT NULL, purpose TEXT NOT NULL, granted_at TEXT NOT NULL, withdrawn_at TEXT); CREATE TABLE erasure_log (customer_id INTEGER PRIMARY KEY, erased_at TEXT NOT NULL); CREATE TABLE outbox (id INTEGER PRIMARY KEY, event TEXT NOT NULL, customer_id INTEGER NOT NULL);",
+  "cases": [
+    {
+      "name": "hồ sơ khách 7 bị bỏ định danh, khách 8 giữ nguyên",
+      "seed": "INSERT INTO customer VALUES (7,'An','0900000001','an@example.test',NULL),(8,'Binh','0900000002','binh@example.test',NULL); INSERT INTO booking VALUES (1,7,'0900000001',200000),(2,8,'0900000002',300000); INSERT INTO push_subscription VALUES (1,7,'https://push.example.test/a'),(2,8,'https://push.example.test/b'); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01',NULL),(2,7,'booking','2026-01-01','2026-06-01'),(3,8,'marketing','2026-01-01',NULL);",
+      "after": "SELECT id, name, phone, email, deleted_at FROM customer ORDER BY id"
+    },
+    {
+      "name": "đơn giữ số tiền, bỏ số điện thoại của khách 7",
+      "seed": "INSERT INTO customer VALUES (7,'An','0900000001','an@example.test',NULL),(8,'Binh','0900000002','binh@example.test',NULL); INSERT INTO booking VALUES (1,7,'0900000001',200000),(2,8,'0900000002',300000); INSERT INTO push_subscription VALUES (1,7,'https://push.example.test/a'),(2,8,'https://push.example.test/b'); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01',NULL),(2,7,'booking','2026-01-01','2026-06-01'),(3,8,'marketing','2026-01-01',NULL);",
+      "after": "SELECT id, customer_id, contact_phone, amount FROM booking ORDER BY id"
+    },
+    {
+      "name": "đăng ký push của khách 7 bị xóa",
+      "seed": "INSERT INTO customer VALUES (7,'An','0900000001','an@example.test',NULL),(8,'Binh','0900000002','binh@example.test',NULL); INSERT INTO booking VALUES (1,7,'0900000001',200000),(2,8,'0900000002',300000); INSERT INTO push_subscription VALUES (1,7,'https://push.example.test/a'),(2,8,'https://push.example.test/b'); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01',NULL),(2,7,'booking','2026-01-01','2026-06-01'),(3,8,'marketing','2026-01-01',NULL);",
+      "after": "SELECT id, customer_id FROM push_subscription ORDER BY id"
+    },
+    {
+      "name": "đồng ý được rút nhưng còn làm bằng chứng",
+      "seed": "INSERT INTO customer VALUES (7,'An','0900000001','an@example.test',NULL),(8,'Binh','0900000002','binh@example.test',NULL); INSERT INTO booking VALUES (1,7,'0900000001',200000),(2,8,'0900000002',300000); INSERT INTO push_subscription VALUES (1,7,'https://push.example.test/a'),(2,8,'https://push.example.test/b'); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01',NULL),(2,7,'booking','2026-01-01','2026-06-01'),(3,8,'marketing','2026-01-01',NULL);",
+      "after": "SELECT id, customer_id, purpose, granted_at, withdrawn_at FROM consent ORDER BY id"
+    },
+    {
+      "name": "có sổ xóa và một event",
+      "seed": "INSERT INTO customer VALUES (7,'An','0900000001','an@example.test',NULL),(8,'Binh','0900000002','binh@example.test',NULL); INSERT INTO booking VALUES (1,7,'0900000001',200000),(2,8,'0900000002',300000); INSERT INTO push_subscription VALUES (1,7,'https://push.example.test/a'),(2,8,'https://push.example.test/b'); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01',NULL),(2,7,'booking','2026-01-01','2026-06-01'),(3,8,'marketing','2026-01-01',NULL);",
+      "after": "SELECT 'log', customer_id, erased_at FROM erasure_log UNION ALL SELECT event, customer_id, '' FROM outbox ORDER BY 1, 2"
+    },
+    {
+      "name": "chạy lại không trùng và giữ thời điểm cũ",
+      "seed": "INSERT INTO customer VALUES (7,'Đã xóa',NULL,NULL,'2026-12-01T00:00:00Z'); INSERT INTO booking VALUES (1,7,NULL,200000); INSERT INTO consent VALUES (1,7,'marketing','2026-01-01','2026-12-01T00:00:00Z'); INSERT INTO erasure_log VALUES (7,'2026-12-01T00:00:00Z'); INSERT INTO outbox VALUES (1,'customer.erased',7);",
+      "after": "SELECT 'log' AS k, customer_id AS a, erased_at AS b FROM erasure_log UNION ALL SELECT event, customer_id, '' FROM outbox UNION ALL SELECT 'customer', id, deleted_at FROM customer UNION ALL SELECT 'consent', id, withdrawn_at FROM consent ORDER BY 1, 2"
+    }
+  ]
+}

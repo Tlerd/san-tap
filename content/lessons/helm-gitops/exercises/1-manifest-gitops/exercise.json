@@ -1,0 +1,10 @@
+{
+  "title": "Sửa repo GitOps trước khi bật tự đồng bộ",
+  "kind": "file", "file": "gitops.yaml", "lang": "yaml", "level": 2,
+  "prompt": "File gồm nhiều tài liệu YAML. Sửa để đạt. Bộ chấm chỉ đọc file, không cần cluster.\n\n- `Application` đọc thư mục `overlays/prod`, có `automated` với `prune` và `selfHeal`.\n- Không còn đối tượng `Secret` nào trong Git. Deployment và Job vẫn đọc `DATABASE_URL` từ Secret tên `booking-db`, khóa `url`.\n- Job migration chạy **trước** Deployment bằng sync wave, và không tự khởi động lại container (`restartPolicy: Never`).\n- Image của Job và Deployment dùng cùng một tag cố định, không phải `latest` và không bỏ trống.\n- Deployment không khai `replicas`, vì HPA trong file đang quản số Pod.",
+  "hints": [
+    "Xóa cả tài liệu `kind: Secret`. Biến môi trường dùng `valueFrom.secretKeyRef`.",
+    "Trong `metadata` của Job: `annotations` có `argocd.argoproj.io/sync-wave: \"-1\"`.",
+    "Đổi cả hai image thành cùng một tag, ví dụ `registry.example/booking:4f2a9c1`, và xóa dòng `replicas`."
+  ]
+}

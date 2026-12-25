@@ -1,0 +1,10 @@
+{
+  "title": "Image phát hành truy được về commit",
+  "kind": "file", "file": "Dockerfile", "lang": "dockerfile", "level": 2,
+  "prompt": "Repo có `go.mod`, `go.sum`, `./cmd/api` và `./cmd/migrate`. Viết lại Dockerfile cho bản phát hành. Bộ chấm đọc file, không chạy Docker.\n\n- Hai stage trở lên. Image nền có phiên bản rõ ràng.\n- Đổi file `.go` không làm tải lại thư viện.\n- Build tĩnh cả `api` và `migrate`, stage cuối là distroless hoặc `scratch` và nhận cả hai binary.\n- Chạy bằng user không phải root.\n- Có `ARG REVISION` và nhãn `org.opencontainers.image.revision`, đặt ở **stage cuối, sau các lệnh `COPY`**.\n- Khởi động chỉ chạy `api`, viết dạng mảng JSON. Migration không nằm trong lệnh khởi động.",
+  "hints": [
+    "`FROM golang:1.27 AS build`, chép `go.mod go.sum` trước rồi `go mod download`.",
+    "`RUN CGO_ENABLED=0 go build -o /out/api ./cmd/api && CGO_ENABLED=0 go build -o /out/migrate ./cmd/migrate`.",
+    "Stage cuối: `FROM gcr.io/distroless/static-debian13`, `COPY --from=build /out/ /`, `ARG REVISION`, `LABEL ...`, `USER 65532`, `ENTRYPOINT [\"/api\"]`."
+  ]
+}

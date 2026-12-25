@@ -1,0 +1,10 @@
+{
+  "title": "Đọc stream SSE mà không tin câu trả lời dở dang",
+  "kind": "go", "file": "stream.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Collect(r, onDelta)`. `r` là thân response SSE. Mỗi sự kiện có một dòng `data: {json}`, các dòng khác bỏ qua được.\n\n| `type` trong JSON | Làm gì |\n|---|---|\n| `message_start` | `InputTokens` = `message.usage.input_tokens` |\n| `content_block_delta` với `delta.type` là `text_delta` | nối `delta.text` vào `Text`, gọi `onDelta` |\n| `message_delta` | `StopReason` = `delta.stop_reason`, `OutputTokens` = `usage.output_tokens` (số **cộng dồn**) |\n| `message_stop` | xong, trả kết quả, lỗi `nil` |\n| `error` | trả `*StreamError` với `error.type` |\n| loại khác (`ping`, loại mới) | bỏ qua |\n\nHết dữ liệu mà chưa thấy `message_stop` thì trả `ErrIncomplete`. Khi trả lỗi vẫn trả phần `Result` đã gom được.",
+  "hints": [
+    "Dùng `bufio.Scanner` đọc từng dòng, `strings.CutPrefix(line, \"data: \")`, rồi `json.Unmarshal` vào một struct có mọi trường bạn cần.",
+    "`usage.output_tokens` là số cộng dồn: **gán**, đừng cộng. Trong vòng lặp chỉ `return ..., nil` ở `message_stop`.",
+    "Sau vòng lặp: `if err := sc.Err(); err != nil { return res, fmt.Errorf(\"%w: %w\", ErrIncomplete, err) }; return res, ErrIncomplete`."
+  ]
+}

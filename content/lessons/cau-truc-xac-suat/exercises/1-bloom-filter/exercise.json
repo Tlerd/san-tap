@@ -1,0 +1,10 @@
+{
+  "title": "Bloom filter tự tính kích thước",
+  "kind": "go", "file": "bloom.go", "lang": "go", "level": 2,
+  "prompt": "Viết `New(n, p)` cho `n` khóa dự tính và tỉ lệ false positive `p`.\n\n- Số bit `m = ceil(n × −ln p / (ln 2)²)`.\n- Số hàm hash `k = ceil(−ln p / ln 2)`.\n- `Add(key)` bật `k` bit. `MayContain(key)` trả `false` khi có bit còn tắt.\n- `Size()` trả `(m, k)`.\n- Lưu bit trong `[]uint64` (64 bit mỗi phần tử), không dùng `[]bool`.\n\nKhông được bỏ sót khóa đã thêm, và tỉ lệ sai đo được phải gần `p`.",
+  "hints": [
+    "Không cần `k` hàm hash thật. Lấy hai số `a`, `b` từ `sha256.Sum256` rồi dùng vị trí `(a + i×b) % m` với `i` từ 0 tới `k−1`.",
+    "Bit thứ `x` nằm ở `words[x/64]`, mặt nạ `1 << (x%64)`.",
+    "Cần `(m+63)/64` phần tử. Ép `b` thành số lẻ để các vị trí không dồn lại một chỗ."
+  ]
+}

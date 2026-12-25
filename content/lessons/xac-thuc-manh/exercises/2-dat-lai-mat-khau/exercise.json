@@ -1,0 +1,10 @@
+{
+  "title": "Đặt lại mật khẩu không lộ ai có tài khoản",
+  "kind": "go", "file": "reset.go", "lang": "go", "level": 3,
+  "prompt": "Hoàn thành `Service`. `Users` là `map[số điện thoại]ID`. `Send` gửi SMS. Dùng `s.Now()` cho thời gian.\n\n- `Request(phone)`: trả **đúng một câu** `Sent` cho mọi số. Số có tài khoản thì sinh token ngẫu nhiên, gọi `Send`, và lưu **SHA-256 hex** của token trong `Tokens` cùng hạn 15 phút. Token cũ của cùng người đó bị bỏ.\n- `Reset(token, newPassword)`: token sai, hết hạn hoặc đã dùng thì trả `ErrInvalidToken`. Đúng thì gọi `SetPassword`, xóa token, rồi `EndSessions` cho người đó.\n\nKhóa của `Tokens` là hash, không phải token.",
+  "hints": [
+    "`rand.Text()` trong `crypto/rand` cho chuỗi đủ mạnh. `sha256.Sum256` rồi `hex.EncodeToString`.",
+    "Trước khi lưu token mới, duyệt `s.Tokens` và `delete` mọi mục có cùng `UserID`.",
+    "Trong `Reset`, xóa token **trước** khi gọi `SetPassword`, để hai lần gọi không cùng dùng được."
+  ]
+}

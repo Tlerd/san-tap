@@ -1,0 +1,20 @@
+{
+  "summary": "Redis là một máy chủ cấu trúc dữ liệu trong bộ nhớ: chọn đúng cấu trúc, hiểu hết hạn, đuổi key, tính nguyên tử và giới hạn của nó.",
+  "goals": [
+    "Sau bài này bạn chọn được string, hash, set, sorted set hay stream cho một việc của app đặt sân.",
+    "Bạn phân biệt được key biến mất vì hết TTL và vì bị đuổi, và chọn chính sách đuổi phù hợp.",
+    "Bạn biết khi nào cần Lua, khi nào dữ liệu có thể mất, và vì sao không nên giao việc giữ đúng cho Redis."
+  ],
+  "sources": [
+    { "title": "Redis data types", "url": "https://redis.io/docs/latest/develop/data-types/", "kind": "docs" },
+    { "title": "EXPIRE: how Redis expires keys", "url": "https://redis.io/docs/latest/commands/expire/", "kind": "docs" },
+    { "title": "Redis: Key eviction", "url": "https://redis.io/docs/latest/develop/reference/eviction/", "kind": "docs" },
+    { "title": "Redis: Scripting with Lua", "url": "https://redis.io/docs/latest/develop/programmability/eval-intro/", "kind": "docs" },
+    { "title": "Redis persistence", "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/persistence/", "kind": "docs" },
+    { "title": "Redis: Diagnosing latency issues", "url": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/", "kind": "docs" },
+    { "title": "Redis Pub/sub", "url": "https://redis.io/docs/latest/develop/pubsub/", "kind": "docs" },
+    { "title": "Redis Streams", "url": "https://redis.io/docs/latest/develop/data-types/streams/", "kind": "docs" },
+    { "title": "Distributed Locks with Redis", "url": "https://redis.io/docs/latest/develop/clients/patterns/distributed-locks/", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Truyền trace qua HTTP theo chuẩn W3C",
+  "kind": "go", "file": "trace.go", "lang": "go", "level": 3,
+  "prompt": "Tự làm phần thư viện OTel làm cho bạn.\n\n`Parse(header)` đọc `traceparent` phiên bản `00`, trả `(Span, true)` khi hợp lệ: đúng 4 phần, độ dài 2-32-16-2, chỉ hex chữ **thường**, trace id và parent id không toàn số 0. `Sampled` là bit thấp nhất của cờ. Phiên bản khác `00` coi như không hợp lệ (bản rút gọn).\n\n`Start(header, newID)` mở span cho request đến. Header hợp lệ: giữ `TraceID` và `Sampled`, `ParentID` là id của phía gọi. Không hợp lệ: trace mới, `ParentID` rỗng, `Sampled` là `true`. `SpanID` luôn mới.\n\n`Header(s)` tạo `traceparent` để gửi **đi tiếp** từ span `s`.\n\n`newID(n)` trả `n` byte dạng hex, tức `2n` ký tự. Trace id là 16 byte, span id là 8 byte.",
+  "hints": [
+    "`strings.Split(h, \"-\")`, kiểm `len == 4` rồi kiểm từng phần bằng một hàm `isHex(s, n)`.",
+    "Cờ: `strconv.ParseUint(p[3], 16, 8)`, rồi `flags&1 == 1`.",
+    "Trong `Header`, phần thứ ba là `s.SpanID` của mình, không phải `s.ParentID`."
+  ]
+}

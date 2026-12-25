@@ -1,0 +1,10 @@
+{
+  "title": "Chặn CSRF bằng nguồn gốc request và token gắn với phiên",
+  "kind": "go", "file": "csrf.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Token(sessionID)` và `Protect(next)` cho `Guard`. `Key` là khóa bí mật của server, phiên nằm trong cookie `session`.\n\n**Token** có dạng `nonce.sig`, `nonce` ngẫu nhiên, `sig` là HMAC-SHA-256 dạng hex của `sessionID + \"!\" + nonce`. Mỗi lần gọi cho một token khác.\n\n**Protect**:\n\n- `GET`, `HEAD`, `OPTIONS`: cho qua.\n- Method khác phải qua **cả hai** kiểm tra nguồn gốc và token, sai thì `403`.\n- Nguồn gốc: `Sec-Fetch-Site` là `same-origin` hoặc `none` thì được. Không có header đó thì `Origin` phải trống hoặc có host bằng `r.Host`. Riêng origin trong `Trusted` luôn được.\n- Token: header `X-CSRF-Token` hợp lệ cho đúng phiên trong cookie.",
+  "hints": [
+    "`rand.Text()` cho nonce. Viết `sign(sessionID, nonce)` dùng chung cho tạo và kiểm.",
+    "So chữ ký bằng `hmac.Equal`. Dùng `strings.Cut(token, \".\")` để tách.",
+    "Viết `sameOrigin(r) bool` riêng: trước hết xét `Trusted[origin]`, rồi `switch r.Header.Get(\"Sec-Fetch-Site\")`; `case \"\"` thì `url.Parse(origin)` và so `Host`."
+  ]
+}

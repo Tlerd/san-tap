@@ -1,0 +1,16 @@
+{
+  "summary": "Đăng nhập bằng Google cho đúng: authorization code, PKCE, state, nonce, kiểm ID token và liên kết tài khoản.",
+  "goals": [
+    "Sau bài này bạn kể được bốn vai trong OAuth 2 và đường đi của authorization code với PKCE.",
+    "Bạn giải thích được ID token khác access token và kiểm được từng claim của ID token.",
+    "Bạn liên kết tài khoản theo cặp issuer và sub mà không để email giống nhau cướp tài khoản."
+  ],
+  "sources": [
+    { "title": "RFC 6749: The OAuth 2.0 Authorization Framework", "url": "https://www.rfc-editor.org/rfc/rfc6749", "kind": "docs" },
+    { "title": "RFC 7636: Proof Key for Code Exchange (PKCE)", "url": "https://www.rfc-editor.org/rfc/rfc7636", "kind": "docs" },
+    { "title": "RFC 9700: OAuth 2.0 Security Best Current Practice", "url": "https://www.rfc-editor.org/rfc/rfc9700", "kind": "docs" },
+    { "title": "OpenID Connect Core 1.0", "url": "https://openid.net/specs/openid-connect-core-1_0.html", "kind": "docs" },
+    { "title": "OASIS SAML 2.0 Technical Overview", "url": "https://docs.oasis-open.org/security/saml/Post2.0/sstc-saml-tech-overview-2.0.html", "kind": "docs" },
+    { "title": "google-auth.service.ts", "url": "apps/api/src/modules/auth/google-auth.service.ts", "kind": "monsport" }
+  ]
+}

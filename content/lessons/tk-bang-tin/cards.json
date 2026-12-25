@@ -1,0 +1,8 @@
+[
+  { "front": "Fan-out on write trả giá theo gì?", "back": "Theo **số người theo dõi** ở mỗi bài đăng." },
+  { "front": "Fan-out on read trả giá theo gì?", "back": "Theo số lần xem nhân **số nguồn** phải gom." },
+  { "front": "Quyết định ghi sẵn hay gom theo cặp dựa vào đâu?", "back": "Tỷ lệ **xem** của người đọc so với tỷ lệ **đăng** của người viết." },
+  { "front": "Xóa bài trong feed ghi sẵn làm thế nào?", "back": "Feed giữ id. Lọc **lúc đọc**, dọn sau." },
+  { "front": "Lượt thích: sự thật và con số hiển thị lưu ra sao?", "back": "Sự thật: cặp `(user, post)` duy nhất. Con số: gộp hoặc chia dòng, chấp nhận trễ." },
+  { "front": "Vì sao cursor theo điểm không ổn định?", "back": "Điểm đổi giữa hai trang. Lưu danh sách id đã xếp." }
+]

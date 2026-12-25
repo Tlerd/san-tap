@@ -1,0 +1,19 @@
+{
+  "summary": "Structural typing, union và narrowing, generic, `unknown`, type bị xóa khi chạy và kiểm dữ liệu ở biên.",
+  "goals": [
+    "Sau bài này bạn mô hình hóa được trạng thái sao cho tổ hợp sai không viết ra được.",
+    "Bạn biết TypeScript kiểm gì, không kiểm gì, và vì sao type không tồn tại lúc chạy.",
+    "Bạn viết được bộ kiểm dữ liệu ở biên trả về đúng type."
+  ],
+  "sources": [
+    { "title": "TypeScript Handbook: Type Compatibility", "url": "https://www.typescriptlang.org/docs/handbook/type-compatibility.html", "kind": "docs" },
+    { "title": "TypeScript Handbook: Narrowing", "url": "https://www.typescriptlang.org/docs/handbook/2/narrowing.html", "kind": "docs" },
+    { "title": "TypeScript Handbook: Generics", "url": "https://www.typescriptlang.org/docs/handbook/2/generics.html", "kind": "docs" },
+    { "title": "TypeScript Handbook: More on Functions (unknown)", "url": "https://www.typescriptlang.org/docs/handbook/2/functions.html", "kind": "docs" },
+    { "title": "TSConfig Reference (strict)", "url": "https://www.typescriptlang.org/tsconfig/", "kind": "docs" },
+    { "title": "Node.js: Modules: TypeScript", "url": "https://nodejs.org/api/typescript.html", "kind": "docs" },
+    { "title": "Zod: Basic usage", "url": "https://zod.dev/basics", "kind": "docs" },
+    { "title": "booking.ts", "url": "packages/shared/src/booking.ts", "kind": "monsport" },
+    { "title": "bookings.controller.ts", "url": "apps/api/src/modules/bookings/bookings.controller.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Injection là gì, trong một câu?", "back": "Dữ liệu bị **interpreter** đọc như một phần cấu trúc của lệnh." },
+  { "front": "Tham số SQL không thay được phần nào?", "back": "Tên bảng, tên cột, chiều sắp xếp. Phải tra trong **danh sách cho phép**." },
+  { "front": "`os/exec` không mở shell. Lỗi nào vẫn còn?", "back": "**Argument injection**: tên bắt đầu bằng `-` thành tùy chọn. Kiểm mẫu và dùng `--`." },
+  { "front": "Vì sao `filepath.IsLocal` chưa đủ?", "back": "Nó chỉ xét **chữ**, không thấy symlink. `os.OpenInRoot` chặn khi mở." },
+  { "front": "Vì sao regex của Go không bị ReDoS kiểu quay lui?", "back": "Gói `regexp` chạy **tuyến tính** theo độ dài đầu vào. Vẫn nên giới hạn độ dài." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Hub phát sự kiện có phát bù, không kẹt vì client chậm",
+  "kind": "go", "file": "hub.go", "lang": "go", "level": 3,
+  "prompt": "Viết hub cho luồng SSE (không cần HTTP).\n\n- `NewHub(keep, buffer)`: giữ `keep` sự kiện gần nhất; mỗi người nghe có hàng chờ `buffer` cho tin mới.\n- `Publish(data) Event`: gán `ID` tăng dần từ 1, lưu, gửi cho mọi người nghe. **Không bao giờ chờ**: người nghe đầy hàng thì bị gỡ và channel của họ bị đóng.\n- `Subscribe(lastID) (events <-chan Event, gap bool, cancel func())`: `lastID` bằng 0 nghĩa là khách mới, chỉ nhận tin mới. Ngược lại, channel đã chứa sẵn mọi tin sau `lastID`, đúng thứ tự, rồi tới tin mới. Nếu có tin sau `lastID` đã bị xóa khỏi bộ nhớ, trả `gap = true` và không phát bù.\n- `cancel()` gỡ người nghe và đóng channel. Gọi nhiều lần, hoặc sau khi đã bị gỡ, không được panic.\n\nSố tin phát bù có thể lớn hơn `buffer`.",
+  "hints": [
+    "Một mutex cho cả `history`, `subs` và `next`. Phát bù và đăng ký phải nằm trong cùng một lần khóa.",
+    "Gửi không chờ: `select { case ch <- e: default: delete(h.subs, ch); close(ch) }`.",
+    "Khoảng hở: `lastID < history[0].ID-1`. Tạo channel cỡ `len(missed)+buffer`. `cancel` chỉ đóng khi `h.subs[ch]` còn."
+  ]
+}

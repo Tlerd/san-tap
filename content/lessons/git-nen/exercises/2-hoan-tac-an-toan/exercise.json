@@ -1,0 +1,10 @@
+{
+  "title": "Lập kế hoạch hoàn tác không mất việc",
+  "kind": "go", "file": "undo.go", "lang": "go", "level": 3,
+  "prompt": "Bạn viết bộ não cho một công cụ: \"bỏ n commit cuối\". Nó chỉ **đề xuất lệnh**, không chạy git.\n\n`history` là các commit trên branch, cũ nhất trước. `Pushed` cho biết commit đã lên server chưa. `dirty` là còn việc chưa commit.\n\nViết `Plan(history, n, dirty)` trả danh sách lệnh theo đúng thứ tự:\n\n- `n` nhỏ hơn 1 hoặc lớn hơn số commit: trả `nil`.\n- Trong n commit cuối **không** có cái nào đã đẩy: một lệnh `git reset --soft HEAD~n` (ví dụ `HEAD~2`). Lệnh này giữ cả việc dở.\n- Có ít nhất một cái đã đẩy: `git revert --no-edit <ID>` cho **từng** commit trong n cái, **mới nhất trước**.\n- Khi phải revert mà `dirty` là true: thêm `git stash push -u` ở đầu và `git stash pop` ở cuối.\n\nĐọc Go: `history[len(history)-n:]` là n phần tử cuối. `strconv.Itoa(n)` đổi số thành chữ. Vòng lặp lùi: `for i := len(s) - 1; i >= 0; i--`.",
+  "hints": [
+    "Chặn `n` sai trước. Sau đó lấy `last := history[len(history)-n:]` và xem có commit nào `Pushed` không.",
+    "Không có: `return []string{\"git reset --soft HEAD~\" + strconv.Itoa(n)}`. Có: tạo slice rỗng rồi `append` từng lệnh.",
+    "`for i := len(last) - 1; i >= 0; i-- { cmds = append(cmds, \"git revert --no-edit \"+last[i].ID) }`, và bọc bằng hai lệnh stash khi `dirty`."
+  ]
+}

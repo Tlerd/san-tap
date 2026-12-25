@@ -1,0 +1,13 @@
+[Unit]
+Description=Santap API
+After=network.target
+
+[Service]
+User=santap
+ExecStart=/opt/santap/server
+EnvironmentFile=/etc/santap/env
+Restart=on-failure
+NoNewPrivileges=true
+
+[Install]
+WantedBy=multi-user.target

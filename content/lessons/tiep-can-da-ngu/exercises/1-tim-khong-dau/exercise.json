@@ -1,0 +1,10 @@
+{
+  "title": "Tìm sân không dấu và tô đúng chữ khớp",
+  "kind": "js", "file": "search.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `search(names, query)`. Trả mảng `{ name, ranges }` cho các tên khớp.\n\n- So không phân biệt hoa thường và dấu; `đ` khớp `d`.\n- `query` tách theo khoảng trắng. Tên khớp khi chứa **mọi** từ, thứ tự nào cũng được. Query rỗng trả `[]`.\n- `name` trả về ở dạng NFC. `ranges` là các đoạn `[start, end]` (end không tính) **trên chuỗi NFC đó**, để giao diện tô đậm. Mỗi từ lấy lần xuất hiện đầu tiên. Đoạn chồng hoặc chạm nhau thì gộp, sắp theo `start`.\n- Kết quả sắp theo tên bằng `localeCompare` với `'vi'`.\n\nVí dụ: `search(['Sân Cầu Giấy'], 'cau')` cho `ranges: [[4, 7]]`. Tên có thể tới từ nguồn lưu dạng tách dấu (NFD).",
+  "hints": [
+    "Chuẩn hóa tên bằng `normalize('NFC')` trước. Mỗi chữ tiếng Việt khi đó là một ký tự.",
+    "Viết `fold` cho **từng ký tự**, rồi ghép lại: vị trí trong chuỗi đã bỏ dấu trùng vị trí trong chuỗi NFC.",
+    "Gộp đoạn: sắp theo `start`, nếu `start <= đoạn trước.end` thì `end = max`."
+  ]
+}

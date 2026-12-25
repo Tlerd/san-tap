@@ -1,0 +1,10 @@
+{
+  "title": "Workflow: code từ PR không được chạm quyền phát hành",
+  "kind": "file", "file": "release.yml", "lang": "yaml", "level": 3,
+  "prompt": "Workflow này test mọi PR, rồi build và phát hành. Một người lạ chỉ cần mở PR là chạy được lệnh với toàn quyền của repo.\n\nSửa để đạt:\n\n- Sự kiện: `pull_request` và `push` vào `main`. Không còn `pull_request_target`.\n- Quyền mặc định của workflow: chỉ `contents: read`.\n- Job `test` chạy cho cả PR, không có quyền ghi nào.\n- Job `publish` cần `test`, chỉ chạy trên `refs/heads/main`, có `id-token: write` và `attestations: write`, và sau khi build thì tạo attestation cho `dist/app.tgz`.\n- Cài thư viện bằng `npm ci --ignore-scripts`.\n- Không chèn dữ liệu của PR vào lệnh `run`.\n- Action ghim bằng SHA:\n\n```text\nactions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1\nactions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1\nactions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8\n```",
+  "hints": [
+    "`permissions` viết ở hai chỗ: đầu file (`contents: read`) và riêng trong job `publish`. `permissions` của job **thay thế** toàn bộ, nên nhớ ghi lại `contents: read`.",
+    "Job `publish`: `needs: test`, `if: github.ref == 'refs/heads/main'`, các bước checkout, setup-node, `npm ci --ignore-scripts`, `npm run build`, rồi attest.",
+    "Bước attest: `uses: actions/attest-build-provenance@4d10...` với `with: {subject-path: dist/app.tgz}`. Bỏ `with.ref` trỏ vào head của PR."
+  ]
+}

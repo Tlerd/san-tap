@@ -1,0 +1,21 @@
+{
+  "summary": "Đo trước khi sửa: benchmark, pprof, escape analysis, GC và cách tìm goroutine bị rò.",
+  "goals": [
+    "Sau bài này bạn viết được benchmark với b.Loop và đọc ba cột ns/op, B/op, allocs/op.",
+    "Bạn đọc được profile CPU và heap, kể cả flame graph, để biết sửa chỗ nào.",
+    "Bạn giải thích được GOGC và GOMEMLIMIT làm gì, và giới hạn của chúng.",
+    "Bạn tìm và chặn được goroutine bị rò."
+  ],
+  "sources": [
+    { "title": "Go Blog: More predictable benchmarking with testing.B.Loop", "url": "https://go.dev/blog/testing-b-loop", "kind": "docs" },
+    { "title": "Gói testing", "url": "https://pkg.go.dev/testing", "kind": "docs" },
+    { "title": "Go Blog: Profiling Go Programs", "url": "https://go.dev/blog/pprof", "kind": "docs" },
+    { "title": "Gói net/http/pprof", "url": "https://pkg.go.dev/net/http/pprof", "kind": "docs" },
+    { "title": "Go Diagnostics", "url": "https://go.dev/doc/diagnostics", "kind": "docs" },
+    { "title": "A Guide to the Go Garbage Collector", "url": "https://go.dev/doc/gc-guide", "kind": "docs" },
+    { "title": "Gói sync (Pool)", "url": "https://pkg.go.dev/sync#Pool", "kind": "docs" },
+    { "title": "Go 1.27 Release Notes: goroutine leak profile", "url": "https://go.dev/doc/go1.27", "kind": "docs" },
+    { "title": "stats.service.ts", "url": "apps/api/src/modules/admin/stats.service.ts", "kind": "monsport" },
+    { "title": "notifications.service.ts", "url": "apps/api/src/modules/notifications/notifications.service.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "summary": "Thư viện, máy build và CI đều chạy code của người khác với quyền của bạn: khóa phiên bản, giới hạn quyền, và chỉ deploy thứ chứng minh được nguồn gốc.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được những đường một đoạn code lạ có thể vào production.",
+    "Bạn viết được workflow CI mà code từ pull request không chạm được quyền phát hành.",
+    "Bạn kiểm được chữ ký, mã băm và nguồn gốc của một bản build trước khi deploy, và phân loại được cảnh báo lỗ hổng."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025 A03 Software Supply Chain Failures", "url": "https://owasp.org/Top10/2025/A03_2025-Software_Supply_Chain_Failures/", "kind": "docs" },
+    { "title": "OWASP Top 10:2025 A08 Software or Data Integrity Failures", "url": "https://top10.owasp.org/2025/A08_2025-Software_or_Data_Integrity_Failures", "kind": "docs" },
+    { "title": "SLSA 1.2: Build track basics", "url": "https://slsa.dev/spec/v1.2/build-track-basics", "kind": "docs" },
+    { "title": "GitHub Actions: Secure use reference", "url": "https://docs.github.com/en/actions/reference/security/secure-use", "kind": "docs" },
+    { "title": "GitHub: Artifact attestations", "url": "https://docs.github.com/en/actions/concepts/security/artifact-attestations", "kind": "docs" },
+    { "title": "Go Modules Reference: go.sum và checksum database", "url": "https://go.dev/ref/mod", "kind": "docs" },
+    { "title": "Go: govulncheck tutorial", "url": "https://go.dev/doc/tutorial/govulncheck", "kind": "docs" },
+    { "title": "npm: npm ci", "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci", "kind": "docs" },
+    { "title": "pnpm: Supply chain security", "url": "https://pnpm.io/supply-chain-security", "kind": "docs" },
+    { "title": "pnpm-workspace.yaml", "url": "pnpm-workspace.yaml", "kind": "monsport" },
+    { "title": "ci.yml", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

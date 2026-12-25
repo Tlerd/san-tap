@@ -1,0 +1,10 @@
+{
+  "title": "Một nhịp đồng bộ: wave, prune, self-heal",
+  "kind": "go", "file": "sync.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Sync(git, live, opt)` quyết định **một nhịp** của bộ điều khiển.\n\n- `git`: đối tượng khai trong Git. `live`: đối tượng đang chạy, theo tên.\n- `Owned`: đối tượng do app này quản. Đối tượng không `Owned` mà không có trong Git thì không đụng.\n- **Lệch**: đối tượng trong Git thiếu trên cluster hoặc khác `Spec`, hoặc đối tượng `Owned` thừa. `outOfSync` là `true` khi còn lệch.\n\nKhi nào được làm: có commit mới (`NewCommit`), hoặc bật `SelfHeal`. Không thì không có hành động.\n\nThứ tự trong một nhịp:\n\n- Tìm wave **nhỏ nhất** trong Git có đối tượng lệch hoặc chưa `Healthy`. Chỉ `apply` các đối tượng lệch của wave đó. Nếu không có gì lệch thì đợi.\n- Chỉ khi mọi wave đã đúng và khỏe mới `prune`, và chỉ khi bật `Prune`. Prune wave **lớn nhất** trước, mỗi nhịp một wave.\n- `git` rỗng mà bật `Prune` thì trả lỗi.\n\nHành động xếp theo tên. Đây là bản rút gọn của Argo CD.",
+  "hints": [
+    "Trước hết tính `orphans` và danh sách lệch, từ đó biết `outOfSync`. Sau đó mới xét quyền làm.",
+    "Vòng 1: tìm `min` wave của đối tượng lệch hoặc không khỏe. Một đối tượng thiếu trên cluster thì chưa khỏe.",
+    "Vòng 2: nếu có `min`, `apply` những đối tượng lệch có `Wave == min` rồi return. Nếu không, lấy `max` wave trong `orphans` và `prune` wave đó. `slices.SortFunc` theo `Name`."
+  ]
+}

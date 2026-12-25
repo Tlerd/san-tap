@@ -1,0 +1,7 @@
+[
+  { "front": "Ba loại XSS khác nhau ở đâu?", "back": "Stored nằm trong kho. Reflected đi theo request và trả lời. DOM-based xảy ra hoàn toàn ở code phía client." },
+  { "front": "Vì sao mã hóa lúc **in ra**, không phải lúc lưu?", "back": "Cách mã hóa phụ thuộc **chỗ đặt**: chữ HTML, thuộc tính, URL." },
+  { "front": "Vì sao mã hóa HTML không chặn được `href` xấu?", "back": "`javascript:` không chứa ký tự đặc biệt. Phải kiểm **scheme**." },
+  { "front": "`'strict-dynamic'` làm mất tác dụng của gì?", "back": "`'self'`, danh sách host và `'unsafe-inline'`. Chỉ còn nonce, hash và sự tin cậy truyền sang script con." },
+  { "front": "`HttpOnly` chặn được gì và không chặn được gì?", "back": "Chặn script **đọc** cookie. Không chặn script **gửi request** dưới tên người dùng." }
+]

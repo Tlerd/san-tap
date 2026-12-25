@@ -1,0 +1,7 @@
+[
+  { "front": "Trang \"Thành công\" có phải bằng chứng đã trả tiền?", "back": "Không. Dùng webhook có chữ ký, hoặc hỏi cổng." },
+  { "front": "Gọi cổng hết giờ thì ghi trạng thái gì?", "back": "Không đổi: kết quả **chưa biết**. Hỏi lại bằng mã của mình." },
+  { "front": "Ba tính chất phải giả định về webhook?", "back": "Có thể trùng, sai thứ tự, và được gửi lại." },
+  { "front": "Đối soát với cổng tìm bốn loại lệch nào?", "back": "Thiếu bên cổng, thiếu bên mình, sai số tiền, một mã thu hai lần." },
+  { "front": "Cách giảm phạm vi PCI DSS nhiều nhất?", "back": "Dùng trang hay khung trả tiền của cổng, không để số thẻ qua server mình." }
+]

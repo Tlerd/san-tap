@@ -1,0 +1,10 @@
+{
+  "title": "Tự viết đồng hồ giả",
+  "kind": "js", "file": "clock.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `createClock()` trả `{ now, setTimeout, clearTimeout, advance }`.\n\n- `now()` bắt đầu ở 0.\n- `setTimeout(fn, ms = 0)` trả id. `clearTimeout(id)` hủy hẹn.\n- `advance(ms)` tua tới `now() + ms`. Nó chạy mọi hẹn đến hạn (kể cả đúng mốc cuối) theo **hạn** tăng dần; cùng hạn thì theo thứ tự đặt.\n- Trong lúc một callback chạy, `now()` bằng đúng hạn của nó.\n- Hẹn do callback đặt thêm, nếu đến hạn trong lần tua này, cũng phải chạy.\n\nTest dùng đồng hồ của bạn để kiểm một `debounce`.",
+  "hints": [
+    "Giữ một `Map` từ id tới `{ at, fn }`. `at` là `time + ms`.",
+    "Trong `advance`, lặp: tìm hẹn có `at` nhỏ nhất mà `at <= end`. Không còn thì dừng. Sắp xếp một lần trước vòng lặp sẽ bỏ sót hẹn mới.",
+    "Trước khi gọi `fn`: xóa nó khỏi `Map` và gán `time = at`. Sau vòng lặp gán `time = end`. `Map` giữ thứ tự chèn, nên so bằng `<` là đủ cho trường hợp cùng hạn."
+  ]
+}

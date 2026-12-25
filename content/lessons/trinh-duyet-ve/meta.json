@@ -1,0 +1,20 @@
+{
+  "summary": "Từ chữ HTML tới điểm ảnh: trình duyệt phải làm lại những gì khi trang đổi, sự kiện đi đường nào, và nên cất dữ liệu ở đâu.",
+  "goals": [
+    "Sau bài này bạn kể được đường đi từ HTML, CSS tới màn hình, và đoán một thay đổi tốn những bước nào.",
+    "Bạn dùng event delegation thay cho việc gắn một listener vào từng phần tử.",
+    "Bạn nhận ra vòng lặp làm trình duyệt tính bố cục hàng trăm lần, và chọn đúng nơi lưu dữ liệu."
+  ],
+  "sources": [
+    { "title": "MDN: Critical rendering path", "url": "https://developer.mozilla.org/en-US/docs/Web/Performance/Guides/Critical_rendering_path", "kind": "docs" },
+    { "title": "web.dev: Rendering performance", "url": "https://web.dev/articles/rendering-performance", "kind": "docs" },
+    { "title": "web.dev: Avoid large, complex layouts and layout thrashing", "url": "https://web.dev/articles/avoid-large-complex-layouts-and-layout-thrashing", "kind": "docs" },
+    { "title": "MDN: Event bubbling", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/Scripting/Event_bubbling", "kind": "docs" },
+    { "title": "DOM Standard: Dispatching events", "url": "https://dom.spec.whatwg.org/#dispatching-events", "kind": "docs" },
+    { "title": "MDN: script element (defer, async, module)", "url": "https://developer.mozilla.org/en-US/docs/Web/HTML/Reference/Elements/script", "kind": "docs" },
+    { "title": "MDN: Storage quotas and eviction criteria", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria", "kind": "docs" },
+    { "title": "MDN: Using HTTP cookies", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/Cookies", "kind": "docs" },
+    { "title": "LobbyMatchCard.tsx của MONSPORT", "url": "apps/mobile/src/features/lobby/LobbyMatchCard.tsx", "kind": "monsport" },
+    { "title": "push.ts của MONSPORT", "url": "packages/client/src/push.ts", "kind": "monsport" }
+  ]
+}

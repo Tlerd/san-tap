@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao không tin `Content-Type` lúc tải lên?", "back": "Client tự khai. Phải kiểm **nội dung** theo danh sách cho phép." },
+  { "front": "Vì sao mã hóa lại ảnh?", "back": "File mới chỉ có điểm ảnh, bỏ dữ liệu kèm theo và siêu dữ liệu như vị trí chụp." },
+  { "front": "Gọi gì trước `image.Decode`, vì sao?", "back": "`image.DecodeConfig`: đọc kích thước từ header để chặn ảnh quá lớn." },
+  { "front": "Ba trần cần có khi giải nén?", "back": "Số file, **tổng byte thật** đọc ra, và cỡ file nén đầu vào." },
+  { "front": "Signed URL là loại quyền gì?", "back": "Vé cầm tay: ai có URL đều dùng được tới khi hết hạn." }
+]

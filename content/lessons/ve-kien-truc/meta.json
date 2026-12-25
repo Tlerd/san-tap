@@ -1,0 +1,15 @@
+{
+  "summary": "Vẽ sơ đồ trả lời đúng một câu hỏi, viết design doc khi đáng, và để máy giữ tài liệu khỏi lệch.",
+  "goals": [
+    "Sau bài này bạn chọn được mức C4 và loại sơ đồ theo người đọc.",
+    "Bạn quyết được khi nào viết design doc và nói đánh đổi cho người không lập trình.",
+    "Bạn viết được kiểm tra so quan hệ trong code với mô hình."
+  ],
+  "sources": [
+    { "title": "C4 model: Diagrams", "url": "https://c4model.com/diagrams", "kind": "docs" },
+    { "title": "C4 model: Notation", "url": "https://c4model.com/diagrams/notation", "kind": "docs" },
+    { "title": "Malte Ubl: Design Docs at Google", "url": "https://www.industrialempathy.com/posts/design-docs-at-google/", "kind": "docs" },
+    { "title": "Write the Docs: Docs as Code", "url": "https://www.writethedocs.org/guide/docs-as-code/", "kind": "docs" },
+    { "title": "MONSPORT: System models", "url": "docs/en/requirements/2026/10/2026-10-16-models.md", "kind": "monsport" }
+  ]
+}

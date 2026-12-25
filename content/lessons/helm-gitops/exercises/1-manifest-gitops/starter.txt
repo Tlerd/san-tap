@@ -1,0 +1,65 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: booking-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://git.example/san/deploy.git
+    targetRevision: main
+    path: overlays/staging
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: booking
+---
+apiVersion: v1
+kind: Secret
+metadata:
+  name: booking-db
+stringData:
+  url: postgres://app:SanCauLong123@db/booking
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+spec:
+  template:
+    spec:
+      restartPolicy: OnFailure
+      containers:
+        - name: migrate
+          image: registry.example/booking:latest
+          args: ["migrate"]
+          env:
+            - name: DATABASE_URL
+              value: postgres://app:SanCauLong123@db/booking
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: api
+          image: registry.example/booking
+          env:
+            - name: DATABASE_URL
+              value: postgres://app:SanCauLong123@db/booking
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: booking
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: booking}
+  minReplicas: 3
+  maxReplicas: 10

@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="vi">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Đặt sân</title>
+  </head>
+  <body>
+    <main>
+      <h1>Đặt sân</h1>
+      <form action="/bookings" method="post">
+        <label for="court">Sân</label>
+        <select id="court" name="court" required>
+          <option value="">Chọn sân</option>
+          <option value="1">Sân 1</option>
+          <option value="2">Sân 2</option>
+        </select>
+
+        <label for="date">Ngày chơi</label>
+        <input id="date" name="date" type="date" required>
+
+        <label for="start">Giờ bắt đầu</label>
+        <input id="start" name="start" type="time" step="1800" required>
+
+        <label for="phone">Số điện thoại</label>
+        <input id="phone" name="phone" type="tel" pattern="0[0-9]{9}" required>
+
+        <button>Đặt sân</button>
+      </form>
+    </main>
+  </body>
+</html>

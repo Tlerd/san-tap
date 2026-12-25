@@ -1,0 +1,8 @@
+[
+  { "front": "Hai cách một key Redis tự biến mất là gì?", "back": "**Hết TTL** (đúng hẹn) và **bị đuổi** khi đầy bộ nhớ (có thể trước hẹn)." },
+  { "front": "Vì sao mỗi lệnh Redis là nguyên tử, và cái giá là gì?", "back": "Lệnh chạy lần lượt trên gần như một luồng. Lệnh chậm chặn mọi client." },
+  { "front": "Khi nào cần script Lua?", "back": "Khi phải đọc rồi quyết định rồi ghi mà không cho ai chen giữa." },
+  { "front": "RDB và AOF `everysec` mất bao nhiêu khi sập?", "back": "RDB: phần ghi từ lần chụp cuối, thường là phút. AOF `everysec`: khoảng một giây." },
+  { "front": "Stream khác pub/sub ở điểm nào quan trọng nhất?", "back": "Tin được **giữ lại**, chờ `XACK`, và consumer khác nhận lại được." },
+  { "front": "Nhả khóa Redis đúng cách?", "back": "So **token** của mình rồi mới xóa, trong một bước nguyên tử." }
+]

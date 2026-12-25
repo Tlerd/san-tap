@@ -1,0 +1,10 @@
+{
+  "title": "Cờ tính năng: chia phần trăm ổn định và hạn gỡ",
+  "kind": "go", "file": "flags.go", "lang": "go", "level": 2,
+  "prompt": "Viết hai hàm.\n\n**`Enabled(f, userID)`**: tính `bucket = FNV-1a 32 bit của f.Name + \":\" + userID`, chia lấy dư cho 100. Bật khi `bucket < f.Percent`. Dùng gói `hash/fnv`. Nhờ vậy một người luôn nhận cùng kết quả, tăng phần trăm chỉ thêm người, và mỗi cờ chia nhóm khác nhau.\n\n**`Overdue(flags, today)`**: trả tên các cờ đã **quá** hạn gỡ (`today` sau `Expires`) hoặc **không có** hạn (`Expires` rỗng), theo thứ tự chữ. Ngày dạng `2006-01-02`. Dùng nó trong một test của dự án để CI đỏ khi cờ bị bỏ quên.",
+  "hints": [
+    "`h := fnv.New32a(); h.Write([]byte(...)); h.Sum32()%100`.",
+    "Chuỗi ngày dạng `2006-01-02` so sánh được trực tiếp bằng `>`.",
+    "`if f.Expires == \"\" || today > f.Expires`, rồi `slices.Sort`."
+  ]
+}

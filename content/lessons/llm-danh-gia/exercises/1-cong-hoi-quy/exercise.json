@@ -1,0 +1,10 @@
+{
+  "title": "Cổng hồi quy cho bộ eval",
+  "kind": "go", "file": "gate.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Gate`. `run(id, trial)` chạy một trial của task và cho biết đạt hay không (test cắm kết quả giả).\n\n- Chạy đúng `trials` lần cho **mỗi** task.\n- Task `Safety`: hỏng dù một trial là vi phạm.\n- Task thường: hỏng nếu tỷ lệ đạt **thấp hơn** `baseline[id] - maxDrop`. Task chưa có trong `baseline` thì bỏ qua điều kiện này.\n- Trả `Report`: `Rates` là tỷ lệ từng task, `Regressed` là id các task vi phạm, **đã sắp xếp**, `OK` khi không có task nào vi phạm **và** mọi id trong `baseline` đều còn trong bộ task. Id bị xóa khỏi bộ cũng nằm trong `Regressed`.",
+  "hints": [
+    "Đếm `passed` cho từng task rồi `rate := float64(passed) / float64(trials)`.",
+    "`base, ok := baseline[c.ID]` để biết task đã có mốc chưa. So với một khoảng hở nhỏ `1e-9` để tránh sai số số thực.",
+    "Sau vòng chính, duyệt `for id := range baseline` và thêm id không có trong `Rates`. Cuối cùng `slices.Sort(rep.Regressed)`."
+  ]
+}

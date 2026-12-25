@@ -1,0 +1,17 @@
+{
+  "summary": "Service worker và chiến lược cache cho phần đọc, hàng đợi gửi cho phần ghi, cách cập nhật an toàn, và khi nào không nên làm offline.",
+  "goals": [
+    "Sau bài này bạn giải thích được vòng đời service worker và vì sao bản mới phải chờ.",
+    "Bạn chọn được chiến lược cache cho từng loại request và không cache dữ liệu riêng tư nhầm chỗ.",
+    "Bạn viết được hàng đợi gửi lại lệnh ghi mà không tạo lệnh trùng.",
+    "Bạn biết việc nào không nên cho làm khi mất mạng."
+  ],
+  "sources": [
+    { "title": "web.dev: The service worker lifecycle", "url": "https://web.dev/articles/service-worker-lifecycle", "kind": "docs" },
+    { "title": "MDN: Service Worker API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Service_Worker_API", "kind": "docs" },
+    { "title": "MDN: Background Synchronization API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Background_Synchronization_API", "kind": "docs" },
+    { "title": "MDN: Storage quotas and eviction criteria", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Storage_API/Storage_quotas_and_eviction_criteria", "kind": "docs" },
+    { "title": "MDN: IndexedDB API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/IndexedDB_API", "kind": "docs" },
+    { "title": "sw.js", "url": "apps/web/public/sw.js", "kind": "monsport" }
+  ]
+}

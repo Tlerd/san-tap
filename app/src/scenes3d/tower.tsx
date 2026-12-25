@@ -9,17 +9,17 @@ import type { SceneProps } from './types';
 type Track = { id: string; title: string; level?: string; pct?: number };
 const W = 5.4;
 const D = 3.6;
-const FH = 1.32;
+const FH = 1.16;
 const WIN = 10;
 
 const defaults = (): Track[] => textOf('tower')!.parts.map((p) => ({ id: p.id, title: p.name, pct: 0 }));
 const shortOf = (t: Track) => textOf('tower')!.parts.find((p) => p.id === t.id)?.label ?? t.title;
 
 type Prop = (e: Engine, g: THREE.Group) => void;
-/** Đồ đạc của từng tầng, theo thứ tự các chặng học. */
-const PROPS: Prop[] = [
+/** Đồ đạc của từng tầng, theo mã chặng học. */
+const PROPS: Record<string, Prop> = {
   // Chip và RAM.
-  (e, g) => {
+  'may-tinh': (e, g) => {
     e.box(3.4, 0.08, 1.9, 'board', { parent: g, x: -0.35, r: 0.02 });
     e.box(1, 0.16, 1, 'white', { parent: g, x: -1.2, y: 0.08, r: 0.04 });
     e.box(0.7, 0.1, 0.7, 'ink', { parent: g, x: -1.2, y: 0.24, r: 0.04 });
@@ -29,7 +29,7 @@ const PROPS: Prop[] = [
     e.cyl(0.24, 0.05, 'chip', { parent: g, x: 1.95, y: 0.75, z: -0.3 });
   },
   // Khối đối tượng lắp vào nhau.
-  (e, g) => {
+  'go-oop': (e, g) => {
     const block = (x: number, y: number, z: number, p: Paint, s = 0.56) => {
       const b = e.group({ parent: g, x, y, z });
       e.box(s, s, s, p, { parent: b, r: 0.07 });
@@ -45,7 +45,7 @@ const PROPS: Prop[] = [
     block(-0.35, 0, 0.8, 'mark', 0.46);
   },
   // Ba phòng.
-  (e, g) => {
+  'web-mvc': (e, g) => {
     for (const x of [-0.85, 0.85]) e.box(0.08, 0.95, 2.6, 'white', { parent: g, x, z: -0.2, r: 0.02 });
     e.box(0.9, 0.42, 0.45, 'ink', { parent: g, x: -1.7, z: 0.1, r: 0.05 });
     e.box(0.5, 0.36, 0.05, 'chip', { parent: g, x: -1.7, y: 0.46, z: 0.05, r: 0.02 });
@@ -57,13 +57,13 @@ const PROPS: Prop[] = [
     e.box(0.5, 0.2, 0.3, 'base3', { parent: g, x: 1.75, z: -0.3, r: 0.03 });
   },
   // Vòng lồng nhau.
-  (e, g) => {
+  'to-chuc-code': (e, g) => {
     (['base2', 'inkSoft', 'violet', 'ink'] as Paint[]).forEach((p, i) => e.cyl(1.32 - i * 0.34, 0.12 + i * 0.13, p, { parent: g, x: -0.4, seg: 36 }));
     e.box(0.3, 0.26, 0.3, 'mark', { parent: g, x: -0.4, y: 0.51, r: 0.05 });
     for (let i = 0; i < 3; i++) e.box(0.75, 0.2, 0.55, (['court', 'mint', 'courtSoft'] as Paint[])[i], { parent: g, x: 1.85, y: i * 0.21, z: 0.1, r: 0.03 });
   },
   // Ống và van.
-  (e, g) => {
+  'api-su-co': (e, g) => {
     const tube = (x: number, y: number, z: number, len: number, up = false, p: Paint = 'base3') => {
       const c = e.cyl(0.13, len, p, { parent: g, x, y: up ? y : y - len / 2, z, seg: 16 });
       if (!up) c.rotation.z = Math.PI / 2;
@@ -80,7 +80,7 @@ const PROPS: Prop[] = [
     e.box(0.6, 0.5, 0.6, 'mark', { parent: g, x: -2, y: 0.12, z: 0.5, r: 0.08 });
   },
   // Container trên kệ.
-  (e, g) => {
+  'docker-k8s-cloud': (e, g) => {
     for (const y of [0, 0.5]) e.box(4, 0.06, 1.1, 'chip', { parent: g, y, r: 0.01 });
     for (const x of [-1.95, 0, 1.95]) e.box(0.07, 1, 1.1, 'chip', { parent: g, x, r: 0.01 });
     const c: Paint[] = ['ink', 'court', 'mark', 'violet', 'court', 'ink', 'mint'];
@@ -93,7 +93,7 @@ const PROPS: Prop[] = [
     }
   },
   // Làn và cổng.
-  (e, g) => {
+  'chiu-tai': (e, g) => {
     e.box(4.3, 0.04, 2.5, 'base3', { parent: g, z: 0, r: 0.01 });
     for (const z of [-0.42, 0.42]) for (let i = 0; i < 6; i++) e.box(0.42, 0.02, 0.06, 'mark', { parent: g, x: -1.85 + i * 0.72, y: 0.04, z, r: 0.005 });
     for (const z of [-0.84, 0, 0.84]) {
@@ -104,14 +104,73 @@ const PROPS: Prop[] = [
     for (const [x, z] of [[-0.1, -0.84], [-0.6, -0.84], [-1.1, -0.84], [-0.3, 0], [1.5, 0], [-0.1, 0.84], [-0.7, 0.84]]) e.ball(0.17, x > 1 ? 'court' : 'white', { parent: g, x, y: 0.2, z });
   },
   // Các cụm dữ liệu nối nhau.
-  (e, g) => {
+  'du-lieu-phan-tan': (e, g) => {
     const at = [V(-1.6, 0, 0.3), V(0.1, 0, -0.5), V(1.7, 0, 0.4)];
     at.forEach((p, i) => e.db(0.46, 0.78, i === 1 ? 'mark' : 'court', { parent: g, x: p.x, z: p.z }));
     for (const [a, b] of [[0, 1], [1, 2], [0, 2]]) e.bar(at[a].clone().setY(0.35), at[b].clone().setY(0.35), 0.1, 'ink', g, 0.1);
   },
-];
+  // Bảng đồ nghề và một nhánh commit.
+  'cong-cu': (e, g) => {
+    e.box(1.5, 0.85, 0.1, 'chip', { parent: g, x: -1.4, z: -0.4, r: 0.04 });
+    for (const [y, w] of [[0.62, 0.9], [0.42, 0.6], [0.22, 1.1]]) e.box(w, 0.07, 0.03, 'mint', { parent: g, x: -2 + w / 2, y, z: -0.33, r: 0.01 });
+    const commits = [V(0, 0.2, 0.4), V(0.7, 0.2, 0.4), V(1.4, 0.2, 0.4), V(2.1, 0.2, 0.4), V(1.05, 0.7, 0.4), V(1.75, 0.7, 0.4)];
+    for (const [a, b] of [[0, 3], [1, 4], [4, 5], [5, 3]]) e.bar(commits[a], commits[b], 0.07, 'base3', g, 0.07);
+    commits.forEach((p, i) => e.ball(0.15, i > 3 ? 'mark' : 'ink', { parent: g, x: p.x, y: p.y, z: p.z }));
+  },
+  // Cửa sổ trình duyệt với các khối bố cục.
+  frontend: (e, g) => {
+    e.box(3.2, 1, 0.1, 'chip', { parent: g, z: -0.3, r: 0.05 });
+    e.box(3, 0.72, 0.04, 'white', { parent: g, y: 0.08, z: -0.22, r: 0.01 });
+    for (const x of [-1.38, -1.2, -1.02]) e.ball(0.05, 'mark', { parent: g, x, y: 0.9, z: -0.22 });
+    e.box(2.8, 0.14, 0.04, 'ink', { parent: g, y: 0.62, z: -0.18, r: 0.01 });
+    e.box(0.8, 0.44, 0.04, 'base2', { parent: g, x: -1, y: 0.12, z: -0.18, r: 0.01 });
+    for (const x of [0.05, 0.98]) e.box(0.82, 0.44, 0.04, 'courtSoft', { parent: g, x, y: 0.12, z: -0.18, r: 0.01 });
+    e.box(0.55, 0.16, 0.3, 'mark', { parent: g, x: 1.2, z: 0.5, r: 0.06 });
+  },
+  // Kho dữ liệu lớn và cây chỉ mục.
+  'co-so-du-lieu': (e, g) => {
+    e.db(0.55, 0.95, 'violet', { parent: g, x: -1.5 });
+    const nodes = [V(0.9, 0.85, 0.2), V(0.3, 0.48, 0.2), V(1.5, 0.48, 0.2), V(0, 0.12, 0.2), V(0.6, 0.12, 0.2), V(1.2, 0.12, 0.2), V(1.8, 0.12, 0.2)];
+    for (const [a, b] of [[0, 1], [0, 2], [1, 3], [1, 4], [2, 5], [2, 6]]) e.bar(nodes[a], nodes[b], 0.05, 'base3', g, 0.05);
+    nodes.forEach((p, i) => e.box(0.36, 0.2, 0.3, i === 0 || i === 2 || i === 5 ? 'mark' : 'court', { parent: g, x: p.x, y: p.y - 0.1, z: p.z, r: 0.04 }));
+  },
+  // Tường nhiều lớp đứng trước một ổ khoá.
+  'bao-mat-ung-dung': (e, g) => {
+    [-1.9, -1.25, -0.6].forEach((x, i) => e.box(0.2, 0.55 + i * 0.18, 1.7, (['base2', 'violet', 'ink'] as Paint[])[i], { parent: g, x, r: 0.05 }));
+    e.box(0.85, 0.55, 0.45, 'mark', { parent: g, x: 0.9, r: 0.08 });
+    for (const x of [0.68, 1.12]) e.box(0.1, 0.36, 0.1, 'base3', { parent: g, x, y: 0.5, r: 0.03 });
+    e.box(0.54, 0.1, 0.1, 'base3', { parent: g, x: 0.9, y: 0.84, r: 0.03 });
+    e.box(0.12, 0.18, 0.02, 'chip', { parent: g, x: 0.9, y: 0.18, z: 0.23, r: 0.005 });
+  },
+  // Bảng vẽ: ba hộp nối thành vòng phản hồi.
+  'tu-duy-he-thong': (e, g) => {
+    e.box(3.4, 1, 0.08, 'white', { parent: g, z: -0.5, r: 0.03 });
+    const at = [V(-0.95, 0.25, -0.4), V(0, 0.78, -0.4), V(0.95, 0.25, -0.4)];
+    for (const [a, b] of [[0, 1], [1, 2], [2, 0]]) e.arrow(at[a].clone().lerp(at[b], 0.22), at[a].clone().lerp(at[b], 0.76), 'red', 0.05, g);
+    at.forEach((p, i) => e.box(0.56, 0.3, 0.12, (['ink', 'court', 'mark'] as Paint[])[i], { parent: g, x: p.x, y: p.y - 0.15, z: p.z, r: 0.05 }));
+  },
+  // Mạng nơ-ron nhỏ và một cổng kiểm đầu ra.
+  'ai-ung-dung': (e, g) => {
+    const col = (x: number, n: number) => Array.from({ length: n }, (_, i) => V(x, 0.55 + (i - (n - 1) / 2) * 0.36, 0.2));
+    const [a, b, d] = [col(-1.6, 3), col(-0.6, 2), col(0.4, 1)];
+    for (const [from, to] of [[a, b], [b, d]]) for (const p of from) for (const q of to) e.bar(p, q, 0.03, 'base3', g, 0.03);
+    for (const p of [...a, ...b, ...d]) e.ball(0.13, 'violet', { parent: g, x: p.x, y: p.y, z: p.z });
+    for (const z of [-0.2, 0.6]) e.box(0.14, 0.95, 0.14, 'ink', { parent: g, x: 1.3, z, r: 0.03 });
+    e.box(0.14, 0.14, 0.94, 'ink', { parent: g, x: 1.3, y: 0.95, z: 0.2, r: 0.03 });
+    e.box(0.34, 0.34, 0.34, 'court', { parent: g, x: 1.95, y: 0.38, z: 0.2, r: 0.07 });
+  },
+  // Sân đang dựng, có cần cẩu.
+  'du-an': (e, g) => {
+    e.box(2.4, 0.08, 1.6, 'board', { parent: g, x: -0.6, r: 0.02 });
+    for (const x of [-1.6, -0.6, 0.4]) e.box(0.04, 0.02, 1.4, 'white', { parent: g, x, y: 0.08, r: 0.005 });
+    e.box(0.16, 1, 0.16, 'mark', { parent: g, x: 1.5, r: 0.03 });
+    e.box(1.7, 0.12, 0.12, 'mark', { parent: g, x: 0.85, y: 0.92, r: 0.02 });
+    e.box(0.03, 0.4, 0.03, 'chip', { parent: g, x: 0.2, y: 0.52, r: 0.005 });
+    e.box(0.36, 0.26, 0.36, 'ink', { parent: g, x: 0.2, y: 0.26, r: 0.04 });
+  },
+};
 
-/** Ảnh ký hiệu của app: toà nhà tám tầng cắt mở. */
+/** Ảnh ký hiệu của app: toà nhà cắt mở, mỗi chặng học một tầng. */
 export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFail: () => void }) {
   const { c, dark } = useTheme();
   const reduced = useReducedMotion();
@@ -123,7 +182,7 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
   const [active, setActive] = useState<string | null>(null);
   const [narrow, setNarrow] = useState(false);
   const given = props?.tracks as Track[] | undefined;
-  const tracks = (given?.length ? given : defaults()).slice(0, 8);
+  const tracks = given?.length ? given : defaults();
   const cb = useRef({ onNavigate, onFail });
   cb.current = { onNavigate, onFail };
   // Dựng lại khi dữ liệu đổi, không phải mỗi lần cha vẽ lại.
@@ -157,7 +216,9 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
       for (let k = 0; k < WIN; k++) wins.set(k, -W / 2 - 0.01, k < 5 ? 0.42 : 0.98, ((k % 5) - 2) * 0.66, k < lit ? 'mark' : dark ? 'chip' : 'base3');
       wins.done(WIN);
       const items = e.group({ parent: g, y: 0.14, z: 0.15 });
-      PROPS[i % PROPS.length](e, items);
+      // Đồ cao nhất phải lọt dưới trần tầng trên.
+      items.scale.set(1, 0.86, 1);
+      PROPS[t.id]?.(e, items);
       return g;
     });
 
@@ -273,7 +334,7 @@ export function Tower({ props, height, onNavigate, onFail }: SceneProps & { onFa
               left: 0,
               top: 0,
               margin: 0,
-              padding: narrow ? '5px 6px' : '6px 10px',
+              padding: narrow ? '1px 6px' : '3px 10px',
               border: 'none',
               borderLeft: `2px solid ${on ? c.mark : 'transparent'}`,
               borderRadius: 0,

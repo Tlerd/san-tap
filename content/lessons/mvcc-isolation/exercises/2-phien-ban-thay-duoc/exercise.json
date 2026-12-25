@@ -1,0 +1,10 @@
+{
+  "title": "Một snapshot thấy phiên bản nào?",
+  "kind": "sql", "file": "visible.sql", "lang": "sql", "level": 2,
+  "prompt": "Ta mô phỏng MVCC bằng ba bảng:\n\n- `row_version(id, court_id, price, xmin, xmax)`: mỗi dòng là **một phiên bản** giá sân. `xmin` là transaction tạo ra nó. `xmax` là transaction thay hoặc xóa nó, `NULL` nếu chưa ai.\n- `tx_log(xid, commit_seq)`: `commit_seq` là thứ tự commit. `NULL` nghĩa là chưa commit hoặc đã rollback.\n- `snapshot(seq)`: đúng một dòng. Snapshot thấy mọi transaction có `commit_seq` không lớn hơn `seq`.\n\nViết một câu `SELECT` trả `court_id`, `price` của các phiên bản mà snapshot thấy, sắp theo `court_id`.\n\nBảng này đã rút gọn: PostgreSQL thật không lưu `commit_seq` như vậy, và còn xét việc ghi của chính transaction đang đọc.",
+  "hints": [
+    "Người tạo phải thấy được: `JOIN tx_log` theo `xmin` và so `commit_seq` với `snapshot.seq`.",
+    "Người xóa chỉ có hiệu lực khi **nó** cũng thấy được. `xmax` khác `NULL` chưa đủ: transaction đó có thể chưa commit.",
+    "`LEFT JOIN tx_log d ON d.xid = v.xmax`, rồi giữ dòng khi `d.commit_seq IS NULL OR d.commit_seq > s.seq`."
+  ]
+}

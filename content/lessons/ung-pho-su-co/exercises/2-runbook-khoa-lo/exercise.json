@@ -1,0 +1,10 @@
+{
+  "title": "Runbook chạy được, chạy lại được",
+  "kind": "go", "file": "runbook.go", "lang": "go", "level": 3,
+  "prompt": "Một runbook là danh sách `Step` chạy theo thứ tự. Người trực có thể chạy lại nó sau khi một bước hỏng.\n\nViết lại `Run(steps, done, record)`:\n\n- Bước đã có trong `done` thì bỏ qua, không ghi gì.\n- Mỗi bước được chạy ghi một dòng: `record(name, \"ok\")` hoặc `record(name, \"failed\")`. Thành công thì đánh dấu `done[name]`.\n- `Kind` là `\"evidence\"` (chụp bằng chứng) hỏng thì **không** chạy bất kỳ bước `\"destructive\"` nào trong lần này. Mỗi bước bị bỏ ghi `\"skipped\"`.\n- Bước `\"contain\"` (khóa key) vẫn phải chạy, dù bằng chứng hỏng.\n- Bước hỏng không làm dừng các bước khác được phép chạy.\n- Trả về lỗi gộp của mọi bước hỏng hoặc bị bỏ. Tất cả xong thì trả `nil`.\n\nGiữ kiểu và chữ ký.",
+  "hints": [
+    "Đi một vòng `for _, s := range steps`. Dùng một cờ `noEvidence` bật khi bước evidence trả lỗi.",
+    "Trước khi chạy: `if done[s.Name] { continue }`, rồi `if s.Kind == \"destructive\" && noEvidence` thì ghi `skipped`, thêm lỗi, `continue`.",
+    "Gom lỗi vào `[]error` và trả `errors.Join(errs...)`: danh sách rỗng cho ra `nil`."
+  ]
+}

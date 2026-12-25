@@ -113,6 +113,118 @@
    ]
   },
   {
+   "id": "cong-cu",
+   "title": "Công cụ và nền tảng làm nghề",
+   "level": "Nền",
+   "summary": "Git, Linux, cấu trúc dữ liệu và cách tìm lỗi. Nghề nào trong web cũng dùng mỗi ngày.",
+   "lessons": [
+    {
+     "id": "git-nen",
+     "title": "Git bên trong: commit, branch, merge, rebase và cứu lại",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "git-graph"
+     ],
+     "outline": "snapshot model, commit DAG, HEAD, index, merge base, fast-forward, rebase rewrites, conflict, reset/revert/reflog; exercises: find merge base, plan a safe undo",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "git-nhom",
+     "title": "Làm việc nhóm: pull request, review và commit dễ đọc",
+     "minutes": 30,
+     "scenes": [],
+     "sims": [
+      "git-graph"
+     ],
+     "outline": "trunk-based vs long branches, small PR, review checklist, commit message, protected branch, tags and semver, reading unknown code; exercise: compute next semver from commit messages",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "linux-lenh",
+     "title": "Linux hằng ngày: file, quyền, process, ống lệnh",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "permission-bits"
+     ],
+     "outline": "filesystem tree, rwx and octal, owner/group, umask, stdin/stdout/pipe, grep/sort/uniq/awk, signals, exit code, env, safe shell script; exercises: permission check, log pipeline in Go",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "linux-server",
+     "title": "Đưa app lên một server: SSH, systemd, Nginx, HTTPS",
+     "minutes": 45,
+     "scenes": [
+      "request-journey"
+     ],
+     "sims": [],
+     "outline": "ssh keys, firewall ports, systemd unit, journal, reverse proxy vs forward proxy, TLS termination, X-Forwarded-For trust, WebSocket upgrade, static files; exercises: unit file, nginx.conf",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "file"
+     ]
+    },
+    {
+     "id": "big-o",
+     "title": "Độ phức tạp: vì sao code chạy nhanh với 100 dòng, treo với 1 triệu",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "big-o-race"
+     ],
+     "outline": "Big-O with measured counts, slice vs map, hash map inside, binary search, sorting, amortized append, memory cost, when constants win",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cay-do-thi",
+     "title": "Cây, heap, đồ thị: cấu trúc phía sau tính năng quen thuộc",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "big-o-race"
+     ],
+     "outline": "tree, heap/priority queue, trie, graph BFS/DFS, topological sort, LRU from map + list; map each to a feature in a booking app",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tim-loi",
+     "title": "Tìm lỗi có phương pháp: từ triệu chứng tới nguyên nhân",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "git-graph"
+     ],
+     "outline": "reproduce, minimise, hypothesis, bisect, read stack trace, logs vs debugger, fix root cause, regression test; exercises: bisect function, fix a planted bug with a failing test",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
    "id": "go-oop",
    "title": "Go và lập trình hướng đối tượng",
    "level": "Junior",
@@ -219,6 +331,38 @@
      "readFrom": [
       "sd2-02"
      ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "go-nang-cao",
+     "title": "Go nâng cao: generics, context, bọc lỗi, package",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "goroutine-scheduler"
+     ],
+     "outline": "generics and constraints, context cancel and values, errors.Is/As/Join, defer order, nil interface trap, package layout, internal, iterators",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "hieu-nang-go",
+     "title": "Đo hiệu năng Go: benchmark, pprof, escape, GC",
+     "minutes": 40,
+     "scenes": [
+      "memory-tower"
+     ],
+     "sims": [
+      "stack-heap"
+     ],
+     "outline": "measure first, testing.B Loop, allocs, pprof CPU and heap, flame graph reading, escape analysis, GC and GOMEMLIMIT, pooling limits, goroutine leak",
+     "readFrom": [],
      "exercises": [
       "go",
       "go"
@@ -336,6 +480,241 @@
       "mvc-flow"
      ],
      "outline": "component, props, state, reducer, effect, loading/error/empty states, RN on phone vs web, optimistic update, how RN renders to native views",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "frontend",
+   "title": "Front-end web từ nền tới chạy thật",
+   "level": "Junior",
+   "summary": "HTML, CSS, JavaScript, TypeScript, React và những thứ làm trang nhanh, dễ dùng, dễ sửa.",
+   "lessons": [
+    {
+     "id": "html-ngu-nghia",
+     "title": "HTML đúng nghĩa: cấu trúc, form và nền của tiếp cận",
+     "minutes": 35,
+     "scenes": [
+      "browser-layers"
+     ],
+     "sims": [],
+     "outline": "semantic elements, headings, landmarks, label, native validation, button vs div, form submit without JS, meta/SEO; exercises: booking form html, form data parser",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "js"
+     ]
+    },
+    {
+     "id": "css-bo-cuc",
+     "title": "CSS: hộp, flex, grid và màn hình nhỏ",
+     "minutes": 40,
+     "scenes": [
+      "browser-layers"
+     ],
+     "sims": [
+      "flex-grid"
+     ],
+     "outline": "cascade, specificity, box model, flex, grid, container/media queries, custom properties, stacking context; exercises: responsive css, specificity calculator",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "js"
+     ]
+    },
+    {
+     "id": "js-nen",
+     "title": "JavaScript cốt lõi: scope, closure, this, module, bất biến",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "event-loop"
+     ],
+     "outline": "let/const, closure, this, prototype, ESM, equality, array methods, immutability, number pitfalls with money, date pitfalls",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "bat-dong-bo-js",
+     "title": "Event loop, Promise và async/await không bị kẹt",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "event-loop"
+     ],
+     "outline": "call stack, task and microtask, promise states, all vs allSettled, abort, debounce, race of responses, unhandled rejection, blocking the main thread",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "trinh-duyet-ve",
+     "title": "Trình duyệt vẽ trang thế nào: DOM, sự kiện, layout, paint",
+     "minutes": 40,
+     "scenes": [
+      "browser-layers"
+     ],
+     "sims": [],
+     "outline": "parse, CSSOM, layout, paint, composite, reflow, event bubbling and delegation, storage types; exercises: event bubbling model, layout thrash scheduler",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "typescript",
+     "title": "TypeScript: để compiler bắt lỗi trước người dùng",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "event-loop"
+     ],
+     "outline": "structural types, union, narrowing, discriminated union, generics, unknown vs any, types erased at run time, parse at the boundary; exercise files are .ts run by node type stripping",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "react-sau",
+     "title": "React sâu: render, key, memo, custom hook",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "flex-grid"
+     ],
+     "outline": "render and commit, state snapshot, key identity, derived state, effects rules, context cost, memo when measured, custom hooks; exercises: reconcile by key, tiny useState store",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "du-lieu-server",
+     "title": "Dữ liệu từ server trong giao diện: cache, form, đua nhau",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "event-loop"
+     ],
+     "outline": "server state vs UI state, stale-while-revalidate, dedupe, invalidation, optimistic rollback, form validation, error states, URL as state",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "npm-bundler",
+     "title": "npm, lockfile, bundler: từ src tới file trình duyệt tải",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "image-layers"
+     ],
+     "outline": "package.json, semver ranges, lockfile, scripts, dev vs build, tree shaking, code splitting, hash names, source map, lint and format; exercises: semver range match, module graph",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "ssr-nextjs",
+     "title": "SPA, SSR, SSG, streaming: HTML được tạo ở đâu",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "ssr-timeline"
+     ],
+     "outline": "render strategies, hydration and mismatch, server components, streaming, cache per route, SEO, when SPA is enough, Next.js as example",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "hieu-nang-web",
+     "title": "Trang nhanh: Core Web Vitals, ảnh, font, đo trước khi sửa",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "ssr-timeline"
+     ],
+     "outline": "LCP INP CLS with web.dev thresholds, field vs lab, critical path, images, fonts, long tasks, budgets, cache headers",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "tiep-can-da-ngu",
+     "title": "Ai cũng dùng được: tiếp cận, đa ngôn ngữ, giờ giấc, Unicode",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "flex-grid"
+     ],
+     "outline": "WCAG 2.2, keyboard, focus, contrast, ARIA last, live regions, i18n, plural, Intl, UTC and time zone, Vietnamese Unicode normalization and search without accents",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "test-giao-dien",
+     "title": "Test giao diện: unit, component, end-to-end",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "event-loop"
+     ],
+     "outline": "test pyramid/trophy, query by role, mock at network, Playwright, flaky tests, wait for state not time, visual tests; exercises: fake timer debounce, wait-until helper",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "thoi-gian-thuc",
+     "title": "Thời gian thực: polling, SSE, WebSocket và kết nối lại",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "realtime-compare"
+     ],
+     "outline": "short/long polling, SSE, WebSocket handshake, heartbeat, reconnect with backoff, resume by last event id, fan-out over many servers, auth and Origin; exercises: SSE hub in Go, reconnect client",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "js"
+     ]
+    },
+    {
+     "id": "offline-pwa",
+     "title": "App vẫn dùng được khi mất mạng: service worker và hàng đợi",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "realtime-compare"
+     ],
+     "outline": "service worker lifecycle, cache strategies, IndexedDB, outbox queue, conflict, update flow, when not",
      "readFrom": [],
      "exercises": [
       "js",
@@ -573,6 +952,179 @@
       "dpa-41"
      ],
      "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "test-tich-hop",
+     "title": "Test tích hợp: database thật, API thật, không chập chờn",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "unit vs integration vs end-to-end, httptest, real database per test, transactions or clean schema, Testcontainers, fakes vs mocks, clocks, flaky causes",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "co-so-du-lieu",
+   "title": "Database sâu cho backend",
+   "level": "Middle",
+   "summary": "Viết SQL khó, hiểu khóa và kế hoạch truy vấn, chọn đúng loại kho dữ liệu, và khôi phục được khi mất.",
+   "lessons": [
+    {
+     "id": "sql-nang-cao",
+     "title": "SQL nâng cao: GROUP BY, window function, CTE",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "aggregate, HAVING, NULL traps, window functions, running totals, top-N per group, CTE, recursive CTE, upsert, anti join",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "sql"
+     ]
+    },
+    {
+     "id": "chuan-hoa",
+     "title": "Thiết kế bảng: chuẩn hóa, ràng buộc và khi nào lặp dữ liệu",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "update anomalies, 1NF-3NF-BCNF by example, keys, FK actions, check, many-to-many, history/price snapshot, soft delete, controlled denormalization",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "sql"
+     ]
+    },
+    {
+     "id": "mvcc-isolation",
+     "title": "Isolation level, MVCC, khóa và deadlock",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "isolation-levels"
+     ],
+     "outline": "dirty/nonrepeatable/phantom/write skew, PostgreSQL levels, snapshot, row locks, SELECT FOR UPDATE, SKIP LOCKED, deadlock order, retry on serialization failure, vacuum",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "toi-uu-truy-van",
+     "title": "Đọc EXPLAIN và sửa truy vấn chậm",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "scan types, selectivity, composite index order, covering, partial, functions on columns, stale statistics, join algorithms, pagination, pg_stat_statements, cost of an index",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "sql"
+     ]
+    },
+    {
+     "id": "orm-pool-migration",
+     "title": "ORM, connection pool và migration không làm sập app",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "what ORM generates, N+1, pool sizing, idle in transaction, pool exhaustion, expand-contract migration, lock_timeout, backfill in batches",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "nosql",
+     "title": "NoSQL: document, key-value, wide-column, graph, time series",
+     "minutes": 45,
+     "scenes": [
+      "hash-ring"
+     ],
+     "sims": [],
+     "outline": "access pattern first, each family with a real product, single-table keys, denormalized writes, consistency options, TTL, when PostgreSQL is enough",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "redis",
+     "title": "Redis ngoài cache: cấu trúc dữ liệu, hết hạn, đuổi khóa",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "lru-eviction"
+     ],
+     "outline": "strings hashes sets sorted sets streams, expiry, eviction policies, atomicity, Lua, persistence RDB/AOF, single thread and slow commands, pub/sub limits, lock caveats",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tim-kiem-toan-van",
+     "title": "Tìm kiếm toàn văn: inverted index, xếp hạng, tiếng Việt",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "inverted-index"
+     ],
+     "outline": "tokenise, normalise accents, inverted index, BM25 idea, fuzzy, facets, sync from database, PostgreSQL FTS vs Elasticsearch",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "sao-luu",
+     "title": "Sao lưu và khôi phục: backup chưa thử là chưa có",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "replication-lag"
+     ],
+     "outline": "RPO/RTO, logical vs physical, WAL archive, PITR, 3-2-1, encryption, restore drill, replica is not backup, ransomware",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "du-lieu-phan-tich",
+     "title": "Báo cáo không làm chậm app: OLTP, OLAP, CDC, ETL",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "btree-lookup"
+     ],
+     "outline": "row vs column store, star schema, ETL/ELT, CDC, late data, materialized view, metric definitions, ClickHouse as example",
+     "readFrom": [],
+     "exercises": [
+      "sql",
       "go"
      ]
     }
@@ -889,6 +1441,339 @@
    ]
   },
   {
+   "id": "bao-mat-ung-dung",
+   "title": "Bảo mật ứng dụng",
+   "level": "Middle",
+   "summary": "Phòng thủ theo OWASP Top 10:2025, API Top 10 và ASVS: từ mô hình mối đe dọa tới xử lý sự cố.",
+   "lessons": [
+    {
+     "id": "bao-mat",
+     "title": "Bảo mật hệ thống: nghĩ như người tấn công để phòng thủ",
+     "minutes": 40,
+     "scenes": [
+      "request-journey"
+     ],
+     "sims": [],
+     "outline": "threat model, OWASP Top 10, injection, IDOR, SSRF, secrets, least privilege, supply chain, audit log; defensive",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "mo-hinh-de-doa",
+     "title": "Mô hình mối đe dọa: STRIDE, ranh giới tin cậy, nhiều lớp",
+     "minutes": 45,
+     "scenes": [
+      "defense-layers"
+     ],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "CIA, assets, actors, data flow diagram, trust boundaries, STRIDE, risk = likelihood x impact, defence in depth, abuse cases, A06 insecure design",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "mat-ma",
+     "title": "Mật mã cho lập trình viên: hash, MAC, mã hóa, chữ ký, khóa",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "envelope-keys"
+     ],
+     "outline": "encode vs hash vs encrypt, SHA-256, HMAC, AES-GCM and nonce, asymmetric, signature, randomness, envelope encryption, key rotation, never roll your own; A04",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tls-pki",
+     "title": "TLS và chứng chỉ: ổ khóa trên trình duyệt chứng minh điều gì",
+     "minutes": 40,
+     "scenes": [
+      "request-journey"
+     ],
+     "sims": [
+      "tcp-http-timeline"
+     ],
+     "outline": "TLS 1.3 handshake, CA chain, SAN, expiry and ACME, HSTS, mTLS, verification must not be disabled; exercises with crypto/x509 in tests",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "xac-thuc-manh",
+     "title": "Xác thực mạnh: MFA, passkey, quên mật khẩu, dò mật khẩu",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "token-bucket"
+     ],
+     "outline": "credential stuffing, throttling, NIST SP 800-63B password advice, TOTP, passkeys/WebAuthn, enumeration, reset tokens, recovery, session fixation; A07",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "oauth-oidc",
+     "title": "OAuth 2, PKCE và OpenID Connect: đăng nhập bằng Google",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "oauth-flow"
+     ],
+     "outline": "roles, authorization code + PKCE, state, nonce, redirect_uri exact match, id token vs access token validation, scopes, SSO and SAML in short, account linking",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "jwt-refresh",
+     "title": "JWT, refresh token và thu hồi phiên",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "oauth-flow"
+     ],
+     "outline": "structure, algorithm allowlist, exp/aud/iss, key id rotation, short access token, refresh rotation and reuse detection, storage in browser, when a session is better",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "phan-quyen",
+     "title": "Phân quyền: RBAC, ABAC, theo quan hệ, nhiều chủ sân",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "access-matrix"
+     ],
+     "outline": "authn vs authz, deny by default, RBAC, ABAC, ReBAC, object/function/property level, multi-tenant row filter, PostgreSQL RLS, test matrix; A01",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "sql"
+     ]
+    },
+    {
+     "id": "injection-sau",
+     "title": "Injection đủ kiểu: SQL, lệnh hệ điều hành, đường dẫn, regex",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "data vs code, parameterised queries, identifiers allowlist, exec without shell, path traversal with os.Root, template injection, unsafe deserialization, ReDoS and RE2, log injection; defensive only; A05",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "xss-csp",
+     "title": "XSS và CSP: không để dữ liệu biến thành script",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "xss-csp"
+     ],
+     "outline": "stored/reflected/DOM, output encoding by context, sanitising HTML, dangerouslySetInnerHTML, CSP nonce and strict-dynamic, Trusted Types, cookies HttpOnly",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "cors-csrf",
+     "title": "Same-origin, CORS, CSRF và header bảo vệ",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "cors-check"
+     ],
+     "outline": "origin vs site, simple and preflight requests, credentials, CORS is not access control, SameSite, CSRF token, Origin/Sec-Fetch-Site check, frame-ancestors, nosniff, referrer policy",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "bao-mat-api",
+     "title": "OWASP API Top 10: mười lỗi API hay gặp nhất",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "access-matrix"
+     ],
+     "outline": "API1-API10:2023 one by one with the control, mass assignment, response over-exposure, resource limits, business flow abuse, inventory, unsafe consumption of partners",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tai-len-file",
+     "title": "Tải file lên an toàn: kiểu file, dung lượng, presigned URL",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "size limits, magic bytes, random names, separate origin, image re-encode, archive bombs, malware scan queue, presigned URL, private download",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cau-hinh-bi-mat",
+     "title": "Cấu hình sai và bí mật bị lộ",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "envelope-keys"
+     ],
+     "outline": "A02 misconfiguration, secure defaults, debug endpoints, error pages, secret stores, env vars limits, rotation without downtime, secret scanning, what to do after a leak",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "file"
+     ]
+    },
+    {
+     "id": "chuoi-cung-ung",
+     "title": "Chuỗi cung ứng: thư viện, build, CI đều có thể bị chèn mã",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "image-layers"
+     ],
+     "outline": "A03 and A08, lockfile, typosquatting, install scripts, SBOM, provenance/SLSA, signing, pin actions by SHA, least privilege CI token, vulnerability triage with govulncheck",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "file"
+     ]
+    },
+    {
+     "id": "gia-co-ha-tang",
+     "title": "Gia cố hạ tầng: IAM, container, network policy, zero trust",
+     "minutes": 45,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [
+      "cidr-subnet"
+     ],
+     "outline": "least privilege IAM, short lived credentials, non-root and read-only container, capabilities, Pod Security Standards, NetworkPolicy, metadata endpoint, zero trust, patching",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "file"
+     ]
+    },
+    {
+     "id": "chong-lam-dung",
+     "title": "Bot, DDoS và lạm dụng: bảo vệ luồng kinh doanh",
+     "minutes": 40,
+     "scenes": [
+      "load-balancer-3d"
+     ],
+     "sims": [
+      "token-bucket"
+     ],
+     "outline": "L3/4 vs L7 DDoS, CDN and WAF limits, rate limit keys, bot signals, slot hoarding, SMS pumping, coupon abuse, step-up, cost caps, false positives",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "log-canh-bao",
+     "title": "Log bảo mật, phát hiện và xử lý ngoại lệ an toàn",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "incident-timeline"
+     ],
+     "outline": "A09 and A10, what to log, never log secrets, tamper evidence with hash chain, detection rules, alert fatigue, fail closed, resource cleanup on error",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "ung-pho-su-co",
+     "title": "Ứng phó sự cố: chặn, sửa, khôi phục và rút kinh nghiệm",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "incident-timeline"
+     ],
+     "outline": "prepare/detect/contain/eradicate/recover (NIST SP 800-61r3), roles, timeline, preserve evidence, communication, blameless postmortem, runbook, action items",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "du-lieu-ca-nhan",
+     "title": "Dữ liệu cá nhân: thu ít, giữ ngắn, xóa được",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "data inventory, minimisation, purpose, consent, retention, deletion through backups and events, pseudonymisation, access log, Vietnam Law on Personal Data Protection 91/2025/QH15 (check current text), not legal advice",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "go"
+     ]
+    },
+    {
+     "id": "kiem-thu-bao-mat",
+     "title": "Kiểm thử bảo mật: ASVS, SAST, DAST, pentest đúng luật",
+     "minutes": 40,
+     "scenes": [
+      "defense-layers"
+     ],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "ASVS 5.0 levels as checklist, security unit tests, SAST/DAST/SCA/fuzzing with go test -fuzz, triage, CVSS basics, permission and scope for pentest, disclosure policy, red/blue team and CTF as practice",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
    "id": "docker-k8s-cloud",
    "title": "Docker, Kubernetes và cloud",
    "level": "Middle",
@@ -1011,6 +1896,70 @@
       "sd1-23",
       "sd1-04"
      ],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "mang-cloud",
+     "title": "Mạng trong cloud: VPC, subnet, CIDR, security group",
+     "minutes": 40,
+     "scenes": [
+      "cloud-datacenter"
+     ],
+     "sims": [
+      "cidr-subnet"
+     ],
+     "outline": "IP and CIDR maths, public and private subnet, route table, NAT, security group vs ACL, private endpoint, VPN, DNS records and TTL",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "terraform-iac",
+     "title": "Terraform: state, plan, drift và module",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "desired state, provider, state file and lock, secrets in state, plan review, drift, modules, import, destroy protection, Ansible contrast",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "file"
+     ]
+    },
+    {
+     "id": "helm-gitops",
+     "title": "Helm, Kustomize và GitOps: cluster đi theo Git",
+     "minutes": 40,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "templates vs overlays, values, release, reconcile loop, Argo CD, sync waves, secrets, rollback by revert, promotion between environments",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "go"
+     ]
+    },
+    {
+     "id": "otel-canh-bao",
+     "title": "OpenTelemetry, Prometheus và trực sự cố",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "incident-timeline"
+     ],
+     "outline": "instrumentation, context propagation, metric types, histogram, cardinality, PromQL basics, SLO burn-rate alerts, runbook, on-call, structured log link by trace id",
+     "readFrom": [],
      "exercises": [
       "go",
       "go"
@@ -1422,6 +2371,21 @@
       "go",
       "go"
      ]
+    },
+    {
+     "id": "kiem-thu-tai",
+     "title": "Kiểm thử tải: tìm điểm gãy trước khách hàng",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "smoke/load/stress/soak/spike, open vs closed model, coordinated omission, percentiles, k6, test data, one change at a time, capacity plan",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
     }
    ]
   },
@@ -1607,20 +2571,409 @@
       "go",
       "sql"
      ]
-    },
+    }
+   ]
+  },
+  {
+   "id": "tu-duy-he-thong",
+   "title": "Tư duy hệ thống và thiết kế",
+   "level": "Senior",
+   "summary": "Nhìn cả hệ thống: vòng phản hồi, ranh giới, đánh đổi. Rồi thiết kế các hệ thống quen thuộc từ đầu.",
+   "lessons": [
     {
-     "id": "bao-mat",
-     "title": "Bảo mật hệ thống: nghĩ như người tấn công để phòng thủ",
-     "minutes": 40,
+     "id": "khung-thiet-ke",
+     "title": "Khung thiết kế hệ thống: từ câu hỏi mơ hồ tới sơ đồ",
+     "minutes": 45,
      "scenes": [
       "request-journey"
      ],
      "sims": [],
-     "outline": "threat model, OWASP Top 10, injection, IDOR, SSRF, secrets, least privilege, supply chain, audit log; defensive",
+     "outline": "clarify, functional and quality needs, estimate, API, data, high level, deep dive, failure, evolution; how to use in an interview and at work; refers to rang-buoc-adr and uoc-luong",
      "readFrom": [],
      "exercises": [
       "go",
-      "sql"
+      "go"
+     ]
+    },
+    {
+     "id": "vong-phan-hoi",
+     "title": "Vòng phản hồi: vì sao hệ thống không tự hồi dù hết tải",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "feedback-loop"
+     ],
+     "outline": "stocks and flows, reinforcing and balancing loops, delay, oscillating autoscaler, metastable failure, bottleneck moves, local optimum, Goodhart, leverage points",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cap-nhat-quan",
+     "title": "CAP, PACELC và các mức nhất quán",
+     "minutes": 45,
+     "scenes": [
+      "leader-election"
+     ],
+     "sims": [
+      "quorum-rw"
+     ],
+     "outline": "what CAP really says, PACELC, linearizable, sequential, causal, session guarantees, eventual; choose per operation; availability maths in series and parallel",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "ddd-ranh-gioi",
+     "title": "DDD chiến lược: ngôn ngữ chung, bounded context, event storming",
+     "minutes": 45,
+     "scenes": [
+      "dependency-rings"
+     ],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "ubiquitous language, subdomains, bounded context, context map, anti-corruption layer, event storming, aggregate boundary, team boundary",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "microservice",
+     "title": "Microservice: khi nào tách, gateway, discovery, service mesh",
+     "minutes": 50,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [
+      "retry-storm"
+     ],
+     "outline": "cost of the network, distributed monolith, own data, API gateway, BFF, discovery, sidecar and mesh, Conway, contract, going back to monolith",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cau-truc-xac-suat",
+     "title": "Bloom filter, HyperLogLog, count-min: sai một chút, nhẹ nghìn lần",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "bloom-filter"
+     ],
+     "outline": "false positive formula, sizing, where it is used, HLL, count-min, when an error is not acceptable",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "ve-kien-truc",
+     "title": "Vẽ và viết kiến trúc: C4, sequence, design doc",
+     "minutes": 35,
+     "scenes": [
+      "dependency-rings"
+     ],
+     "sims": [],
+     "outline": "C4 levels, sequence diagram, legend, design doc sections, review, docs as code, keep docs true, estimates and communicating trade-offs, mentoring; exercise: check a model for undeclared relations",
+     "readFrom": [],
+     "exercises": [
+      "go"
+     ]
+    },
+    {
+     "id": "cai-tao-legacy",
+     "title": "Cải tạo hệ thống cũ: test đặc tả, strangler fig, nợ kỹ thuật",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "characterisation tests, seams, strangler fig, branch by abstraction, shadow traffic, feature flag life cycle, when not to rewrite, debt register",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "chi-phi",
+     "title": "Chi phí cũng là một ràng buộc: tính tiền hệ thống",
+     "minutes": 35,
+     "scenes": [
+      "cloud-datacenter"
+     ],
+     "sims": [],
+     "outline": "unit cost per booking, compute storage egress, idle, reserved vs on demand vs spot, log cost, cost alarms, cheapest design that meets SLO; prices labelled as examples",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-rut-gon-link",
+     "title": "Thiết kế: rút gọn link và mã mời",
+     "minutes": 45,
+     "scenes": [
+      "hash-ring"
+     ],
+     "sims": [
+      "cache-stampede"
+     ],
+     "outline": "requirements, id generation, base62, collision, redirect 301 vs 302, cache, analytics async, abuse, expiry",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-tim-quanh-day",
+     "title": "Thiết kế: tìm sân quanh đây",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "geohash-grid"
+     ],
+     "outline": "geohash, quadtree, S2/H3 in short, boundary cells, haversine, PostGIS, ranking, availability join, caching",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-chat",
+     "title": "Thiết kế: chat và trạng thái online",
+     "minutes": 50,
+     "scenes": [
+      "load-balancer-3d"
+     ],
+     "sims": [
+      "realtime-compare"
+     ],
+     "outline": "connection servers, routing, message order per conversation, delivery and read receipts, offline sync, presence, group fan-out, storage key, end-to-end encryption in short",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-bang-tin",
+     "title": "Thiết kế: bảng tin và fan-out",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "fanout-feed"
+     ],
+     "outline": "fan-out on write vs read, hybrid for big accounts, ranking, cursor, counters, cache, deletes",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-thong-bao",
+     "title": "Thiết kế: thông báo push, email, SMS",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "partition-log"
+     ],
+     "outline": "preferences, templates, priority queues, dedupe, provider failover, quiet hours, SPF DKIM DMARC, bounce, tracking, cost",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "tk-thanh-toan",
+     "title": "Thiết kế: thanh toán, hoàn tiền và đối soát",
+     "minutes": 50,
+     "scenes": [],
+     "sims": [
+      "saga-flow"
+     ],
+     "outline": "payment intent states, webhook truth, idempotency, ledger link, refund, reconciliation, PCI scope by hosted page, disputes; no legal advice",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ai-ung-dung",
+   "title": "AI trong sản phẩm và trong nghề",
+   "level": "Middle",
+   "summary": "Gọi model như gọi một dịch vụ không chắc chắn: kiểm đầu ra, đo chất lượng, giới hạn quyền.",
+   "lessons": [
+    {
+     "id": "llm-goi-api",
+     "title": "Gọi LLM từ backend: token, streaming, đầu ra có cấu trúc",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "llm-agent-loop"
+     ],
+     "outline": "token and context window, sampling, prompt parts, streaming over SSE, structured output and schema validation, timeout, retry, cost and cache; tests use a fake model",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "llm-agent-mcp",
+     "title": "Function calling, agent và MCP",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "llm-agent-loop"
+     ],
+     "outline": "tool schema, loop, stop limits, idempotent tools, approval for side effects, state, MCP roles, workflow vs agent",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "llm-danh-gia",
+     "title": "Đánh giá và vận hành tính năng AI",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "llm-agent-loop"
+     ],
+     "outline": "eval set, code graders, model graders, regression gate, sampling variance, online metrics, fallback, tracing, cost per task, RAG evaluation",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "llm-bao-mat",
+     "title": "Bảo mật LLM: prompt injection và quyền của agent",
+     "minutes": 45,
+     "scenes": [
+      "defense-layers"
+     ],
+     "sims": [
+      "llm-agent-loop"
+     ],
+     "outline": "OWASP LLM Top 10 2025, direct and indirect injection, untrusted output, least privilege, data exfiltration paths, human approval, no secrets in prompt; defensive",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "code-cung-ai",
+     "title": "Viết code cùng AI mà vẫn hiểu code của mình",
+     "minutes": 35,
+     "scenes": [],
+     "sims": [
+      "git-graph"
+     ],
+     "outline": "spec and acceptance tests first, small diffs, context files, review generated code, typical faults, verify, learning vs outsourcing, licence and secret rules",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "du-an",
+   "title": "Dự án tổng hợp",
+   "level": "Senior",
+   "summary": "Ghép mọi thứ lại: làm một tính năng từ database tới giao diện, bảo vệ nó, vận hành nó, rồi thiết kế lại cả hệ thống.",
+   "lessons": [
+    {
+     "id": "da-dat-san",
+     "title": "Dự án 1: tính năng đặt sân từ bảng tới API",
+     "minutes": 90,
+     "scenes": [],
+     "sims": [
+      "double-booking"
+     ],
+     "outline": "schema with constraint, domain rule, service with idempotency, HTTP handler with errors; each exercise is a piece of one feature; ends with a build-it-yourself checklist",
+     "readFrom": [],
+     "exercises": [
+      "sql",
+      "go",
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "da-giao-dien",
+     "title": "Dự án 2: giao diện đặt sân nối với API",
+     "minutes": 90,
+     "scenes": [],
+     "sims": [
+      "mvc-flow"
+     ],
+     "outline": "API client with timeout and typed errors, reducer for the booking screen, reconnecting availability; accessibility and test checklist; deploy checklist",
+     "readFrom": [],
+     "exercises": [
+      "js",
+      "js",
+      "js"
+     ]
+    },
+    {
+     "id": "da-phong-thu",
+     "title": "Dự án 3: rà và vá một dịch vụ nhiều lỗ hổng",
+     "minutes": 90,
+     "scenes": [
+      "defense-layers"
+     ],
+     "sims": [
+      "threat-dfd"
+     ],
+     "outline": "given a small local vulnerable service written for the lesson, find and fix access control, injection, mass assignment, weak session, missing limits; write a finding report; only on own code",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "da-van-hanh",
+     "title": "Dự án 4: đóng gói, triển khai, theo dõi, diễn tập sự cố",
+     "minutes": 90,
+     "scenes": [
+      "k8s-cluster"
+     ],
+     "sims": [
+      "rolling-update"
+     ],
+     "outline": "Dockerfile, deployment with probes and limits, SLO burn alert calculation, game day plan, rollback",
+     "readFrom": [],
+     "exercises": [
+      "file",
+      "file",
+      "go"
      ]
     },
     {

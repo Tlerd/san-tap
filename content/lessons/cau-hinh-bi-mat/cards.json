@@ -1,0 +1,7 @@
+[
+  { "front": "*Secure default* nghĩa là gì?", "back": "Không cấu hình gì thì hệ thống ở trạng thái **đóng**: debug tắt, thiếu bí mật thì không chạy." },
+  { "front": "Xoay khóa ký không gián đoạn gồm những giai đoạn nào?", "back": "Thêm khóa mới, ký bằng khóa mới mà vẫn kiểm cả hai, chờ hết hạn token cũ, bỏ khóa cũ." },
+  { "front": "Khóa bị lộ. Vì sao xóa commit không đủ?", "back": "Bản sao đã ra ngoài (clone, cache, người đã đọc). Chỉ **thu hồi và đổi** khóa mới làm nó vô dụng." },
+  { "front": "Trong mã hóa phong bì, xoay master key tốn gì?", "back": "Chỉ gói lại các khóa dữ liệu. Không phải mã hóa lại bản ghi." },
+  { "front": "Ba đường lộ của biến môi trường?", "back": "Process con thừa hưởng, công cụ xem process và bản chụp bộ nhớ, log in cấu hình." }
+]

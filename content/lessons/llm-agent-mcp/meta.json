@@ -1,0 +1,18 @@
+{
+  "summary": "Model chỉ đề nghị, code của bạn mới chạy: vòng agent có trần, công cụ chạy lại được, người duyệt, và MCP để cắm công cụ vào nhiều ứng dụng.",
+  "goals": [
+    "Sau bài này bạn viết được vòng gọi công cụ có kiểm đầu vào, trả lỗi cho model và dừng được.",
+    "Bạn làm một hành động có tác dụng phụ không chạy hai lần, và không chạy khi chưa được duyệt.",
+    "Bạn phân biệt được host, client, server của MCP, và biết khi nào chỉ cần workflow."
+  ],
+  "sources": [
+    { "title": "Claude Platform Docs: How tool use works (đọc ngày 2026-12-25)", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/how-tool-use-works", "kind": "docs" },
+    { "title": "Claude Platform Docs: Handle tool calls", "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/handle-tool-calls", "kind": "docs" },
+    { "title": "Model Context Protocol 2026-07-28: Architecture", "url": "https://modelcontextprotocol.io/specification/2026-07-28/architecture", "kind": "docs" },
+    { "title": "Model Context Protocol 2026-07-28: Tools", "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools", "kind": "docs" },
+    { "title": "Model Context Protocol 2026-07-28: Streamable HTTP", "url": "https://modelcontextprotocol.io/specification/2026-07-28/basic/transports/streamable-http", "kind": "docs" },
+    { "title": "Anthropic: Building effective agents", "url": "https://www.anthropic.com/engineering/building-effective-agents", "kind": "docs" },
+    { "title": "mcp.service.ts", "url": "apps/api/src/modules/mcp/mcp.service.ts", "kind": "monsport" },
+    { "title": "mcp.controller.ts", "url": "apps/api/src/modules/mcp/mcp.controller.ts", "kind": "monsport" }
+  ]
+}

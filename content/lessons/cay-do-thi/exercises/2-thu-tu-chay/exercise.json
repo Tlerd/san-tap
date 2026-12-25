@@ -1,0 +1,10 @@
+{
+  "title": "Xếp thứ tự các bước phụ thuộc nhau",
+  "kind": "go", "file": "order.go", "lang": "go", "level": 3,
+  "prompt": "`needs[\"booking\"] = []string{\"court\", \"user\"}` nghĩa là bước `booking` phải chạy sau `court` và `user`.\n\nViết `Order(needs)` trả mọi bước theo thứ tự hợp lệ:\n\n- Một bước chỉ xuất hiện trong danh sách cần (không là khóa) vẫn phải có trong kết quả.\n- Mỗi bước đúng một lần, kể cả khi danh sách cần lặp tên.\n- Khi nhiều bước cùng sẵn sàng, lấy tên **nhỏ nhất theo bảng chữ cái** trước, để kết quả luôn giống nhau.\n- Có vòng thì trả lỗi.\n\nĐọc Go: `errors.New(\"...\")` tạo lỗi. `slices.Sort(list)` sắp xếp. Duyệt map cho thứ tự ngẫu nhiên.",
+  "hints": [
+    "Trước hết gom mọi tên bước vào một map, kể cả tên chỉ đứng trong danh sách cần.",
+    "Lặp: trong các bước chưa xong, tìm những bước mà mọi thứ nó cần đã xong. Sắp chúng, lấy **một** cái đầu tiên, đánh dấu xong. Không tìm được cái nào thì có vòng.",
+    "Vòng ngoài `for len(out) < len(all)`. Bên trong tìm `best := \"\"`: với mỗi tên chưa `done`, kiểm mọi `d := range needs[name]` đều `done`, rồi giữ tên nhỏ nhất. `best == \"\"` thì `return nil, errors.New(\"có vòng\")`."
+  ]
+}

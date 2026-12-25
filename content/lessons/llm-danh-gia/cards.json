@@ -1,0 +1,8 @@
+[
+  { "front": "Task, trial, grader là gì?", "back": "Tình huống test, một lần chạy của nó, và phần chấm." },
+  { "front": "Lấy task cho bộ eval từ đâu trước?", "back": "Từ **lỗi thật** và câu hỏi thật. Vài chục ca là khởi đầu được." },
+  { "front": "Với agent, nên chấm gì?", "back": "**Kết quả trong hệ thống**, không chỉ lời nói cuối." },
+  { "front": "50 task đạt 90%: sai số 95% cỡ nào?", "back": "Khoảng **±8 điểm**. Chênh vài điểm chưa nói lên gì." },
+  { "front": "Ca an toàn đạt 9/10 trial, qua cổng không?", "back": "Không. Ca an toàn phải đạt **mọi** trial." },
+  { "front": "Đo tiền của tính năng AI theo đơn vị nào?", "back": "Tiền trên mỗi **việc thành công**." }
+]

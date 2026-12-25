@@ -1,0 +1,8 @@
+[
+  { "front": "Trong function calling, ai thực thi công cụ?", "back": "**Code của bạn**. Model chỉ đề nghị tên công cụ và đầu vào." },
+  { "front": "Vì sao schema công cụ không nên có `userId`?", "back": "Danh tính lấy từ phiên đăng nhập. Model điền được thì model chọn làm thay ai cũng được." },
+  { "front": "Bốn hàng rào quanh vòng agent?", "back": "Trần lượt và tiền, kiểm quyền trong công cụ, idempotent, người duyệt." },
+  { "front": "Khóa chống hoàn tiền hai lần nên gắn với gì?", "back": "Với **ý định** (đơn nào, việc gì), không với id của một lần gọi." },
+  { "front": "Ba vai của MCP?", "back": "**Host** chứa model, **client** nối một server, **server** cung cấp công cụ." },
+  { "front": "Workflow khác agent ở đâu?", "back": "Workflow: code định bước. Agent: model tự chọn bước tiếp." }
+]

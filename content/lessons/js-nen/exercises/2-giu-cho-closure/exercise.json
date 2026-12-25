@@ -1,0 +1,10 @@
+{
+  "title": "Giữ chỗ 5 phút, gọi được từ đâu cũng đúng",
+  "kind": "js", "file": "holds.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Khách chọn khung giờ thì được giữ chỗ một lúc trước khi trả tiền.\n\nViết `createHolds(now, ttl)`, trả object có ba hàm:\n\n- `hold(slot, user)`: giữ chỗ tới `now() + ttl`. Trả `false` khi **người khác** đang giữ còn hạn, ngược lại `true`. Chính chủ gọi lại thì gia hạn.\n- `release(slot, user)`: chỉ người đang giữ mới bỏ được. Trả `true` nếu đã bỏ.\n- `holder(slot)`: tên người đang giữ còn hạn, hoặc `null`.\n\nĐúng mốc hết hạn thì coi là **đã hết**. Giao diện sẽ truyền thẳng `holds.hold` làm callback, nên hàm phải chạy khi tách khỏi object. Hai kho tạo riêng không dùng chung dữ liệu, và không ai bên ngoài sửa được dữ liệu trong kho.",
+  "hints": [
+    "Đặt `const holds = new Map()` **bên trong** `createHolds`, không đặt ở đầu module.",
+    "Đừng dùng `this`. Khai báo ba hàm bên trong `createHolds` rồi `return { hold, release, holder }`.",
+    "`holder`: `const h = holds.get(slot); return h && now() < h.until ? h.user : null;`. Hai hàm kia gọi lại `holder`."
+  ]
+}

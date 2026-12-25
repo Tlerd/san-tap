@@ -1,0 +1,8 @@
+[
+  { "front": "Access pattern là gì, và vì sao viết trước?", "back": "Một câu đọc/ghi cụ thể kèm tần suất. Khóa trong NoSQL được thiết kế **cho** các câu đó." },
+  { "front": "Một truy vấn rẻ trong DynamoDB trông thế nào?", "back": "**Một** partition key và **một đoạn** sort key liền nhau." },
+  { "front": "Hot partition là gì?", "back": "Phần lớn tải dồn vào một partition key, ví dụ khóa theo ngày." },
+  { "front": "Chép dữ liệu (denormalize) đổi cái gì lấy cái gì?", "back": "Đọc nhanh, đổi lấy **nhiều lượt ghi** và việc giữ các bản khớp nhau." },
+  { "front": "Bẫy của TTL?", "back": "Xóa **trễ**. Phải tự so `expiresAt` khi đọc và khi ghi." },
+  { "front": "Khi nào `R + W > N` giúp gì?", "back": "Tập đọc và tập ghi chung ít nhất một bản sao." }
+]

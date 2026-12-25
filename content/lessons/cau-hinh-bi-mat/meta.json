@@ -1,0 +1,18 @@
+{
+  "summary": "Vì sao một thiết lập mặc định hay một file bí mật đặt nhầm chỗ đủ làm lộ cả hệ thống, và cách xoay khóa mà không dừng app.",
+  "goals": [
+    "Sau bài này bạn viết được cấu hình từ chối khởi động khi thiếu bí mật hoặc khi còn bật chế độ gỡ lỗi.",
+    "Bạn chọn được cách đưa bí mật vào app và nói được giới hạn của biến môi trường.",
+    "Bạn xoay được khóa ký mà người đang đăng nhập không bị đá ra, và biết làm gì ngay khi lộ khóa."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025 A02 Security Misconfiguration", "url": "https://owasp.org/Top10/2025/A02_2025-Security_Misconfiguration/", "kind": "docs" },
+    { "title": "OWASP ASVS 5.0.0, V13 Configuration", "url": "https://raw.githubusercontent.com/OWASP/ASVS/v5.0.0/5.0/en/0x22-V13-Configuration.md", "kind": "docs" },
+    { "title": "OWASP Secrets Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "Go: package net/http/pprof", "url": "https://pkg.go.dev/net/http/pprof", "kind": "docs" },
+    { "title": "GitHub: Removing sensitive data from a repository", "url": "https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository", "kind": "docs" },
+    { "title": "GitHub: About push protection", "url": "https://docs.github.com/en/code-security/concepts/secret-security/about-push-protection", "kind": "docs" },
+    { "title": "otp-config.ts", "url": "apps/api/src/modules/otp/otp-config.ts", "kind": "monsport" },
+    { "title": "ci.yml", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

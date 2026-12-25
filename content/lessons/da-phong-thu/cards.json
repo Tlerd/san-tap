@@ -1,0 +1,7 @@
+[
+  { "front": "Chỉ được thử bảo mật trên hệ thống nào?", "back": "Code của mình, hoặc nơi được cho phép bằng **văn bản**." },
+  { "front": "Mass assignment là gì, chặn ra sao?", "back": "Đổ cả body vào bản ghi. Dùng **kiểu đầu vào riêng** và từ chối field lạ." },
+  { "front": "Bốn điểm rà của phiên?", "back": "Token ngẫu nhiên, hạn kiểm ở server, đăng xuất xóa ở server, token mới khi đăng nhập." },
+  { "front": "Khi nào một phát hiện được đóng?", "back": "Test **đỏ trước khi vá, xanh sau khi vá**, và đã rà chỗ tương tự." },
+  { "front": "Tên cột trong `ORDER BY` từ người dùng thì làm gì?", "back": "Chọn từ **danh sách cho phép** trong code, lạ thì từ chối." }
+]

@@ -1,0 +1,7 @@
+[
+  { "front": "Bloom filter sai theo hướng nào?", "back": "Chỉ **false positive**: nói \"có thể có\" cho thứ chưa thêm. Không bao giờ sót." },
+  { "front": "Sai 1% cần bao nhiêu bit mỗi khóa, mấy hàm hash?", "back": "Khoảng **9,6 bit** và **7** hàm hash." },
+  { "front": "Vì sao Bloom filter thường không xóa được?", "back": "Các khóa dùng chung bit. Tắt bit của khóa này có thể làm mất khóa khác." },
+  { "front": "HyperLogLog trả lời câu hỏi gì?", "back": "Có bao nhiêu giá trị **khác nhau**, với bộ nhớ cố định (Redis: tối đa 12 KB, sai 0,81%)." },
+  { "front": "Vì sao count-min lấy **min** của các hàng?", "back": "Va chạm chỉ cộng thêm, nên ô nhỏ nhất gần số thật nhất." }
+]

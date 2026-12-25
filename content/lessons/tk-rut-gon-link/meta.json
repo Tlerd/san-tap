@@ -1,0 +1,16 @@
+{
+  "summary": "Một bài thiết kế trọn vẹn: từ yêu cầu và con số tới cách sinh mã, chuyển hướng, cache, đếm lượt bấm và chống lạm dụng.",
+  "goals": [
+    "Sau bài này bạn đi được từ yêu cầu tới ước lượng, API, dữ liệu và các điểm hỏng của một hệ thống nhỏ.",
+    "Bạn chọn cách sinh mã theo rủi ro trùng và đoán được, và tính được độ dài mã.",
+    "Bạn chọn đúng mã chuyển hướng, cache đúng hạn và đếm lượt bấm mà không làm chậm người dùng."
+  ],
+  "sources": [
+    { "title": "RFC 9110: HTTP Semantics, Redirection 3xx", "url": "https://www.rfc-editor.org/rfc/rfc9110.html#name-redirection-3xx", "kind": "docs" },
+    { "title": "RFC 9111: HTTP Caching", "url": "https://www.rfc-editor.org/rfc/rfc9111.html", "kind": "docs" },
+    { "title": "RFC 4648: Base Encodings", "url": "https://www.rfc-editor.org/rfc/rfc4648.html", "kind": "docs" },
+    { "title": "Go: crypto/rand", "url": "https://pkg.go.dev/crypto/rand", "kind": "docs" },
+    { "title": "OWASP: Unvalidated Redirects and Forwards Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Unvalidated_Redirects_and_Forwards_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "access-tokens.service.ts của MONSPORT", "url": "apps/api/src/modules/access-tokens/access-tokens.service.ts", "kind": "monsport" }
+  ]
+}

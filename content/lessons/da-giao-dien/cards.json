@@ -1,0 +1,7 @@
+[
+  { "front": "`fetch` reject khi nào?", "back": "Khi không có trả lời HTTP (mạng, CORS, bị abort). Status 4xx, 5xx vẫn resolve." },
+  { "front": "Timeout của lệnh ghi nghĩa là gì?", "back": "Chưa biết kết quả. Kiểm lại, hoặc gửi lại cùng idempotency key." },
+  { "front": "Reducer không được làm gì?", "back": "Gọi mạng, đọc giờ, sinh số ngẫu nhiên, sửa state cũ." },
+  { "front": "Mất kết nối thì xử lý danh sách đang hiện thế nào?", "back": "Giữ, đánh dấu có thể đã cũ, và tải lại khi nối lại." },
+  { "front": "Vì sao vẫn phải xử lý 409 dù danh sách tự làm mới?", "back": "Danh sách luôn trễ một chút. Chỉ server biết ai tới trước." }
+]

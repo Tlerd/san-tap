@@ -1,0 +1,10 @@
+{
+  "title": "Đóng vai authorization server: code, PKCE, redirect_uri",
+  "kind": "go", "file": "authz.go", "lang": "go", "level": 3,
+  "prompt": "Viết hai thao tác của authorization server. `Redirects` là địa chỉ đã đăng ký theo `client_id`.\n\n`Authorize(clientID, redirectURI, challenge)` trả code ngẫu nhiên. Trả `ErrInvalidRequest` khi client lạ, `redirectURI` không **khớp chính xác** một địa chỉ đã đăng ký, hoặc thiếu challenge. Code sống **60 giây** (số của bài).\n\n`Token(clientID, redirectURI, code, verifier)` trả access token, hoặc `ErrInvalidGrant` khi: code không có, đã dùng, quá hạn; client hay redirect khác lúc xin; `base64url(SHA256(verifier))` khác challenge. Code bị **dùng hết** ngay ở lần thử đầu, kể cả thử sai.",
+  "hints": [
+    "Lưu `map[string]grant` với `clientID`, `redirectURI`, `challenge`, `expires`. Code và token lấy từ `rand.Text()`.",
+    "`slices.Contains(s.Redirects[clientID], redirectURI)` là so chính xác. `base64.RawURLEncoding` không có đệm.",
+    "Trong `Token`: lấy grant rồi `delete` ngay, sau đó mới kiểm điều kiện. So challenge bằng `subtle.ConstantTimeCompare`."
+  ]
+}

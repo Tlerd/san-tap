@@ -1,0 +1,7 @@
+[
+  { "front": "Mô hình đóng và mở khác nhau ở đâu?", "back": "Đóng: chờ trả lời rồi mới gửi tiếp. Mở: gửi theo tốc độ đặt trước." },
+  { "front": "Coordinated omission là gì?", "back": "Công cụ gửi chậm lại đúng lúc server chậm, nên **thiếu mẫu** ở đoạn tệ nhất." },
+  { "front": "Soak test tìm loại lỗi nào?", "back": "Rò bộ nhớ, rò kết nối, đầy đĩa: thứ chỉ lộ sau nhiều giờ." },
+  { "front": "Vì sao p99 có thể đẹp lên khi hệ thống hỏng?", "back": "Request lỗi trả về rất nhanh. Phải xem cả tỉ lệ lỗi và goodput." },
+  { "front": "Công thức số instance từ điểm gãy?", "back": "⌈đỉnh / (sức một instance × mức dùng)⌉, cộng phần dự phòng." }
+]

@@ -1,0 +1,22 @@
+{
+  "summary": "Cách một nhóm đưa thay đổi vào main an toàn: nhánh ngắn, pull request nhỏ, review, lời nhắn commit và số phiên bản.",
+  "goals": [
+    "Sau bài này bạn chia được một tính năng thành các pull request nhỏ, mỗi cái review được.",
+    "Bạn viết được lời nhắn commit nói rõ cái gì và vì sao, và review theo danh sách kiểm.",
+    "Bạn tính được số phiên bản tiếp theo từ các commit, và tìm được nguồn gốc một dòng code lạ."
+  ],
+  "sources": [
+    { "title": "Google Engineering Practices: Small CLs", "url": "https://google.github.io/eng-practices/review/developer/small-cls.html", "kind": "docs" },
+    { "title": "Google Engineering Practices: What to look for in a code review", "url": "https://google.github.io/eng-practices/review/reviewer/looking-for.html", "kind": "docs" },
+    { "title": "DORA: Trunk-based development", "url": "https://dora.dev/capabilities/trunk-based-development/", "kind": "docs" },
+    { "title": "Pro Git: Branching Workflows", "url": "https://git-scm.com/book/en/v2/Git-Branching-Branching-Workflows", "kind": "book" },
+    { "title": "git commit", "url": "https://git-scm.com/docs/git-commit", "kind": "docs" },
+    { "title": "git tag", "url": "https://git-scm.com/docs/git-tag", "kind": "docs" },
+    { "title": "git blame", "url": "https://git-scm.com/docs/git-blame", "kind": "docs" },
+    { "title": "git log", "url": "https://git-scm.com/docs/git-log", "kind": "docs" },
+    { "title": "GitHub Docs: About protected branches", "url": "https://docs.github.com/en/repositories/configuring-branches-and-merges-in-your-repository/managing-protected-branches/about-protected-branches", "kind": "docs" },
+    { "title": "Semantic Versioning 2.0.0", "url": "https://semver.org/", "kind": "docs" },
+    { "title": "Conventional Commits 1.0.0", "url": "https://www.conventionalcommits.org/en/v1.0.0/", "kind": "docs" },
+    { "title": "merge.mjs", "url": "scripts/merge.mjs", "kind": "monsport" }
+  ]
+}

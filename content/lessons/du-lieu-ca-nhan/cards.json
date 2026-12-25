@@ -1,0 +1,7 @@
+[
+  { "front": "Dữ liệu đã **mã hóa** và đã **khử nhận dạng** khác nhau thế nào theo Luật 91/2025?", "back": "Đã mã hóa vẫn là dữ liệu cá nhân (Điều 12). Đã khử nhận dạng thì không còn là (Điều 2)." },
+  { "front": "Đồng ý theo Điều 9 cần gì?", "back": "Tự nguyện, biết rõ, theo từng mục đích, không kèm điều kiện khác. Im lặng không tính." },
+  { "front": "Làm sao giữ lời hứa xóa sau khi khôi phục backup?", "back": "Giữ sổ xóa (id, thời điểm) ở nơi riêng và áp lại trước khi mở cho người dùng." },
+  { "front": "Hạn báo cơ quan chuyên trách khi có vi phạm có thể gây hại?", "back": "Chậm nhất 72 giờ từ khi phát hiện (Điều 23). Kiểm ngày 25/12/2026, không phải tư vấn pháp lý." },
+  { "front": "Câu hỏi đầu tiên cho mỗi trường dữ liệu?", "back": "Thu để làm gì? Không trả lời được thì đừng thu." }
+]

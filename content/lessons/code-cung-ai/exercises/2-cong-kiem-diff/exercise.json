@@ -1,0 +1,10 @@
+{
+  "title": "Cổng kiểm diff trước khi review",
+  "kind": "go", "file": "gate.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Check(changes, allowed, maxLines)` trả các cảnh báo cho một thay đổi của agent. Mỗi cảnh báo là chuỗi `\"mã đường-dẫn\"`:\n\n- `scope p`: đường dẫn `p` không được phép. Một mục trong `allowed` kết thúc bằng `/` cho phép mọi file bên trong. Mục khác phải khớp chính xác.\n- `test p`: file có đuôi `_test.go` bị xóa dòng, hoặc được thêm dòng chứa `t.Skip`.\n- `secret p`: một dòng **được thêm** chứa `password=`, `token=` hoặc `PRIVATE KEY` (không phân biệt hoa thường).\n\nThêm cảnh báo `size` (không kèm đường dẫn) khi tổng số dòng thêm và bớt vượt `maxLines`.\n\nMỗi cảnh báo xuất hiện tối đa một lần cho mỗi file. Kết quả **sắp theo bảng chữ cái**. Đây chỉ là lưới lọc thô, không thay cho việc đọc diff.\n\nĐọc Go: `strings.HasSuffix`, `strings.HasPrefix`, `strings.Contains`, `strings.ToLower`, `slices.Sort`.",
+  "hints": [
+    "Đi qua từng `Change`, tính ba cảnh báo độc lập, và cộng số dòng vào một tổng.",
+    "`allowed` khớp khi `p == a`, hoặc `a` kết thúc bằng `/` và `p` bắt đầu bằng `a`. Với secret, đổi cả dòng sang chữ thường rồi tìm `private key`.",
+    "Dùng một biến `bool` cho mỗi cảnh báo trong một file, rồi `append` sau vòng duyệt dòng để không bị lặp."
+  ]
+}

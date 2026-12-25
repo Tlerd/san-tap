@@ -1,0 +1,22 @@
+{
+  "summary": "Cắm thiết bị đo vào API, giữ một trace id xuyên qua các dịch vụ, tính p99 từ histogram và báo động sao cho người trực còn muốn nghe.",
+  "goals": [
+    "Sau bài này bạn truyền được trace context qua HTTP và nối log với trace bằng trace id.",
+    "Bạn chọn đúng loại metric, tránh nổ cardinality, và đọc được p99 từ histogram bằng PromQL.",
+    "Bạn viết được cảnh báo burn rate nhiều cửa sổ kèm runbook, và biết làm gì khi bị gọi."
+  ],
+  "sources": [
+    { "title": "OpenTelemetry: Context propagation", "url": "https://opentelemetry.io/docs/concepts/context-propagation/", "kind": "docs" },
+    { "title": "OpenTelemetry: Go instrumentation", "url": "https://opentelemetry.io/docs/languages/go/instrumentation/", "kind": "docs" },
+    { "title": "OpenTelemetry Collector", "url": "https://opentelemetry.io/docs/collector/", "kind": "docs" },
+    { "title": "W3C Trace Context", "url": "https://www.w3.org/TR/trace-context/", "kind": "docs" },
+    { "title": "Prometheus: Metric types", "url": "https://prometheus.io/docs/concepts/metric_types/", "kind": "docs" },
+    { "title": "Prometheus: Metric and label naming", "url": "https://prometheus.io/docs/practices/naming/", "kind": "docs" },
+    { "title": "Prometheus: Query functions", "url": "https://prometheus.io/docs/prometheus/latest/querying/functions/", "kind": "docs" },
+    { "title": "Prometheus: Alerting rules", "url": "https://prometheus.io/docs/prometheus/latest/configuration/alerting_rules/", "kind": "docs" },
+    { "title": "Google SRE Workbook: Alerting on SLOs", "url": "https://sre.google/workbook/alerting-on-slos/", "kind": "book" },
+    { "title": "Google SRE Book: Being On-Call", "url": "https://sre.google/sre-book/being-on-call/", "kind": "book" },
+    { "title": "Google SRE Book: Managing Incidents", "url": "https://sre.google/sre-book/managing-incidents/", "kind": "book" },
+    { "title": "push.service.ts của MONSPORT", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "summary": "Git lưu gì bên trong, merge và rebase khác nhau ra sao, và cách lấy lại commit tưởng đã mất.",
+  "goals": [
+    "Sau bài này bạn giải thích được commit, branch và HEAD là gì, và một lệnh git làm thay đổi cái nào.",
+    "Bạn tìm được merge base của hai commit và biết khi nào git fast-forward, khi nào tạo merge commit.",
+    "Bạn chọn được cách hoàn tác không làm mất việc: revert, reset hay reflog."
+  ],
+  "sources": [
+    { "title": "Pro Git: Git Objects", "url": "https://git-scm.com/book/en/v2/Git-Internals-Git-Objects", "kind": "book" },
+    { "title": "git merge", "url": "https://git-scm.com/docs/git-merge", "kind": "docs" },
+    { "title": "git merge-base", "url": "https://git-scm.com/docs/git-merge-base", "kind": "docs" },
+    { "title": "git rebase", "url": "https://git-scm.com/docs/git-rebase", "kind": "docs" },
+    { "title": "git reset", "url": "https://git-scm.com/docs/git-reset", "kind": "docs" },
+    { "title": "git restore", "url": "https://git-scm.com/docs/git-restore", "kind": "docs" },
+    { "title": "git revert", "url": "https://git-scm.com/docs/git-revert", "kind": "docs" },
+    { "title": "git reflog", "url": "https://git-scm.com/docs/git-reflog", "kind": "docs" },
+    { "title": "git stash", "url": "https://git-scm.com/docs/git-stash", "kind": "docs" },
+    { "title": "git push", "url": "https://git-scm.com/docs/git-push", "kind": "docs" },
+    { "title": "ci.yml", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

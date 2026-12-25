@@ -1,0 +1,21 @@
+{
+  "summary": "TLS 1.3, chuỗi chứng chỉ, tên miền, hạn dùng, HSTS và mTLS: ổ khóa chứng minh gì và không chứng minh gì.",
+  "goals": [
+    "Sau bài này bạn nói được ổ khóa trên trình duyệt bảo đảm điều gì và không bảo đảm điều gì.",
+    "Bạn đọc được lỗi x509 và biết thiếu chứng chỉ trung gian, sai tên hay hết hạn.",
+    "Bạn lên kế hoạch tự động gia hạn khi hạn chứng chỉ ngày càng ngắn.",
+    "Bạn cấu hình mTLS trong Go mà không tắt kiểm tra."
+  ],
+  "sources": [
+    { "title": "RFC 8446: The Transport Layer Security (TLS) Protocol Version 1.3", "url": "https://www.rfc-editor.org/rfc/rfc8446", "kind": "docs" },
+    { "title": "RFC 5280: X.509 Certificate and CRL Profile", "url": "https://www.rfc-editor.org/rfc/rfc5280", "kind": "docs" },
+    { "title": "RFC 9525: Service Identity in TLS", "url": "https://www.rfc-editor.org/rfc/rfc9525", "kind": "docs" },
+    { "title": "RFC 8555: Automatic Certificate Management Environment (ACME)", "url": "https://www.rfc-editor.org/rfc/rfc8555", "kind": "docs" },
+    { "title": "RFC 6797: HTTP Strict Transport Security", "url": "https://www.rfc-editor.org/rfc/rfc6797", "kind": "docs" },
+    { "title": "CA/Browser Forum: TLS Baseline Requirements (mục 6.3.2)", "url": "https://cabforum.org/working-groups/server/baseline-requirements/requirements/", "kind": "docs" },
+    { "title": "Let's Encrypt: Decreasing Certificate Lifetimes to 45 Days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45", "kind": "docs" },
+    { "title": "Gói crypto/x509", "url": "https://pkg.go.dev/crypto/x509", "kind": "docs" },
+    { "title": "Gói crypto/tls", "url": "https://pkg.go.dev/crypto/tls", "kind": "docs" },
+    { "title": "security-headers.ts", "url": "apps/api/src/security-headers.ts", "kind": "monsport" }
+  ]
+}

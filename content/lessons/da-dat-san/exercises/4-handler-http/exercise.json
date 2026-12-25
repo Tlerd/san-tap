@@ -1,0 +1,10 @@
+{
+  "title": "Mảnh 4: handler HTTP đúng hợp đồng",
+  "kind": "go", "file": "handler.go", "lang": "go", "level": 2,
+  "prompt": "Viết `ServeHTTP` cho `POST /bookings`, theo thứ tự:\n\n1. `User(r)` không được: `401 UNAUTHENTICATED`.\n2. Header `Idempotency-Key` trống: `400 NO_KEY`.\n3. Đọc tối đa 1024 byte JSON, không nhận field lạ. Quá cỡ: `413 TOO_LARGE`. Hỏng: `400 BAD_BODY`.\n4. Gọi `Book`. `ErrInvalid`: `422 INVALID_TIME`. `ErrKeyReused`: `422 KEY_REUSED`. `ErrTaken`: `409 SLOT_TAKEN`. Lỗi khác: `500 INTERNAL`, không lộ chi tiết.\n5. Thành công, kể cả gửi lại: `201`, header `Location: /bookings/{id}`, body là đơn dạng JSON.\n\nBody lỗi là `{\"code\":\"...\"}` với `Content-Type: application/problem+json`. Lỗi `Book` có thể được bọc thêm.",
+  "hints": [
+    "Viết `fail(w, status, code)` đặt header, gọi `WriteHeader`, rồi mã hóa `map[string]string{\"code\": code}`.",
+    "`r.Body = http.MaxBytesReader(w, r.Body, 1024)`, rồi `json.NewDecoder` với `DisallowUnknownFields`. Nhận ra quá cỡ bằng `errors.As(err, &tooBig)` với `var tooBig *http.MaxBytesError`.",
+    "Dùng `switch` với `errors.Is`. Đặt `Location` trước `WriteHeader(201)`."
+  ]
+}

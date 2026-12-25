@@ -1,0 +1,15 @@
+{
+  "summary": "Không chặn được hết prompt injection, nên thiết kế để một model bị xúi vẫn không làm được việc lớn: quyền tối thiểu, đầu ra không tin được, chặn đường rò, người duyệt.",
+  "goals": [
+    "Sau bài này bạn phân biệt injection trực tiếp và gián tiếp, và chỉ ra được đường rò dữ liệu trong thiết kế của mình.",
+    "Bạn đặt được quyền và duyệt trong code, không trông vào prompt.",
+    "Bạn lọc được đầu ra của model trước khi hiển thị và viết test cho hàng rào đó."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10 for LLM Applications, bản 2025 (đọc ngày 2026-12-25)", "url": "https://genai.owasp.org/llm-top-10/", "kind": "docs" },
+    { "title": "OWASP LLM01:2025 Prompt Injection", "url": "https://genai.owasp.org/llmrisk/llm01-prompt-injection/", "kind": "docs" },
+    { "title": "Claude Platform Docs: Mitigate jailbreaks and prompt injections", "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/mitigate-jailbreaks", "kind": "docs" },
+    { "title": "Model Context Protocol 2026-07-28: Tools", "url": "https://modelcontextprotocol.io/specification/2026-07-28/server/tools", "kind": "docs" },
+    { "title": "mcp.service.ts", "url": "apps/api/src/modules/mcp/mcp.service.ts", "kind": "monsport" }
+  ]
+}

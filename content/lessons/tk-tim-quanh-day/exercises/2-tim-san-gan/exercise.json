@@ -1,0 +1,10 @@
+{
+  "title": "Lọc đúng, xếp hạng, rồi mới hỏi giờ trống",
+  "kind": "go", "file": "nearby.go", "lang": "go", "level": 2,
+  "prompt": "- `Haversine(a, b)`: khoảng cách **mét** giữa hai điểm, `R = 6371000`.\n- `Nearby(candidates, q, radius, limit, free)`: giữ các sân trong bán kính (kể cả đúng bằng), xếp gần trước, bằng nhau thì id nhỏ trước, rồi trả tối đa `limit` sân mà `free(id)` là `true`.\n\n`free` là truy vấn lịch đặt, rất tốn: chỉ gọi cho sân trong bán kính, theo đúng thứ tự xếp hạng, và dừng ngay khi đủ `limit`.",
+  "hints": [
+    "Đổi độ sang radian bằng `x * math.Pi / 180` trước khi đưa vào `math.Sin` và `math.Cos`.",
+    "Tạo slice kết quả kèm khoảng cách, lọc theo bán kính, `slices.SortFunc`, rồi mới duyệt để gọi `free`.",
+    "Trong vòng duyệt: nếu `len(out) == limit` thì `break` trước khi gọi `free`."
+  ]
+}

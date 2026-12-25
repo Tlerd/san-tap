@@ -1,0 +1,19 @@
+{
+  "summary": "Chặn dò mật khẩu và chiếm tài khoản: chính sách mật khẩu theo NIST, TOTP, passkey, khôi phục tài khoản an toàn.",
+  "goals": [
+    "Sau bài này bạn phân biệt được brute force, password spraying và credential stuffing, và chọn biện pháp cho từng loại.",
+    "Bạn xác minh được mã TOTP đúng chuẩn, không cho dùng lại.",
+    "Bạn giải thích được vì sao passkey chống lừa đảo và viết được luồng đặt lại mật khẩu không lộ ai có tài khoản."
+  ],
+  "sources": [
+    { "title": "NIST SP 800-63B-4: Authentication and Authenticator Management", "url": "https://pages.nist.gov/800-63-4/sp800-63b.html", "kind": "docs" },
+    { "title": "OWASP Top 10:2025, A07 Authentication Failures", "url": "https://top10.owasp.org/2025/A07_2025-Authentication_Failures", "kind": "docs" },
+    { "title": "OWASP Credential Stuffing Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Forgot Password Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Forgot_Password_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Session Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "RFC 6238: TOTP", "url": "https://www.rfc-editor.org/rfc/rfc6238", "kind": "docs" },
+    { "title": "W3C Web Authentication Level 3", "url": "https://www.w3.org/TR/webauthn-3/", "kind": "docs" },
+    { "title": "auth.controller.ts", "url": "apps/api/src/modules/auth/auth.controller.ts", "kind": "monsport" },
+    { "title": "common-passwords.ts", "url": "packages/shared/src/common-passwords.ts", "kind": "monsport" }
+  ]
+}

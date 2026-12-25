@@ -1,0 +1,16 @@
+{
+  "summary": "Thiết kế chat cho app đặt sân: server giữ kết nối, thứ tự theo hội thoại, gửi lại không trùng, đã nhận và đã xem, trạng thái online và nhóm đông.",
+  "goals": [
+    "Sau bài này bạn ước lượng được số kết nối, số tin và tải presence từ vài con số đầu vào.",
+    "Bạn thiết kế được thứ tự tin theo hội thoại, gửi lại không trùng và đồng bộ sau khi offline.",
+    "Bạn viết được presence theo hạn và định tuyến fan-out nhóm qua nhiều server.",
+    "Bạn nói được mã hóa đầu cuối che gì, và đổi lại mất gì."
+  ],
+  "sources": [
+    { "title": "RFC 6455: The WebSocket Protocol", "url": "https://www.rfc-editor.org/rfc/rfc6455.html", "kind": "docs" },
+    { "title": "Signal: The Double Ratchet Algorithm", "url": "https://signal.org/docs/specifications/doubleratchet/", "kind": "docs" },
+    { "title": "Redis: EXPIRE", "url": "https://redis.io/docs/latest/commands/expire/", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" }
+  ]
+}

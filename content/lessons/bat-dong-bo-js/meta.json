@@ -1,0 +1,22 @@
+{
+  "summary": "Event loop, microtask, trạng thái Promise, chạy song song, hủy, debounce và lỗi không ai bắt.",
+  "goals": [
+    "Sau bài này bạn đọc được thứ tự chạy của code có `await`, Promise và hẹn giờ.",
+    "Bạn chọn đúng giữa chạy nối tiếp, `Promise.all`, `allSettled` và có giới hạn.",
+    "Bạn hủy được request cũ, gom phím gõ và không để lỗi bất đồng bộ rơi mất."
+  ],
+  "sources": [
+    { "title": "WHATWG HTML: Event loops", "url": "https://html.spec.whatwg.org/multipage/webappapis.html#event-loops", "kind": "docs" },
+    { "title": "MDN: JavaScript execution model", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Execution_model", "kind": "docs" },
+    { "title": "MDN: Using microtasks", "url": "https://developer.mozilla.org/en-US/docs/Web/API/HTML_DOM_API/Microtask_guide", "kind": "docs" },
+    { "title": "MDN: Promise", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Promise", "kind": "docs" },
+    { "title": "MDN: AbortController", "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController", "kind": "docs" },
+    { "title": "MDN: AbortSignal.timeout()", "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortSignal/timeout_static", "kind": "docs" },
+    { "title": "MDN: unhandledrejection", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Window/unhandledrejection_event", "kind": "docs" },
+    { "title": "Node.js: Process (unhandled rejections)", "url": "https://nodejs.org/api/process.html", "kind": "docs" },
+    { "title": "web.dev: Optimize long tasks", "url": "https://web.dev/articles/optimize-long-tasks", "kind": "docs" },
+    { "title": "MDN: Scheduler.yield()", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Scheduler/yield", "kind": "docs" },
+    { "title": "Notifications.tsx", "url": "apps/web/src/features/notifications/Notifications.tsx", "kind": "monsport" },
+    { "title": "session.tsx", "url": "apps/web/src/app/session.tsx", "kind": "monsport" }
+  ]
+}

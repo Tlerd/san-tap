@@ -1,0 +1,16 @@
+{
+  "summary": "Thiết kế bảng để một sự thật chỉ nằm một chỗ, để database tự giữ luật, và chỉ lặp dữ liệu khi có lý do rõ.",
+  "goals": [
+    "Sau bài này bạn chỉ ra được lỗi thêm, sửa, xóa trong một bảng gộp và tách nó tới 3NF.",
+    "Bạn chọn được hành động khóa ngoại, viết được CHECK, bảng nối và unique index một phần.",
+    "Bạn phân biệt được ảnh chụp lịch sử với bản sao dư thừa, và giữ được bản sao có chủ đích luôn đúng."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Constraints", "url": "https://www.postgresql.org/docs/current/ddl-constraints.html", "kind": "docs" },
+    { "title": "PostgreSQL: Partial Indexes", "url": "https://www.postgresql.org/docs/current/indexes-partial.html", "kind": "docs" },
+    { "title": "Microsoft Learn: Database normalization basics", "url": "https://learn.microsoft.com/en-us/troubleshoot/microsoft-365-apps/access/database-normalization-description", "kind": "docs" },
+    { "title": "Wikipedia: Boyce–Codd normal form", "url": "https://en.wikipedia.org/wiki/Boyce%E2%80%93Codd_normal_form", "kind": "docs" },
+    { "title": "SQLite: Foreign Key Support", "url": "https://www.sqlite.org/foreignkeys.html", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

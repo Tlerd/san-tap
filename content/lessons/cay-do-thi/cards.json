@@ -1,0 +1,7 @@
+[
+  { "front": "Heap trả lời nhanh câu hỏi nào?", "back": "Phần tử nhỏ nhất (hoặc lớn nhất). Thêm và lấy tốn O(log n)." },
+  { "front": "BFS khác DFS?", "back": "BFS đi theo lớp bằng hàng đợi, cho đường ít cạnh nhất. DFS đi sâu rồi quay lại." },
+  { "front": "Trie tốn bao nhiêu bước để tới một tiền tố?", "back": "Bằng độ dài tiền tố, không phụ thuộc số từ." },
+  { "front": "LRU ghép hai cấu trúc nào?", "back": "Map (tìm theo khóa) và danh sách liên kết hai chiều (thứ tự dùng)." },
+  { "front": "Khi nào topological sort thất bại?", "back": "Khi đồ thị phụ thuộc có **vòng**." }
+]

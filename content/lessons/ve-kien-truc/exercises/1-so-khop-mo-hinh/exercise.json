@@ -1,0 +1,10 @@
+{
+  "title": "Tìm chỗ sơ đồ và code lệch nhau",
+  "kind": "go", "file": "drift.go", "lang": "go", "level": 3,
+  "prompt": "Sơ đồ vẽ ở mức **container**. Code cho ta các lời gọi ở mức **component**.\n\n`parent` cho biết component thuộc container nào. `declared` là mũi tên trên sơ đồ, giữa các container, có `Label`. `seen` là lời gọi giữa các component.\n\nViết `Drift(parent, declared, seen)` trả các dòng, xếp theo thứ tự chữ, không lặp:\n\n- `unmapped:<component>`: component xuất hiện trong `seen` mà `parent` không có;\n- `undeclared:<A>><B>`: có lời gọi từ container A sang B mà sơ đồ không vẽ. Gọi **trong cùng** container không tính. Chiều có ý nghĩa;\n- `stale:<A>><B>`: mũi tên trên sơ đồ không còn lời gọi nào;\n- `unlabeled:<A>><B>`: mũi tên có `Label` rỗng hoặc chỉ là `\"dùng\"`.\n\nLời gọi có đầu chưa được map thì chỉ báo `unmapped`.",
+  "hints": [
+    "Trước hết **nâng** mỗi lời gọi lên cặp container, rồi mới so.",
+    "Gom kết quả vào `map[string]bool` để khỏi lặp, cuối cùng `slices.Sorted(maps.Keys(out))`.",
+    "Khóa một cặp bằng `from + \">\" + to`. Giữ `used[khóa]` cho mọi cặp thấy trong code để tìm `stale`."
+  ]
+}

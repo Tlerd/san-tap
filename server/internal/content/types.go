@@ -10,6 +10,20 @@ type Track struct {
 	Lessons []LessonEntry `json:"lessons"`
 }
 
+// Path is one role path of paths.json: lessons to study for one goal.
+type Path struct {
+	ID      string     `json:"id"`
+	Title   string     `json:"title"`
+	Summary string     `json:"summary"`
+	Steps   []PathStep `json:"steps"`
+}
+
+type PathStep struct {
+	Title   string   `json:"title"`
+	Outcome string   `json:"outcome"`
+	Lessons []string `json:"lessons"`
+}
+
 // LessonEntry is the syllabus line of a lesson. The lesson folder may not exist yet.
 type LessonEntry struct {
 	ID        string   `json:"id"`

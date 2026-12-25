@@ -1,0 +1,18 @@
+{
+  "summary": "ORM sinh ra SQL gì, pool cạn vì đâu, và đổi schema trên bảng đang chạy mà không làm cả app đứng.",
+  "goals": [
+    "Sau bài này bạn đọc được log SQL của ORM và bỏ được N+1.",
+    "Bạn tính được pool cần bao nhiêu chỗ và tìm ra thứ đang giữ kết nối.",
+    "Bạn viết được migration chịu khóa an toàn: lock_timeout, CONCURRENTLY, NOT VALID và dọn dữ liệu trước khi thêm ràng buộc."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: ALTER TABLE", "url": "https://www.postgresql.org/docs/current/sql-altertable.html", "kind": "docs" },
+    { "title": "PostgreSQL: CREATE INDEX (CONCURRENTLY)", "url": "https://www.postgresql.org/docs/current/sql-createindex.html", "kind": "docs" },
+    { "title": "PostgreSQL: Client Connection Defaults (timeouts)", "url": "https://www.postgresql.org/docs/current/runtime-config-client.html", "kind": "docs" },
+    { "title": "PostgreSQL: System Information Functions (pg_blocking_pids)", "url": "https://www.postgresql.org/docs/current/functions-info.html", "kind": "docs" },
+    { "title": "Go: Managing connections", "url": "https://go.dev/doc/database/manage-connections", "kind": "docs" },
+    { "title": "PgBouncer: Features", "url": "https://www.pgbouncer.org/features.html", "kind": "docs" },
+    { "title": "Prisma: Query optimization", "url": "https://www.prisma.io/docs/orm/prisma-client/queries/advanced/query-optimization-performance", "kind": "docs" },
+    { "title": "pool.rs", "url": "apps/api-rs/src/modules/database/pool.rs", "kind": "monsport" }
+  ]
+}

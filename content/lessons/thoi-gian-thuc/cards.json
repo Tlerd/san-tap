@@ -1,0 +1,7 @@
+[
+  { "front": "Khi nào chọn SSE thay vì WebSocket?", "back": "Khi dữ liệu chủ yếu đi từ server xuống. SSE có sẵn nối lại và `Last-Event-ID`." },
+  { "front": "Heartbeat để làm gì?", "back": "Phát hiện kết nối chết im lặng, và giữ proxy không cắt kết nối rảnh." },
+  { "front": "Id cuối của client đã ra khỏi bộ đệm thì sao?", "back": "Báo khoảng hở để client tải lại toàn bộ, không im lặng phát tiếp." },
+  { "front": "Nhiều server thì đẩy tin thế nào?", "back": "Qua một kênh chung (pub/sub, `NOTIFY`, broker). Mỗi server đẩy cho client của nó." },
+  { "front": "Vì sao WebSocket phải kiểm `Origin`?", "back": "Bắt tay không bị CORS chặn, mà cookie vẫn có thể đi kèm." }
+]

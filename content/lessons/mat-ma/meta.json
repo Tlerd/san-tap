@@ -1,0 +1,18 @@
+{
+  "summary": "Phân biệt encode, hash, MAC, mã hóa và chữ ký, rồi dùng đúng công cụ có sẵn và giữ khóa cho đúng chỗ.",
+  "goals": [
+    "Sau bài này bạn chọn đúng giữa encode, hash, MAC, mã hóa và chữ ký cho một yêu cầu cụ thể.",
+    "Bạn xác minh được một webhook bằng HMAC, chống sửa và chống gửi lại.",
+    "Bạn mã hóa được dữ liệu bằng AES-GCM theo kiểu phong bì và xoay master key mà không mã hóa lại dữ liệu."
+  ],
+  "sources": [
+    { "title": "OWASP Cryptographic Storage Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cryptographic_Storage_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Top 10:2025, A04 Cryptographic Failures", "url": "https://top10.owasp.org/2025/A04_2025-Cryptographic_Failures", "kind": "docs" },
+    { "title": "RFC 2104: HMAC", "url": "https://www.rfc-editor.org/rfc/rfc2104", "kind": "docs" },
+    { "title": "Go: package crypto/hmac", "url": "https://pkg.go.dev/crypto/hmac", "kind": "docs" },
+    { "title": "Go: package crypto/cipher", "url": "https://pkg.go.dev/crypto/cipher", "kind": "docs" },
+    { "title": "Go: package crypto/ed25519", "url": "https://pkg.go.dev/crypto/ed25519", "kind": "docs" },
+    { "title": "Go: package crypto/rand", "url": "https://pkg.go.dev/crypto/rand", "kind": "docs" },
+    { "title": "otp.service.ts", "url": "apps/api/src/modules/otp/otp.service.ts", "kind": "monsport" }
+  ]
+}

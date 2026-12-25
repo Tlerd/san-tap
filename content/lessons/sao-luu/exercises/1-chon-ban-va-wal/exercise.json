@@ -1,0 +1,10 @@
+{
+  "title": "Lập kế hoạch khôi phục về một thời điểm",
+  "kind": "go", "file": "pitr.go", "lang": "go", "level": 2,
+  "prompt": "Bạn có danh sách base backup và file WAL. `Segment{Seq, From, To}` chứa thay đổi trong khoảng `[From, To)`. Số `Seq` liên tiếp nghĩa là không thiếu file.\n\nViết `Plan(bases, wals, target)` trả về id bản base và các `Seq` cần replay, theo thứ tự.\n\n- Bản base dùng được khi `OK` là true và `End` không sau `target`.\n- Chọn bản dùng được **mới nhất** mà có đủ WAL.\n- WAL cần: từ file chứa `Start` của bản đó, liên tiếp `Seq`, tới file đầu tiên có `To` **sau** `target`.\n- Không bản nào đủ thì trả `ErrNoPlan`.\n\nĐầu vào không theo thứ tự nào.",
+  "hints": [
+    "Sắp base theo `End` giảm dần, thử từng bản. Sắp WAL theo `Seq`.",
+    "Với một bản: tìm file có `!From.After(Start) && To.After(Start)`. Từ đó đi tiếp khi `Seq` đúng bằng số trước cộng 1.",
+    "Gặp file có `To.After(target)` thì xong. Hết file hoặc đứt `Seq` thì bỏ bản này và thử bản cũ hơn."
+  ]
+}

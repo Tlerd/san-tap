@@ -1,0 +1,17 @@
+{
+  "summary": "Ba chỉ số LCP, INP, CLS, cách tách một lần tải chậm thành từng đoạn, và sửa đúng đoạn sau khi đã đo.",
+  "goals": [
+    "Sau bài này bạn đọc được LCP, INP, CLS ở mốc p75 và phân biệt số đo thật với số đo phòng thí nghiệm.",
+    "Bạn tách LCP thành bốn đoạn và chọn được việc sửa cho đoạn lớn nhất.",
+    "Bạn tính được CLS và INP từ dữ liệu thô.",
+    "Bạn chia được một tác vụ dài để trang vẫn phản hồi cú bấm."
+  ],
+  "sources": [
+    { "title": "web.dev: Web Vitals (cập nhật 31/10/2024)", "url": "https://web.dev/articles/vitals", "kind": "docs" },
+    { "title": "web.dev: Cumulative Layout Shift", "url": "https://web.dev/articles/cls", "kind": "docs" },
+    { "title": "web.dev: Interaction to Next Paint (cập nhật 2/9/2025)", "url": "https://web.dev/articles/inp", "kind": "docs" },
+    { "title": "web.dev: Optimize LCP", "url": "https://web.dev/articles/optimize-lcp", "kind": "docs" },
+    { "title": "web.dev: Optimize long tasks", "url": "https://web.dev/articles/optimize-long-tasks", "kind": "docs" },
+    { "title": "main.tsx", "url": "apps/web/src/main.tsx", "kind": "monsport" }
+  ]
+}

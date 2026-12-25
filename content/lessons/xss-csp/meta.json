@@ -1,0 +1,20 @@
+{
+  "summary": "Vì sao chữ người dùng gõ biến thành script, và các lớp chặn: mã hóa theo ngữ cảnh, làm sạch HTML, CSP nonce, Trusted Types, HttpOnly.",
+  "goals": [
+    "Sau bài này bạn phân biệt được XSS lưu sẵn, phản chiếu và trong DOM.",
+    "Bạn mã hóa đúng theo chỗ đặt dữ liệu và lọc được URL nguy hiểm.",
+    "Bạn đọc được một chính sách CSP và biết script nào được chạy.",
+    "Bạn biết CSP, Trusted Types và HttpOnly che được gì, và không che được gì."
+  ],
+  "sources": [
+    { "title": "OWASP Cross Site Scripting Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP DOM based XSS Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/DOM_based_XSS_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Content Security Policy Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "W3C: Content Security Policy Level 3 (Working Draft)", "url": "https://www.w3.org/TR/CSP3/", "kind": "docs" },
+    { "title": "MDN: CSP script-src", "url": "https://developer.mozilla.org/en-US/docs/Web/HTTP/Reference/Headers/Content-Security-Policy/script-src", "kind": "docs" },
+    { "title": "MDN: Trusted Types API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Trusted_Types_API", "kind": "docs" },
+    { "title": "React: dangerouslySetInnerHTML", "url": "https://react.dev/reference/react-dom/components/common", "kind": "docs" },
+    { "title": "security-headers.ts", "url": "apps/api/src/security-headers.ts", "kind": "monsport" },
+    { "title": "session.ts", "url": "apps/api/src/modules/auth/session.ts", "kind": "monsport" }
+  ]
+}

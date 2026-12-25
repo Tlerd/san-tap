@@ -1,0 +1,13 @@
+{
+  "summary": "Biết một thay đổi prompt hay model làm tốt lên hay tệ đi: bộ eval, ba loại grader, cổng hồi quy, rồi theo dõi chất lượng và tiền ở production.",
+  "goals": [
+    "Sau bài này bạn dựng được bộ eval từ lỗi thật và chọn đúng grader cho từng tiêu chí.",
+    "Bạn đọc được tỷ lệ đạt mà không bị sai số mẫu đánh lừa.",
+    "Bạn viết được cổng hồi quy và đường lui có đo tiền trên mỗi việc thành công."
+  ],
+  "sources": [
+    { "title": "Claude Platform Docs: Define success criteria and build evaluations (đọc ngày 2026-12-25)", "url": "https://platform.claude.com/docs/en/test-and-evaluate/develop-tests", "kind": "docs" },
+    { "title": "Anthropic: Demystifying evals for AI agents", "url": "https://www.anthropic.com/engineering/demystifying-evals-for-ai-agents", "kind": "docs" },
+    { "title": "mcp.e2e.test.ts", "url": "apps/api/src/modules/mcp/mcp.e2e.test.ts", "kind": "monsport" }
+  ]
+}

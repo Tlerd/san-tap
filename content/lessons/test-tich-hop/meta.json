@@ -1,0 +1,23 @@
+{
+  "summary": "Test với HTTP thật và database thật mà mỗi test vẫn độc lập, chạy lại mười lần vẫn một kết quả.",
+  "goals": [
+    "Sau bài này bạn chọn được tầng test cho một rủi ro: unit, tích hợp hay end-to-end.",
+    "Bạn cô lập dữ liệu database cho từng test và biết giới hạn của mỗi cách.",
+    "Bạn viết được hợp đồng chung cho repo giả và repo thật.",
+    "Bạn bỏ được time.Sleep và tìm được nguyên nhân test chập chờn."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: The Practical Test Pyramid", "url": "https://martinfowler.com/articles/practical-test-pyramid.html", "kind": "docs" },
+    { "title": "Martin Fowler: Eradicating Non-Determinism in Tests", "url": "https://martinfowler.com/articles/nonDeterminism.html", "kind": "docs" },
+    { "title": "Martin Fowler: ContractTest", "url": "https://martinfowler.com/bliki/ContractTest.html", "kind": "docs" },
+    { "title": "Gói net/http/httptest", "url": "https://pkg.go.dev/net/http/httptest", "kind": "docs" },
+    { "title": "Gói testing/synctest", "url": "https://pkg.go.dev/testing/synctest", "kind": "docs" },
+    { "title": "Go 1.27 Release Notes: httptest.NewTestServer", "url": "https://go.dev/doc/go1.27", "kind": "docs" },
+    { "title": "PostgreSQL: Template Databases", "url": "https://www.postgresql.org/docs/current/manage-ag-templatedbs.html", "kind": "docs" },
+    { "title": "PostgreSQL: Sequence Manipulation Functions", "url": "https://www.postgresql.org/docs/current/functions-sequence.html", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "Testcontainers for Go: Postgres", "url": "https://golang.testcontainers.org/modules/postgres/", "kind": "docs" },
+    { "title": "vitest.config.ts", "url": "apps/api/vitest.config.ts", "kind": "monsport" },
+    { "title": "database-url.ts", "url": "apps/api/test/database-url.ts", "kind": "monsport" }
+  ]
+}

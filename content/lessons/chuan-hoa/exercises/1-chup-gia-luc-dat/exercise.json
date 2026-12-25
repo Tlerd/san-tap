@@ -1,0 +1,10 @@
+{
+  "title": "Điền giá cho đơn cũ theo giá lúc đặt",
+  "kind": "sql", "file": "backfill.sql", "lang": "sql", "level": 2,
+  "prompt": "Bạn vừa thêm cột `booking.price`, mọi đơn cũ đang là `NULL`. Bảng `court_price(court_id, valid_from, price)` giữ lịch sử giá. `booking(id, court_id, created_at, price)`. Ngày viết dạng `'2026-11-30'`.\n\nViết câu `UPDATE` điền giá **đang hiệu lực vào ngày tạo đơn**:\n\n- Đó là dòng giá của đúng sân, có `valid_from` lớn nhất mà không sau `created_at`.\n- Đơn đã có `price` thì giữ nguyên.\n- Không tìm thấy giá thì để `NULL`.",
+  "hints": [
+    "`UPDATE booking SET price = (SELECT ...)`: câu con đọc được cột của dòng đang sửa.",
+    "Trong câu con: `WHERE court_id = booking.court_id AND valid_from <= booking.created_at ORDER BY valid_from DESC LIMIT 1`.",
+    "Đừng quên `WHERE price IS NULL` ở câu `UPDATE` ngoài cùng."
+  ]
+}

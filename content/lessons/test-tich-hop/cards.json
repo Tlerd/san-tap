@@ -1,0 +1,7 @@
+[
+  { "front": "Test tích hợp bắt được loại lỗi nào mà unit test với fake bỏ sót?", "back": "SQL sai, thiếu ràng buộc, map lỗi database sai, migration hỏng." },
+  { "front": "Giới hạn lớn của cách \"rollback sau mỗi test\"?", "back": "Không thử được thứ cần commit thật, ví dụ `NOTIFY` hay code tự commit." },
+  { "front": "Contract test là gì?", "back": "Một bộ kiểm chạy cho **cả** bản giả và bản thật, để hai bản không lệch." },
+  { "front": "Đồng hồ trong `synctest` tiến khi nào?", "back": "Khi mọi goroutine trong bong bóng đều đang bị chặn lâu." },
+  { "front": "Lệnh tìm test phụ thuộc thứ tự?", "back": "`go test -shuffle=on -count=20`" }
+]

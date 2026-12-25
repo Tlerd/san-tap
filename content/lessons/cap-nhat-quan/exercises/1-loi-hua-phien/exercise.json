@@ -1,0 +1,10 @@
+{
+  "title": "Đường đọc giữ lời hứa theo phiên",
+  "kind": "go", "file": "session.go", "lang": "go", "level": 2,
+  "prompt": "Mỗi phiên nhớ `floor`: version thấp nhất nó được phép đọc. Viết `Read(replicas, primary)`:\n\n- chọn **replica đầu tiên** (theo thứ tự đầu vào) đang `Up` và có `Version >= floor`;\n- không có thì dùng primary, nếu primary `Up`;\n- cả hai không được thì trả `\"\", false`. **Không** được trả bản cũ hơn `floor`;\n- đọc thành công thì trả tên node và nâng `floor` lên version của node đó.\n\n`Wrote(v)` được gọi sau khi phiên ghi xong version `v`.",
+  "hints": [
+    "`floor` chỉ tăng. Dùng `max` ở cả `Wrote` lẫn `Read`.",
+    "Nâng `floor` sau khi **đọc** nữa, không chỉ sau khi ghi.",
+    "`for _, n := range replicas { if n.Up && n.Version >= s.floor { s.floor = n.Version; return n.Name, true } }` rồi làm y vậy cho `primary`."
+  ]
+}

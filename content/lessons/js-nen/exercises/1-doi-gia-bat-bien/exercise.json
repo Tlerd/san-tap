@@ -1,0 +1,10 @@
+{
+  "title": "Đổi giá một sân, giữ nguyên mọi thứ khác",
+  "kind": "js", "file": "prices.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Dữ liệu là danh sách cụm sân: `[{ id, name, courts: [{ id, name, price }] }]`. Nhiều màn hình cùng giữ danh sách này.\n\nViết hai hàm:\n\n- `setCourtPrice(venues, courtId, price)` trả danh sách mới có giá đã đổi. **Không sửa** dữ liệu vào. Cụm và sân không đổi phải giữ **đúng object cũ**. Không có sân nào khớp, hoặc giá mới bằng giá cũ, thì trả **chính** `venues`.\n- `byPrice(courts)` trả mảng sân xếp giá tăng dần. Mảng vào giữ nguyên thứ tự.",
+  "hints": [
+    "`map` hai tầng: cụm, rồi sân. Chỉ tạo object mới khi tìm thấy sân cần đổi.",
+    "Trong `map` của cụm: nếu cụm không chứa `courtId` thì trả lại chính `venue`. Để trả chính `venues`, kiểm trước xem có gì đổi không.",
+    "`const hit = venues.some((v) => v.courts.some((c) => c.id === courtId && c.price !== price)); if (!hit) return venues;` rồi mới `map`. Với `byPrice`, dùng `toSorted`."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Trước khi tắt đăng nhập bằng mật khẩu SSH, làm gì?", "back": "Thử đăng nhập bằng khóa ở **phiên mới**, giữ phiên cũ mở." },
+  { "front": "Reverse proxy khác forward proxy?", "back": "Reverse đứng phía **server**, forward đứng phía người dùng." },
+  { "front": "Vì sao unit cần `User=`?", "back": "Mặc định dịch vụ hệ thống chạy bằng root. App bị chiếm thì mất cả máy." },
+  { "front": "`X-Forwarded-For`: tin mục nào?", "back": "Mục do proxy của mình thêm, đọc từ **bên phải**, và chỉ khi kết nối đến từ proxy đó." },
+  { "front": "WebSocket qua Nginx cần gì?", "back": "Header `Upgrade` và `Connection`, HTTP/1.1 (bản trước 1.29.7), `proxy_read_timeout` đủ dài." }
+]

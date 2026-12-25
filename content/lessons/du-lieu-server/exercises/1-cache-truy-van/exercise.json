@@ -1,0 +1,10 @@
+{
+  "title": "Cache truy vấn: cũ thì vẫn hiện, trùng thì gộp",
+  "kind": "js", "file": "query-cache.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Nhiều màn hình của app đặt sân hỏi cùng một dữ liệu. Viết `createQueryCache({ fetcher, now, staleMs })`. `fetcher(key)` trả promise, `now()` trả mili giây.\n\nHàm trả về ba hàm:\n\n- `read(key)` trả `{ data, refreshing }` **ngay**, không `await`. `data` là bản đang có, hoặc `undefined`. `refreshing` là promise của lượt tải đang chạy, hoặc `null` nếu bản đang có còn tươi.\n- Nếu chưa có dữ liệu, đã quá `staleMs`, hoặc đã bị invalidate, `read` phải bảo đảm có một lượt tải. Không mở lượt thứ hai khi đã có lượt của thế hệ hiện tại đang chạy.\n- `invalidate(prefix)`: mọi khóa bắt đầu bằng `prefix` thành cũ. Dữ liệu vẫn giữ.\n- `peek(key)` trả dữ liệu đang có, không tải gì.\n\nResponse của lượt tải bắt đầu **trước** `invalidate` không được lưu. Lượt tải lỗi thì `refreshing` bị reject, dữ liệu cũ còn nguyên, và lần `read` sau tải lại được.",
+  "hints": [
+    "Mỗi khóa một mục: `{ data, at, stale, gen, inFlight }`.",
+    "`invalidate` làm ba việc: `gen++`, `stale = true`, `inFlight = null`. Lượt đang chạy vẫn chạy, nhưng nó đã mất chỗ.",
+    "Khi tải: `const gen = e.gen; const p = fetcher(key).then((d) => { if (gen === e.gen) { lưu } return d; }).finally(() => { if (e.inFlight === p) e.inFlight = null; });`"
+  ]
+}

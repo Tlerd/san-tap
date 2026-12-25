@@ -1,0 +1,15 @@
+{
+  "summary": "Đếm số bước thay vì đoán tốc độ: vì sao map, binary search và một lần sắp xếp cứu trang khỏi treo.",
+  "goals": [
+    "Sau bài này bạn ước lượng được một đoạn code chậm đi bao nhiêu lần khi dữ liệu tăng.",
+    "Bạn đổi được hai vòng lặp lồng nhau thành một map, và duyệt tuần tự thành binary search.",
+    "Bạn biết khi nào cách đơn giản vẫn đủ, và đo trước khi sửa."
+  ],
+  "sources": [
+    { "title": "Go blog: Faster Go maps with Swiss Tables", "url": "https://go.dev/blog/swisstable", "kind": "docs" },
+    { "title": "Go blog: Arrays, slices and strings: the mechanics of append", "url": "https://go.dev/blog/slices", "kind": "docs" },
+    { "title": "Go package slices", "url": "https://pkg.go.dev/slices", "kind": "docs" },
+    { "title": "Go package sort", "url": "https://pkg.go.dev/sort", "kind": "docs" },
+    { "title": "stats.service.ts", "url": "apps/api/src/modules/admin/stats.service.ts", "kind": "monsport" }
+  ]
+}

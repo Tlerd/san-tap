@@ -1,0 +1,13 @@
+{
+  "summary": "Đi từ một câu hỏi mơ hồ tới sơ đồ kiểm chứng được: mỗi bước để lại một thứ, đào sâu theo rủi ro, và nói rõ cái giá.",
+  "goals": [
+    "Sau bài này bạn chạy được chín bước thiết kế, trong phỏng vấn và trong công việc.",
+    "Bạn chọn được chỗ đào sâu bằng tải đỉnh, sức chịu và hậu quả khi hỏng.",
+    "Bạn kiểm ngược được sơ đồ với từng yêu cầu và so hai phương án bằng số."
+  ],
+  "sources": [
+    { "title": "Google SRE Workbook: Non-Abstract Large System Design", "url": "https://sre.google/workbook/non-abstract-design/", "kind": "book" },
+    { "title": "Google SRE Book: Service Level Objectives", "url": "https://sre.google/sre-book/service-level-objectives/", "kind": "book" },
+    { "title": "availability.service.ts: giờ trống của một sân", "url": "apps/api/src/modules/venues/availability.service.ts", "kind": "monsport" }
+  ]
+}

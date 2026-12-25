@@ -1,0 +1,25 @@
+{
+  "summary": "Cây thư mục, quyền rwx, ống lệnh, process, signal và script an toàn: bộ kỹ năng dùng mỗi ngày trên server.",
+  "goals": [
+    "Sau bài này bạn đọc được `ls -l`, đổi được quyền và giải thích được lỗi Permission denied.",
+    "Bạn ghép grep, awk, sort, uniq để trả lời một câu hỏi từ file log lớn.",
+    "Bạn dừng process đúng cách và viết được script shell không làm hại khi gặp lỗi."
+  ],
+  "sources": [
+    { "title": "hier(7): filesystem hierarchy", "url": "https://man7.org/linux/man-pages/man7/hier.7.html", "kind": "docs" },
+    { "title": "path_resolution(7)", "url": "https://man7.org/linux/man-pages/man7/path_resolution.7.html", "kind": "docs" },
+    { "title": "chmod(1)", "url": "https://man7.org/linux/man-pages/man1/chmod.1.html", "kind": "docs" },
+    { "title": "umask(2)", "url": "https://man7.org/linux/man-pages/man2/umask.2.html", "kind": "docs" },
+    { "title": "uniq(1)", "url": "https://man7.org/linux/man-pages/man1/uniq.1.html", "kind": "docs" },
+    { "title": "signal(7)", "url": "https://man7.org/linux/man-pages/man7/signal.7.html", "kind": "docs" },
+    { "title": "environ(7)", "url": "https://man7.org/linux/man-pages/man7/environ.7.html", "kind": "docs" },
+    { "title": "rm(1)", "url": "https://man7.org/linux/man-pages/man1/rm.1.html", "kind": "docs" },
+    { "title": "Bash manual: Pipelines", "url": "https://www.gnu.org/software/bash/manual/html_node/Pipelines.html", "kind": "docs" },
+    { "title": "Bash manual: Exit Status", "url": "https://www.gnu.org/software/bash/manual/html_node/Exit-Status.html", "kind": "docs" },
+    { "title": "Bash manual: The Set Builtin", "url": "https://www.gnu.org/software/bash/manual/html_node/The-Set-Builtin.html", "kind": "docs" },
+    { "title": "Bash manual: Bourne Shell Builtins", "url": "https://www.gnu.org/software/bash/manual/html_node/Bourne-Shell-Builtins.html", "kind": "docs" },
+    { "title": "Microsoft: Install WSL", "url": "https://learn.microsoft.com/en-us/windows/wsl/install", "kind": "docs" },
+    { "title": "Microsoft: File Permissions for WSL", "url": "https://learn.microsoft.com/en-us/windows/wsl/file-permissions", "kind": "docs" },
+    { "title": "Dockerfile", "url": "Dockerfile", "kind": "monsport" }
+  ]
+}

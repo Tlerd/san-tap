@@ -1,0 +1,10 @@
+{
+  "title": "Bộ xếp lịch đọc trước, ghi sau",
+  "kind": "js", "file": "scheduler.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `createScheduler(requestFrame)` trả `{ measure(fn), mutate(fn) }`. `requestFrame(cb)` giống `requestAnimationFrame`.\n\n- `measure` là việc **đọc** số đo, `mutate` là việc **ghi** DOM.\n- Không chạy gì ngay. Mọi việc được gom vào một khung: chạy hết việc đọc, rồi hết việc ghi, theo thứ tự đăng ký.\n- Cả đợt chỉ gọi `requestFrame` một lần.\n- `mutate` được gọi **trong lúc đọc** thì chạy ngay trong khung đó.\n- `measure` được gọi **trong lúc ghi** thì để sang khung sau, để khỏi ép layout.\n- Một việc ném lỗi không được làm mất các việc còn lại. Ném lại lỗi đầu tiên sau khi chạy xong cả khung.",
+  "hints": [
+    "Hai mảng `reads` và `writes`, một cờ `scheduled`.",
+    "Đầu `flush`: lấy `reads` ra bằng cách tráo mảng mới. Sau vòng đọc mới tráo `writes`, nên việc ghi thêm lúc đọc vẫn kịp.",
+    "Sau khi tráo `writes`, đặt `scheduled = false` trước vòng ghi. Khi đó `measure` trong lúc ghi tự xin khung mới. Bọc mỗi `fn()` trong `try`."
+  ]
+}

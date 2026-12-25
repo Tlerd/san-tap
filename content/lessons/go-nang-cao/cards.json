@@ -1,0 +1,8 @@
+[
+  { "front": "Khi nào một giá trị interface bằng `nil`?", "back": "Khi **cả kiểu lẫn giá trị** đều trống. Con trỏ nil có kiểu thì khác nil." },
+  { "front": "Dấu `~` trong `~int` nghĩa là gì?", "back": "Nhận `int` và mọi kiểu **dựa trên** `int`." },
+  { "front": "Hủy một context thì ai bị hủy theo?", "back": "Mọi con cháu. Cha và anh em không đổi." },
+  { "front": "Đối số của `defer f(x)` được tính lúc nào?", "back": "Ngay lúc gặp dòng `defer`, không phải lúc `f` chạy." },
+  { "front": "Iterator phải làm gì khi `yield` trả `false`?", "back": "`return` ngay. Gọi tiếp sẽ panic." },
+  { "front": "Thư mục `internal` giới hạn điều gì?", "back": "Chỉ code dưới thư mục cha của nó mới import được." }
+]

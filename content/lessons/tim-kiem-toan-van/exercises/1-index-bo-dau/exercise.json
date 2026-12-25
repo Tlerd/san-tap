@@ -1,0 +1,10 @@
+{
+  "title": "Inverted index tìm được cả khi gõ không dấu",
+  "kind": "go", "file": "search.go", "lang": "go", "level": 2,
+  "prompt": "Viết index trong bộ nhớ. Bảng bỏ dấu `base` đã cho sẵn.\n\n- `Add(id, text)`: lập index. `id` đã có thì **thay** nội dung cũ.\n- `Remove(id)`: bỏ tài liệu.\n- `Search(q)`: trả id các tài liệu chứa **mọi** từ của `q`, so trên bản bỏ dấu.\n- Thứ tự: tài liệu có nhiều từ của `q` khớp **đúng dấu** đứng trước, bằng nhau thì id nhỏ trước.\n- Câu tìm không có từ nào thì trả rỗng.\n\nTách từ: chữ thường, cắt ở mọi ký tự không phải chữ, số hay dấu rời. Dấu rời (`unicode.Mn`) xuất hiện khi chữ được gõ dạng tổ hợp: bỏ chúng khi bỏ dấu. So đúng dấu chỉ cần đúng với chữ dạng dựng sẵn.",
+  "hints": [
+    "Viết `words(text)` trả chữ thường còn dấu, và `fold(word)` thay từng ký tự theo `base`, bỏ `unicode.Mn`. Dùng `strings.FieldsFunc`.",
+    "Lưu `docs map[int]map[string]bool` chứa cả dạng có dấu và dạng bỏ dấu của từng từ. `Add` gán lại map là từ cũ tự mất.",
+    "Trong `Search`, loại tài liệu thiếu bất kỳ từ bỏ dấu nào, đếm số từ khớp dạng có dấu, rồi `slices.SortFunc` theo số đó giảm dần và id tăng dần."
+  ]
+}

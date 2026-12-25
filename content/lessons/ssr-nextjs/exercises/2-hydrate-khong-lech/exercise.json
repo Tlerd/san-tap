@@ -1,0 +1,10 @@
+{
+  "title": "Server và client vẽ ra cùng một HTML",
+  "kind": "js", "file": "hydrate.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết ba hàm cho trang \"trận sắp bắt đầu\". `state` là `{ now, matches: [{ title, startAt }] }`, thời gian tính bằng mili giây.\n\n- `render(state)`: trả `<ul>` chứa mỗi trận một `<li>TITLE: còn N phút</li>`. `N` làm tròn xuống. `title` là chữ người dùng nhập: đổi `&`, `<`, `>` thành thực thể HTML.\n- `serverDocument(state)`: trả `<div id=\"root\">` + `render(state)` + `</div><script type=\"application/json\" id=\"state\">` + JSON của state + `</script>`.\n- `clientBoot(html)`: đọc lại state từ tài liệu, trả `{ state, html }`, với `html` là kết quả vẽ lần đầu ở client.\n\nClient có thể chạy chậm hơn server vài giây, và đồng hồ máy khách có thể sai. Lần vẽ đầu vẫn phải giống hệt phần trong `root`. Tên trận chứa `</script>` không được làm đứt thẻ.",
+  "hints": [
+    "`render` chỉ dùng tham số của nó. Không gọi `Date.now()` bên trong.",
+    "Trong JSON, thay mọi `<` bằng `\\u003c`. Trong JS viết `.replace(/</g, '\\\\u003c')`.",
+    "`clientBoot`: lấy đoạn giữa thẻ script bằng regex `id=\"state\">([\\s\\S]*?)</script>`, rồi `JSON.parse`, rồi `render`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Mảnh 1: bảng booking tự giữ luật",
+  "kind": "sql", "file": "schema.sql", "lang": "sql", "level": 3,
+  "prompt": "Đã có `court(id)`. Thời gian là số phút. Viết bảng `booking` với các cột `id`, `court_id`, `customer_id`, `start_min`, `end_min`, `price`, `status`, `idem_key`:\n\n- `id INTEGER PRIMARY KEY`. Mọi cột còn lại bắt buộc có giá trị.\n- `court_id` là khóa ngoại tới `court(id)`.\n- `end_min > start_min`, `price >= 0`, `status` là `'PENDING'`, `'CONFIRMED'` hoặc `'CANCELLED'`.\n- Một khách không dùng một `idem_key` cho hai dòng.\n- Hai đơn **chưa hủy** cùng sân không được chồng giờ, kể cả khi đơn đã hủy được bật lại.\n\nSQLite không có `EXCLUDE`. Dùng trigger, và khi chồng giờ thì gọi `RAISE(IGNORE)` để bỏ qua dòng đó.",
+  "hints": [
+    "Luật khóa là `UNIQUE (customer_id, idem_key)`. Luật chồng giờ cần `CREATE TRIGGER ... BEFORE INSERT ON booking WHEN ...`.",
+    "Hai khoảng giao nhau khi `start_min < NEW.end_min AND end_min > NEW.start_min`. Chỉ xét khi `NEW.status <> 'CANCELLED'` và dòng cũ cũng chưa hủy.",
+    "Cần thêm trigger `BEFORE UPDATE ON booking` với cùng điều kiện, cộng `AND id <> NEW.id` để dòng không tự chắn chính nó. Thân trigger: `SELECT RAISE(IGNORE);`."
+  ]
+}

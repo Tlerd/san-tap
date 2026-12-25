@@ -1,0 +1,10 @@
+{
+  "title": "Sửa unit systemd cho app đặt sân",
+  "kind": "file", "file": "santap.service", "lang": "ini", "level": 2,
+  "prompt": "Unit hiện tại chạy app bằng root, ghi mật khẩu thẳng trong file và không tự khởi động lại. Sửa để:\n\n- Đợi mạng: `After=` có `network.target` hoặc `network-online.target`.\n- Chạy bằng người dùng **không phải root**.\n- `ExecStart` là đường dẫn tuyệt đối tới file chạy, không qua shell, không `nohup`, không `&`.\n- Biến bí mật nằm trong file riêng qua `EnvironmentFile=` (đường dẫn tuyệt đối), không còn trong unit.\n- Tự chạy lại khi lỗi.\n- Không cho process xin thêm quyền (`NoNewPrivileges`).\n- Tự chạy khi máy khởi động (mục `[Install]`).",
+  "hints": [
+    "Đối chiếu từng gạch đầu dòng với unit mẫu trong bài.",
+    "Thiếu gì: `User=`, `EnvironmentFile=`, `Restart=`, `NoNewPrivileges=`, và cả mục `[Install]`.",
+    "`User=santap`, `ExecStart=/opt/santap/server`, `EnvironmentFile=/etc/santap/env`, `Restart=on-failure`, `NoNewPrivileges=true`, `[Install]` với `WantedBy=multi-user.target`. Xóa dòng `Environment=DB_PASSWORD`."
+  ]
+}

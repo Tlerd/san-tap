@@ -1,0 +1,17 @@
+{
+  "summary": "JWT được kiểm thế nào cho chặt, khóa xoay ra sao, refresh token xoay vòng, và khi nào session thường vẫn tốt hơn.",
+  "goals": [
+    "Sau bài này bạn kiểm được một JWT: thuật toán, khóa theo kid, issuer, audience, hạn.",
+    "Bạn viết được refresh token xoay vòng có phát hiện dùng lại.",
+    "Bạn chọn được giữa JWT ngắn hạn và session, và biết cất token ở đâu trong trình duyệt."
+  ],
+  "sources": [
+    { "title": "RFC 7519: JSON Web Token", "url": "https://www.rfc-editor.org/rfc/rfc7519", "kind": "docs" },
+    { "title": "RFC 8725: JSON Web Token Best Current Practices", "url": "https://www.rfc-editor.org/rfc/rfc8725", "kind": "docs" },
+    { "title": "RFC 9700: OAuth 2.0 Security Best Current Practice", "url": "https://www.rfc-editor.org/rfc/rfc9700", "kind": "docs" },
+    { "title": "OWASP HTML5 Security Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/HTML5_Security_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Session Management Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "session.ts", "url": "apps/api/src/modules/auth/session.ts", "kind": "monsport" },
+    { "title": "oauth-token.service.ts", "url": "apps/api/src/modules/oauth/oauth-token.service.ts", "kind": "monsport" }
+  ]
+}

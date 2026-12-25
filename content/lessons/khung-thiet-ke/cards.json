@@ -1,0 +1,7 @@
+[
+  { "front": "Khi nào một câu hỏi làm rõ đáng hỏi?", "back": "Khi hai câu trả lời dẫn tới hai thiết kế khác nhau." },
+  { "front": "Kiểm ngược sơ đồ nghĩa là gì?", "back": "Mỗi yêu cầu phải chỉ vào một khối và một số đo. Khối không phục vụ yêu cầu nào là thừa." },
+  { "front": "Chọn chỗ đào sâu bằng ba câu nào?", "back": "Đỉnh có vượt sức an toàn? Sức đã đo chưa? Khối này chết thì lời hứa nào gãy?" },
+  { "front": "Vì sao không cộng p99 các chặng để ra p99 cả đường?", "back": "Các chặng không cùng chậm ở cùng request. Ngân sách là phân công; p99 thật phải đo cả đường." },
+  { "front": "Với mỗi mũi tên trên sơ đồ, hỏi gì?", "back": "Đầu kia chết, chậm, hoặc nhận hai lần thì sao?" }
+]

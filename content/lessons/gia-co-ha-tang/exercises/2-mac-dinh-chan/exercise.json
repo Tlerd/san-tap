@@ -1,0 +1,10 @@
+{
+  "title": "NetworkPolicy: chặn mặc định, mở đúng ba đường",
+  "kind": "file", "file": "policy.yaml", "lang": "yaml", "level": 3,
+  "prompt": "Namespace `booking` có Pod `app: web`, `app: api`, `app: db` và `app: report`. DNS của cụm chạy ở namespace `kube-system` (nhãn `kubernetes.io/metadata.name: kube-system`), Pod có nhãn `k8s-app: kube-dns`.\n\nViết các `NetworkPolicy` (ngăn nhau bằng `---`) để **chỉ** còn:\n\n- `web` gọi `api` ở TCP `8080`;\n- `api` gọi `db` ở TCP `5432`;\n- mọi Pod trong `booking` gọi DNS ở cổng `53`, cả UDP và TCP.\n\nMọi đường khác trong `booking`, vào hay ra, đều bị chặn, gồm cả `169.254.169.254` và internet. Starter đang mở quá rộng.\n\nBộ chấm mô phỏng luật của Kubernetes trên các kết nối, nên bạn chia policy thế nào cũng được. Chỉ dùng `matchLabels`.",
+  "hints": [
+    "Bắt đầu bằng một policy `podSelector: {}` với `policyTypes: [Ingress, Egress]` và không có luật nào.",
+    "Mỗi đường cần **hai** luật: egress ở bên gọi và ingress ở bên nhận. DNS chỉ cần egress trong `booking`.",
+    "DNS: `to` có **một** phần tử gồm cả `namespaceSelector` và `podSelector`, `ports` có hai mục `{protocol: UDP, port: 53}` và `{protocol: TCP, port: 53}`."
+  ]
+}

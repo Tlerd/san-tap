@@ -1,0 +1,10 @@
+{
+  "title": "Middleware CORS theo danh sách origin",
+  "kind": "go", "file": "cors.go", "lang": "go", "level": 2,
+  "prompt": "Viết `CORS(allowed, next)` cho API có cookie. `allowed` là danh sách origin đầy đủ, ví dụ `https://santap.vn`.\n\n- Origin có trong danh sách: trả `Access-Control-Allow-Origin` đúng origin đó và `Access-Control-Allow-Credentials: true`.\n- Origin khác, kể cả `null`: không trả header `Access-Control-Allow-*` nào.\n- Preflight là `OPTIONS` có `Access-Control-Request-Method`: không gọi `next`. Origin được phép thì trả status 2xx, cho phép method `GET`, `POST`, `DELETE` và header `Content-Type`, `X-CSRF-Token`. Origin khác thì trả `403`.\n- Request thường: luôn gọi `next`.\n- Mọi trả lời có `Vary` chứa `Origin`.",
+  "hints": [
+    "`slices.Contains(allowed, origin)` so nguyên chuỗi. Đừng dùng `HasSuffix` hay `Contains` trên chuỗi.",
+    "Đặt `Vary` trước mọi nhánh, bằng `Header().Add`.",
+    "Một `OPTIONS` không có `Access-Control-Request-Method` không phải preflight: cứ chuyển cho `next`."
+  ]
+}

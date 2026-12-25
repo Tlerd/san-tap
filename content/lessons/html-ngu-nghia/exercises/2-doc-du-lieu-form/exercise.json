@@ -1,0 +1,10 @@
+{
+  "title": "Server đọc dữ liệu form và không tin trình duyệt",
+  "kind": "js", "file": "form.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Tự làm phần server thường làm sẵn cho bạn, để hiểu chuỗi trong body.\n\n`parseForm(body)` nhận chuỗi `x-www-form-urlencoded` và trả object. Mỗi tên ứng với **mảng** giá trị theo thứ tự xuất hiện. Ví dụ `extra=nuoc&extra=vot` cho `{ extra: ['nuoc', 'vot'] }`. Không dùng `URLSearchParams`.\n\n- Tách theo `&`, rồi tách mỗi cặp ở dấu `=` **đầu tiên**.\n- `+` là dấu cách. `%XX` là byte UTF-8.\n- Cặp không có `=` có giá trị rỗng. Đoạn rỗng thì bỏ qua.\n\n`readBooking(body)` trả `{ ok: true, booking }` hoặc `{ ok: false, errors }`.\n\n- `court`: chỉ nhận `'1'`, `'2'`, `'3'`. Trả dạng số.\n- `phone`: số `0` và 9 chữ số.\n- `remind`: ô tick, `true` khi có mặt trong body.\n- `booking` là `{ court, phone, remind }`. Trường lạ như `price` bị bỏ.\n- `errors` là mảng **tên trường** bị sai, theo thứ tự `court`, `phone`.\n- Trường gửi hai lần với `court` hay `phone` là sai.",
+  "hints": [
+    "Giải mã **sau khi** đã tách. Nếu giải mã cả body trước, `%26` thành `&` thật và chẻ nhầm.",
+    "Đổi `+` thành dấu cách **trước** `decodeURIComponent`, để `%2B` vẫn ra dấu cộng.",
+    "Dùng `Object.create(null)` hoặc `Map` khi gom. Trong `readBooking`, kiểm `form.phone?.length === 1 && /^0\\d{9}$/.test(form.phone[0])`."
+  ]
+}

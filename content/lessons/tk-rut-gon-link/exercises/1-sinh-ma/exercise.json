@@ -1,0 +1,10 @@
+{
+  "title": "Sinh mã không lệch và tạo link không đè nhau",
+  "kind": "go", "file": "shorten.go", "lang": "go", "level": 2,
+  "prompt": "`NewCode(r, n)` đọc byte từ `r` và trả mã `n` ký tự lấy đều từ `alphabet` (62 ký tự). Byte từ `248` trở lên bị bỏ. Byte nhỏ hơn cho ký tự `alphabet[b % 62]`. `r` lỗi thì trả lỗi.\n\n`Create(store, r, rawURL)`:\n\n- Chỉ nhận URL `http` hoặc `https` có host. Sai thì trả `ErrBadURL` và không ghi gì.\n- Sinh mã 7 ký tự rồi `store.Insert(code, rawURL)`.\n- `Insert` trả `ErrTaken` thì sinh mã **mới**, tối đa 5 lần tất cả. Hết thì trả `ErrTaken`.\n- Lỗi khác trả ngay, không thử lại.",
+  "hints": [
+    "Đọc từng byte bằng `io.ReadFull(r, buf[:])`, chỉ thêm ký tự khi `b < 248`.",
+    "`u, err := url.Parse(raw)`, rồi kiểm `u.Scheme` và `u.Host`.",
+    "Vòng `for range 5`: `if errors.Is(err, ErrTaken) { continue }`, còn lại `return code, err` (khi `err != nil` thì trả `\"\"`)."
+  ]
+}

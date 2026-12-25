@@ -1,0 +1,427 @@
+{
+ "paths": [
+  {
+   "id": "backend",
+   "title": "Backend developer",
+   "summary": "API, database, sự cố, triển khai. Đi hết là đủ nền để làm backend và biết đường lên senior.",
+   "steps": [
+    {
+     "title": "Nền máy tính và công cụ",
+     "outcome": "Giải thích được một request đi qua những gì, dùng Git và Linux không sợ.",
+     "lessons": [
+      "cach-hoc",
+      "cpu",
+      "bo-nho",
+      "tien-trinh",
+      "mang",
+      "git-nen",
+      "linux-lenh",
+      "big-o",
+      "tim-loi"
+     ]
+    },
+    {
+     "title": "Go, OOP và test",
+     "outcome": "Viết được một package Go có luật rõ và có test.",
+     "lessons": [
+      "go-co-ban",
+      "dong-goi",
+      "da-hinh",
+      "ke-thua-composition",
+      "solid",
+      "test-tdd",
+      "dong-thoi",
+      "go-nang-cao"
+     ]
+    },
+    {
+     "title": "Web, database, đăng nhập",
+     "outcome": "Tự làm một API có database và phiên đăng nhập.",
+     "lessons": [
+      "http-server",
+      "mvc",
+      "database-quan-he",
+      "index",
+      "transaction",
+      "dang-nhap",
+      "sql-nang-cao",
+      "chuan-hoa",
+      "mvcc-isolation",
+      "toi-uu-truy-van",
+      "orm-pool-migration"
+     ]
+    },
+    {
+     "title": "Code dễ sửa",
+     "outcome": "Chọn được chỗ đặt luật, và biết khi nào không cần pattern.",
+     "lessons": [
+      "code-smell",
+      "coupling",
+      "strategy-state",
+      "adapter-decorator",
+      "factory-di",
+      "domain-model",
+      "layered-repository",
+      "hexagonal-clean",
+      "modular-monolith",
+      "test-tich-hop"
+     ]
+    },
+    {
+     "title": "API đúng khi có sự cố",
+     "outcome": "Retry mà không trừ tiền hai lần, đổi API mà app cũ vẫn chạy.",
+     "lessons": [
+      "rest-api",
+      "hop-dong-api",
+      "phien-ban-phan-trang",
+      "viec-dai-202",
+      "timeout-retry",
+      "idempotency",
+      "outbox-inbox",
+      "grpc-graphql-webhook",
+      "thoi-gian-thuc"
+     ]
+    },
+    {
+     "title": "Bảo mật tối thiểu",
+     "outcome": "Chặn được các lỗi có trong OWASP Top 10 ở code của mình.",
+     "lessons": [
+      "bao-mat",
+      "phan-quyen",
+      "injection-sau",
+      "xac-thuc-manh",
+      "jwt-refresh",
+      "cors-csrf",
+      "bao-mat-api",
+      "cau-hinh-bi-mat"
+     ]
+    },
+    {
+     "title": "Đưa lên chạy thật",
+     "outcome": "Đóng gói, triển khai, theo dõi được dịch vụ của mình.",
+     "lessons": [
+      "linux-server",
+      "container",
+      "dockerfile",
+      "compose",
+      "kubernetes",
+      "k8s-van-hanh",
+      "cicd",
+      "quan-sat",
+      "otel-canh-bao"
+     ]
+    },
+    {
+     "title": "Chịu tải",
+     "outcome": "Biết chỗ nào sẽ gãy trước, và làm gì với nó.",
+     "lessons": [
+      "uoc-luong",
+      "cache",
+      "redis",
+      "queue-event",
+      "rate-limit",
+      "circuit-breaker",
+      "kiem-thu-tai",
+      "replication"
+     ]
+    },
+    {
+     "title": "Dự án",
+     "outcome": "Có một dịch vụ hoàn chỉnh để đưa vào CV.",
+     "lessons": [
+      "da-dat-san",
+      "da-van-hanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fullstack",
+   "title": "Fullstack developer",
+   "summary": "Làm trọn một tính năng: từ bảng dữ liệu, qua API, tới giao diện chạy nhanh và dễ dùng.",
+   "steps": [
+    {
+     "title": "Nền chung",
+     "outcome": "Hiểu web chạy thế nào, dùng được Git.",
+     "lessons": [
+      "cach-hoc",
+      "mang",
+      "request-qua-phan-cung",
+      "git-nen",
+      "git-nhom",
+      "linux-lenh",
+      "tim-loi"
+     ]
+    },
+    {
+     "title": "HTML, CSS, JavaScript, TypeScript",
+     "outcome": "Dựng được một trang dùng tốt trên điện thoại, không cần framework.",
+     "lessons": [
+      "html-ngu-nghia",
+      "css-bo-cuc",
+      "js-nen",
+      "bat-dong-bo-js",
+      "trinh-duyet-ve",
+      "typescript",
+      "npm-bundler"
+     ]
+    },
+    {
+     "title": "Backend cơ bản",
+     "outcome": "Tự làm API có database và đăng nhập.",
+     "lessons": [
+      "go-co-ban",
+      "dong-goi",
+      "da-hinh",
+      "test-tdd",
+      "http-server",
+      "mvc",
+      "database-quan-he",
+      "index",
+      "transaction",
+      "dang-nhap",
+      "rest-api"
+     ]
+    },
+    {
+     "title": "Giao diện có dữ liệu thật",
+     "outcome": "Màn hình không sai khi mạng chậm, lỗi hay về không đúng thứ tự.",
+     "lessons": [
+      "react-native",
+      "react-sau",
+      "du-lieu-server",
+      "ssr-nextjs",
+      "thoi-gian-thuc",
+      "offline-pwa"
+     ]
+    },
+    {
+     "title": "Chất lượng giao diện",
+     "outcome": "Trang nhanh, dùng được bằng bàn phím, có test.",
+     "lessons": [
+      "hieu-nang-web",
+      "tiep-can-da-ngu",
+      "test-giao-dien"
+     ]
+    },
+    {
+     "title": "Nối hai đầu cho chắc",
+     "outcome": "API và giao diện đổi mà không làm hỏng nhau.",
+     "lessons": [
+      "api-theo-man-hinh",
+      "hop-dong-api",
+      "phien-ban-phan-trang",
+      "timeout-retry",
+      "idempotency",
+      "sql-nang-cao",
+      "chuan-hoa",
+      "toi-uu-truy-van",
+      "cache"
+     ]
+    },
+    {
+     "title": "Bảo mật cho web",
+     "outcome": "Chặn XSS, CSRF, lộ dữ liệu người khác, file độc.",
+     "lessons": [
+      "bao-mat",
+      "xss-csp",
+      "cors-csrf",
+      "oauth-oidc",
+      "phan-quyen",
+      "tai-len-file"
+     ]
+    },
+    {
+     "title": "Triển khai",
+     "outcome": "Người khác mở được sản phẩm của bạn.",
+     "lessons": [
+      "linux-server",
+      "container",
+      "dockerfile",
+      "compose",
+      "cicd",
+      "quan-sat"
+     ]
+    },
+    {
+     "title": "AI và dự án",
+     "outcome": "Có một sản phẩm trọn vẹn, và dùng AI có kiểm soát.",
+     "lessons": [
+      "code-cung-ai",
+      "llm-goi-api",
+      "da-dat-san",
+      "da-giao-dien",
+      "da-van-hanh"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "bao-mat",
+   "title": "Bảo mật ứng dụng",
+   "summary": "Phòng thủ cho web, API và hạ tầng. Mọi bài tập chỉ chạy trên code của chính bạn.",
+   "steps": [
+    {
+     "title": "Hiểu thứ cần bảo vệ",
+     "outcome": "Đọc được đường đi của dữ liệu qua mạng, máy và database.",
+     "lessons": [
+      "cach-hoc",
+      "tien-trinh",
+      "mang",
+      "linux-lenh",
+      "linux-server",
+      "http-server",
+      "database-quan-he",
+      "dang-nhap"
+     ]
+    },
+    {
+     "title": "Nghĩ về mối đe dọa",
+     "outcome": "Vẽ được sơ đồ và chọn việc cần sửa trước.",
+     "lessons": [
+      "bao-mat",
+      "mo-hinh-de-doa"
+     ]
+    },
+    {
+     "title": "Mật mã và danh tính",
+     "outcome": "Chọn đúng công cụ, không tự chế mật mã.",
+     "lessons": [
+      "mat-ma",
+      "tls-pki",
+      "xac-thuc-manh",
+      "oauth-oidc",
+      "jwt-refresh",
+      "phan-quyen"
+     ]
+    },
+    {
+     "title": "Lỗ hổng trong ứng dụng",
+     "outcome": "Nhận ra, sửa và viết test cho từng loại lỗi.",
+     "lessons": [
+      "injection-sau",
+      "xss-csp",
+      "cors-csrf",
+      "bao-mat-api",
+      "tai-len-file",
+      "chong-lam-dung"
+     ]
+    },
+    {
+     "title": "Hạ tầng và chuỗi cung ứng",
+     "outcome": "Máy chủ, container, CI chỉ có quyền chúng cần.",
+     "lessons": [
+      "cau-hinh-bi-mat",
+      "chuoi-cung-ung",
+      "container",
+      "dockerfile",
+      "kubernetes",
+      "mang-cloud",
+      "gia-co-ha-tang"
+     ]
+    },
+    {
+     "title": "Phát hiện và ứng phó",
+     "outcome": "Biết mình bị tấn công, và biết việc đầu tiên phải làm.",
+     "lessons": [
+      "log-canh-bao",
+      "quan-sat",
+      "otel-canh-bao",
+      "ung-pho-su-co",
+      "sao-luu",
+      "du-lieu-ca-nhan"
+     ]
+    },
+    {
+     "title": "Kiểm thử và AI",
+     "outcome": "Rà một hệ thống theo checklist, trong phạm vi được phép.",
+     "lessons": [
+      "kiem-thu-bao-mat",
+      "llm-bao-mat",
+      "da-phong-thu"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "he-thong",
+   "title": "Tư duy hệ thống, hướng senior",
+   "summary": "Dành cho người đã làm được backend. Tập nhìn ranh giới, đánh đổi và cách hệ thống gãy.",
+   "steps": [
+    {
+     "title": "Hỏi đúng trước khi vẽ",
+     "outcome": "Biến yêu cầu mơ hồ thành con số và quyết định có lý do.",
+     "lessons": [
+      "rang-buoc-adr",
+      "uoc-luong",
+      "khung-thiet-ke",
+      "ve-kien-truc",
+      "chi-phi"
+     ]
+    },
+    {
+     "title": "Ranh giới",
+     "outcome": "Chia hệ thống theo nghiệp vụ, không theo mốt.",
+     "lessons": [
+      "modular-monolith",
+      "ddd-ranh-gioi",
+      "microservice",
+      "su-kien-hay-lenh",
+      "cai-tao-legacy"
+     ]
+    },
+    {
+     "title": "Hệ thống khi quá tải",
+     "outcome": "Thấy vòng lặp làm hệ thống không tự hồi.",
+     "lessons": [
+      "qua-tai",
+      "duoi-cham",
+      "vong-phan-hoi",
+      "circuit-breaker",
+      "phong-cho",
+      "kiem-thu-tai"
+     ]
+    },
+    {
+     "title": "Dữ liệu trên nhiều máy",
+     "outcome": "Chọn mức nhất quán cho từng thao tác.",
+     "lessons": [
+      "replication",
+      "bau-leader",
+      "cap-nhat-quan",
+      "dong-ho-thu-tu",
+      "sharding",
+      "nhieu-noi-ghi",
+      "chuyen-du-lieu"
+     ]
+    },
+    {
+     "title": "Sự kiện và quy trình dài",
+     "outcome": "Quy trình chạy tiếp được sau khi sập.",
+     "lessons": [
+      "queue-event",
+      "thu-tu-su-kien",
+      "outbox-inbox",
+      "saga-cqrs",
+      "quy-trinh-ben",
+      "event-store"
+     ]
+    },
+    {
+     "title": "Luyện thiết kế",
+     "outcome": "Tự thiết kế và bảo vệ được lựa chọn của mình.",
+     "lessons": [
+      "cau-truc-xac-suat",
+      "tk-rut-gon-link",
+      "tk-tim-quanh-day",
+      "tk-chat",
+      "tk-bang-tin",
+      "tk-thong-bao",
+      "tk-thanh-toan",
+      "capstone"
+     ]
+    }
+   ]
+  }
+ ]
+}

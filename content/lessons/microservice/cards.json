@@ -1,0 +1,7 @@
+[
+  { "front": "Ba service 99,9% nối tiếp cho độ sẵn sàng bao nhiêu?", "back": "Khoảng 99,7%: nhân các tỷ lệ khi hỏng độc lập." },
+  { "front": "Distributed monolith là gì?", "back": "Nhiều service nhưng vẫn phải đổi, phát hành và chết cùng nhau." },
+  { "front": "Database per service đòi gì và trả giá gì?", "back": "Dữ liệu chỉ qua API của chủ. Giá: hết JOIN và transaction xuyên service." },
+  { "front": "Gateway khác BFF thế nào?", "back": "Gateway là cửa chung mỏng. BFF là backend riêng cho một loại giao diện." },
+  { "front": "Luật Conway nói gì?", "back": "Thiết kế sao chép cách tổ chức liên lạc, nên ranh giới service nên khớp ranh giới đội." }
+]

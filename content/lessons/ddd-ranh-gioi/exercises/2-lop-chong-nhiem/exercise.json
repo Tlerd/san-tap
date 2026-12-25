@@ -1,0 +1,10 @@
+{
+  "title": "Lớp chống nhiễm cho lịch đối tác",
+  "kind": "go", "file": "acl.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Translate(p, courts)` đổi một bản ghi của đối tác sang `Hold` của bạn.\n\n- `courts` đổi mã sân của họ sang mã sân của bạn. Không có trong bảng: `ErrUnknownCourt`.\n- `Start` là giờ Việt Nam (UTC+7) dạng `2006-01-02 15:04`. `From`, `To` phải ở UTC. `To` = `From` cộng `Minutes`.\n- `Minutes <= 0` hoặc `Start` sai dạng: `ErrBadSlot`.\n- `Status`: 1 là đang giữ, 2 là đã trả tiền, 9 là đã hủy. `Active` đúng với 1 và 2. Mã khác: `ErrUnknownStatus`.\n- `PriceThousand` tính bằng **nghìn đồng**.\n\nKhi lỗi, trả `Hold{}`.",
+  "hints": [
+    "`time.Parse` hiểu chuỗi không có múi giờ là UTC. Bạn cần `time.ParseInLocation`.",
+    "`ict := time.FixedZone(\"ICT\", 7*60*60)` rồi gọi `.UTC()` trên kết quả.",
+    "`switch p.Status { case 1, 2: active = true; case 9: default: return Hold{}, ErrUnknownStatus }`"
+  ]
+}

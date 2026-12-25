@@ -1,0 +1,7 @@
+[
+  { "front": "Hydration là gì?", "back": "React ở trình duyệt chạy lại component và **gắn sự kiện** vào HTML server đã gửi." },
+  { "front": "Vì sao SSR thường vẫn để khách chờ trắng màn khi truy vấn chậm?", "back": "Server dựng xong cả trang mới gửi byte đầu. Streaming gửi khung trước." },
+  { "front": "Nguồn mismatch hay gặp nhất?", "back": "Lần vẽ đầu dùng thứ khác nhau hai phía: giờ, múi giờ, số ngẫu nhiên, `window`, dữ liệu tải lại." },
+  { "front": "Nhúng JSON vào thẻ script cần chú ý gì?", "back": "Đổi `<` thành `\\u003c` để chuỗi không đóng được thẻ." },
+  { "front": "Server Component không làm được gì?", "back": "Không state, không sự kiện. Phần đó ở file `'use client'`." }
+]

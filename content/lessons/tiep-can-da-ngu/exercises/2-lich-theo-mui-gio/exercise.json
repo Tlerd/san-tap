@@ -1,0 +1,10 @@
+{
+  "title": "Lịch nhóm theo ngày của sân, đúng số nhiều",
+  "kind": "js", "file": "agenda.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `agenda(startTimes, { locale, timeZone, messages })`. `startTimes` là mảng chuỗi UTC như `'2026-12-25T17:30:00Z'`, chưa sắp. `messages` là `{ TÊN_NHÓM: 'câu có {n}' }`, ví dụ `{ one: '{n} booking', other: '{n} bookings' }`.\n\nTrả mảng `{ day, label, times }`:\n\n- `day`: ngày **theo `timeZone`**, dạng `YYYY-MM-DD`.\n- `label`: câu theo nhóm số do `Intl.PluralRules(locale)` chọn, thay `{n}` bằng số lượt. Thiếu nhóm đó thì dùng `other`.\n- `times`: giờ `HH:mm` (24 giờ) theo `timeZone`, tăng dần.\n\nCác ngày sắp tăng dần. Đừng tự cộng giờ lệch: `timeZone` có thể là vùng đổi giờ theo mùa.",
+  "hints": [
+    "`new Intl.DateTimeFormat('en-GB', { timeZone, year: 'numeric', month: '2-digit', day: '2-digit', hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }).formatToParts(date)` cho từng phần.",
+    "Đổi mảng phần thành object: `Object.fromEntries(parts.map((p) => [p.type, p.value]))`.",
+    "Sắp các thời điểm trước, rồi gom theo `day` vào một `Map`: thứ tự chèn chính là thứ tự ngày."
+  ]
+}

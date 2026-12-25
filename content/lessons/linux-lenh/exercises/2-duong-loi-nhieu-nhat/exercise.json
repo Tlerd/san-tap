@@ -1,0 +1,10 @@
+{
+  "title": "Đường dẫn lỗi nhiều nhất, viết thay cho ống lệnh",
+  "kind": "go", "file": "top.go", "lang": "go", "level": 2,
+  "prompt": "Mỗi dòng log: `thời_gian đường_dẫn mã mili_giây`, ví dụ `19:00:01 /api/book 502 812`.\n\nViết `Top(r, n)` làm việc của `awk '$3 >= 500 {print $2}' | sort | uniq -c | sort -rn | head -n N`:\n\n- Chỉ đếm dòng có **mã** (cột 3) từ 500 trở lên.\n- Bỏ qua dòng hỏng: ít hơn 4 cột, hoặc mã không phải số.\n- Sắp theo số lần giảm dần. Bằng nhau thì theo đường dẫn tăng dần.\n- Trả tối đa `n` phần tử.\n- Đọc lỗi thì trả lỗi đó.\n\nĐọc Go: `bufio.NewScanner(r)` đọc từng dòng như ở phần Làm theo. `strings.Fields(line)` cắt theo khoảng trắng. `count := map[string]int{}` rồi `count[path]++`. `sort.Slice(out, func(i, j int) bool { ... })` sắp theo luật bạn viết.",
+  "hints": [
+    "Ba bước như ống lệnh: lọc và đếm vào map, chuyển map thành slice `[]Count`, rồi sắp và cắt.",
+    "Thứ tự duyệt map không cố định, nên hàm so sánh phải xử lý cả trường hợp bằng nhau: `if out[i].N != out[j].N { return out[i].N > out[j].N }; return out[i].Path < out[j].Path`.",
+    "Sau vòng `for sc.Scan()`, phải `if err := sc.Err(); err != nil { return nil, err }`. Cuối cùng `if len(out) > n { out = out[:n] }`."
+  ]
+}

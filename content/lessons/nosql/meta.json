@@ -1,0 +1,21 @@
+{
+  "summary": "Chọn kho dữ liệu từ cách bạn đọc ghi: document, key-value, wide-column, graph, time series, và khi nào PostgreSQL là đủ.",
+  "goals": [
+    "Sau bài này bạn liệt kê access pattern trước, rồi mới chọn mô hình dữ liệu.",
+    "Bạn thiết kế được partition key và sort key cho vài cách đọc, và biết cái giá của việc chép dữ liệu.",
+    "Bạn dùng đúng điều kiện ghi, TTL và mức nhất quán, và biết khi nào không cần NoSQL."
+  ],
+  "sources": [
+    { "title": "DynamoDB: NoSQL design", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/bp-general-nosql-design.html", "kind": "docs" },
+    { "title": "DynamoDB: Read consistency", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/HowItWorks.ReadConsistency.html", "kind": "docs" },
+    { "title": "DynamoDB: Time to Live", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/TTL.html", "kind": "docs" },
+    { "title": "DynamoDB: Condition expressions", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Expressions.ConditionExpressions.html", "kind": "docs" },
+    { "title": "DynamoDB: Quotas and constraints", "url": "https://docs.aws.amazon.com/amazondynamodb/latest/developerguide/Constraints.html", "kind": "docs" },
+    { "title": "MongoDB: Limits and thresholds", "url": "https://www.mongodb.com/docs/manual/reference/limits/", "kind": "docs" },
+    { "title": "Apache Cassandra: Dynamo-style consistency", "url": "https://cassandra.apache.org/doc/stable/cassandra/architecture/dynamo.html", "kind": "docs" },
+    { "title": "Neo4j: What is a graph database", "url": "https://neo4j.com/docs/getting-started/graph-database/", "kind": "docs" },
+    { "title": "Tiger Data (TimescaleDB): Hypertables", "url": "https://docs.tigerdata.com/use-timescale/latest/hypertables/", "kind": "docs" },
+    { "title": "PostgreSQL: JSON Types", "url": "https://www.postgresql.org/docs/current/datatype-json.html", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

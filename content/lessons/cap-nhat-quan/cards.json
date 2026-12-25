@@ -1,0 +1,7 @@
+[
+  { "front": "Linearizable khác sequential ở điểm nào?", "back": "Linearizable tôn trọng thời gian thật: ghi xong thì mọi lần đọc sau đều thấy." },
+  { "front": "PACELC đọc thế nào?", "back": "Có partition: chọn A hay C. Bình thường: chọn độ trễ hay nhất quán." },
+  { "front": "Bốn session guarantee là gì?", "back": "Read your writes, monotonic reads, monotonic writes, writes follow reads." },
+  { "front": "Công thức độ sẵn sàng nối tiếp và song song?", "back": "Nối tiếp: nhân. Song song: 1 trừ tích tỷ lệ hỏng, khi hỏng độc lập." },
+  { "front": "Vì sao một replica đồng bộ duy nhất làm ghi kém sẵn sàng hơn?", "back": "Nó chết thì commit treo, vì ghi giờ cần cả hai." }
+]

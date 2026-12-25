@@ -1,0 +1,10 @@
+{
+  "title": "Viết hợp đồng bắt được repo nói dối",
+  "kind": "go", "file": "contract.go", "lang": "go", "level": 3,
+  "prompt": "Lần này bạn viết **bài kiểm**. `Contract(newRepo)` trả danh sách mô tả các vi phạm. Danh sách rỗng nghĩa là repo đạt.\n\n`newRepo()` cho một repo rỗng. Mọi repo đúng phải giữ các lời hứa:\n\n- Khung giờ là nửa mở `[Start, End)`: 18–19 và 19–20 không trùng.\n- Hai đơn **cùng sân** giao nhau: `Add` trả lỗi mà `errors.Is(err, ErrTaken)` đúng.\n- Sân khác không liên quan.\n- `Add` bị từ chối thì không để lại gì.\n- `List(court)` trả mọi đơn của sân, **thứ tự bất kỳ**.\n- Sửa slice do `List` trả về không đổi dữ liệu trong repo.\n\nCheck chạy hợp đồng của bạn trên hai repo đúng và nhiều repo sai.",
+  "hints": [
+    "Mỗi lời hứa một đoạn riêng, mỗi đoạn gọi `newRepo()` mới. Sai thì `append` một câu vào danh sách.",
+    "Thử đủ kiểu giao nhau: lệch trái, lệch phải, nằm trong, **bao ngoài**. Đừng so lỗi bằng `==`, và đừng đòi thứ tự của `List`.",
+    "Để thử slice bị chia sẻ: thêm một đơn, `got := r.List(1)`, sửa `got[0].Start = 99`, gọi `List` lần nữa và xem giá trị cũ còn không."
+  ]
+}

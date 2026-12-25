@@ -1,0 +1,7 @@
+[
+  { "front": "Base62 có làm mã khó đoán không?", "back": "Không. Chỉ là cách viết số ngắn hơn. Khó đoán đến từ ngẫu nhiên mật mã." },
+  { "front": "Giữ mã duy nhất khi sinh ngẫu nhiên thế nào?", "back": "Ràng buộc duy nhất ở database, trùng thì sinh lại, thử có giới hạn." },
+  { "front": "`301` khác `302` ở điểm nào quan trọng với link ngắn?", "back": "`301` được cache mặc định nên khó thu hồi và mất số liệu." },
+  { "front": "Vì sao `b % 62` bị lệch?", "back": "256 không chia hết cho 62. Bỏ byte từ 248 trở lên." },
+  { "front": "Đếm lượt bấm mà không chậm người dùng?", "back": "Hàng đợi có giới hạn, gửi không chặn, ghi theo lô ở nền." }
+]

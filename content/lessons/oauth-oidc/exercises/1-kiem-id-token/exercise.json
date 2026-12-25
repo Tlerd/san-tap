@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm claim của ID token và liên kết tài khoản",
+  "kind": "go", "file": "idtoken.go", "lang": "go", "level": 2,
+  "prompt": "Chữ ký của token đã được kiểm trước đó. Bạn viết hai phần còn lại.\n\n`CheckClaims(c, cfg, now)` trả `ErrBadToken` khi:\n\n- `Issuer` khác `cfg.Issuer` từng ký tự;\n- `Audience` không chứa `cfg.ClientID`, hoặc chứa audience khác;\n- `now` đã tới `Expires`;\n- `cfg.Nonce` rỗng hoặc `c.Nonce` khác nó.\n\n`Resolve(accounts, c)` trả ID tài khoản theo cặp `(Issuer, Subject)`. Chưa liên kết mà email **đã xác minh** trùng một tài khoản thì trả `ErrNeedsLink`. Còn lại trả `ErrUnknown`.",
+  "hints": [
+    "`aud` chỉ được chứa đúng `cfg.ClientID`. Cách gọn: kiểm `len(c.Audience) != 1 || c.Audience[0] != cfg.ClientID`.",
+    "Hết hạn đúng lúc `now` đạt `Expires`: `!now.Before(c.Expires)`.",
+    "Trong `Resolve`, duyệt hết tài khoản tìm `Links` khớp cả `Issuer` lẫn `Subject` trước. Chỉ sau đó mới xét email."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Cắt hay giữ: bất biến và lịch sử thay đổi",
+  "kind": "go", "file": "cut.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Judge(changes, invs, a, b, limit, minSample)` quyết có nên tách phần `a` khỏi phần `b`. Xét theo đúng thứ tự:\n\n1. Một bất biến chứa cả `a` và `b`: `Split: false`, `Reason: \"invariant:<tên>\"` (bất biến đầu tiên).\n2. Số việc chạm phần **ít đổi hơn** nhỏ hơn `minSample`: `Split: false`, `Reason: \"chua-du\"`.\n3. `Ratio` = việc chạm cả hai / việc chạm phần ít đổi hơn. `Ratio > limit`: `Split: false`, `Reason: \"doi-cung\"`.\n4. Còn lại: `Split: true`, `Reason: \"tach\"`.\n\n`Ratio` phải có giá trị ở bước 3 và 4; ở bước 1 và 2 để 0. Một việc nêu một phần hai lần chỉ tính một.",
+  "hints": [
+    "Với mỗi việc, dùng `slices.Contains(c.Parts, a)` và `slices.Contains(c.Parts, b)` để đếm ba con số.",
+    "Mẫu số là `min(na, nb)`, không phải tổng số việc. Kiểm `minSample` trước khi chia.",
+    "`if min(na, nb) < max(minSample, 1) { return Verdict{Reason: \"chua-du\"} }`"
+  ]
+}

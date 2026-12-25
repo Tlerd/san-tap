@@ -1,0 +1,7 @@
+[
+  { "front": "`x` trên thư mục nghĩa là gì?", "back": "Được **đi qua** nó. Cần `x` trên mọi thư mục trên đường tới file." },
+  { "front": "Vì sao `sort` đứng trước `uniq -c`?", "back": "`uniq` chỉ so các dòng đứng cạnh nhau." },
+  { "front": "`SIGTERM` khác `SIGKILL` ở đâu?", "back": "`SIGTERM` bắt được để dọn dẹp. `SIGKILL` thì không." },
+  { "front": "`set -euo pipefail` làm gì?", "back": "Dừng khi lỗi, coi biến chưa đặt là lỗi, và cả ống lỗi khi một mắt xích lỗi." },
+  { "front": "Trước `rm -rf` làm gì?", "back": "`ls` hoặc `find` đúng đường dẫn đó, kiểm biến không rỗng. Hoặc `mv` vào thùng rác." }
+]

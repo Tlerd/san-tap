@@ -1,0 +1,10 @@
+{
+  "title": "Gói tin tắc ở đâu",
+  "kind": "go", "file": "reach.go", "lang": "go", "level": 3,
+  "prompt": "Mô hình rút gọn để tìm chỗ tắc. Viết lại:\n\n- `Route(routes, ip)` trả `Target` của dòng khớp **cụ thể nhất**, không phụ thuộc thứ tự dòng. Không dòng nào khớp thì trả `\"\"`.\n- `ACLAllows(rules, ip, port)` xét theo `Number` tăng dần (slice vào có thể không theo thứ tự, đừng sửa nó). Luật khớp **đầu tiên** quyết định. Không khớp thì từ chối.\n- `Diagnose(n, c)` trả chỗ **đầu tiên** chặn kết nối từ app tới database, theo thứ tự: `\"route\"` (bảng route của subnet app không có đường tới `c.DstIP`), `\"acl-in\"` (ACL subnet database từ chối nguồn `c.SrcIP` vào cổng `c.DstPort`), `\"sg\"` (security group của database không cho `c.SrcIP` vào cổng đó), `\"acl-out\"` (chiều trả lời: ACL database từ chối đích `c.SrcIP` cổng `c.SrcPort`). Thông hết thì `\"ok\"`.\n\nSecurity group là stateful: không kiểm chiều trả lời. Giữ kiểu và chữ ký.",
+  "hints": [
+    "`Route`: giữ prefix dài nhất đã khớp. `r.Dest.Contains(ip)` và `r.Dest.Bits() > best`, với `best` bắt đầu từ `-1` để `0.0.0.0/0` vẫn được nhận.",
+    "`ACLAllows`: `sorted := slices.Clone(rules)` rồi sắp theo `Number`; khớp khi `Net.Contains(ip)` và `From <= port && port <= To`; trả `Allow` của luật đó.",
+    "`Diagnose` là bốn câu `if` theo đúng thứ tự. Chiều trả lời dùng `c.SrcIP` và `c.SrcPort`, không phải `c.DstPort`."
+  ]
+}

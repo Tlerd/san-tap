@@ -1,0 +1,7 @@
+[
+  { "front": "`id` và `name` của một ô nhập khác nhau thế nào?", "back": "`id` dùng trong trang (nối `label`, JavaScript). `name` là tên dữ liệu gửi lên server, thiếu thì không gửi." },
+  { "front": "`button` cho gì mà `div` không có?", "back": "Nhận tiêu điểm bằng `Tab`, bấm được bằng `Enter` và `Space`, được đọc là nút, gửi được form." },
+  { "front": "Dữ liệu nào trong form không được gửi?", "back": "Ô không có `name`, ô bị `disabled`, ô tick hoặc radio chưa chọn." },
+  { "front": "Vì sao kiểm ở trình duyệt không đủ?", "back": "Ai cũng gửi được request không qua trang của bạn. Server phải kiểm lại." },
+  { "front": "Trong `x-www-form-urlencoded`, dấu cách, `+` và `&` trong giá trị viết thế nào?", "back": "Dấu cách: `+`. Dấu cộng: `%2B`. Dấu và: `%26`." }
+]

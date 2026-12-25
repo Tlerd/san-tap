@@ -1,0 +1,10 @@
+{
+  "title": "Cấu hình Nginx: HTTPS, API, WebSocket và file tĩnh",
+  "kind": "file", "file": "nginx.conf", "lang": "nginx", "level": 3,
+  "prompt": "Domain ví dụ `san.example.com`. App nghe `127.0.0.1:8080` và mong nhận đường dẫn **còn nguyên** `/api/...` và `/ws`. Web tĩnh nằm ở `/var/www/santap`.\n\nViết hai khối `server`:\n\n**Cổng 80**: chuyển hẳn sang HTTPS (301 hoặc 308).\n\n**Cổng 443 với ssl** (có `ssl_certificate` và `ssl_certificate_key`):\n\n- `location /api/`: chuyển tới app, gửi `Host`, `X-Forwarded-For` và `X-Forwarded-Proto`.\n- `location /ws`: chuyển tới app, đủ điều kiện cho WebSocket, chạy được cả trên Nginx cũ hơn 1.29.7, và kết nối im quá 60 giây không bị đóng.\n- `location /`: phục vụ file tĩnh, đường dẫn không có file thì trả `index.html`.",
+  "hints": [
+    "Đọc lại đoạn WebSocket và phần Nginx trong bài. Nhớ: `proxy_pass` không có gì sau cổng thì giữ nguyên đường dẫn.",
+    "Cần: `return 301 https://$host$request_uri;`, `proxy_set_header` cho ba header, `proxy_http_version 1.1`, `proxy_read_timeout`, `try_files`.",
+    "`location / { root /var/www/santap; try_files $uri $uri/ /index.html; }` và trong `/ws` thêm `proxy_set_header Upgrade $http_upgrade; proxy_set_header Connection \"upgrade\"; proxy_read_timeout 1h;`."
+  ]
+}

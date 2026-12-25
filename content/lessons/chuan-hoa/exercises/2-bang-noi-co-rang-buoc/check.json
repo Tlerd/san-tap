@@ -1,0 +1,9 @@
+{
+  "schema": "PRAGMA foreign_keys = ON; CREATE TABLE game (id INTEGER PRIMARY KEY, title TEXT NOT NULL); CREATE TABLE users (id INTEGER PRIMARY KEY, name TEXT NOT NULL); INSERT INTO game VALUES (1,'Tối thứ sáu'),(2,'Sáng chủ nhật'); INSERT INTO users VALUES (1,'An'),(2,'Bình');",
+  "cases": [
+    { "name": "một người không vào cùng trận hai lần", "after": "INSERT OR IGNORE INTO game_player VALUES (1,1,'ACTIVE'); INSERT OR IGNORE INTO game_player VALUES (1,1,'LEFT'); INSERT OR IGNORE INTO game_player VALUES (2,1,'ACTIVE'); INSERT OR IGNORE INTO game_player VALUES (1,2,'ACTIVE'); SELECT game_id, user_id, status FROM game_player ORDER BY 1, 2", "ordered": true, "seed": "" },
+    { "name": "status lạ và ô trống bị từ chối", "after": "INSERT OR IGNORE INTO game_player VALUES (1,1,'MAYBE'); INSERT OR IGNORE INTO game_player VALUES (1,2,NULL); INSERT OR IGNORE INTO game_player VALUES (NULL,2,'ACTIVE'); INSERT OR IGNORE INTO game_player VALUES (2,NULL,'ACTIVE'); INSERT OR IGNORE INTO game_player VALUES (2,2,'LEFT'); SELECT game_id, user_id, status FROM game_player ORDER BY 1, 2", "ordered": true, "seed": "" },
+    { "name": "xóa trận thì dòng tham gia đi theo", "after": "INSERT INTO game_player VALUES (1,1,'ACTIVE'); INSERT INTO game_player VALUES (2,2,'ACTIVE'); DELETE FROM game WHERE id = 1; SELECT game_id, user_id FROM game_player ORDER BY 1, 2", "ordered": true, "seed": "" },
+    { "name": "hai khóa ngoại trỏ đúng bảng và đúng hành động khi xóa", "after": "SELECT \"table\", \"from\", CASE WHEN on_delete IN ('NO ACTION', 'RESTRICT') THEN 'chặn xóa' ELSE on_delete END FROM pragma_foreign_key_list('game_player') ORDER BY 1, 2", "ordered": true, "seed": "" }
+  ]
+}

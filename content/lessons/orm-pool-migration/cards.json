@@ -1,0 +1,8 @@
+[
+  { "front": "Cách chắc nhất để phát hiện N+1?", "back": "**Đếm số câu SQL** mỗi request. Số câu tăng theo số dòng là N+1." },
+  { "front": "Vì sao `ALTER TABLE` nhanh vẫn làm app đứng?", "back": "Nó xếp hàng chờ khóa độc quyền, và các câu đến sau phải đợi **sau nó**." },
+  { "front": "`idle in transaction` là gì?", "back": "Transaction đang mở mà không chạy câu nào. Nó giữ kết nối và khóa." },
+  { "front": "Công thức ước lượng kết nối bận?", "back": "Tốc độ đến × thời gian giữ kết nối (Little's Law)." },
+  { "front": "`CREATE INDEX CONCURRENTLY` thất bại để lại gì?", "back": "Một index **INVALID**: không dùng cho truy vấn nhưng vẫn tốn công ghi. Phải xóa." },
+  { "front": "Vì sao đổi tên cột phải expand/contract?", "back": "Code cũ và code mới **cùng chạy** trong lúc deploy." }
+]

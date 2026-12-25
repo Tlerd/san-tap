@@ -1,0 +1,21 @@
+{
+  "summary": "Cascade, specificity, box model, flex, grid, container query, biến CSS và stacking context, đủ để giải thích vì sao trang vỡ.",
+  "goals": [
+    "Sau bài này bạn đoán được luật CSS nào thắng và vì sao.",
+    "Bạn giải thích được vì sao một hộp flex tràn khỏi màn hình và sửa đúng chỗ.",
+    "Bạn chọn được giữa flex, grid, media query và container query."
+  ],
+  "sources": [
+    { "title": "MDN: Introducing the CSS cascade", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Introduction", "kind": "docs" },
+    { "title": "MDN: Specificity", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascade/Specificity", "kind": "docs" },
+    { "title": "MDN: @layer", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/At-rules/@layer", "kind": "docs" },
+    { "title": "MDN: Introduction to the CSS box model", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Box_model/Introduction", "kind": "docs" },
+    { "title": "MDN: Basic concepts of flexbox", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Flexible_box_layout/Basic_concepts", "kind": "docs" },
+    { "title": "MDN: min-width", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Reference/Properties/min-width", "kind": "docs" },
+    { "title": "MDN: Basic concepts of grid layout", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Grid_layout/Basic_concepts", "kind": "docs" },
+    { "title": "MDN: CSS container queries", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Containment/Container_queries", "kind": "docs" },
+    { "title": "MDN: Using CSS custom properties", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Cascading_variables/Using_custom_properties", "kind": "docs" },
+    { "title": "MDN: Stacking context", "url": "https://developer.mozilla.org/en-US/docs/Web/CSS/Guides/Positioned_layout/Stacking_context", "kind": "docs" },
+    { "title": "styles.css", "url": "apps/web/src/app/styles.css", "kind": "monsport" }
+  ]
+}

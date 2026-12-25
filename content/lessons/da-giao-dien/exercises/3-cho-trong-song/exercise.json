@@ -1,0 +1,10 @@
+{
+  "title": "Kho chỗ trống tự làm mới và tự nối lại",
+  "kind": "js", "file": "availability.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `createAvailability({ load, connect, schedule, retryMs })`.\n\n- `load()` trả promise mảng giờ trống.\n- `connect({ onChange, onClose })` mở luồng tín hiệu, trả `{ close() }`.\n- `schedule(fn, ms)` hẹn chạy `fn`, trả hàm hủy.\n\nTrả `{ start(), stop(), reload(), get(), subscribe(listener) }`. `get()` trả `{ free, stale }`, ban đầu `{ free: [], stale: true }`, và trả **cùng một object** khi chưa đổi. `subscribe` trả hàm hủy đăng ký.\n\n- `start`: mở luồng và tải ngay. `onChange`: tải lại.\n- Tải xong: `free` mới, `stale: false`. Tải lỗi: giữ `free`, `stale: true`. Chỉ lượt tải **mới nhất** được áp dụng.\n- `onClose`: `stale: true`, hẹn `retryMs` rồi mở luồng mới và tải lại. Câu trả lời của lượt tải đang dở lúc đó không được xóa dấu `stale`.\n- Callback của luồng cũ không làm gì. `stop` đóng luồng, hủy hẹn, bỏ mọi câu trả lời đến sau.\n- `reload` trả promise, không bao giờ reject.",
+  "hints": [
+    "Hai số đếm: `loads` cho lượt tải, `generation` cho luồng.",
+    "Viết `set(next)`: thay object `state` rồi gọi mọi listener.",
+    "Trong `onClose` và `stop`, tăng `loads` để câu trả lời đang dở bị bỏ."
+  ]
+}

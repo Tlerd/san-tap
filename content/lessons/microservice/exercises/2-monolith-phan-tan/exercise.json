@@ -1,0 +1,10 @@
+{
+  "title": "Bắt monolith phân tán",
+  "kind": "go", "file": "smells.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Smells(services, releases, limit)` trả các dấu hiệu, theo đúng thứ tự ba nhóm, trong mỗi nhóm theo thứ tự chữ.\n\n1. `shared-table:<bảng>`: bảng được **hai service trở lên** đụng tới (đọc hoặc ghi) và **ít nhất một** bên ghi.\n2. `cycle:<service>`: service đi theo `Calls` có thể quay về chính nó.\n3. `lockstep:<a>+<b>` (`a` đứng trước theo chữ): số đợt phát hành có **cả hai** chia cho số đợt có service phát hành **ít hơn**, **lớn hơn** `limit`. Cặp có bên chưa từng phát hành thì bỏ qua.\n\nMỗi đợt trong `releases` là danh sách service phát hành cùng nhau.",
+  "hints": [
+    "Nhóm 1: gom `map[bảng]map[service]bool` và `map[bảng]bool` cho việc có ai ghi.",
+    "Nhóm 2: với mỗi service, duyệt DFS từ các hàng xóm của nó với một `seen` mới, xem có gặp lại nó không. Vòng gián tiếp a, b, c cũng phải bắt.",
+    "Nhóm 3: đếm `n[a]` và `both[a+\"+\"+b]` qua mọi đợt, rồi so `float64(both)/float64(min(n[a], n[b])) > limit`."
+  ]
+}

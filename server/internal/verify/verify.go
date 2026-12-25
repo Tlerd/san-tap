@@ -51,6 +51,10 @@ func (v *Verifier) Lessons(ctx context.Context, ids ...string) ([]string, error)
 			}
 		}
 	}
+	var pathFindings []string
+	if _, err := content.LoadPaths(v.ContentDir, tracks); err != nil {
+		pathFindings = lines(err)
+	}
 	if len(ids) == 0 {
 		entries, err := os.ReadDir(filepath.Join(v.ContentDir, "lessons"))
 		if err != nil && !errors.Is(err, fs.ErrNotExist) {
@@ -106,7 +110,7 @@ func (v *Verifier) Lessons(ctx context.Context, ids ...string) ([]string, error)
 	}
 	wg.Wait()
 
-	var all []string
+	all := pathFindings
 	for i := range ids {
 		all = append(all, findings[i]...)
 		for _, f := range perExercise[i] {

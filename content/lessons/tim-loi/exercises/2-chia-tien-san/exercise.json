@@ -1,0 +1,10 @@
+{
+  "title": "Tái hiện rồi sửa lỗi chia tiền sân",
+  "kind": "go", "file": "split.go", "lang": "go", "level": 2,
+  "prompt": "Người chơi báo: \"chia tiền sân lúc đúng lúc sai\". `Split(total, n)` chia `total` đồng cho `n` người.\n\nYêu cầu của sản phẩm:\n\n- Trả `n` phần, tổng đúng bằng `total`.\n- Hai phần bất kỳ chênh nhau không quá 1 đồng, phần lớn hơn đứng trước.\n- `n <= 0` hoặc `total < 0`: trả `nil`.\n\nTrước khi sửa, tự làm bước tái hiện: tính tay `Split(100, 3)` và `Split(90, 3)` theo code hiện tại, và nói ra khi nào nó sai.",
+  "hints": [
+    "Phép `/` giữa hai số nguyên bỏ phần dư. `total % n` cho phần dư đó.",
+    "Phần dư luôn nhỏ hơn `n`. Đừng dồn cả cho một người.",
+    "Người thứ `i` (đếm từ 0) nhận thêm 1 đồng khi `i < total % n`. Kiểm `n <= 0` trước, vì chia cho 0 sẽ panic."
+  ]
+}

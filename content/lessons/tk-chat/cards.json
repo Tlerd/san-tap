@@ -1,0 +1,7 @@
+[
+  { "front": "Ai cấp thứ tự tin, và trong phạm vi nào?", "back": "Server, `seq` tăng trong **một hội thoại**. Giờ máy khách chỉ để hiển thị." },
+  { "front": "Gửi lại tin mà không trùng bằng cách nào?", "back": "`clientMsgID` tạo một lần. Server thấy id cũ thì trả `seq` cũ." },
+  { "front": "Lưu đã xem thế nào cho rẻ?", "back": "Một mốc `read_up_to` cho mỗi thành viên, chỉ được tăng." },
+  { "front": "Biết người dùng offline bằng cách nào?", "back": "Heartbeat có hạn. Quá hạn không có nhịp mới thì offline." },
+  { "front": "Vì sao gateway mới thêm vẫn rảnh?", "back": "Kết nối sống lâu không tự chuyển. Chỉ lần nối mới mới vào nó." }
+]

@@ -92,4 +92,4 @@ export function CodeBlock({ text, lang, title, numbers, from = 0, to = 0, copy =
   );
 }
 
-const NAMES: Record<string, string> = { go: 'Go', sql: 'SQL', ts: 'TypeScript', typescript: 'TypeScript', js: 'JavaScript', javascript: 'JavaScript', yaml: 'YAML', yml: 'YAML', dockerfile: 'Dockerfile', bash: 'Dòng lệnh', sh: 'Dòng lệnh', json: 'JSON', text: 'Văn bản', txt: 'Văn bản' };
+const NAMES: Record<string, string> = { go: 'Go', sql: 'SQL', ts: 'TypeScript', typescript: 'TypeScript', js: 'JavaScript', javascript: 'JavaScript', yaml: 'YAML', yml: 'YAML', dockerfile: 'Dockerfile', bash: 'Dòng lệnh', sh: 'Dòng lệnh', json: 'JSON', html: 'HTML', css: 'CSS', nginx: 'Nginx', ini: 'File cấu hình', hcl: 'Terraform (HCL)', text: 'Văn bản', txt: 'Văn bản' };

@@ -1,0 +1,8 @@
+[
+  { "front": "ASVS 5.0 có mấy mức, mỗi mức thêm bao nhiêu phần yêu cầu?", "back": "Ba mức: L1 khoảng 20%, L2 thêm 50%, L3 thêm 30%." },
+  { "front": "SAST hay sót loại lỗi nào?", "back": "**Phân quyền**, xác thực, nghiệp vụ và cấu hình." },
+  { "front": "Điểm cơ sở CVSS đo gì?", "back": "**Độ nghiêm trọng**, không phải rủi ro trong hệ của bạn." },
+  { "front": "Một mục bỏ qua phát hiện cần hai thứ gì?", "back": "**Lý do** và **ngày hết hạn**." },
+  { "front": "Trước khi pentest một hệ thống cần gì?", "back": "**Văn bản cho phép** của chủ hệ thống, ghi phạm vi và thời gian." },
+  { "front": "`security.txt` bắt buộc có trường nào?", "back": "`Contact` và `Expires`, đặt ở `/.well-known/`." }
+]

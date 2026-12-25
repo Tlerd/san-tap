@@ -1,0 +1,8 @@
+[
+  { "front": "OAuth 2 và OpenID Connect trả lời hai câu nào?", "back": "OAuth: app được **làm gì**. OIDC: **ai** vừa đăng nhập." },
+  { "front": "PKCE S256 tính challenge thế nào?", "back": "`base64url(SHA256(code_verifier))`, verifier 43 đến 128 ký tự." },
+  { "front": "`state` chống gì, `nonce` chống gì?", "back": "`state` chống CSRF ở callback; `nonce` chống phát lại ID token." },
+  { "front": "Vì sao không đăng nhập bằng access token?", "back": "Nó để **gọi API**; không chứng minh được cấp cho app của bạn." },
+  { "front": "Định danh người dùng OIDC bằng gì?", "back": "Cặp **`iss` + `sub`**, không phải email." },
+  { "front": "Server phải so `redirect_uri` thế nào?", "back": "Khớp **chính xác** từng ký tự (ngoại lệ: cổng localhost của app native)." }
+]

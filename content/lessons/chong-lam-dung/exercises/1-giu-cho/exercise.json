@@ -1,0 +1,10 @@
+{
+  "title": "Giữ chỗ có trần và có hạn",
+  "kind": "go", "file": "hold.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Hold`, `Confirm` cho `Book`. Thời gian luôn được truyền vào, không gọi `time.Now`.\n\n- `Hold(user, slot, now)`: giữ khung giờ trong `TTL`. Khung đang có người giữ còn hạn hoặc đã xác nhận: `ErrTaken`.\n- Một người có tối đa `Max` lượt giữ **còn hạn, chưa xác nhận**. Quá thì `ErrLimit`.\n- Lượt giữ hết hạn đúng tại `now = lúc giữ + TTL`: không còn tính, và khung được giữ lại.\n- `Confirm(user, slot, now)`: chỉ chủ lượt giữ còn hạn mới xác nhận được, nếu không `ErrNoHold`.\n\nNhiều goroutine gọi cùng lúc.",
+  "hints": [
+    "Một map `slot -> {user, expires, confirmed}` là đủ. Đếm lượt của một người bằng cách duyệt map.",
+    "Còn hiệu lực: `h.confirmed || now.Before(h.expires)`. Chỉ lượt chưa xác nhận mới tính vào trần.",
+    "Khóa `sync.Mutex` quanh **cả** đoạn kiểm và ghi, không khóa riêng từng bước."
+  ]
+}

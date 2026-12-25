@@ -1,0 +1,7 @@
+[
+  { "front": "Bounded context là gì?", "back": "Vùng mà trong đó mỗi từ của mô hình chỉ có một nghĩa." },
+  { "front": "Core, supporting, generic khác nhau ở cách đầu tư thế nào?", "back": "Core: tự viết kỹ. Supporting: viết đơn giản. Generic: mua hoặc dùng thư viện." },
+  { "front": "Kích thước một aggregate do gì quyết định?", "back": "Bất biến phải đúng ngay trong một transaction." },
+  { "front": "Khi nào cần anti-corruption layer?", "back": "Bên kia không đổi theo bạn và mô hình của họ khác nghĩa, không nên lan vào lõi." },
+  { "front": "Trước khi cắt một đường, hỏi hai câu nào?", "back": "Có bất biến cần cả hai trong một transaction không? Hai phía có đổi cùng nhau không?" }
+]

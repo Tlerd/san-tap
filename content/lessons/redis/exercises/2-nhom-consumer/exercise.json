@@ -1,0 +1,10 @@
+{
+  "title": "Consumer group: tin chưa xác nhận thì không được mất",
+  "kind": "go", "file": "stream.go", "lang": "go", "level": 3,
+  "prompt": "Viết một stream với **một** consumer group, giống `XADD`, `XREADGROUP`, `XACK`, `XAUTOCLAIM`.\n\n- `Add(data)` trả id `1, 2, 3, ...`.\n- `Read(consumer, n)` trả tối đa `n` tin **chưa từng phát** cho nhóm, theo thứ tự. Tin được phát vào pending list của consumer đó.\n- `Ack(id)` bỏ tin khỏi pending, trả `true`. Id không nằm trong pending thì `false`.\n- `Claim(consumer, minIdle, n)` chuyển tối đa `n` tin đã pending **ít nhất** `minIdle` (tính từ lần phát gần nhất) sang consumer mới, theo id tăng dần. Mỗi lần chuyển tăng số lần giao lên 1 và tính giờ lại.\n- `Pending()` trả danh sách pending theo id tăng dần.\n\nGiữ nguyên các kiểu đã cho.",
+  "hints": [
+    "`Read` cần nhớ đã phát tới đâu (`next`). Phát xong thì ghi vào `pending[id]` gồm consumer, số lần giao và lúc giao.",
+    "Đừng bỏ tin khỏi stream khi phát. Chỉ `Ack` mới bỏ khỏi pending.",
+    "`Claim` duyệt id từ 1 tới tin đã phát cuối, chọn id còn trong `pending` và `now - at >= minIdle`."
+  ]
+}

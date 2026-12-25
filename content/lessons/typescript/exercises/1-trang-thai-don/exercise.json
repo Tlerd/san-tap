@@ -1,0 +1,10 @@
+{
+  "title": "Đơn đặt sân không mang field của trạng thái cũ",
+  "kind": "js", "file": "booking.mts", "lang": "typescript", "level": 2,
+  "prompt": "`Booking` và `Event` đã khai báo trong file. Viết `apply(booking, event)` trả đơn mới:\n\n- `pending` + `confirm` (chỉ khi `event.at` **trước hoặc bằng** `deadline`) thành `confirmed` với `confirmedAt = event.at`.\n- `pending` + `confirm` sau hạn thành `cancelled` với `reason: 'expired'`.\n- `pending` hoặc `confirmed` + `cancel` thành `cancelled` với `reason` của sự kiện.\n- Mọi cặp khác (ví dụ đơn đã hủy) trả **chính** object vào.\n\nĐơn mới chỉ có `id`, `status` và field của trạng thái đó. Không sửa object vào. Node chỉ xóa type khi chạy: test kiểm hành vi.",
+  "hints": [
+    "`switch (event.type)` rồi xét `booking.status`.",
+    "Đừng viết `{ ...booking, status: 'confirmed' }`: `deadline` còn sót lại. Ghi từng field.",
+    "`case 'confirm': if (booking.status !== 'pending') return booking; return event.at <= booking.deadline ? { id: booking.id, status: 'confirmed', confirmedAt: event.at } : { id: booking.id, status: 'cancelled', reason: 'expired' };`"
+  ]
+}

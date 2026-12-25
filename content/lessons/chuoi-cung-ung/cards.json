@@ -1,0 +1,7 @@
+[
+  { "front": "Lockfile bảo đảm gì và **không** bảo đảm gì?", "back": "Bảo đảm cài đúng nội dung đã khóa. Không bảo đảm nội dung đó an toàn." },
+  { "front": "Vì sao `pull_request_target` nguy hiểm khi chạy code của PR?", "back": "Nó chạy với quyền và secret của repo đích, nên code người lạ dùng được chúng." },
+  { "front": "*Provenance* trả lời câu hỏi nào?", "back": "Artifact này do ai build, từ repo và commit nào. Nó không nói code an toàn." },
+  { "front": "SBOM dùng khi nào?", "back": "Khi có lỗ hổng mới: biết ngay bản đang chạy có thành phần đó không, phiên bản nào." },
+  { "front": "Bốn câu hỏi khi triage một lỗ hổng?", "back": "Chạm tới được không, ai với tới được, có bản vá không, quyết định gì và hạn xem lại." }
+]

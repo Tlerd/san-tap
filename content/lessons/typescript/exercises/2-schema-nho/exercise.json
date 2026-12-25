@@ -1,0 +1,10 @@
+{
+  "title": "Tự viết một Zod nhỏ",
+  "kind": "js", "file": "schema.mts", "lang": "typescript", "level": 3,
+  "prompt": "Một `Schema<T>` là hàm nhận `unknown`, trả `T` hoặc ném `ParseError` có `path`. File đã có `str`.\n\nViết thêm:\n\n- `int`: số nguyên. `NaN`, số lẻ và chuỗi đều sai.\n- `oneOf(...values)`: đúng một trong các chuỗi đã cho.\n- `array(item)`: phải là mảng, parse từng phần tử.\n- `object(shape)`: phải là object thường (không phải `null`, không phải mảng). Parse từng field trong `shape`, **bỏ** field lạ.\n\nKhi lỗi nằm sâu, `error.path` chỉ đúng chỗ, ví dụ `'items.1.price'`. Lỗi ngay gốc thì `path` là `''`.",
+  "hints": [
+    "Cho `array` và `object` một hàm chung: gọi schema con trong `try`, gặp `ParseError` thì ném lỗi mới với path ghép thêm khóa.",
+    "`function at<T>(key: string, s: Schema<T>, v: unknown): T` trả `s(v)`, khi lỗi ném `new ParseError(e.path ? `${key}.${e.path}` : key)`.",
+    "`object`: `Object.fromEntries(Object.entries(shape).map(([k, s]) => [k, at(k, s, (input as Record<string, unknown>)[k])]))`."
+  ]
+}

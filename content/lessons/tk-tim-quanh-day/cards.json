@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao phải xem ô lân cận?", "back": "Điểm rất gần có thể nằm **bên kia biên** ô và mang mã khác." },
+  { "front": "Hai mã geohash chung tiền tố nói lên gì?", "back": "Hai điểm cùng nằm trong một ô lớn. Chiều ngược lại không đúng." },
+  { "front": "Chọn độ dài geohash theo quy tắc nào khi xem 9 ô?", "back": "Cạnh ô **không nhỏ hơn** bán kính tìm." },
+  { "front": "Haversine đo gì?", "back": "Khoảng cách đường chim bay trên **hình cầu**." },
+  { "front": "Trong PostGIS, lọc theo bán kính bằng hàm nào để dùng được index?", "back": "`ST_DWithin` (cột `geography`, đơn vị mét)." },
+  { "front": "`LIMIT` đặt trước hay sau lọc giờ trống?", "back": "**Sau**. Đặt trước thì mất kết quả hợp lệ ở xa hơn một chút." }
+]

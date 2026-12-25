@@ -1,0 +1,10 @@
+{
+  "title": "Manifest production: không bí mật viết tay, không cổng gỡ lỗi",
+  "kind": "file", "file": "booking.yaml", "lang": "yaml", "level": 3,
+  "prompt": "File này đưa API đặt sân lên Kubernetes. Nó chạy được, và có ba nhóm lỗi cấu hình: mật khẩu viết thẳng trong file, chế độ gỡ lỗi đang bật, cổng gỡ lỗi `6060` mở ra ngoài.\n\nSửa để đạt:\n\n- Không biến môi trường nào chứa mật khẩu, khóa hay token.\n- `Secret` tên `booking-secrets` (đã có sẵn trong cụm, **đừng** viết nó vào file này) được gắn thành **volume chỉ đọc** ở `/run/secrets/booking`.\n- App đọc đường dẫn file qua biến `DB_PASSWORD_FILE`. Trong Secret có khóa `db-password`, nên file là `/run/secrets/booking/db-password`.\n- `APP_DEBUG` là `\"false\"` hoặc không đặt. `APP_ENV` là `production`.\n- Container và Service chỉ mở cổng `8080`. Service đổi cổng `80` sang `8080`.",
+  "hints": [
+    "Volume khai ở `spec.template.spec.volumes`, gắn vào container bằng `volumeMounts`.",
+    "`volumes: [{name: secrets, secret: {secretName: booking-secrets}}]` và `volumeMounts: [{name: secrets, mountPath: /run/secrets/booking, readOnly: true}]`.",
+    "Xóa `DB_PASSWORD` và `SESSION_KEY` khỏi `env`, thêm `DB_PASSWORD_FILE`. Xóa mọi dòng nhắc tới 6060 trong Deployment và Service."
+  ]
+}

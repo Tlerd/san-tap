@@ -1,0 +1,10 @@
+{
+  "title": "Client API có hạn chờ và lỗi có kiểu",
+  "kind": "js", "file": "api.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `createApi({ fetch, schedule, timeoutMs })` và class `ApiError`. `schedule(fn, ms)` hẹn chạy `fn` và trả hàm hủy hẹn.\n\nHàm trả về `api(path, { method, body } = {})`:\n\n- `body` khác `undefined` thì gửi JSON, kèm header `content-type: application/json`. Mặc định `method` là `GET`.\n- Truyền `signal` cho `fetch`, hủy nó sau `timeoutMs`. Luôn hủy hẹn khi xong.\n- `204` trả `undefined`. `res.ok` thì trả JSON đã đọc.\n- Mọi đường hỏng ném `ApiError` có `kind`: `'timeout'` (do hạn chờ của bạn), `'network'` (`fetch` reject vì lý do khác), `'http'` (có `status`, `message` lấy từ `body.message` nếu là chuỗi), `'parse'` (`ok` nhưng JSON hỏng).\n- Hạn chờ tính cả thời gian đọc body.",
+  "hints": [
+    "`const controller = new AbortController();` rồi sau lỗi xem `controller.signal.aborted` để biết có phải timeout.",
+    "Với `http`, đọc body bằng `await res.json().catch(() => ({}))`: trang lỗi có thể là HTML.",
+    "Đặt `cancel()` trong `finally`, bao cả bước đọc JSON."
+  ]
+}

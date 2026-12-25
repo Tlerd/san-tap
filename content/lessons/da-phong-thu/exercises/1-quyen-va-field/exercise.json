@@ -1,0 +1,10 @@
+{
+  "title": "Vá 1: đơn của ai, field nào",
+  "kind": "go", "file": "booking.go", "lang": "go", "level": 2,
+  "prompt": "Code xem và sửa đơn có lỗi phân quyền. Vá để:\n\n- `Get(user, id)` và `Update(user, id, body)` chỉ dùng được cho đơn của `user`. Đơn người khác và đơn không có đều trả `ErrNotFound`.\n- `Update` chỉ sửa `note`, tối đa 200 ký tự (đếm theo rune). Field khác, JSON hỏng hay thiếu `note`: `ErrBadInput`, và không đổi gì.\n- `View` trả ra không chứa `InternalNote` hay `OwnerID`. Sửa kiểu `View` cho đúng.\n\nKiểm quyền trước khi đọc body.",
+  "hints": [
+    "Viết một hàm `owned(user, id)` trả con trỏ bản ghi hoặc `ErrNotFound`, dùng cho cả hai.",
+    "Đọc body vào `struct{ Note *string }` với `json.Decoder` và `DisallowUnknownFields`. Con trỏ `nil` nghĩa là thiếu `note`.",
+    "Đổi `View` thành struct chỉ có `ID`, `Price`, `Status`, `Note`, và viết hàm đổi `Booking` sang `View`. Độ dài: `utf8.RuneCountInString`."
+  ]
+}

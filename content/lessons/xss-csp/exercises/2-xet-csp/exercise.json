@@ -1,0 +1,10 @@
+{
+  "title": "Đọc chính sách CSP: script nào được chạy",
+  "kind": "js", "file": "csp.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `allows(sources, script, pageOrigin)`: mô hình rút gọn của `script-src`. `sources` là mảng, ví dụ `[\"'self'\", \"'nonce-abc'\", \"https://cdn.example\"]`.\n\n`script` có `kind`:\n\n- `'inline'`: viết thẳng trong HTML, có thể có `nonce`.\n- `'attr'`: thuộc tính sự kiện như `onclick`.\n- `'external'`: có `url`, có thể có `nonce`, và `insertedBy` là `'html'` (nằm trong trang) hoặc `'trusted'` (script đã được tin tạo ra bằng `createElement`).\n\nLuật:\n\n1. `'none'` đứng một mình: không gì chạy.\n2. Nonce khớp thì cho `inline` và `external` chạy. Nonce không áp cho `attr`.\n3. `'unsafe-inline'` cho `inline` và `attr`, nhưng **mất tác dụng** nếu có bất kỳ nonce hay `'strict-dynamic'`.\n4. Không có `'strict-dynamic'`: `'self'` cho `external` cùng origin với trang, nguồn dạng `https://host` cho `external` cùng origin đó.\n5. Có `'strict-dynamic'`: bỏ qua `'self'` và nguồn host. `external` do script đã tin tạo ra thì được chạy.\n\nBài không mô hình hash và ký tự đại diện.",
+  "hints": [
+    "Tính trước ba biến: có nonce nào không, có `'strict-dynamic'` không, nonce của script có khớp không.",
+    "`attr` chỉ còn một cửa: `'unsafe-inline'` còn hiệu lực.",
+    "Origin của một URL: `new URL(script.url, pageOrigin).origin`. So với `pageOrigin` cho `'self'`, so với `new URL(source).origin` cho nguồn host."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Authentication và authorization hỏi gì?", "back": "Xác thực: **bạn là ai**. Phân quyền: **bạn được làm gì**." },
+  { "front": "Deny by default nghĩa là gì?", "back": "Không có luật cho phép thì **từ chối**, kể cả vai hay hành động mới." },
+  { "front": "Ba mức phải kiểm quyền?", "back": "**Object** (đơn nào), **function** (chức năng nào), **property** (trường nào)." },
+  { "front": "Ai bỏ qua RLS của PostgreSQL?", "back": "Superuser, role `BYPASSRLS`, và chủ bảng nếu không `FORCE`." },
+  { "front": "Vì sao `set_config(..., true)` quan trọng khi dùng pool?", "back": "Giá trị chỉ sống trong transaction, không rò sang request sau." },
+  { "front": "Test quyền phải có loại ô nào?", "back": "Ô **phải từ chối**, không chỉ ô được phép." }
+]

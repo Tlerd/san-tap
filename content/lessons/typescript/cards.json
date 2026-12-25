@@ -1,0 +1,8 @@
+[
+  { "front": "Type TypeScript còn lại gì lúc chạy?", "back": "Không gì. Chúng bị xóa." },
+  { "front": "Structural typing là gì?", "back": "Khớp theo **hình dạng** (field và type), không theo tên." },
+  { "front": "`unknown` khác `any`?", "back": "`unknown` đòi thu hẹp trước khi dùng. `any` tắt kiểm." },
+  { "front": "Discriminated union cần gì?", "back": "Một field nhãn chung có giá trị literal riêng cho mỗi nhánh." },
+  { "front": "Vì sao gán vào `never` ở `default`?", "back": "Để compiler báo khi có nhánh chưa xử lý." },
+  { "front": "Chỗ nào phải parse dữ liệu?", "back": "Ở biên: response, request body, storage, env, URL." }
+]

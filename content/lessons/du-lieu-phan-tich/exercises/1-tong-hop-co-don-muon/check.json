@@ -1,0 +1,10 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL, play_date TEXT NOT NULL, amount INTEGER NOT NULL, status TEXT NOT NULL, updated_at TEXT NOT NULL); CREATE TABLE daily_revenue (day TEXT NOT NULL, venue_id INTEGER NOT NULL, amount INTEGER NOT NULL, PRIMARY KEY (day, venue_id)); CREATE TABLE etl_state (watermark TEXT NOT NULL); INSERT INTO etl_state VALUES ('2026-12-10 00:00');",
+  "cases": [
+    { "name": "đơn hủy muộn được trừ đúng, ngày khác giữ nguyên", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'2026-12-05',200,'CONFIRMED','2026-12-04 10:00'),(2,1,'2026-12-05',300,'CANCELLED','2026-12-12 09:00'),(3,1,'2026-12-06',100,'CONFIRMED','2026-12-05 09:00'); INSERT INTO daily_revenue VALUES ('2026-12-05',1,500),('2026-12-06',1,999);", "after": "SELECT day, venue_id, amount FROM daily_revenue ORDER BY day, venue_id" },
+    { "name": "đơn mới của một ngày cũ cộng cùng đơn đã có", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'2026-12-05',200,'CONFIRMED','2026-12-04 10:00'),(2,2,'2026-12-05',400,'CONFIRMED','2026-12-04 10:00'),(3,1,'2026-12-05',150,'CONFIRMED','2026-12-13 08:00'); INSERT INTO daily_revenue VALUES ('2026-12-05',1,200),('2026-12-05',2,400);", "after": "SELECT day, venue_id, amount FROM daily_revenue ORDER BY day, venue_id" },
+    { "name": "ngày hủy hết thì mất dòng", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'2026-12-07',200,'CANCELLED','2026-12-11 10:00'); INSERT INTO daily_revenue VALUES ('2026-12-07',1,200);", "after": "SELECT day, venue_id, amount FROM daily_revenue ORDER BY day, venue_id" },
+    { "name": "mốc được nâng tới thay đổi mới nhất", "seed": "INSERT INTO booking VALUES (1,1,'2026-12-05',200,'CONFIRMED','2026-12-12 09:00'),(2,1,'2026-12-06',200,'CANCELLED','2026-12-14 18:30');", "after": "SELECT watermark FROM etl_state" },
+    { "name": "bảng đơn trống thì mốc giữ nguyên", "seed": "", "after": "SELECT watermark FROM etl_state" }
+  ]
+}

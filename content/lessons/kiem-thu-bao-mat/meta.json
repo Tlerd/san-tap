@@ -1,0 +1,24 @@
+{
+  "summary": "Biến yêu cầu bảo mật thành test, dùng SAST, SCA, DAST và fuzz đúng chỗ, phân loại phát hiện và chỉ pentest khi được phép.",
+  "goals": [
+    "Sau bài này bạn dùng ASVS 5.0 làm danh sách kiểm và viết yêu cầu thành test chạy được.",
+    "Bạn viết được fuzz test trong Go và phân loại phát hiện theo mức độ, khả năng chạm tới và hạn bỏ qua.",
+    "Bạn biết pentest cần giấy cho phép và phạm vi, và nhận báo lỗ hổng thế nào cho đàng hoàng."
+  ],
+  "sources": [
+    { "title": "OWASP ASVS 5.0.0", "url": "https://github.com/OWASP/ASVS/tree/v5.0.0/5.0/en", "kind": "docs" },
+    { "title": "OWASP: Source Code Analysis Tools (SAST)", "url": "https://community.owasp.org/Source_Code_Analysis_Tools", "kind": "docs" },
+    { "title": "OWASP Web Security Testing Guide", "url": "https://owasp.org/www-project-web-security-testing-guide/", "kind": "docs" },
+    { "title": "ZAP: Baseline Scan", "url": "https://www.zaproxy.org/docs/docker/baseline-scan/", "kind": "docs" },
+    { "title": "Go Fuzzing", "url": "https://go.dev/doc/security/fuzz/", "kind": "docs" },
+    { "title": "Go Vulnerability Management", "url": "https://go.dev/doc/security/vuln/", "kind": "docs" },
+    { "title": "FIRST CVSS v4.0 Specification", "url": "https://www.first.org/cvss/v4.0/specification-document", "kind": "docs" },
+    { "title": "RFC 9116: security.txt", "url": "https://www.rfc-editor.org/rfc/rfc9116", "kind": "docs" },
+    { "title": "OWASP Vulnerability Disclosure Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Vulnerability_Disclosure_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "NIST SP 800-115: Technical Guide to Information Security Testing and Assessment", "url": "https://csrc.nist.gov/pubs/sp/800/115/final", "kind": "docs" },
+    { "title": "LuatVietnam: Tội xâm nhập trái phép vào mạng máy tính (Điều 289 BLHS)", "url": "https://luatvietnam.vn/linh-vuc-khac/toi-xam-nhap-trai-phep-vao-mang-may-tinh-883-90542-article.html", "kind": "docs" },
+    { "title": "LuatVietnam: Bộ luật Hình sự 2026, số 36/2026/QH16", "url": "https://luatvietnam.vn/hinh-su/bo-luat-hinh-su-2026-so-36-2026-qh16-459101-d1.html", "kind": "docs" },
+    { "title": "ci.yml", "url": ".github/workflows/ci.yml", "kind": "monsport" },
+    { "title": "osv-scanner.toml", "url": "osv-scanner.toml", "kind": "monsport" }
+  ]
+}

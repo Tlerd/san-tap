@@ -1,0 +1,10 @@
+{
+  "title": "Tự làm đường đi của sự kiện",
+  "kind": "js", "file": "events.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Không có trình duyệt, nên cây là object: `{ name, parent, data: {}, listeners: [] }`. Mỗi listener là `{ type, fn, capture }`.\n\n`dispatch(target, type)`:\n\n- Chốt đường đi từ `target` lên gốc **trước** khi chạy listener nào.\n- Lượt capture: từ gốc xuống target, chạy listener có `capture: true`.\n- Lượt bubble: từ target lên gốc, chạy listener còn lại.\n- `fn(event)` nhận `{ type, target, currentTarget, stopPropagation() }`.\n- `stopPropagation()` không cắt các listener còn lại của **node đang chạy**, chỉ cắt các bước sau.\n- Trả về object `event` đó.\n\n`delegate(container, key, handler)` trả một listener `fn` để gắn vào `container`. Khi chạy, nó đi từ `event.target` lên, tìm node đầu tiên có `data[key]`, không vượt quá `container`. Tìm được thì gọi `handler(node.data[key], node)`.",
+  "hints": [
+    "`const path = []; for (let n = target; n; n = n.parent) path.push(n);`. Lượt capture duyệt `path` từ cuối về đầu.",
+    "Dùng một cờ `stopped`. Kiểm cờ **trước khi sang node mới**, không kiểm giữa các listener cùng node.",
+    "Trong `delegate`: `for (let n = event.target; n; n = n.parent) { if (key in n.data) return handler(n.data[key], n); if (n === container) return; }`"
+  ]
+}

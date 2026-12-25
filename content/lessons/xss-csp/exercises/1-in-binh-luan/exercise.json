@@ -1,0 +1,10 @@
+{
+  "title": "In đánh giá của khách mà không để nó thành thẻ",
+  "kind": "js", "file": "review.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết ba hàm, không dùng thư viện ngoài.\n\n- `escapeHtml(s)`: trả chuỗi an toàn để đặt vào chữ HTML và vào thuộc tính có dấu nháy. Phải xử lý `& < > \" '`.\n- `safeUrl(s)`: trả URL đã chuẩn hóa khi `s` là URL tuyệt đối có scheme `http:` hoặc `https:`. Mọi trường hợp khác trả `null`.\n- `renderReview({ author, body, website })`: trả đúng cấu trúc\n\n`<article><h3>TÁC GIẢ</h3><p>NỘI DUNG</p><a href=\"URL\">Website</a></article>`\n\nBỏ hẳn thẻ `<a>` khi `website` không an toàn.",
+  "hints": [
+    "Đổi `&` **trước tiên**, nếu không bạn mã hóa lại chính các thực thể vừa tạo.",
+    "Đừng so chuỗi để tìm `javascript`. Dùng `new URL(s)` trong `try`, rồi xét `u.protocol`.",
+    "`u.href` vẫn phải đi qua `escapeHtml` trước khi đặt vào thuộc tính."
+  ]
+}

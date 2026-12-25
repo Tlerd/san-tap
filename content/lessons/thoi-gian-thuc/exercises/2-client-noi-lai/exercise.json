@@ -1,0 +1,10 @@
+{
+  "title": "Client nối lại: backoff, jitter, đồng hồ canh, bỏ tin trùng",
+  "kind": "js", "file": "reconnect.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `createStream({ connect, schedule, random, onEvent, baseMs, maxMs, silenceMs })`.\n\n- `connect(lastId, { onMessage, onClose })` mở một kết nối và trả `{ close() }`. `onMessage(msg)` với `msg` là `{ id, data }` hoặc `{ ping: true }`.\n- `schedule(fn, ms)` hẹn chạy `fn`, trả hàm hủy hẹn.\n- Hàm trả về `{ start(), stop() }`.\n\nLuật:\n\n1. Kết nối đóng thì nối lại sau `random() * min(maxMs, baseMs * 2^n)` ms, `n` là số lần lỗi liên tiếp, bắt đầu từ 0.\n2. `n` về 0 khi **nhận được tin** (kể cả ping).\n3. Nối lại phải truyền `lastId` lớn nhất đã nhận (ban đầu 0). Tin có `id` không lớn hơn nó thì bỏ. Ping không gọi `onEvent`.\n4. Sau `silenceMs` không nhận gì từ lúc mở hoặc từ tin cuối, tự `close()` kết nối và xử lý như bị đóng.\n5. Callback của kết nối đã bỏ không được làm gì. `stop()` đóng kết nối, hủy mọi hẹn, không nối lại.",
+  "hints": [
+    "Mỗi kết nối có một số thứ tự. Callback so số của mình với số hiện tại.",
+    "Viết một hàm `drop()`: tăng số, hủy đồng hồ canh, `close()`, rồi hẹn nối lại.",
+    "Đặt lại đồng hồ canh trong `onMessage`: hủy hẹn cũ rồi hẹn mới."
+  ]
+}

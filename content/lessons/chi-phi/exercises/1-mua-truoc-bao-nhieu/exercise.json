@@ -1,0 +1,10 @@
+{
+  "title": "Cam kết bao nhiêu máy thì rẻ nhất",
+  "kind": "go", "file": "reserve.go", "lang": "go", "level": 2,
+  "prompt": "`load[h]` là số máy cần ở giờ `h` của một ngày (24 phần tử, có thể ít hơn trong test).\n\nMỗi máy **cam kết** trả `reserved` đồng cho **mọi** giờ, dùng hay không. Phần cần thêm trả `onDemand` đồng cho mỗi máy mỗi giờ.\n\nViết `Best(load, reserved, onDemand)` trả số máy cam kết `n` cho tổng tiền thấp nhất, cùng số tiền. Hai `n` bằng tiền thì lấy `n` **nhỏ hơn**.",
+  "hints": [
+    "`n` tốt nhất không bao giờ lớn hơn đỉnh của `load`. Thử hết từ 0 tới đỉnh là đủ.",
+    "Tiền của một `n`: với mỗi giờ, `n*reserved + max(0, x-n)*onDemand`.",
+    "Chỉ đổi lựa chọn khi `cost < bestCost` (không phải `<=`), để hòa thì giữ `n` nhỏ."
+  ]
+}

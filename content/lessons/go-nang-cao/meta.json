@@ -1,0 +1,22 @@
+{
+  "summary": "Bẫy nil interface, generics, cây context, lỗi bọc nhiều tầng, defer, iterator và cách chia package.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao một con trỏ nil trả về dưới dạng error lại khác nil.",
+    "Bạn viết được hàm generic và iterator dừng đúng lúc, kèm tín hiệu hủy của context.",
+    "Bạn gom nhiều lỗi mà người gọi vẫn nhận ra từng loại.",
+    "Bạn chia package theo việc và dùng thư mục internal để giữ ranh giới."
+  ],
+  "sources": [
+    { "title": "Go 1.27 Release Notes", "url": "https://go.dev/doc/go1.27", "kind": "docs" },
+    { "title": "Go FAQ: Why is my nil error value not equal to nil?", "url": "https://go.dev/doc/faq#nil_error", "kind": "docs" },
+    { "title": "Go Blog: When To Use Generics", "url": "https://go.dev/blog/when-generics", "kind": "docs" },
+    { "title": "Go Blog: Working with Errors in Go 1.13", "url": "https://go.dev/blog/go1.13-errors", "kind": "docs" },
+    { "title": "Gói errors", "url": "https://pkg.go.dev/errors", "kind": "docs" },
+    { "title": "Gói context", "url": "https://pkg.go.dev/context", "kind": "docs" },
+    { "title": "Go Blog: Defer, Panic, and Recover", "url": "https://go.dev/blog/defer-panic-and-recover", "kind": "docs" },
+    { "title": "Go Blog: Range Over Function Types", "url": "https://go.dev/blog/range-functions", "kind": "docs" },
+    { "title": "Organizing a Go module", "url": "https://go.dev/doc/modules/layout", "kind": "docs" },
+    { "title": "prisma.service.ts", "url": "apps/api/src/modules/database/prisma.service.ts", "kind": "monsport" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

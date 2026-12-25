@@ -42,6 +42,49 @@ func LoadTracks(contentDir string) ([]Track, error) {
 	return doc.Tracks, nil
 }
 
+// LoadPaths reads paths.json and checks its lesson ids against the syllabus.
+// A missing file is an empty list.
+func LoadPaths(contentDir string, tracks []Track) ([]Path, error) {
+	path := filepath.Join(contentDir, "paths.json")
+	if _, err := os.Stat(path); errors.Is(err, fs.ErrNotExist) {
+		return []Path{}, nil
+	}
+	var doc struct {
+		Paths []Path `json:"paths"`
+	}
+	if err := decodeFile(path, &doc, true); err != nil {
+		return nil, err
+	}
+	known := map[string]bool{}
+	for _, t := range tracks {
+		for _, l := range t.Lessons {
+			known[l.ID] = true
+		}
+	}
+	var errs []error
+	for _, p := range doc.Paths {
+		seen := map[string]bool{}
+		for _, step := range p.Steps {
+			for _, id := range step.Lessons {
+				switch {
+				case !known[id]:
+					errs = append(errs, errAt(path, 1, "path %q: unknown lesson id %q (not in tracks.json)", p.ID, id))
+				case seen[id]:
+					errs = append(errs, errAt(path, 1, "path %q: lesson %q is repeated", p.ID, id))
+				}
+				seen[id] = true
+			}
+		}
+	}
+	if len(errs) > 0 {
+		return nil, errors.Join(errs...)
+	}
+	if doc.Paths == nil {
+		return []Path{}, nil
+	}
+	return doc.Paths, nil
+}
+
 // LoadLesson reads one lesson folder. It reports the first problem of every
 // broken file, joined into one error.
 func LoadLesson(contentDir, id string) (*Lesson, error) {
@@ -235,6 +278,8 @@ func loadCards(path string) ([]Card, error) {
 	})
 }
 
+var exerciseLangs = []string{"go", "sql", "javascript", "typescript", "html", "css", "dockerfile", "yaml", "nginx", "ini", "hcl"}
+
 func loadExercise(dir, id string) (*Exercise, error) {
 	path := filepath.Join(dir, "exercise.json")
 	if !exercisePattern.MatchString(id) {
@@ -260,8 +305,8 @@ func loadExercise(dir, id string) (*Exercise, error) {
 		return nil, errAt(path, 1, "title and prompt are required")
 	case raw.Level < 1 || raw.Level > 3:
 		return nil, errAt(path, 1, "level must be 1, 2 or 3")
-	case !slices.Contains([]string{"go", "sql", "javascript", "dockerfile", "yaml"}, raw.Lang):
-		return nil, errAt(path, 1, "lang must be go, sql, javascript, dockerfile or yaml")
+	case !slices.Contains(exerciseLangs, raw.Lang):
+		return nil, errAt(path, 1, "lang must be one of %s", strings.Join(exerciseLangs, ", "))
 	case !safeFileName(raw.File) || strings.EqualFold(raw.File, checkName) || strings.EqualFold(raw.File, "go.mod"):
 		return nil, errAt(path, 1, "file %q must be a plain file name that is not the check file", raw.File)
 	case raw.Kind == "go" && (!strings.HasSuffix(raw.File, ".go") || strings.HasSuffix(raw.File, "_test.go")):

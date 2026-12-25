@@ -14,6 +14,7 @@ import (
 // Snapshot is the content at one moment. Treat it as read only.
 type Snapshot struct {
 	Tracks  []Track
+	Paths   []Path
 	lessons map[string]*Lesson
 }
 
@@ -53,7 +54,7 @@ type Library struct {
 }
 
 func NewLibrary(dir string, now func() time.Time, log *slog.Logger) *Library {
-	return &Library{dir: dir, now: now, log: log, snap: &Snapshot{}, cache: map[string]cached{}}
+	return &Library{dir: dir, now: now, log: log, snap: &Snapshot{Paths: []Path{}}, cache: map[string]cached{}}
 }
 
 // Snapshot returns the current content. It looks at the disk at most once a second.
@@ -74,7 +75,12 @@ func (l *Library) reload() {
 		l.log.Error("cannot load tracks.json", "err", err)
 		tracks = l.snap.Tracks
 	}
-	next := &Snapshot{Tracks: tracks, lessons: map[string]*Lesson{}}
+	paths, err := LoadPaths(l.dir, tracks)
+	if err != nil {
+		l.log.Error("cannot load paths.json", "err", err)
+		paths = l.snap.Paths
+	}
+	next := &Snapshot{Tracks: tracks, Paths: paths, lessons: map[string]*Lesson{}}
 	for _, t := range tracks {
 		for _, entry := range t.Lessons {
 			dir := LessonDir(l.dir, entry.ID)

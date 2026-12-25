@@ -1,0 +1,18 @@
+.board {
+  display: flex;
+  gap: 16px;
+}
+.slot {
+  width: 360px;
+}
+.card {
+  display: flex;
+  gap: 8px;
+  border: 1px solid #e2dfd4;
+}
+.card-name {
+  flex: 1;
+}
+.price {
+  white-space: nowrap;
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "`^1.2.3` cho phép gì?", "back": "Từ 1.2.3 tới trước 2.0.0." },
+  { "front": "`npm ci` khác `npm install`?", "back": "`ci` cài đúng theo lockfile, không sửa nó, lệch thì lỗi." },
+  { "front": "Tree shaking cần gì?", "back": "`import`/`export` tĩnh của ES module, và code không có side effect." },
+  { "front": "Cái gì tạo ra chunk riêng?", "back": "Dynamic `import()`, và code dùng chung được tách ra." },
+  { "front": "Vì sao tên file có hash?", "back": "Để cache lâu: nội dung đổi thì tên đổi." },
+  { "front": "Biến `VITE_...` có bí mật không?", "back": "Không. Nó nằm trong bundle gửi cho người dùng." }
+]

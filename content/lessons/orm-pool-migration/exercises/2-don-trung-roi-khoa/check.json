@@ -1,0 +1,8 @@
+{
+  "schema": "CREATE TABLE device (id INTEGER PRIMARY KEY, user_id INTEGER NOT NULL, endpoint TEXT);",
+  "cases": [
+    { "name": "giữ lần đăng ký mới nhất của mỗi endpoint", "ordered": true, "seed": "INSERT INTO device VALUES (1,1,'a'),(2,2,'a'),(3,1,'b'),(4,1,'a'),(5,3,'b');", "after": "SELECT id, user_id, endpoint FROM device ORDER BY id" },
+    { "name": "dòng chưa có endpoint được giữ hết", "ordered": true, "seed": "INSERT INTO device VALUES (1,1,NULL),(2,2,NULL),(3,1,'a'),(4,1,'a');", "after": "SELECT id, user_id FROM device ORDER BY id" },
+    { "name": "sau migration, ghi trùng bị chặn", "ordered": true, "seed": "INSERT INTO device VALUES (1,1,'a'),(2,2,'a');", "after": "INSERT OR IGNORE INTO device VALUES (10,5,'a'); INSERT OR IGNORE INTO device VALUES (11,5,'c'); SELECT id, endpoint FROM device ORDER BY id" }
+  ]
+}

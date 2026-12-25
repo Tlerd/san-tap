@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm chuỗi chứng chỉ và nói đúng cái gì sai",
+  "kind": "go", "file": "verify.go", "lang": "go", "level": 2,
+  "prompt": "`Check(chain, roots, host, now)` kiểm chứng chỉ mà server gửi. `chain[0]` là leaf, phần sau là intermediate.\n\nTrả:\n\n- `nil` nếu chuỗi dẫn tới `roots`, đúng tên `host`, và còn hạn tại `now`.\n- Lỗi bọc `ErrExpired` (ngoài hạn dùng), `ErrName` (sai tên, kể cả `host` rỗng) hoặc `ErrUntrusted` (các lỗi còn lại, kể cả chuỗi rỗng).\n\nChỉ tin `roots` được đưa vào. Test tự tạo CA và chứng chỉ.",
+  "hints": [
+    "Dùng `chain[0].Verify(x509.VerifyOptions{...})` với `Roots`, `Intermediates`, `DNSName` và `CurrentTime`.",
+    "`DNSName` rỗng làm Go **bỏ qua** việc kiểm tên. Hãy tự chặn `host == \"\"`.",
+    "Phân loại bằng `errors.AsType[x509.HostnameError](err)` và `errors.AsType[x509.CertificateInvalidError](err)` rồi xem `Reason == x509.Expired`. Bọc bằng `fmt.Errorf(\"%w: %w\", ErrName, err)`."
+  ]
+}

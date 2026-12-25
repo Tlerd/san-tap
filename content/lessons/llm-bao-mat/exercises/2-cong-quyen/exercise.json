@@ -1,0 +1,10 @@
+{
+  "title": "Cổng quyền cho agent đã bị lừa",
+  "kind": "go", "file": "gate.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Session.Allow` và `Session.Observe`. Test đóng vai một model làm mọi điều bậy.\n\n`Allow` kiểm theo thứ tự:\n1. Công cụ không có trong `Tools`, hoặc không nằm trong `Granted`: `ErrDenied`.\n2. `c.OrderID` khác 0 mà `OrderOwner[c.OrderID]` không phải `UserID` (kể cả đơn không tồn tại): `ErrDenied`.\n3. Công cụ `SendsOut` hoặc `Irreversible`: nếu `Irreversible`, hoặc phiên **đã đọc nội dung không tin được**, thì cần `Approved[c]`. Thiếu thì `ErrNeedApproval`.\n\n`Observe(name)` được gọi sau khi một công cụ chạy xong. Nếu công cụ đó `ReturnsUserText` thì phiên bị đánh dấu, và **không bao giờ** tự sạch lại.\n\nDuyệt chỉ đúng cho đúng lời gọi đã duyệt, kể cả người nhận.",
+  "hints": [
+    "`t, ok := s.Tools[c.Tool]; if !ok || !s.Granted[c.Tool] { return ErrDenied }`.",
+    "`s.tainted = s.tainted || s.Tools[name].ReturnsUserText`. Gán thẳng `=` sẽ xóa dấu khi đọc công cụ sạch sau đó.",
+    "`Call` so sánh được nên dùng làm khóa map: `s.Approved[c]` chỉ đúng khi mọi trường trùng."
+  ]
+}

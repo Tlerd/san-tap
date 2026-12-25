@@ -1,0 +1,10 @@
+{
+  "title": "Hàm chờ tới khi đúng",
+  "kind": "js", "file": "wait.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `waitFor(check, { timeout = 1000, interval = 50, now, sleep })`.\n\nTest đưa vào `now()` và `sleep(ms)` giả, nên đừng gọi `Date.now` hay `setTimeout`.\n\n- Gọi `check()` ngay. Nó có thể trả giá trị hoặc promise.\n- `check` không ném lỗi và không reject thì trả giá trị đó, kể cả `0` hay `false`.\n- Lỗi thì `await sleep(...)` rồi thử lại. Không ngủ quá hạn còn lại.\n- Luôn thử một lần cuối đúng tại hạn. Vẫn lỗi thì ném `Error` có message chứa `timeout`, và `cause` là lỗi của lần thử cuối.",
+  "hints": [
+    "Tính `deadline = now() + timeout` một lần, rồi dùng vòng `for (;;)`.",
+    "Phải viết `return await check()` trong `try`. Thiếu `await` thì promise bị reject lọt qua `catch`.",
+    "Trong `catch`: `const left = deadline - now(); if (left <= 0) throw new Error(`timeout sau ${timeout} ms`, { cause: error }); await sleep(Math.min(interval, left));`."
+  ]
+}

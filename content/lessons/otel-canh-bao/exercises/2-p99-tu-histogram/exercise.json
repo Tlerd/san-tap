@@ -1,0 +1,10 @@
+{
+  "title": "p99 của cả cụm từ histogram",
+  "kind": "go", "file": "quantile.go", "lang": "go", "level": 2,
+  "prompt": "Mỗi Pod trả về histogram cộng dồn: `[]Bucket{{Le, Count}}`, xếp theo `Le` tăng dần, khoảng cuối có `Le = +Inf`. Mọi Pod dùng cùng ranh giới.\n\n`Quantile(q, pods)` tính phân vị `q` (từ 0 tới 1) của **cả cụm**, như `histogram_quantile`:\n\n- Cộng `Count` cùng `Le` của mọi Pod.\n- Hạng cần tìm: `rank = q × tổng`. Chọn khoảng đầu tiên có `Count >= rank`.\n- Nội suy thẳng trong khoảng đó. Khoảng đầu tiên bắt đầu từ `0`.\n- Rơi vào khoảng `+Inf` thì trả `Le` lớn nhất hữu hạn.\n- Không có Pod hoặc tổng bằng 0 thì trả `NaN`.\n\nKhông sửa slice của người gọi.",
+  "hints": [
+    "Tạo `sum := slices.Clone(pods[0])`, rồi cộng `Count` của các Pod còn lại theo chỉ số.",
+    "Với khoảng `i` được chọn: `lo, below` là `Le` và `Count` của khoảng `i-1`, hoặc 0 nếu `i == 0`.",
+    "`return lo + (sum[i].Le-lo) * (rank-below) / (sum[i].Count-below)`. Kiểm `math.IsInf(sum[i].Le, 1)` trước."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Đường lui và tiền trên mỗi việc thành công",
+  "kind": "go", "file": "serve.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Server.Serve` và `Server.CostPerSuccess`.\n\n`Serve` thử lần lượt từng model trong `Chain`. Mỗi lời gọi, dù đạt hay hỏng, ghi một `Span{Model, TokensIn, TokensOut, OK}` vào `Trace`. `OK` chỉ đúng khi không có lỗi và `valid(text)` đúng. Gặp câu đạt đầu tiên thì trả ngay. Hết chuỗi thì trả `ErrUseForm` và không trả chữ nào.\n\n`CostPerSuccess` trả tổng tiền (USD) của **mọi** span chia cho số span `OK`. Giá của model tính theo USD mỗi triệu token. Chưa có span `OK` nào thì trả `ok = false`.",
+  "hints": [
+    "Ghi span **trước** khi `continue` hay `return`, để lời gọi hỏng cũng được tính tiền.",
+    "Tiền một span: `(float64(TokensIn)*price.In + float64(TokensOut)*price.Out) / 1e6`. Tìm giá theo tên model trong `Chain`.",
+    "Model trả lỗi vẫn có thể báo token đã dùng: lấy `reply.TokensIn` và `reply.TokensOut` như thường."
+  ]
+}

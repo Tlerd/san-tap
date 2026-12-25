@@ -1,0 +1,8 @@
+[
+  { "front": "Ba chữ CIA trong bảo mật là gì?", "back": "**Confidentiality** (bí mật), **Integrity** (toàn vẹn), **Availability** (sẵn sàng)." },
+  { "front": "STRIDE gồm sáu kiểu mối đe dọa nào?", "back": "Spoofing, Tampering, Repudiation, Information disclosure, Denial of service, Elevation of privilege." },
+  { "front": "Theo STRIDE-per-element, data flow hỏi những chữ nào?", "back": "**T, I, D**: bị sửa, bị đọc trộm, bị làm nghẽn." },
+  { "front": "Vì sao lỗi thiết kế không sửa được bằng code viết cẩn thận hơn?", "back": "Biện pháp cần có **chưa từng được đặt ra**. Code đúng thiết kế vẫn thiếu luật." },
+  { "front": "Bốn cách xử lý một mối đe dọa?", "back": "Mitigate (giảm), Eliminate (bỏ), Transfer (chuyển), Accept (chấp nhận, có ghi lại)." },
+  { "front": "Abuse case bắt được loại lỗi nào mà quét kỹ thuật hay sót?", "back": "Lỗi **nghiệp vụ**: dùng đúng tính năng, đúng quyền, nhưng để làm hại." }
+]

@@ -1,0 +1,17 @@
+{
+  "summary": "Chọn giữa polling, SSE và WebSocket, rồi lo phần khó: kết nối chết im lặng, nối lại, phát bù và chạy nhiều server.",
+  "goals": [
+    "Sau bài này bạn chọn được cách đẩy cập nhật theo chiều dữ liệu, độ trễ và hạ tầng.",
+    "Bạn viết được hub SSE có id, phát bù và không để một client chậm làm kẹt cả hệ thống.",
+    "Bạn viết được client nối lại có backoff, jitter, heartbeat và bỏ tin trùng.",
+    "Bạn biết phải kiểm gì về quyền và Origin trên một kết nối sống lâu."
+  ],
+  "sources": [
+    { "title": "WHATWG HTML: Server-sent events", "url": "https://html.spec.whatwg.org/multipage/server-sent-events.html", "kind": "docs" },
+    { "title": "RFC 6455: The WebSocket Protocol", "url": "https://www.rfc-editor.org/rfc/rfc6455.html", "kind": "docs" },
+    { "title": "MDN: EventSource", "url": "https://developer.mozilla.org/en-US/docs/Web/API/EventSource", "kind": "docs" },
+    { "title": "PostgreSQL: NOTIFY", "url": "https://www.postgresql.org/docs/current/sql-notify.html", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" },
+    { "title": "useLobbyStream.ts", "url": "apps/mobile/src/features/lobby/useLobbyStream.ts", "kind": "monsport" }
+  ]
+}

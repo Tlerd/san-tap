@@ -1,0 +1,7 @@
+[
+  { "front": "AWS, Azure, Google Cloud giữ lại bao nhiêu địa chỉ mỗi subnet?", "back": "AWS 5, Azure 5, Google Cloud 4 (dải IPv4 chính)." },
+  { "front": "Nhiều route cùng khớp thì dòng nào thắng?", "back": "Dòng cụ thể nhất: prefix dài nhất." },
+  { "front": "*Stateful* và *stateless* khác nhau thế nào?", "back": "Stateful (security group) tự cho gói trả lời. Stateless (network ACL) cần luật cho cả hai chiều." },
+  { "front": "Cái gì làm một subnet AWS thành *public*?", "back": "Route tới internet gateway." },
+  { "front": "Trước khi đổi địa chỉ trong DNS thì làm gì?", "back": "Hạ TTL và chờ hết TTL cũ." }
+]

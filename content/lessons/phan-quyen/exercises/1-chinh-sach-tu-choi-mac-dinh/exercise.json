@@ -1,0 +1,10 @@
+{
+  "title": "Hàm quyết định từ chối mặc định, cả theo từng trường",
+  "kind": "go", "file": "policy.go", "lang": "go", "level": 2,
+  "prompt": "Luật của cụm sân (giả định):\n\n- `customer`: `view` đơn của mình; `cancel` đơn của mình khi chưa chơi.\n- `staff`: `view` và `confirm` đơn của cụm mình; `confirm` chỉ khi chưa chơi.\n- `owner`: `view`, `confirm`, `refund` đơn của cụm mình làm chủ.\n- Mọi thứ khác: từ chối.\n\nViết `Can(u, action, b) bool`.\n\nViết `View(u, b) (map[string]any, bool)`: không được `view` thì `false`. Được thì trả **đúng** các trường cho vai đó: `customer`: `id`, `court`, `price`. `staff`: `id`, `court`, `phone`. `owner`: `id`, `court`, `price`, `phone`.",
+  "hints": [
+    "Viết `switch u.Role` rồi trả `false` ở cuối hàm cho mọi nhánh không kể tên.",
+    "Quan hệ: customer so `b.CustomerID`, staff so `b.VenueID` với `u.VenueID`, owner so `b.OwnerID`. Vai `staff` với `VenueID` bằng 0 không thuộc cụm nào.",
+    "`View` gọi `Can(u, \"view\", b)` trước, rồi chỉ thêm khóa được phép vào map."
+  ]
+}

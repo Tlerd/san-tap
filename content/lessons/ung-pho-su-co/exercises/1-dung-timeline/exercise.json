@@ -1,0 +1,10 @@
+{
+  "title": "Dựng timeline từ nhiều nguồn log",
+  "kind": "go", "file": "timeline.go", "lang": "go", "level": 2,
+  "prompt": "Sự kiện đến từ nhiều nguồn, mỗi nguồn một múi giờ, và có dòng bị gửi trùng.\n\nViết lại hai hàm:\n\n- `Build(events)` trả timeline: giờ đổi về **UTC**, sắp theo thời điểm thật, cùng thời điểm thì theo `Source`. Bỏ dòng trùng (cùng thời điểm, `Source`, `Kind`). Không sửa slice đầu vào. `At` không đúng RFC 3339 thì trả lỗi.\n- `Since(tl, from, to)` trả khoảng từ sự kiện `from` **đầu tiên** tới sự kiện `to` **đầu tiên**. Thiếu một trong hai, hoặc `to` xảy ra trước `from`, thì trả lỗi.\n\nBạn được đổi import. Giữ kiểu và chữ ký.",
+  "hints": [
+    "`time.Parse(time.RFC3339, e.At)` hiểu cả `Z` và `+07:00`. So chuỗi giờ trực tiếp sẽ sai thứ tự.",
+    "Tạo slice mới, `slices.SortStableFunc` theo `a.At.Compare(b.At)` rồi `strings.Compare(a.Source, b.Source)`. Khử trùng bằng map với khóa là `Entry` sau khi đã `.UTC()`.",
+    "`Since`: duyệt một lần, chỉ gán khi chưa có giá trị. Cuối cùng kiểm `IsZero()` và `end.Before(start)`."
+  ]
+}

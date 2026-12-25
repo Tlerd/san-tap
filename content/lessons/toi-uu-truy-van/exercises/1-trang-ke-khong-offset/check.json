@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, start_at TEXT NOT NULL, customer TEXT NOT NULL); CREATE INDEX booking_court_start ON booking (court_id, start_at, id);",
+  "cases": [
+    { "name": "đơn cùng giờ được phá hòa bằng id", "ordered": true, "seed": "INSERT INTO booking VALUES (52,3,'2026-12-10 19:00','Chi'),(50,3,'2026-12-10 19:00','An'),(49,3,'2026-12-10 19:00','Bình'),(48,3,'2026-12-10 18:00','Dũng'),(47,3,'2026-12-10 17:00','Em');" },
+    { "name": "đơn cũ hơn nhưng id lớn hơn không bị bỏ sót", "ordered": true, "seed": "INSERT INTO booking VALUES (50,3,'2026-12-10 19:00','An'),(90,3,'2026-12-01 07:00','Nhập tay'),(20,3,'2026-12-09 19:00','Bình');" },
+    { "name": "đơn mới chèn phía trên không làm trang lệch", "ordered": true, "seed": "INSERT INTO booking VALUES (99,3,'2026-12-20 19:00','Mới'),(50,3,'2026-12-10 19:00','An'),(40,3,'2026-12-09 19:00','Bình'),(30,3,'2026-12-08 19:00','Chi'),(20,3,'2026-12-07 19:00','Dũng'),(10,3,'2026-12-06 19:00','Em');" },
+    { "name": "đơn của sân khác không lọt vào", "ordered": true, "seed": "INSERT INTO booking VALUES (50,3,'2026-12-10 19:00','An'),(45,5,'2026-12-09 19:00','Sân 5'),(40,3,'2026-12-08 19:00','Bình');" }
+  ],
+  "mustNot": ["\\boffset\\b"],
+  "plan": "SEARCH booking USING (COVERING )?INDEX booking_court_start \\(court_id=\\? AND \\(?start_at"
+}

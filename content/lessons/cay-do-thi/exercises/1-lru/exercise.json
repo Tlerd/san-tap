@@ -1,0 +1,10 @@
+{
+  "title": "Cache LRU cho trang sân",
+  "kind": "go", "file": "lru.go", "lang": "go", "level": 2,
+  "prompt": "Viết cache giữ tối đa `cap` trang (`cap >= 1`):\n\n- `Get(key)` trả giá trị và `true`, hoặc `\"\", false`.\n- `Put(key, value)` thêm hoặc cập nhật. Vượt sức chứa thì bỏ khóa **lâu nhất chưa được dùng**.\n- Cả `Get` lẫn `Put` đều tính là \"dùng\".\n- `Len()` trả số khóa đang giữ.\n\nDùng `container/list`: `l := list.New()`, `e := l.PushFront(v)`, `l.MoveToFront(e)`, `l.Back()`, `l.Remove(e)`. `e.Value` có kiểu `any`, lấy lại bằng `e.Value.(*entry)` (ép về kiểu con trỏ tới `entry`). Cả `Get` và `Put` phải tốn O(1).",
+  "hints": [
+    "Map `key -> *list.Element`. Mỗi phần tử của danh sách giữ cả `key` lẫn `value`, để khi bỏ phần tử cuối bạn biết xóa khóa nào.",
+    "`Get`: có trong map thì `MoveToFront` rồi trả. `Put`: khóa đã có thì sửa `value` và chuyển lên đầu, không thêm mới.",
+    "Sau khi thêm mới: `if c.order.Len() > c.cap { last := c.order.Back(); c.order.Remove(last); delete(c.items, last.Value.(*entry).key) }`."
+  ]
+}

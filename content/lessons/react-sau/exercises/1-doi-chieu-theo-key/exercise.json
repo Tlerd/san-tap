@@ -1,0 +1,10 @@
+{
+  "title": "Đối chiếu danh sách như React",
+  "kind": "js", "file": "reconcile.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Mô hình nhỏ của cách React giữ state. Một **element** là `{ type, key?, props }`. Một **instance** là `{ type, key, props, state }`.\n\nViết `reconcile(prev, elements, createState)` trả `{ instances, removed }`:\n\n- Danh tính là `key`. Không có `key` thì dùng vị trí trong danh sách. Key `0` do bạn đặt **khác** vị trí `0`.\n- Cùng danh tính **và** cùng `type`: giữ `state` cũ, nhận `props` mới.\n- Còn lại: `state = createState(element)`.\n- `removed`: các instance cũ không được giữ.\n- Hai element trùng `key` thì ném `Error`.\n\n`instances` theo thứ tự của `elements`. Không sửa `prev`.",
+  "hints": [
+    "Đổi mỗi element và instance thành một chuỗi danh tính, ví dụ `'k:' + key` hoặc `'i:' + index`.",
+    "Lưu `key` vào instance là `null` khi element không có key, để lần sau tính lại đúng danh tính.",
+    "Dựng `Map` từ `prev`. Với mỗi element: `const old = map.get(id); const keep = old && old.type === el.type;`. Giữ xong thì `map.delete(id)`; phần còn lại cộng các bản khác type là `removed`."
+  ]
+}

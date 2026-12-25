@@ -1,0 +1,10 @@
+{
+  "title": "Đến hạn thì xóa, kể cả bản vừa khôi phục",
+  "kind": "go", "file": "retention.go", "lang": "go", "level": 3,
+  "prompt": "Job dọn dữ liệu chạy mỗi đêm và sau mỗi lần khôi phục backup. Thời hạn trong test là **số ví dụ**, không phải thời hạn của luật.\n\nViết lại `Due(records, keep, erased, now)`, trả id các bản ghi phải xóa, tăng dần:\n\n- khách nằm trong `erased` (đã yêu cầu xóa) thì mọi bản ghi của họ đến hạn ngay;\n- bản ghi còn lại đến hạn khi `now - EndedAt >= keep[Purpose]`;\n- `EndedAt` bằng không nghĩa là mục đích **còn hiệu lực**: chưa đến hạn;\n- `Hold` (bị yêu cầu giữ, ví dụ tranh chấp) thì không bao giờ xóa, kể cả đã yêu cầu;\n- `Purpose` không có trong `keep` là lỗi: trả lỗi và không trả danh sách nào.\n\nGiữ kiểu và chữ ký. Được đổi import.",
+  "hints": [
+    "Kiểm `Purpose` cho **mọi** bản ghi trước hết: `d, ok := keep[r.Purpose]`. Thiếu quy tắc thì không được lặng lẽ giữ mãi.",
+    "Thứ tự xét: `Hold` thì bỏ qua; `erased[r.CustomerID]` thì lấy; `r.EndedAt.IsZero()` thì bỏ qua; rồi mới so thời gian.",
+    "So bằng `now.Sub(r.EndedAt) >= d`, rồi `slices.Sort(out)` trước khi trả."
+  ]
+}

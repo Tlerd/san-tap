@@ -1,0 +1,10 @@
+{
+  "title": "Đếm lượt đặt trong một khoảng giờ bằng binary search",
+  "kind": "go", "file": "count.go", "lang": "go", "level": 2,
+  "prompt": "`starts` là giờ bắt đầu của các lượt đặt (tính bằng phút), **đã sắp tăng**, có thể trùng nhau. Server phải trả lời hàng trăm nghìn câu hỏi \"có bao nhiêu lượt trong khoảng này\".\n\nViết:\n\n- `LowerBound(a, x)`: chỉ số đầu tiên có `a[i] >= x`. Không có thì trả `len(a)`.\n- `CountBetween(starts, from, to)`: số lượt có `from <= giờ < to`. Khoảng ngược (`to <= from`) trả 0.\n\nMỗi câu hỏi phải tốn cỡ `log n` bước. Đọc Go: `len(a)` là số phần tử, `(lo + hi) / 2` là phép chia nguyên, `for lo < hi { }` lặp khi điều kiện đúng.",
+  "hints": [
+    "Giữ hai mốc `lo` và `hi`. Đáp án luôn nằm trong `[lo, hi]`, ban đầu là `0` và `len(a)`.",
+    "Xem `mid`. Nếu `a[mid] < x` thì đáp án ở bên phải: `lo = mid + 1`. Ngược lại `hi = mid`. Dừng khi `lo == hi`.",
+    "`CountBetween` chỉ là hiệu: `LowerBound(starts, to) - LowerBound(starts, from)`, trả 0 khi `to <= from`."
+  ]
+}

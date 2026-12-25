@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, customer TEXT NOT NULL, price INTEGER NOT NULL, status TEXT NOT NULL);",
+  "cases": [
+    { "name": "mỗi sân lấy riêng hai người đứng đầu", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An',500,'CONFIRMED'),(2,1,'Bình',400,'CONFIRMED'),(3,1,'Chi',300,'CONFIRMED'),(4,2,'Dũng',200,'CONFIRMED'),(5,2,'Em',150,'CONFIRMED'),(6,2,'An',100,'CONFIRMED');" },
+    { "name": "cộng nhiều đơn của cùng một khách", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An',500,'CONFIRMED'),(2,1,'Bình',300,'CONFIRMED'),(3,1,'Bình',300,'CONFIRMED'),(4,1,'Chi',550,'CONFIRMED');" },
+    { "name": "đơn bị hủy hoặc đang chờ không được tính", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'An',900,'CANCELLED'),(2,1,'Bình',300,'CONFIRMED'),(3,1,'Chi',200,'CONFIRMED'),(4,1,'Dũng',800,'PENDING');" },
+    { "name": "bằng tiền thì xếp theo tên và vẫn chỉ lấy hai người", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'Chi',300,'CONFIRMED'),(2,1,'An',300,'CONFIRMED'),(3,1,'Bình',300,'CONFIRMED');" },
+    { "name": "sân chỉ có một khách thì một dòng", "ordered": true, "seed": "INSERT INTO booking VALUES (1,3,'An',100,'CONFIRMED');" }
+  ],
+  "must": ["\\bover\\s*\\("]
+}

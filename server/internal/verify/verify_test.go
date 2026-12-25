@@ -61,3 +61,19 @@ func TestFindings(t *testing.T) {
 		t.Errorf("want 4 findings:\n%s", got)
 	}
 }
+
+func TestPathFindings(t *testing.T) {
+	dir := copyExemplar(t)
+	src := `{"paths":[{"id":"x","title":"X","summary":"s","steps":[{"title":"B","outcome":"o","lessons":["no-such-lesson"]}]}]}`
+	if err := os.WriteFile(filepath.Join(dir, "paths.json"), []byte(src), 0o600); err != nil {
+		t.Fatal(err)
+	}
+	v := &Verifier{ContentDir: dir, Runner: judge.New(judge.Config{Concurrency: 6})}
+	findings, err := v.Lessons(context.Background(), "transaction")
+	if err != nil {
+		t.Fatal(err)
+	}
+	if got := strings.Join(findings, "\n"); !strings.Contains(got, `unknown lesson id "no-such-lesson"`) {
+		t.Errorf("got:\n%s", got)
+	}
+}

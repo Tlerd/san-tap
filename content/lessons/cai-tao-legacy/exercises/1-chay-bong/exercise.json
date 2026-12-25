@@ -1,0 +1,10 @@
+{
+  "title": "Chạy bóng mà không gây hại",
+  "kind": "go", "file": "shadow.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Serve(req, old, next, same)`. Nó trả câu trả lời cho người dùng và một `Diff` để ghi log.\n\n- Người dùng **luôn** nhận kết quả của `old`.\n- Chỉ `GET` và `HEAD` được chạy bóng sang `next`. Method khác: `next` không được gọi, `Diff` là `\"skipped\"`.\n- `next` panic hoặc trả lỗi: `Diff` là `\"shadow-error\"`, người dùng không thấy gì.\n- `same(a, b)` do người gọi đưa vào, để bỏ qua khác biệt vô hại. Giống: `\"same\"`. Khác: `\"mismatch\"`.\n- `old` trả lỗi thì trả đúng lỗi đó và `Diff` `\"skipped\"`, không chạy bóng.\n\nBài này chạy bóng tuần tự. Production sẽ chạy ở goroutine riêng có timeout.",
+  "hints": [
+    "Kiểm method và lỗi của `old` trước khi đụng tới `next`.",
+    "Bắt panic cần một hàm riêng có `defer func() { if recover() != nil { ... } }()` và kết quả đặt tên.",
+    "`func shadow(...) (diff string) { defer func() { if recover() != nil { diff = \"shadow-error\" } }(); got, err := next(req); ... }`"
+  ]
+}

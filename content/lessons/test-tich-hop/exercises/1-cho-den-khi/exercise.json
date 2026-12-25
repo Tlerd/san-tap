@@ -1,0 +1,10 @@
+{
+  "title": "Thay time.Sleep bằng Eventually có hạn",
+  "kind": "go", "file": "wait.go", "lang": "go", "level": 2,
+  "prompt": "Test tích hợp phải đợi một job nền ghi phiếu thu. `time.Sleep(time.Second)` vừa chậm vừa chập chờn.\n\nSửa `Eventually(ctx, every, check)`:\n\n- Gọi `check` **ngay**. Nếu trả nil thì xong.\n- Chưa được thì gọi lại sau mỗi `every`.\n- Context hết hạn hay bị hủy: trả về ngay, lỗi bọc **cả** `ctx.Err()` và lỗi cuối của `check`.\n\nCheck chạy trong `synctest`, nên thời gian được đo chính xác.",
+  "hints": [
+    "Vòng lặp: gọi `check`, nếu nil thì return nil. Sau đó đợi một trong hai: context xong, hoặc hết `every`.",
+    "Dùng `select` với `case <-ctx.Done():` và `case <-time.After(every):`.",
+    "`return fmt.Errorf(\"chưa đạt: %w (lần cuối: %w)\", ctx.Err(), err)`. `fmt.Errorf` nhận hai `%w`."
+  ]
+}

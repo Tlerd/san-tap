@@ -1,0 +1,10 @@
+{
+  "title": "Sinh các ô nửa tiếng còn trống của mọi sân",
+  "kind": "sql", "file": "free.sql", "lang": "sql", "level": 3,
+  "prompt": "Bảng `court(id, opens_min, closes_min)` và `booking(id, court_id, start_min, end_min, status)`. Giờ tính bằng phút trong ngày: 1020 là 17:00.\n\nViết **một** câu trả về mọi ô 30 phút **còn trống**, hai cột: `court_id`, phút bắt đầu ô.\n\n- Ô đầu bắt đầu ở `opens_min`. Ô cuối phải kết thúc không muộn hơn `closes_min`.\n- Ô bị chiếm khi giao với đơn `PENDING` hoặc `CONFIRMED` của **cùng sân**. Đơn `CANCELLED` không chiếm.\n- Đơn kết thúc đúng lúc ô bắt đầu thì không tính là giao.\n- Sắp theo `court_id` rồi giờ.",
+  "hints": [
+    "CTE đệ quy sinh cặp `(court_id, m)`: mốc là mỗi sân ở `opens_min`, bước là `m + 30`.",
+    "Điều kiện dừng: ô mới phải kết thúc kịp giờ đóng, `m + 60 <= closes_min`. Sau đó loại ô bận bằng `NOT EXISTS`.",
+    "Hai khoảng giao nhau khi `b.start_min < s.m + 30 AND b.end_min > s.m`."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "Tìm đúng câu truy vấn đáng sửa, đọc EXPLAIN ANALYZE từ trong ra ngoài, rồi sửa bằng thống kê, index một phần hoặc phân trang theo khóa.",
+  "goals": [
+    "Sau bài này bạn chọn được câu cần tối ưu theo tổng thời gian, không theo cảm giác.",
+    "Bạn đọc được cây kế hoạch của PostgreSQL: số dòng ước lượng, số dòng thật, loops và kiểu join.",
+    "Bạn viết được phân trang keyset và index một phần, rồi kiểm chứng bằng kế hoạch chạy."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Using EXPLAIN", "url": "https://www.postgresql.org/docs/current/using-explain.html", "kind": "docs" },
+    { "title": "PostgreSQL: EXPLAIN", "url": "https://www.postgresql.org/docs/current/sql-explain.html", "kind": "docs" },
+    { "title": "PostgreSQL: Routine Vacuuming (planner statistics)", "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html", "kind": "docs" },
+    { "title": "PostgreSQL: pg_stat_statements", "url": "https://www.postgresql.org/docs/current/pgstatstatements.html", "kind": "docs" },
+    { "title": "PostgreSQL: LIMIT and OFFSET", "url": "https://www.postgresql.org/docs/current/queries-limit.html", "kind": "docs" },
+    { "title": "PostgreSQL: Partial Indexes", "url": "https://www.postgresql.org/docs/current/indexes-partial.html", "kind": "docs" },
+    { "title": "SQLite: EXPLAIN QUERY PLAN", "url": "https://www.sqlite.org/eqp.html", "kind": "docs" },
+    { "title": "SQLite: Row Values", "url": "https://www.sqlite.org/rowvalue.html", "kind": "docs" },
+    { "title": "notifications.service.ts", "url": "apps/api/src/modules/notifications/notifications.service.ts", "kind": "monsport" }
+  ]
+}

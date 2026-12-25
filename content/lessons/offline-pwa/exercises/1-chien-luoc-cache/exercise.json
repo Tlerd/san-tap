@@ -1,0 +1,10 @@
+{
+  "title": "Bộ định tuyến cache của service worker",
+  "kind": "js", "file": "router.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `createRouter({ caches, fetch, version })` mà không cần trình duyệt. `caches` giống Cache API: `open(name)` trả `{ match(url), put(url, res) }`, cùng `keys()` và `delete(name)`, tất cả trả promise. Response có `ok` và `clone()`.\n\nTrả `{ handle(request), activate() }`, với `request` là `{ url, method, mode }` và `url` đầy đủ.\n\n`handle`:\n\n- Không phải `GET`, hoặc đường dẫn bắt đầu bằng `/api/`: chỉ gọi mạng, không đụng cache.\n- Đường dẫn bắt đầu bằng `/assets/`: cache-first. Lấy từ mạng thì chỉ lưu khi `ok`, lưu bản `clone()`.\n- `mode === 'navigate'`: hỏi mạng trước. Mạng lỗi thì trả bản đã lưu của `/offline.html` (khóa đúng chuỗi đó).\n- Còn lại: chỉ gọi mạng.\n\nTên cache hiện tại là `app-` + `version`. `activate()` xóa mọi cache bắt đầu bằng `app-` trừ cache hiện tại, không đụng cache tên khác.",
+  "hints": [
+    "`const { pathname } = new URL(request.url);`",
+    "Cache-first: `match`, có thì trả; không thì `fetch`, `ok` thì `await cache.put(request.url, res.clone())`.",
+    "`activate`: `(await caches.keys()).filter((k) => k.startsWith('app-') && k !== name)` rồi `delete` từng cái."
+  ]
+}

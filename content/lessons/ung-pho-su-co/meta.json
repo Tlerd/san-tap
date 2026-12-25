@@ -1,0 +1,15 @@
+{
+  "summary": "Từ lúc chuông kêu tới bản postmortem: chia vai, chặn lan, giữ bằng chứng, khôi phục và biến bài học thành việc có người làm.",
+  "goals": [
+    "Sau bài này bạn chạy được một sự cố nhỏ theo thứ tự: xác nhận, chặn lan, giữ bằng chứng, gỡ gốc, khôi phục.",
+    "Bạn dựng được timeline từ nhiều nguồn log và tính đúng thời gian phát hiện, chặn đà, hồi phục.",
+    "Bạn viết được runbook chạy lại được và postmortem không đổ lỗi, có việc cần làm cụ thể."
+  ],
+  "sources": [
+    { "title": "NIST SP 800-61 Rev. 3 (4/2025)", "url": "https://csrc.nist.gov/pubs/sp/800/61/r3/final", "kind": "docs" },
+    { "title": "Google SRE Book: Managing Incidents", "url": "https://sre.google/sre-book/managing-incidents/", "kind": "book" },
+    { "title": "Google SRE Book: Postmortem Culture", "url": "https://sre.google/sre-book/postmortem-culture/", "kind": "book" },
+    { "title": "deploy.yml", "url": ".github/workflows/deploy.yml", "kind": "monsport" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

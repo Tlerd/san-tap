@@ -1,0 +1,7 @@
+FROM golang:latest
+WORKDIR /src
+COPY . .
+RUN go mod download
+RUN go build -o api ./cmd/api
+RUN go build -o migrate ./cmd/migrate
+CMD ./migrate && ./api

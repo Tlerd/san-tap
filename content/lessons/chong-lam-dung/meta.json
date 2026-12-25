@@ -1,0 +1,18 @@
+{
+  "summary": "DDoS, bot và lạm dụng nghiệp vụ: phân biệt tầng tấn công, chọn khóa giới hạn, chống giữ chỗ ảo, bơm SMS và lạm dụng mã giảm giá mà không chặn nhầm khách thật.",
+  "goals": [
+    "Sau bài này bạn phân biệt tấn công làm nghẽn mạng với tấn công ở tầng ứng dụng, và biết lớp nào chặn được gì.",
+    "Bạn chọn được khóa giới hạn và tín hiệu bot mà không dựa vào một thứ duy nhất.",
+    "Bạn đặt được trần cho giữ chỗ, gửi OTP và chi phí.",
+    "Bạn đo được chặn nhầm và có đường gỡ cho khách thật."
+  ],
+  "sources": [
+    { "title": "AWS: Introduction to denial of service attacks", "url": "https://docs.aws.amazon.com/whitepapers/latest/aws-best-practices-ddos-resiliency/introduction-to-denial-of-service-attacks.html", "kind": "docs" },
+    { "title": "OWASP Denial of Service Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Denial_of_Service_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Bot Management and Anti-Automation Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Bot_Management_and_Anti-Automation_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Credential Stuffing Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Credential_Stuffing_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "API6:2023 Unrestricted Access to Sensitive Business Flows", "url": "https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows", "kind": "docs" },
+    { "title": "Twilio: What is SMS pumping fraud", "url": "https://www.twilio.com/docs/glossary/what-is-sms-pumping-fraud", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

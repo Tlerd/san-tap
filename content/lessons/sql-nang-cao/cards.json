@@ -1,0 +1,8 @@
+[
+  { "front": "Vì sao `JOIN` rồi `SUM` có thể ra số lớn gấp nhiều lần?", "back": "**Fan-out**: mỗi dòng bên \"một\" bị lặp theo số dòng bên \"nhiều\". Gộp bên nhiều trước rồi mới nối." },
+  { "front": "Window function khác `GROUP BY` ở đâu?", "back": "Window **giữ nguyên từng dòng** và thêm một cột tính từ các dòng cùng phần." },
+  { "front": "Vì sao không lọc `rn <= 3` trong `WHERE` cùng tầng?", "back": "Window chạy **sau** `WHERE` và `HAVING`. Bọc trong CTE hoặc subquery rồi lọc ngoài." },
+  { "front": "Khung mặc định khi `OVER (ORDER BY ...)` có bẫy gì?", "back": "`RANGE` gộp cả dòng **hòa**. Muốn cộng từng dòng thì viết `ROWS` và thêm cột phá hòa." },
+  { "front": "`NOT IN (subquery)` hỏng khi nào?", "back": "Khi subquery có một `NULL`: không dòng nào qua được. Dùng `NOT EXISTS`." },
+  { "front": "Upsert nào chạy lại an toàn?", "back": "`SET cot = excluded.cot`, tức ghi đè giá trị tính lại, không cộng dồn." }
+]

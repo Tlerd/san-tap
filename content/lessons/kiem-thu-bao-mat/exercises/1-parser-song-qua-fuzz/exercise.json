@@ -1,0 +1,10 @@
+{
+  "title": "Parser khung giờ sống qua fuzz",
+  "kind": "go", "file": "slot.go", "lang": "go", "level": 2,
+  "prompt": "`ParseSlot` đọc chuỗi từ URL. Bản hiện tại **panic** với đầu vào xấu và nhận giờ vô lý.\n\nViết lại `ParseSlot(s)` trả `(start, end)` tính bằng phút từ 00:00:\n\n- đúng dạng `HH:MM-HH:MM`, mỗi phần đúng 2 chữ số;\n- giờ 00..23 và phút 00..59, riêng `24:00` được dùng làm giờ kết thúc;\n- `end > start`.\n\nMọi thứ khác trả `ErrSlot`. Không bao giờ panic.\n\nCheck sẽ bắn hàng chục nghìn chuỗi ngẫu nhiên và kiểm tính chất: kết quả hợp lệ luôn viết lại được thành đúng chuỗi đầu vào.",
+  "hints": [
+    "Kiểm độ dài đúng bằng 11 và hai dấu `:`, một dấu `-` ở đúng vị trí trước khi cắt chuỗi.",
+    "`strconv.Atoi` nhận cả `+5` và `-5`. Hãy tự kiểm từng byte có nằm trong `'0'..'9'`.",
+    "Viết `clock(s string) (int, bool)` cho `HH:MM`, chấp nhận `24:00`. Sau đó chặn `start == 1440` và `end <= start`."
+  ]
+}

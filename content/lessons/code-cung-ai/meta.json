@@ -1,0 +1,16 @@
+{
+  "summary": "Viết tiêu chí và test trước, nhận thay đổi nhỏ, đọc diff, tự kiểm, và vẫn học được.",
+  "goals": [
+    "Sau bài này bạn giao việc cho trợ lý bằng tiêu chí nghiệm thu chạy được.",
+    "Bạn review code sinh ra theo các lỗi hay gặp, và không nhận thay đổi mình không giải thích được.",
+    "Bạn biết dữ liệu nào không được dán vào công cụ, và cách dùng AI mà vẫn tăng tay nghề."
+  ],
+  "sources": [
+    { "title": "AGENTS.md", "url": "https://agents.md/", "kind": "docs" },
+    { "title": "GitHub: Responsible use of Copilot agents", "url": "https://docs.github.com/en/copilot/responsible-use/agents", "kind": "docs" },
+    { "title": "GitHub: Push protection", "url": "https://docs.github.com/en/code-security/concepts/secret-security/push-protection", "kind": "docs" },
+    { "title": "Choose a License: No License", "url": "https://choosealicense.com/no-permission/", "kind": "docs" },
+    { "title": "Shen, Tamkin: How AI Impacts Skill Formation", "url": "https://arxiv.org/abs/2601.20245", "kind": "paper" },
+    { "title": "AGENTS.md của MONSPORT", "url": "AGENTS.md", "kind": "monsport" }
+  ]
+}

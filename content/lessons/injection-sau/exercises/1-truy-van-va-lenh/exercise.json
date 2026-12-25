@@ -1,0 +1,10 @@
+{
+  "title": "Tìm sân và thu nhỏ ảnh mà dữ liệu không đổi được lệnh",
+  "kind": "go", "file": "build.go", "lang": "go", "level": 2,
+  "prompt": "Viết hai hàm chỉ **dựng** truy vấn và lệnh, chưa chạy.\n\n`SearchQuery(q, sort, dir)` trả câu SQL và danh sách tham số:\n\n- Bảng `court`, lọc `name LIKE ? ESCAPE '\\'`, tìm chuỗi con `q`.\n- `%`, `_` và `\\` trong `q` phải được tìm đúng nghĩa đen.\n- `sort`: `name` hoặc `price`. `dir`: `asc` hoặc `desc`. Giá trị khác trả `ErrInput`.\n- Câu SQL kết thúc bằng `ORDER BY <cột> ASC` hoặc `DESC`.\n\n`ThumbCmd(ctx, width, src, dst)` trả `*exec.Cmd` chạy công cụ giả định `thumbtool` theo đúng dạng `thumbtool --width <số> -- <src> <dst>`:\n\n- `width` là số nguyên từ 1 tới 2000.\n- `src` và `dst` khớp mẫu: bắt đầu bằng chữ thường hoặc số, sau đó chữ thường, số, `.`, `_`, `-`, đuôi `.jpg` hoặc `.png`.\n- Sai thì trả `ErrInput`. Không gọi shell.",
+  "hints": [
+    "Cột và chiều lấy từ hai map. Chuỗi người dùng chỉ làm **khóa** tra, không bao giờ vào câu SQL.",
+    "`strings.NewReplacer` với ba cặp: `\\` thành `\\\\`, `%` thành `\\%`, `_` thành `\\_`. Tham số là `\"%\" + đã_thoát + \"%\"`.",
+    "`exec.CommandContext(ctx, \"thumbtool\", \"--width\", strconv.Itoa(n), \"--\", src, dst)`. Mẫu tên: `^[a-z0-9][a-z0-9._-]*\\.(jpg|png)$`."
+  ]
+}

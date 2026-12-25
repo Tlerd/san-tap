@@ -1,0 +1,10 @@
+{
+  "title": "Công cụ hoàn tiền: đúng quyền, có duyệt, không chạy hai lần",
+  "kind": "go", "file": "refund.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Refunder.Refund`. Kiểm theo thứ tự sau.\n\n1. Đơn không có trong `Orders` hoặc không thuộc `userID`: trả `ErrNotFound`.\n2. Đơn này đã hoàn: trả `nil`, không gọi cổng.\n3. Số tiền lớn hơn `AutoLimit` và `approved` khác đúng số tiền của đơn: trả `ErrNeedApproval`. `approved` là số tiền người duyệt đã đồng ý (0 nếu chưa hỏi).\n4. Gọi `Gateway` với khóa `refund:<id đơn>`. Cổng lỗi thì trả lỗi đó và **chưa** ghi là đã hoàn.\n\nModel có thể gọi công cụ này nhiều lần cùng lúc: hai lời gọi song song chỉ được tới cổng một lần.",
+  "hints": [
+    "Giữ `r.mu` suốt từ lúc đọc `done` tới lúc ghi `done`. Bài này chỉ có một tiến trình; nhiều máy thì dùng ràng buộc duy nhất trong database.",
+    "Kiểm chủ đơn trước mọi thứ, kể cả trước `done`, để người lạ không biết đơn đã hoàn hay chưa.",
+    "`if o.Amount > r.AutoLimit && approved != o.Amount { return ErrNeedApproval }`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Presence có hạn và định tuyến tin nhóm",
+  "kind": "go", "file": "router.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Router` theo dõi thiết bị nào đang nối ở gateway nào.\n\n- `NewRouter(ttl, now)`: `now` là hàm trả thời gian.\n- `Heartbeat(user, device, gateway)`: ghi thiết bị đang ở gateway đó, hạn là `now() + ttl`. Thiết bị nối lại gateway khác thì chỉ còn gateway mới.\n- `Disconnect(user, device, gateway)`: chỉ gỡ khi thiết bị **đang** ghi ở đúng gateway đó.\n- `Online(user) bool`: còn ít nhất một thiết bị chưa quá hạn. Đúng lúc tới hạn là quá hạn.\n- `Route(members, sender) (byGateway map[string][]string, offline []string)`: với mỗi thành viên khác `sender`, thêm tên họ vào từng gateway có thiết bị còn hạn, mỗi người một lần mỗi gateway. Danh sách theo thứ tự của `members`. Không còn thiết bị nào thì vào `offline`.",
+  "hints": [
+    "`map[string]map[string]link`, với `link{gateway string; expires time.Time}`: khóa ngoài là user, khóa trong là device.",
+    "Còn hạn: `r.now().Before(l.expires)`.",
+    "Trong `Route`, gom gateway của một người vào một set trước, rồi mới `append`."
+  ]
+}

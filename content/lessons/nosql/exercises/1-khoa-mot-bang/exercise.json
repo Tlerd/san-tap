@@ -1,0 +1,10 @@
+{
+  "title": "Khóa cho một bảng phục vụ hai câu hỏi",
+  "kind": "go", "file": "keys.go", "lang": "go", "level": 2,
+  "prompt": "Kho của bài là một bảng với `PK`, `SK`. `Query(pk, from, to)` trả các item có `from <= SK < to`, **sắp theo chuỗi** SK.\n\nViết ba hàm:\n\n- `Items(b)`: trả **hai** item cho một đơn. Một để hỏi theo sân (`PK = \"COURT#<số>\"`), một để hỏi theo khách (`PK = \"USER#<tên>\"`). `ID` của item là mã đơn.\n- `CourtDay(t, court, day)`: đơn của sân trong ngày UTC chứa `day`, theo giờ tăng dần.\n- `UserUpcoming(t, user, now)`: đơn của khách bắt đầu từ `now` trở đi (tính cả đúng `now`), theo giờ tăng dần.\n\nHai đơn khác nhau cùng giờ không được đè lên nhau. `Start` có thể ở múi giờ bất kỳ.",
+  "hints": [
+    "SK cần độ dài cố định phần thời gian và đổi về UTC: `b.Start.UTC().Format(\"2006-01-02T15:04:05\")`.",
+    "Nối thêm `\"#\" + b.ID` để SK không trùng. Đoạn một ngày là từ `\"2006-01-02\"` của ngày đó tới ngày kế.",
+    "Cho `UserUpcoming`, `from` là thời gian của `now` cùng định dạng, `to` là một chuỗi lớn hơn mọi năm, ví dụ `\"~\"`."
+  ]
+}

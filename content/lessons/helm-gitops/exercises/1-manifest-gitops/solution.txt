@@ -1,0 +1,66 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: booking-prod
+  namespace: argocd
+spec:
+  project: default
+  source:
+    repoURL: https://git.example/san/deploy.git
+    targetRevision: main
+    path: overlays/prod
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: booking
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true
+---
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: migrate
+  annotations:
+    argocd.argoproj.io/hook: Sync
+    argocd.argoproj.io/sync-wave: "-1"
+spec:
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: migrate
+          image: registry.example/booking:4f2a9c1
+          args: ["migrate"]
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: booking-db, key: url}
+---
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: api
+          image: registry.example/booking:4f2a9c1
+          env:
+            - name: DATABASE_URL
+              valueFrom:
+                secretKeyRef: {name: booking-db, key: url}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: booking
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: booking}
+  minReplicas: 3
+  maxReplicas: 10

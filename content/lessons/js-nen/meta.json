@@ -1,0 +1,22 @@
+{
+  "summary": "Binding, closure, this, prototype, module, so sánh, bất biến, tiền và ngày giờ: những cơ chế quyết định code JavaScript chạy ra sao.",
+  "goals": [
+    "Sau bài này bạn đoán được một closure nhớ biến nào và `this` trỏ vào đâu.",
+    "Bạn cập nhật dữ liệu lồng nhau mà không sửa bản cũ, và không sao chép thừa.",
+    "Bạn tránh được lỗi tiền lẻ, lỗi `sort` sửa mảng và lỗi ngày giờ lệch một ngày."
+  ],
+  "sources": [
+    { "title": "MDN: let", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Statements/let", "kind": "docs" },
+    { "title": "MDN: Closures", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Closures", "kind": "docs" },
+    { "title": "MDN: this", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Operators/this", "kind": "docs" },
+    { "title": "MDN: Inheritance and the prototype chain", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Inheritance_and_the_prototype_chain", "kind": "docs" },
+    { "title": "MDN: JavaScript modules", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Modules", "kind": "docs" },
+    { "title": "MDN: Equality comparisons and sameness", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Equality_comparisons_and_sameness", "kind": "docs" },
+    { "title": "MDN: Array.prototype.sort", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Array/sort", "kind": "docs" },
+    { "title": "MDN: Number", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Number", "kind": "docs" },
+    { "title": "MDN: Date (date time string format)", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Date", "kind": "docs" },
+    { "title": "MDN: Temporal", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Temporal", "kind": "docs" },
+    { "title": "ECMAScript Language Specification", "url": "https://tc39.es/ecma262/", "kind": "docs" },
+    { "title": "booking-time.ts", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" }
+  ]
+}

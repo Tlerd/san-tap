@@ -1,0 +1,17 @@
+{
+  "summary": "Biết mình giữ dữ liệu gì, để làm gì, bao lâu, và xóa cho đúng, theo Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15.",
+  "goals": [
+    "Sau bài này bạn lập được bảng kiểm kê dữ liệu và bỏ được trường không cần thu.",
+    "Bạn viết được thao tác xóa theo yêu cầu, chạy lại được và còn hiệu lực sau khi khôi phục backup.",
+    "Bạn biết các điều luật chính cần đọc, và biết lúc nào phải hỏi người làm pháp lý."
+  ],
+  "sources": [
+    { "title": "Luật Bảo vệ dữ liệu cá nhân 91/2025/QH15 (cổng Chính phủ)", "url": "https://chinhphu.vn/?pageid=27160&docid=214590&classid=1&typegroupid=3", "kind": "docs" },
+    { "title": "Luật 91/2025/QH15, toàn văn (Thư viện Pháp luật)", "url": "https://thuvienphapluat.vn/van-ban/Bo-may-hanh-chinh/Luat-Bao-ve-du-lieu-ca-nhan-2025-so-91-2025-QH15-625628.aspx", "kind": "docs" },
+    { "title": "Nghị định 356/2025/NĐ-CP (cổng Chính phủ)", "url": "https://vanban.chinhphu.vn/?pageid=27160&docid=216387", "kind": "docs" },
+    { "title": "Nghị định 330/2026/NĐ-CP, xử phạt (cổng Chính phủ)", "url": "https://chinhphu.vn/?pageid=27160&docid=219266", "kind": "docs" },
+    { "title": "Nghị định 392/2026/NĐ-CP, sửa một số điều của Nghị định 356 (Công báo)", "url": "https://congbao.chinhphu.vn/van-ban/nghi-dinh-so-392-2026-nd-cp-470847.htm", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "summary": "Thiết kế bảng tin: ghi sẵn hay gom khi đọc, cách lai cho tài khoản lớn, phân trang khi có xếp hạng, bộ đếm lượt thích và việc xóa bài.",
+  "goals": [
+    "Sau bài này bạn ước lượng được số lần ghi và đọc của hai cách phát bài và chọn theo tỷ lệ đăng và xem.",
+    "Bạn viết được feed lai không trùng, không sót khi một tài khoản đổi từ nhỏ sang lớn.",
+    "Bạn xử lý được xóa bài, bỏ theo dõi và lượt thích lặp lại."
+  ],
+  "sources": [
+    { "title": "Silberstein, Terrace, Cooper, Ramakrishnan: Feeding Frenzy (SIGMOD 2010)", "url": "https://sns.cs.princeton.edu/assets/papers/2010-sigmod-silberstein.pdf", "kind": "paper" },
+    { "title": "Slack Engineering: Evolving API pagination at Slack", "url": "https://slack.engineering/evolving-api-pagination-at-slack/", "kind": "docs" },
+    { "title": "notifications.service.ts", "url": "apps/api/src/modules/notifications/notifications.service.ts", "kind": "monsport" }
+  ]
+}

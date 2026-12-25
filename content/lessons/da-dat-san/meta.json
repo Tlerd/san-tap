@@ -1,0 +1,14 @@
+{
+  "summary": "Dự án ghép: đưa tính năng đặt sân từ bảng, luật nghiệp vụ, service chịu được gửi lại, tới HTTP API, rồi tự dựng trên máy bạn.",
+  "goals": [
+    "Sau bài này bạn chia được một tính năng thành bốn mảnh, mỗi mảnh có test riêng.",
+    "Bạn biết luật nào đặt ở database, luật nào đặt trong code, và vì sao.",
+    "Bạn tự dựng và kiểm được API đặt sân không đặt trùng, không tạo đôi khi client gửi lại."
+  ],
+  "sources": [
+    { "title": "PostgreSQL 19: Range Types (ràng buộc loại trừ)", "url": "https://www.postgresql.org/docs/current/rangetypes.html", "kind": "docs" },
+    { "title": "SQLite: CREATE TRIGGER (RAISE)", "url": "https://www.sqlite.org/lang_createtrigger.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "booking-time.ts (bookingPrice)", "url": "packages/shared/src/booking-time.ts", "kind": "monsport" }
+  ]
+}

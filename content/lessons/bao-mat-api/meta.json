@@ -1,0 +1,20 @@
+{
+  "summary": "Mười nhóm lỗi của OWASP API Security Top 10 2023, đi sâu vào lỗi ở mức trường, tài nguyên, luồng nghiệp vụ, kiểm kê API và dữ liệu từ đối tác.",
+  "goals": [
+    "Sau bài này bạn kể được mười nhóm rủi ro và biện pháp chính của từng nhóm.",
+    "Bạn chặn được mass assignment và việc trả thừa trường bằng kiểu dữ liệu riêng cho vào và ra.",
+    "Bạn coi trả lời của API đối tác là dữ liệu chưa tin, và kiểm nó trước khi đổi trạng thái.",
+    "Bạn lập được bảng kiểm kê các đường API đang mở."
+  ],
+  "sources": [
+    { "title": "OWASP API Security Top 10 2023", "url": "https://api-security.owasp.org/editions/2023/en/0x11-t10", "kind": "docs" },
+    { "title": "API3:2023 Broken Object Property Level Authorization", "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization", "kind": "docs" },
+    { "title": "API4:2023 Unrestricted Resource Consumption", "url": "https://api-security.owasp.org/editions/2023/en/0xa4-unrestricted-resource-consumption", "kind": "docs" },
+    { "title": "API6:2023 Unrestricted Access to Sensitive Business Flows", "url": "https://api-security.owasp.org/editions/2023/en/0xa6-unrestricted-access-to-sensitive-business-flows", "kind": "docs" },
+    { "title": "API9:2023 Improper Inventory Management", "url": "https://api-security.owasp.org/editions/2023/en/0xa9-improper-inventory-management", "kind": "docs" },
+    { "title": "API10:2023 Unsafe Consumption of APIs", "url": "https://api-security.owasp.org/editions/2023/en/0xaa-unsafe-consumption-of-apis", "kind": "docs" },
+    { "title": "Go: package encoding/json", "url": "https://pkg.go.dev/encoding/json", "kind": "docs" },
+    { "title": "booking-views.ts", "url": "apps/api/src/modules/bookings/booking-views.ts", "kind": "monsport" },
+    { "title": "account.ts", "url": "packages/shared/src/account.ts", "kind": "monsport" }
+  ]
+}

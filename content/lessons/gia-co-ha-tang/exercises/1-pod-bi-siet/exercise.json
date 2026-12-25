@@ -1,0 +1,10 @@
+{
+  "title": "Siết Pod của service ảnh về mức Restricted",
+  "kind": "file", "file": "thumbs.yaml", "lang": "yaml", "level": 2,
+  "prompt": "Deployment này chạy được, với quyền nhiều hơn nó cần. Image có sẵn user số `65532`. App chỉ ghi file tạm vào `/tmp`, và không gọi API của Kubernetes.\n\nSửa để đạt:\n\n- Đạt yêu cầu của mức **Restricted**: không root, không leo quyền, bỏ mọi capability, seccomp mặc định.\n- Không `privileged`, không `hostNetwork`, không `hostPath`.\n- Hệ thống file gốc chỉ đọc, `/tmp` vẫn ghi được.\n- Không gắn token của service account vào Pod.\n\nViết `securityContext` ở mức Pod hay mức container đều được, miễn đúng chỗ Kubernetes cho phép.",
+  "hints": [
+    "`runAsNonRoot` và `seccompProfile` đặt được ở mức Pod. `allowPrivilegeEscalation`, `capabilities`, `readOnlyRootFilesystem` chỉ đặt ở container.",
+    "`volumes: [{name: tmp, emptyDir: {}}]` và `volumeMounts: [{name: tmp, mountPath: /tmp}]`. `automountServiceAccountToken: false` nằm ở `spec.template.spec`.",
+    "Container cần `securityContext: {allowPrivilegeEscalation: false, readOnlyRootFilesystem: true, capabilities: {drop: [ALL]}}`, bỏ `privileged` và `runAsUser: 0`."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Máy tính cascade: ai thắng?",
+  "kind": "js", "file": "cascade.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết hai hàm.\n\n`specificity(selector)` trả `[id, class, type]`. Tính id, class, `[attr]`, pseudo-class, tên thẻ, pseudo-element (`::x`). `*` và `:where(...)` tính 0. `:is()`, `:not()`, `:has()` lấy đối số mạnh nhất. Không cần xử lý dấu ngoặc hay dấu phẩy trong `[attr]`.\n\n`winner(decls, layers)` trả khai báo thắng. Mỗi khai báo: `{ selector, value, important?, layer? }`, xếp theo thứ tự trong file. `layers` là tên layer theo thứ tự khai. Xét lần lượt:\n\n1. `important` thắng thường.\n2. Layer: thường thì layer sau thắng, **ngoài layer** thắng tất cả. `important` thì ngược lại.\n3. Specificity cao hơn.\n4. Viết sau.",
+  "hints": [
+    "Xử lý `:where/:is/:not/:has` trước: tìm ngoặc khớp, tách đối số theo dấu phẩy ở tầng ngoài, đệ quy, rồi xóa đoạn đó khỏi chuỗi.",
+    "Phần còn lại đếm bằng regex, và **xóa** sau khi đếm: `[...]`, `#id`, `.class`, `::pseudo`, `:pseudo`, rồi còn lại là tên thẻ.",
+    "Layer: `const rank = d.layer ? layers.indexOf(d.layer) : layers.length;` với important thì dùng `-rank`. So mảng `[important, rank, ...specificity, index]`."
+  ]
+}

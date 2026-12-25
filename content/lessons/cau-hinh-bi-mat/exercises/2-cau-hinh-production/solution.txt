@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  replicas: 2
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: api
+          image: registry.example/booking:1.4.0
+          env:
+            - name: APP_ENV
+              value: production
+            - name: APP_DEBUG
+              value: "false"
+            - name: DB_PASSWORD_FILE
+              value: /run/secrets/booking/db-password
+          ports:
+            - containerPort: 8080
+          volumeMounts:
+            - name: secrets
+              mountPath: /run/secrets/booking
+              readOnly: true
+      volumes:
+        - name: secrets
+          secret:
+            secretName: booking-secrets
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+spec:
+  selector: {app: booking}
+  ports:
+    - name: http
+      port: 80
+      targetPort: 8080

@@ -1,0 +1,10 @@
+{
+  "title": "Khớp dải phiên bản",
+  "kind": "js", "file": "semver.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `satisfies(version, range)` và `maxSatisfying(versions, range)`.\n\nPhiên bản có dạng `1.2.3` hoặc `1.2.3-beta.1`. Dải hỗ trợ:\n\n- `1.2.3` (đúng bản đó), `*` (mọi bản).\n- `^1.2.3`: giữ nguyên số khác 0 đầu tiên. `^0.2.3` dừng trước `0.3.0`, `^0.0.3` chỉ gồm `0.0.3`.\n- `~1.2.3`: dừng trước `1.3.0`.\n- `>=`, `>`, `<=`, `<` kèm bản đủ ba số. Nhiều điều kiện cách nhau bằng dấu cách là **và**.\n- `||` là **hoặc**.\n\nLuật đơn giản hóa cho bài này: bản có `-` không khớp dải nào, trừ khi dải viết đúng y bản đó.\n\n`maxSatisfying` trả bản cao nhất khớp, hoặc `null`.",
+  "hints": [
+    "Tách bản thành ba số và so từng số. So chuỗi sẽ cho `1.10.0` nhỏ hơn `1.9.0`.",
+    "Đổi `^` và `~` thành cặp cận dưới và cận trên. Với `^`, tăng số khác 0 đầu tiên rồi đặt các số sau bằng 0.",
+    "`range.split('||').some((part) => part.trim().split(/\\s+/).every((c) => test(v, c)))`. Trước đó xử lý prerelease: `if (version.includes('-')) return version === range;`."
+  ]
+}

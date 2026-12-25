@@ -1,0 +1,7 @@
+[
+  { "front": "Một PR \"nhỏ\" đúng nghĩa là gì?", "back": "Một thay đổi trọn vẹn, chỉ một việc, kèm test, gộp được mà `main` vẫn chạy." },
+  { "front": "Phần thân lời nhắn commit trả lời câu gì?", "back": "**Vì sao**. Diff đã cho biết cái gì." },
+  { "front": "Trunk-based cần gì để an toàn?", "back": "Test tự động nhanh, duyệt nhanh, và feature flag cho việc chưa xong." },
+  { "front": "Semver: fix, feat, breaking tăng số nào?", "back": "PATCH, MINOR, MAJOR. Tăng số nào thì các số bên phải về 0." },
+  { "front": "Tìm commit đã xóa một đoạn code?", "back": "`git log -S \"chuỗi\"`. `blame` chỉ thấy dòng còn tồn tại." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Lọc đầu ra của model trước khi hiển thị",
+  "kind": "go", "file": "clean.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Clean(text, allowed)` cho đoạn markdown do model sinh, trước khi giao cho trình hiển thị.\n\n- Mọi `<` thành `&lt;`, để không có HTML thô.\n- Ảnh `![alt](url)`: **luôn** bỏ, giữ lại `alt`.\n- Link `[chữ](url)`: giữ nguyên nếu url là `https`, không có phần `user@`, và tên máy **đúng bằng** một mục trong `allowed` (không phân biệt hoa thường). Nếu không, chỉ giữ `chữ`.\n\nBài này chỉ xử lý link và ảnh viết liền một chỗ. Hệ thống thật nên dùng trình phân tích markdown và thêm Content Security Policy.",
+  "hints": [
+    "Thay `<` trước. Rồi hai lượt regexp: ảnh `!\\[([^\\]]*)\\]\\([^)]*\\)` thành `$1`, sau đó link `\\[([^\\]]*)\\]\\(([^)]*)\\)` qua `ReplaceAllStringFunc`.",
+    "`u, err := url.Parse(raw)`; kiểm `u.Scheme == \"https\"`, `u.User == nil`, rồi `u.Hostname()`.",
+    "So tên máy bằng `strings.EqualFold`, không dùng `Contains` hay `HasSuffix`: `santap.vn.example.com` và `xsantap.vn` phải bị loại."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Rà thiết kế và chọn chỗ đào sâu",
+  "kind": "go", "file": "review.go", "lang": "go", "level": 3,
+  "prompt": "Viết hai hàm trên một bản thiết kế.\n\n**`Review(d)`** trả danh sách phát hiện, đúng thứ tự sau. Trước hết theo thứ tự yêu cầu: `uncovered:<ID>` khi không khối nào phục vụ nó, hoặc nó không có `Metric`. Sau đó theo thứ tự khối:\n\n- `unmeasured:<tên>` khi khối có tải (`Peak > 0`) mà `Cap == 0`;\n- `spof:<tên>` khi khối `Critical`, có `Instances < 2` và `OnFail` rỗng. **SPOF** là điểm mà một mình nó hỏng thì cả đường hỏng.\n\n**`DeepDive(d, target, n)`** trả tối đa `n` tên khối đáng đào sâu. Khối chưa đo (`Peak > 0`, `Cap == 0`) đứng trước, theo thứ tự đầu vào. Sau đó là khối có `Peak/Cap` **lớn hơn** `target`, tỷ lệ cao đứng trước. Khối còn lại không được liệt kê.",
+  "hints": [
+    "Gom mã đã được phục vụ vào một `map[string]bool` trước khi duyệt yêu cầu.",
+    "`Cap == 0` không có nghĩa là không tải. Đừng chia cho 0 và đừng coi tỷ lệ là 0: tách chúng ra một nhóm riêng.",
+    "Gom nhóm đã đo vào slice `{name, ratio}`, dùng `slices.SortStableFunc` với `cmp.Compare(b.ratio, a.ratio)`, rồi nối sau nhóm chưa đo và cắt còn `n`."
+  ]
+}

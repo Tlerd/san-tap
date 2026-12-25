@@ -1,0 +1,10 @@
+{
+  "title": "Tìm sân trống đầu tiên mà không rò goroutine",
+  "kind": "go", "file": "court.go", "lang": "go", "level": 2,
+  "prompt": "`FirstFree` hỏi nhiều sân **song song** và trả về sân trống đầu tiên trả lời được. Bản starter có hai lỗi: nó treo khi không sân nào trống, và nó rò goroutine.\n\nSửa để:\n\n- Trả `(sân, true)` ngay khi có một sân trống, không chờ các sân còn lại.\n- Không sân nào trống thì trả `(0, false)`.\n- Khi trả về, hủy context đã đưa cho `check`.\n- Không goroutine nào bị kẹt lại, kể cả khi nhiều sân cùng trống.\n\n`check` tôn trọng context: bị hủy thì nó trả `false`.",
+  "hints": [
+    "Ai nhận kết quả của goroutine thứ hai, thứ ba sau khi hàm đã trả về? Nếu không ai nhận, channel không buffer giữ chúng mãi.",
+    "Tạo channel buffer `len(courts)`. Mọi goroutine đều gửi một kết quả, kể cả khi sân bận. Nhận đúng `len(courts)` lần thì biết là hết.",
+    "`ctx, cancel := context.WithCancel(ctx); defer cancel()`. Gửi `answer{c, check(ctx, c)}`. Trong vòng nhận: `if a := <-results; a.free { return a.court, true }`."
+  ]
+}

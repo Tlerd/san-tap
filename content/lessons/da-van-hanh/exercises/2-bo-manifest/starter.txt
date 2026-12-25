@@ -1,0 +1,38 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: booking
+spec:
+  replicas: 3
+  selector:
+    matchLabels: {app: booking}
+  template:
+    metadata:
+      labels: {app: booking}
+    spec:
+      containers:
+        - name: api
+          image: registry.example/booking:latest
+          ports:
+            - containerPort: 8080
+          livenessProbe:
+            httpGet: {path: /readyz, port: 8080}
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: booking
+spec:
+  selector: {app: bookings}
+  ports:
+    - port: 80
+      targetPort: 3000
+---
+apiVersion: policy/v1
+kind: PodDisruptionBudget
+metadata:
+  name: booking
+spec:
+  minAvailable: 3
+  selector:
+    matchLabels: {app: booking}

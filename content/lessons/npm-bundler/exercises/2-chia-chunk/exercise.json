@@ -1,0 +1,10 @@
+{
+  "title": "Đồ thị module và chia chunk",
+  "kind": "js", "file": "bundle.mjs", "lang": "javascript", "level": 3,
+  "prompt": "`modules` là object: `{ 'app': { imports: ['ui'], dynamic: ['admin'] }, ... }`. `imports` là import tĩnh, `dynamic` là `import()`.\n\nViết `bundle(modules, entry)` trả `{ main, lazy, shared }`:\n\n- `main`: entry và mọi module tới được bằng import **tĩnh**. Module được import đứng **trước** module import nó.\n- Mỗi đích của `import()` (kể cả `import()` nằm trong chunk lười) có `lazy[đích]`: đích và các phụ thuộc tĩnh của nó, trừ những gì đã ở `main`. Đích đã ở `main` thì không có mục.\n- Module (không ở `main`) mà từ **hai** chunk lười trở lên cần thì chuyển vào `shared`, không nằm trong `lazy`.\n- Module không ai tới được thì không xuất hiện.\n\nĐồ thị có thể có vòng. Import tới module không tồn tại thì ném `Error` có tên module.",
+  "hints": [
+    "Viết `closure(start)`: DFS theo `imports`, đánh dấu đã thăm **trước** khi đi tiếp để không kẹt trong vòng, thêm vào danh sách **sau** khi đi hết con.",
+    "Tìm đích lười: duyệt một hàng đợi các module đã có. Mỗi `dynamic` chưa thuộc `main` thì tính closure, rồi đưa module của closure vào hàng đợi.",
+    "Đếm mỗi module xuất hiện trong bao nhiêu chunk lười. Đếm từ 2 thì đưa vào `shared` và lọc khỏi các chunk."
+  ]
+}

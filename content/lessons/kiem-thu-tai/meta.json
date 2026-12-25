@@ -1,0 +1,19 @@
+{
+  "summary": "Đổ tải giống người dùng thật, đo đuôi chậm cho đúng, tìm điểm gãy và biến nó thành kế hoạch dung lượng.",
+  "goals": [
+    "Sau bài này bạn chọn được loại test tải cho đúng câu hỏi.",
+    "Bạn giải thích được vì sao mô hình đóng giấu đuôi chậm (coordinated omission).",
+    "Bạn viết được bộ phát tải theo lịch cố định, đếm cả lượt không gửi được.",
+    "Bạn tìm điểm gãy và tính số instance từ số đo."
+  ],
+  "sources": [
+    { "title": "k6: Load test types", "url": "https://grafana.com/docs/k6/latest/testing-guides/test-types/", "kind": "docs" },
+    { "title": "k6: Open and closed models", "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/open-vs-closed/", "kind": "docs" },
+    { "title": "k6: Constant arrival rate executor", "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/executors/constant-arrival-rate/", "kind": "docs" },
+    { "title": "k6: Dropped iterations", "url": "https://grafana.com/docs/k6/latest/using-k6/scenarios/concepts/dropped-iterations/", "kind": "docs" },
+    { "title": "k6: Thresholds", "url": "https://grafana.com/docs/k6/latest/using-k6/thresholds/", "kind": "docs" },
+    { "title": "wrk2: Coordinated Omission", "url": "https://github.com/giltene/wrk2", "kind": "docs" },
+    { "title": "Google SRE Book: Monitoring Distributed Systems", "url": "https://sre.google/sre-book/monitoring-distributed-systems/", "kind": "book" },
+    { "title": "seed.ts", "url": "apps/api/prisma/seed.ts", "kind": "monsport" }
+  ]
+}

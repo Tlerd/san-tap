@@ -1,0 +1,30 @@
+{
+  "summary": "package.json, dải phiên bản, lockfile, script, dev và build, tree shaking, chia chunk, tên có hash, source map, lint.",
+  "goals": [
+    "Sau bài này bạn đọc được `^1.2.3` cho phép những bản nào và vì sao lockfile quyết định bản được cài.",
+    "Bạn giải thích được từng bước từ `src` tới file trình duyệt tải.",
+    "Bạn biết khi nào chia chunk, và vì sao tên file có hash."
+  ],
+  "sources": [
+    { "title": "npm: package.json", "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-json/", "kind": "docs" },
+    { "title": "node-semver: ranges", "url": "https://github.com/npm/node-semver", "kind": "docs" },
+    { "title": "Semantic Versioning 2.0.0", "url": "https://semver.org/", "kind": "docs" },
+    { "title": "npm: package-lock.json", "url": "https://docs.npmjs.com/cli/v11/configuring-npm/package-lock-json/", "kind": "docs" },
+    { "title": "npm: npm ci", "url": "https://docs.npmjs.com/cli/v11/commands/npm-ci/", "kind": "docs" },
+    { "title": "npm: scripts", "url": "https://docs.npmjs.com/cli/v11/using-npm/scripts/", "kind": "docs" },
+    { "title": "npm 12: npm install-scripts", "url": "https://docs.npmjs.com/cli/v12/commands/npm-install-scripts/", "kind": "docs" },
+    { "title": "Vite: Why Vite", "url": "https://vite.dev/guide/why.html", "kind": "docs" },
+    { "title": "Vite: Features (TypeScript)", "url": "https://vite.dev/guide/features.html", "kind": "docs" },
+    { "title": "Vite: Building for Production", "url": "https://vite.dev/guide/build.html", "kind": "docs" },
+    { "title": "Vite: build.sourcemap", "url": "https://vite.dev/config/build-options.html", "kind": "docs" },
+    { "title": "Vite: Static Asset Handling", "url": "https://vite.dev/guide/assets.html", "kind": "docs" },
+    { "title": "Vite: Env Variables and Modes", "url": "https://vite.dev/guide/env-and-mode.html", "kind": "docs" },
+    { "title": "webpack: Tree Shaking (sideEffects)", "url": "https://webpack.js.org/guides/tree-shaking/", "kind": "docs" },
+    { "title": "pnpm install", "url": "https://pnpm.io/cli/install", "kind": "docs" },
+    { "title": "MDN: Tree shaking", "url": "https://developer.mozilla.org/en-US/docs/Glossary/Tree_shaking", "kind": "docs" },
+    { "title": "ESLint: Core concepts", "url": "https://eslint.org/docs/latest/use/core-concepts/", "kind": "docs" },
+    { "title": "Prettier vs. Linters", "url": "https://prettier.io/docs/comparison", "kind": "docs" },
+    { "title": "vite.config.ts", "url": "apps/web/vite.config.ts", "kind": "monsport" },
+    { "title": "ci.yml", "url": ".github/workflows/ci.yml", "kind": "monsport" }
+  ]
+}

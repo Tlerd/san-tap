@@ -1,5 +1,7 @@
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { describe, it } from 'node:test';
+import { textOf } from '../content.ts';
 import * as lbm from './balancer.ts';
 import * as cloud from './cloud.ts';
 import { speedup, wallMs } from './cpu.ts';
@@ -231,5 +233,13 @@ describe('các phần còn lại', () => {
   });
   it('cửa sổ sáng', () => {
     assert.deepEqual([0, 1, 50, 99, 100, NaN].map((p) => litWindows(p, 10)), [0, 1, 5, 9, 10, 0]);
+  });
+});
+
+describe('tower', () => {
+  it('mỗi chặng học một tầng, đúng thứ tự giáo trình', () => {
+    const file = new URL('../../../../content/tracks.json', import.meta.url);
+    const { tracks } = JSON.parse(readFileSync(file, 'utf8')) as { tracks: { id: string; title: string }[] };
+    assert.deepEqual(textOf('tower')!.parts.map((p) => [p.id, p.name]), tracks.map((t) => [t.id, t.title]));
   });
 });

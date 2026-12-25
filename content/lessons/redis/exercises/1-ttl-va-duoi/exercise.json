@@ -1,0 +1,10 @@
+{
+  "title": "Một kho nhỏ có TTL và đuổi key như Redis",
+  "kind": "go", "file": "store.go", "lang": "go", "level": 2,
+  "prompt": "Viết kho key-value giữ tối đa `maxKeys` key. Đồng hồ được truyền vào qua `now`, nên không cần chờ thật.\n\n- `Set(key, val, ttl)`: `ttl = 0` là không hết hạn. Ghi đè thì **hạn cũ bị bỏ**.\n- `Get(key)`: key quá hạn (tới đúng mốc hạn là quá) coi như không có.\n- `Incr(key)`: tăng số, trả giá trị mới. Key chưa có thì thành `1`, không hạn. Key đang có thì **giữ nguyên hạn**. Giá trị không phải số thì trả lỗi.\n- `Len()`: số key còn sống.\n- Thêm key **mới** khi đã đủ `maxKeys`: trước hết bỏ hết key quá hạn. Vẫn đầy mới đuổi key **lâu chưa được dùng nhất** (`allkeys-lru`). `Get`, `Set`, `Incr` đều tính là dùng.\n- Ghi đè key đang có không đuổi ai.",
+  "hints": [
+    "Mỗi mục cần ba thứ: giá trị, mốc hết hạn (zero là không hạn), và lần dùng cuối. Dùng một bộ đếm tăng dần cho lần dùng, đừng dùng đồng hồ.",
+    "Viết một hàm `live(key)` xóa key quá hạn rồi trả mục còn sống. `Get` và `Incr` đều đi qua nó.",
+    "Hàm `makeRoom` chạy trước khi thêm key mới: quét xóa hết mục quá hạn, còn đầy thì tìm mục có lần dùng nhỏ nhất và xóa."
+  ]
+}

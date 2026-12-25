@@ -1,0 +1,19 @@
+{
+  "summary": "Ai được làm gì với cái gì: RBAC, ABAC, quyền theo quan hệ, ba tầng đối tượng, lọc theo chủ sân và bộ test ma trận.",
+  "goals": [
+    "Sau bài này bạn chọn được RBAC, ABAC hay quyền theo quan hệ cho một luật cụ thể.",
+    "Bạn viết được hàm quyết định từ chối mặc định, gồm cả quyền theo từng trường dữ liệu.",
+    "Bạn lọc dữ liệu nhiều chủ sân ngay trong SQL và viết được ma trận test có ô phải từ chối."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025, A01 Broken Access Control", "url": "https://top10.owasp.org/2025/A01_2025-Broken_Access_Control", "kind": "docs" },
+    { "title": "OWASP Authorization Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP ASVS 5.0, V8 Authorization", "url": "https://github.com/OWASP/ASVS/blob/v5.0.0/5.0/en/0x17-V8-Authorization.md", "kind": "docs" },
+    { "title": "OWASP API3:2023 Broken Object Property Level Authorization", "url": "https://api-security.owasp.org/editions/2023/en/0xa3-broken-object-property-level-authorization", "kind": "docs" },
+    { "title": "NIST SP 800-162: Attribute Based Access Control", "url": "https://csrc.nist.gov/pubs/sp/800/162/upd2/final", "kind": "docs" },
+    { "title": "Zanzibar: Google's Consistent, Global Authorization System", "url": "https://research.google/pubs/zanzibar-googles-consistent-global-authorization-system/", "kind": "paper" },
+    { "title": "PostgreSQL: Row Security Policies", "url": "https://www.postgresql.org/docs/current/ddl-rowsecurity.html", "kind": "docs" },
+    { "title": "PostgreSQL: System Administration Functions (set_config)", "url": "https://www.postgresql.org/docs/current/functions-admin.html", "kind": "docs" },
+    { "title": "staff-access.e2e.test.ts", "url": "apps/api/src/modules/bookings/staff-access.e2e.test.ts", "kind": "monsport" }
+  ]
+}

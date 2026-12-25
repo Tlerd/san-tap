@@ -1,0 +1,10 @@
+{
+  "title": "Vòng khóa: xoay không đá ai ra, lộ thì hủy ngay",
+  "kind": "go", "file": "keyring.go", "lang": "go", "level": 2,
+  "prompt": "Starter ký token bằng **một** khóa. Đổi khóa là mọi người bị đăng xuất.\n\nViết `Ring` để xoay được khóa. Token có dạng `kid.payload.chữ_ký`, đã có sẵn hàm `mac`.\n\n- `New(kid, key)`: khóa đầu tiên, đang dùng để ký.\n- `Rotate(kid, key, keepOld, now)`: từ giờ ký bằng khóa mới. Khóa vừa ký vẫn được **kiểm tra** tới `now.Add(keepOld)`, rồi hết hiệu lực.\n- `Revoke(kid)`: dùng khi lộ. Khóa đó mất hiệu lực **ngay**, cả việc kiểm tra. Hủy khóa đang ký thì `Sign` trả `ErrNoKey` cho tới lần `Rotate` kế tiếp.\n- `Verify(token, now)`: trả payload, hoặc `ErrBadToken`.\n\nPayload không chứa dấu chấm. Đúng mốc `now.Add(keepOld)` thì khóa cũ **đã hết** hiệu lực.",
+  "hints": [
+    "Giữ `map[string]entry` với `entry{key []byte; until time.Time}` và một field `current` là kid đang ký. `until` rỗng (zero) nghĩa là không hạn.",
+    "`Rotate`: nếu `current` còn trong map thì đặt `until = now.Add(keepOld)` cho nó, rồi thêm khóa mới và đổi `current`. `Revoke`: `delete` khỏi map.",
+    "`Verify`: `strings.Split` ra 3 phần, tìm kid, kiểm `!e.until.IsZero() && !now.Before(e.until)`, rồi so chữ ký bằng `hmac.Equal`."
+  ]
+}

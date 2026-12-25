@@ -1,0 +1,7 @@
+[
+  { "front": "Thứ tự ưu tiên khi sự cố đang diễn ra?", "back": "Xác nhận, **chặn lan** (giữ bằng chứng), gỡ gốc, khôi phục, rút kinh nghiệm." },
+  { "front": "NIST SP 800-61r3 tổ chức ứng phó sự cố theo gì?", "back": "Sáu chức năng CSF 2.0: Govern, Identify, Protect (chuẩn bị), Detect, Respond, Recover, cộng cải tiến liên tục." },
+  { "front": "Vai nào được thay đổi hệ thống trong sự cố?", "back": "Operations. Chỉ huy giao việc và giữ bức tranh chung." },
+  { "front": "*Blameless* nghĩa là gì?", "back": "Tìm nguyên nhân trong hệ thống và quy trình, không kết tội người." },
+  { "front": "Action item cần những gì?", "back": "Việc cụ thể, một người, một hạn, cách biết đã xong." }
+]

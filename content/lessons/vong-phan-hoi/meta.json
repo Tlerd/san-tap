@@ -1,0 +1,15 @@
+{
+  "summary": "Vòng phản hồi có thể giữ hệ thống ở trạng thái hỏng dù nguyên nhân ban đầu đã hết. Tìm vòng đó, đo nó, rồi can thiệp đúng chỗ.",
+  "goals": [
+    "Sau bài này bạn vẽ được vòng phản hồi của một sự cố và nói được nó khuếch đại hay cân bằng.",
+    "Bạn tính được hệ số khuếch đại do retry, và mức tải mà hệ thống còn tự hồi.",
+    "Bạn viết được bộ điều khiển autoscale không dao động khi lệnh có độ trễ."
+  ],
+  "sources": [
+    { "title": "Metastable Failures in Distributed Systems (Bronson, Aghayev, Charapko, Zhu, HotOS 2021)", "url": "https://sigops.org/s/conferences/hotos/2021/papers/hotos21-s11-bronson.pdf", "kind": "paper" },
+    { "title": "Donella Meadows: Leverage Points, Places to Intervene in a System", "url": "https://donellameadows.org/archives/leverage-points-places-to-intervene-in-a-system/", "kind": "paper" },
+    { "title": "Kubernetes: Horizontal Pod Autoscaling", "url": "https://kubernetes.io/docs/concepts/workloads/autoscaling/horizontal-pod-autoscale/", "kind": "docs" },
+    { "title": "Categorizing Variants of Goodhart's Law (Manheim, Garrabrant)", "url": "https://arxiv.org/abs/1803.04585", "kind": "paper" },
+    { "title": "useLobbyStream.ts", "url": "apps/mobile/src/features/lobby/useLobbyStream.ts", "kind": "monsport" }
+  ]
+}

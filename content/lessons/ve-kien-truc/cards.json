@@ -1,0 +1,7 @@
+[
+  { "front": "Bốn mức của C4?", "back": "System context, container, component, code. Hai mức đầu đủ cho hầu hết đội." },
+  { "front": "Container trong C4 là gì?", "back": "Một thứ chạy được hoặc lưu dữ liệu: app, API, database. Không phải Docker container." },
+  { "front": "Một mũi tên tốt có gì?", "back": "Một chiều, chữ nói ý định cụ thể, và giao thức khi qua process." },
+  { "front": "Khi nào design doc đáng viết?", "back": "Khi công viết và đọc nhỏ hơn khả năng làm lại nhân giờ làm lại." },
+  { "front": "Design doc khác ADR thế nào?", "back": "Doc bàn cả thiết kế trước khi chốt. ADR ghi một quyết định đã chốt." }
+]

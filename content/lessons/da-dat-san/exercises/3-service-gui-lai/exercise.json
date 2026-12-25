@@ -1,0 +1,10 @@
+{
+  "title": "Mảnh 3: service chịu được gửi lại",
+  "kind": "go", "file": "service.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Book(cust, key, req)` trả `(đơn, là gửi lại, lỗi)`.\n\n- Khóa rỗng: `ErrNoKey`.\n- Khách này đã có đơn với khóa này: trả đơn đó và `true`, không kiểm luật, không tính giá lại. Khác sân hoặc khác giờ thì `ErrKeyReused`.\n- Chưa có: gọi `Quote`, rồi `Insert` đơn `PENDING`.\n- `Insert` trả `ErrTaken` hoặc `ErrDuplicateKey`: có thể request sinh đôi vừa chèn. Tra khóa lần nữa trước khi báo lỗi.\n\nSo thời điểm bằng `Equal`, không bằng `==`. Lỗi khác của store trả nguyên.",
+  "hints": [
+    "Viết hàm phụ `replay(old, req)` trả `ErrKeyReused` khi `CourtID`, `Start` hoặc `End` khác.",
+    "Thứ tự: `FindByKey`, rồi `Quote`, rồi `Insert`. Kiểm lỗi của `FindByKey` trước khi dùng `found`.",
+    "Sau `Insert` lỗi, dùng `errors.Is` cho cả hai lỗi, gọi `FindByKey`, thấy thì `replay`, không thấy thì trả lỗi gốc."
+  ]
+}

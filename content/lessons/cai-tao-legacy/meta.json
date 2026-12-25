@@ -1,0 +1,16 @@
+{
+  "summary": "Cải tạo hệ cũ từng bước: test đặc tả, seam, strangler, chạy bóng, cờ có hạn và sổ nợ có số.",
+  "goals": [
+    "Sau bài này bạn thay được một phần hệ cũ mà mỗi bước đều quay lại được.",
+    "Bạn viết được lớp chạy bóng an toàn và cờ chia phần trăm ổn định.",
+    "Bạn quyết được nên viết lại, thay dần hay để yên bằng thời gian hoàn vốn."
+  ],
+  "sources": [
+    { "title": "Martin Fowler: Strangler Fig Application", "url": "https://martinfowler.com/bliki/StranglerFigApplication.html", "kind": "docs" },
+    { "title": "Martin Fowler: Branch by Abstraction", "url": "https://martinfowler.com/bliki/BranchByAbstraction.html", "kind": "docs" },
+    { "title": "Martin Fowler: Legacy Seam", "url": "https://martinfowler.com/bliki/LegacySeam.html", "kind": "docs" },
+    { "title": "Pete Hodgson: Feature Toggles", "url": "https://martinfowler.com/articles/feature-toggles.html", "kind": "docs" },
+    { "title": "nginx: ngx_http_mirror_module", "url": "https://nginx.org/en/docs/http/ngx_http_mirror_module.html", "kind": "docs" },
+    { "title": "rust-proxy.ts và ADR 0011: chuyển từng module sang Rust", "url": "apps/api/src/rust-proxy.ts", "kind": "monsport" }
+  ]
+}

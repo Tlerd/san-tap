@@ -1,0 +1,10 @@
+{
+  "title": "Hoàn tiền: hỏng ở đâu cũng phải đóng và sạch",
+  "kind": "go", "file": "refund.go", "lang": "go", "level": 3,
+  "prompt": "Starter hoàn tiền, và **cho qua** khi dịch vụ kiểm quyền lỗi. Các đường lỗi khác bỏ quên transaction.\n\nViết lại `Refund`:\n\n- `amount <= 0` trả `ErrAmount`, không gọi gì khác.\n- `CanRefund` lỗi hoặc trả `false`: trả `ErrDenied`, không mở transaction. Ghi sự kiện `authz_error` hoặc `authz_denied`.\n- `Credit` rồi `MarkRefunded` trong một transaction, rồi `Commit`. Bước nào lỗi thì trả lỗi và **không còn transaction nào treo**.\n- Panic ở trong `Credit` hay `MarkRefunded` không được thoát ra ngoài: hoàn tác và trả lỗi.\n- Kết quả cuối ghi đúng một sự kiện: `refund_ok` hoặc `refund_failed` (khi đã mở hoặc định mở transaction). Mọi sự kiện kèm `actor` và `booking`.\n\nGiữ nguyên các interface và chữ ký.",
+  "hints": [
+    "Kiểm quyền: `ok, err := d.CanRefund(...)`, rồi `if err != nil` và `if !ok` đều `return ErrDenied`.",
+    "Dùng giá trị trả về có tên `(err error)`. Một `defer` đặt sau `Begin` có thể `recover()`, gán `err`, gọi `Rollback` khi `err != nil`, rồi ghi log.",
+    "`defer func() { if r := recover(); r != nil { err = fmt.Errorf(\"panic: %v\", r) }; if err != nil { _ = tx.Rollback(); d.Log(\"refund_failed\", actor, booking) } else { d.Log(\"refund_ok\", actor, booking) } }()`. Nhánh `Begin` lỗi cũng ghi `refund_failed`."
+  ]
+}

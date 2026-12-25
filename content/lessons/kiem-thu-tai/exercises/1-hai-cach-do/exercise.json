@@ -1,0 +1,10 @@
+{
+  "title": "Đo cùng một sự cố theo hai cách",
+  "kind": "go", "file": "latency.go", "lang": "go", "level": 2,
+  "prompt": "Một công cụ có **một** kết nối, lịch gửi cách nhau `interval`: lượt `i` dự kiến ở `i × interval`. Nó gửi lượt `i` vào lúc muộn hơn trong hai mốc: lịch, hoặc lúc lượt trước xong. `service[i]` là thời gian server xử lý lượt đó.\n\nViết:\n\n- `Measure(interval, service)`: trả hai slice. `fromSend` tính từ lúc gửi thật. `fromPlan` tính từ lịch.\n- `Percentile(values, p)`: theo hạng gần nhất. Sắp xếp, lấy phần tử thứ `⌈p/100 × n⌉` (đếm từ 1). Không đổi slice đầu vào.\n\nBản starter coi mọi lượt đều gửi đúng lịch và không chờ nhau.",
+  "hints": [
+    "Giữ một biến `free`: lúc kết nối rảnh. `sent = max(planned, free)`, `done = sent + service[i]`.",
+    "`fromSend[i] = done - sent`, `fromPlan[i] = done - planned`, rồi `free = done`.",
+    "Percentile: `s := slices.Clone(values); slices.Sort(s); i := int(math.Ceil(p/100*float64(len(s)))) - 1`, chặn `i` không nhỏ hơn 0."
+  ]
+}

@@ -1,0 +1,8 @@
+{
+  "schema": "CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, status TEXT NOT NULL, confirm_deadline TEXT);",
+  "cases": [
+    { "name": "job vẫn trả đúng đơn quá hạn", "ordered": true, "seed": "INSERT INTO booking VALUES (1,1,'PENDING','2026-12-25 11:00'),(2,1,'CONFIRMED','2026-12-25 09:00'),(3,2,'PENDING','2026-12-25 13:00'),(4,2,'PENDING','2026-12-25 10:00');", "after": "SELECT id FROM booking WHERE status = 'PENDING' AND confirm_deadline < '2026-12-25 12:00' ORDER BY confirm_deadline" },
+    { "name": "index là index một phần", "seed": "", "after": "SELECT COUNT(*) FROM pragma_index_list('booking') WHERE \"partial\" = 1" }
+  ],
+  "plan": "SEARCH booking USING (COVERING )?INDEX \\S+ \\(confirm_deadline<\\?\\)"
+}

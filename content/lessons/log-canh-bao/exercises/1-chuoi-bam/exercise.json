@@ -1,0 +1,10 @@
+{
+  "title": "Audit log mà sửa là lộ",
+  "kind": "go", "file": "audit.go", "lang": "go", "level": 2,
+  "prompt": "Starter gắn cho mỗi dòng một HMAC trên nội dung. Sửa nội dung thì lộ, nhưng xóa dòng, đảo dòng hay cắt đuôi thì không ai biết.\n\nViết lại `Append` và `Verify`:\n\n- `Append` thêm một dòng, `Seq` đếm từ 1.\n- `Verify(key, log, head)` trả `nil` nếu log nguyên vẹn **và** `MAC` dòng cuối đúng bằng `head` (log rỗng thì `head` là `\"\"`). Ngược lại trả `ErrTampered`.\n- Sửa, xóa, chèn, đảo, cắt đuôi đều phải bị phát hiện.\n- Dời ký tự từ `Actor` sang `Action` cũng phải bị phát hiện.\n\nBạn được thêm hàm phụ. Giữ nguyên `Entry` và hai chữ ký hàm.",
+  "hints": [
+    "MAC của dòng phải gồm `Seq`, `Actor`, `Action` **và** `MAC` của dòng trước (dòng đầu dùng chuỗi rỗng).",
+    "Ghép thẳng các trường thì `\"an\" + \"huy\"` giống `\"anh\" + \"uy\"`. Dùng `fmt.Sprintf(\"%d|%q|%q|%s\", ...)`: `%q` bọc nháy và thoát ký tự.",
+    "`Verify` đi từ đầu với `prev := \"\"`: kiểm `e.Seq == i+1`, tính lại MAC, so bằng `hmac.Equal`, rồi `prev = e.MAC`. Hết vòng thì `prev == head`."
+  ]
+}

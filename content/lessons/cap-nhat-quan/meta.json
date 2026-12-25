@@ -1,0 +1,15 @@
+{
+  "summary": "Chọn mức nhất quán cho từng thao tác, đọc đúng CAP và PACELC, và tính độ sẵn sàng nối tiếp, song song.",
+  "goals": [
+    "Sau bài này bạn gọi tên được lời hứa mà mỗi thao tác cần, từ linearizable tới eventual.",
+    "Bạn viết được đường đọc giữ read your writes và monotonic reads.",
+    "Bạn tính được độ sẵn sàng của một chuỗi phụ thuộc và giá của việc chờ bản sao."
+  ],
+  "sources": [
+    { "title": "Daniel Abadi: Consistency Tradeoffs in Modern Distributed Database System Design (PACELC)", "url": "https://www.cs.umd.edu/~abadi/papers/abadi-pacelc.pdf", "kind": "paper" },
+    { "title": "Jepsen: Consistency Models", "url": "https://jepsen.io/consistency/models", "kind": "docs" },
+    { "title": "PostgreSQL: synchronous_commit", "url": "https://www.postgresql.org/docs/current/runtime-config-wal.html#GUC-SYNCHRONOUS-COMMIT", "kind": "docs" },
+    { "title": "PostgreSQL: Synchronous Replication", "url": "https://www.postgresql.org/docs/current/warm-standby.html#SYNCHRONOUS-REPLICATION", "kind": "docs" },
+    { "title": "booking-sync.ts: khóa dòng sân trong transaction đặt", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

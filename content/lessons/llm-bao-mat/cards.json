@@ -1,0 +1,8 @@
+[
+  { "front": "Injection trực tiếp khác gián tiếp ở đâu?", "back": "Trực tiếp: người chat viết. Gián tiếp: nằm trong nội dung model đọc hộ." },
+  { "front": "Ba chân của một đường rò dữ liệu?", "back": "Dữ liệu riêng trong ngữ cảnh, nội dung người khác viết, và **lối ra**." },
+  { "front": "Đầu ra của model nên coi là gì?", "back": "**Dữ liệu không tin được**, như chữ người lạ gõ." },
+  { "front": "Vì sao ảnh trong câu trả lời nguy hiểm?", "back": "Trình duyệt **tự tải** URL, và URL có thể mang dữ liệu ra ngoài." },
+  { "front": "System prompt có giữ bí mật được không?", "back": "Đừng tin vậy. Không đặt khóa hay luật quyền vào đó (LLM07)." },
+  { "front": "Lọc và dặn dò có đủ không?", "back": "Không. Chúng giảm tần suất, còn **quyền trong code** mới chặn." }
+]

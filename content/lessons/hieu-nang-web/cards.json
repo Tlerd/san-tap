@@ -1,0 +1,7 @@
+[
+  { "front": "Ngưỡng tốt của LCP, INP, CLS?", "back": "LCP ≤ 2,5s, INP ≤ 200ms, CLS ≤ 0,1, chấm ở p75." },
+  { "front": "Bốn đoạn của LCP?", "back": "Byte đầu, chờ tải tài nguyên, tải tài nguyên, chờ vẽ." },
+  { "front": "Vì sao không lazy load ảnh LCP?", "back": "Nó hoãn việc tải tới khi biết ảnh nằm trong màn hình, làm trễ đúng thứ đang đo." },
+  { "front": "CLS gom các lần dịch thế nào?", "back": "Cửa sổ: cách nhau dưới 1s, dài tối đa 5s. Lấy cửa sổ có tổng lớn nhất." },
+  { "front": "Long task là gì và chữa sao?", "back": "Tác vụ trên 50ms. Làm ít đi, hoặc cắt khúc và nhường luồng." }
+]

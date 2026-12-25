@@ -1,0 +1,14 @@
+{
+  "summary": "Cây, heap, trie, đồ thị và LRU: mỗi cấu trúc gắn với một tính năng quen thuộc của app đặt sân.",
+  "goals": [
+    "Sau bài này bạn chọn được cấu trúc cho các việc: lấy việc sớm nhất, gợi ý theo tiền tố, tìm đường gần nhất, xếp thứ tự phụ thuộc.",
+    "Bạn viết được cache LRU bằng map và danh sách liên kết.",
+    "Bạn xếp thứ tự các bước phụ thuộc nhau và phát hiện được vòng tròn."
+  ],
+  "sources": [
+    { "title": "Go package container/heap", "url": "https://pkg.go.dev/container/heap", "kind": "docs" },
+    { "title": "Go package container/list", "url": "https://pkg.go.dev/container/list", "kind": "docs" },
+    { "title": "tsort(1)", "url": "https://man7.org/linux/man-pages/man1/tsort.1.html", "kind": "docs" },
+    { "title": ".dependency-cruiser.cjs", "url": ".dependency-cruiser.cjs", "kind": "monsport" }
+  ]
+}

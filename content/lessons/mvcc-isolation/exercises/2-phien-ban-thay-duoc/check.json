@@ -1,0 +1,11 @@
+{
+  "schema": "CREATE TABLE row_version (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, price INTEGER NOT NULL, xmin INTEGER NOT NULL, xmax INTEGER); CREATE TABLE tx_log (xid INTEGER PRIMARY KEY, commit_seq INTEGER); CREATE TABLE snapshot (seq INTEGER NOT NULL);",
+  "cases": [
+    { "name": "giá đổi sau snapshot thì vẫn thấy giá cũ", "seed": "INSERT INTO tx_log VALUES (100, 1), (101, 9); INSERT INTO row_version VALUES (1, 1, 99, 100, 101), (2, 1, 149, 101, NULL); INSERT INTO snapshot VALUES (5);", "ordered": true },
+    { "name": "giá đổi trước snapshot thì thấy giá mới", "seed": "INSERT INTO tx_log VALUES (100, 1), (101, 3); INSERT INTO row_version VALUES (1, 1, 99, 100, 101), (2, 1, 149, 101, NULL); INSERT INTO snapshot VALUES (5);", "ordered": true },
+    { "name": "bản chưa commit vô hình, bản cũ vẫn còn", "seed": "INSERT INTO tx_log VALUES (100, 1), (102, NULL); INSERT INTO row_version VALUES (1, 1, 99, 100, 102), (2, 1, 0, 102, NULL); INSERT INTO snapshot VALUES (5);", "ordered": true },
+    { "name": "xóa bị rollback thì dòng vẫn còn", "seed": "INSERT INTO tx_log VALUES (100, 1), (103, NULL); INSERT INTO row_version VALUES (1, 2, 120, 100, 103); INSERT INTO snapshot VALUES (5);", "ordered": true },
+    { "name": "xóa đã commit trước snapshot thì biến mất", "seed": "INSERT INTO tx_log VALUES (100, 1), (104, 4); INSERT INTO row_version VALUES (1, 2, 120, 100, 104), (2, 3, 80, 100, NULL); INSERT INTO snapshot VALUES (5);", "ordered": true },
+    { "name": "xid nhỏ hơn nhưng commit sau snapshot thì chưa thấy", "seed": "INSERT INTO tx_log VALUES (90, 8), (100, 1), (101, 2); INSERT INTO row_version VALUES (1, 4, 70, 90, NULL), (2, 1, 99, 100, NULL), (3, 2, 100, 101, NULL); INSERT INTO snapshot VALUES (5);", "ordered": true }
+  ]
+}

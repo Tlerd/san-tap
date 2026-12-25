@@ -1,0 +1,10 @@
+{
+  "title": "Một hội thoại: seq, gửi lại, đồng bộ và đã xem",
+  "kind": "go", "file": "chat.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Conversation` trong bộ nhớ, dùng được từ nhiều goroutine.\n\n- `Send(clientID, sender, text) (msg Message, created bool)`: cấp `Seq` 1, 2, 3... Cùng `sender` gửi lại cùng `clientID` thì trả tin cũ, `created = false`. Hai người khác nhau được trùng `clientID`.\n- `Since(seq, limit) []Message`: các tin có `Seq` lớn hơn `seq`, tăng dần, tối đa `limit`. Trả bản sao.\n- `MarkRead(user, seq)`: mốc đã xem chỉ tăng, và không vượt `Seq` lớn nhất hiện có.\n- `Unread(user) int`: số tin **của người khác** sau mốc đã xem.",
+  "hints": [
+    "Khóa chống trùng là cặp `{sender, clientID}`. Struct dùng làm khóa map được.",
+    "Vì `Seq` là 1..n, tin sau `seq` bắt đầu ở `log[seq:]`. Chặn `seq` âm hoặc quá lớn.",
+    "`MarkRead`: `seq = min(seq, len(c.log))`, rồi chỉ ghi khi lớn hơn mốc cũ."
+  ]
+}

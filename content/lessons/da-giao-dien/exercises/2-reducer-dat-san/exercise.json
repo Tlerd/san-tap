@@ -1,0 +1,10 @@
+{
+  "title": "Reducer cho màn đặt sân",
+  "kind": "js", "file": "booking.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `reducer(state, action)` và `initialState = { status: 'idle', slot: null, requestId: 0, booking: null, message: null, stale: false }`.\n\n- `select {slot}`: chọn giờ, sang `selected`, xóa `message`, `booking`, đặt `stale: false`. Bỏ qua khi đang `submitting` hoặc `unknown`.\n- `submit`: chỉ từ `selected` hoặc `error`. Sang `submitting`, `requestId` tăng 1, xóa `message`.\n- `done {requestId, booking}` và `failed {requestId, error}`: bỏ qua nếu không ở `submitting` hoặc `requestId` khác.\n- `done`: sang `booked`, lưu `booking`.\n- `failed` với `error.kind` là `'timeout'` hoặc `'network'`: sang `unknown`, giữ `slot`.\n- `failed` với `error.status === 409`: sang `idle`, `slot: null`, `message = error.message`, `stale: true`.\n- `failed` còn lại: sang `error`, giữ `slot`, `message = error.message`.\n- `slots {free}` (mảng giờ còn trống): nếu đang `selected` hoặc `error` mà `slot` không còn, sang `idle`, `slot: null`, `message: 'Giờ bạn chọn vừa hết'`. Luôn đặt `stale: false`.\n- `checked {found}`: chỉ từ `unknown`. Có `found` (booking đã thấy) thì sang `booked`, không thì sang `selected`.\n\nAction bị bỏ qua trả **đúng object state cũ**. Không sửa state cũ.",
+  "hints": [
+    "`switch (action.type)`, mỗi nhánh trả `{ ...state, ... }` hoặc `state`.",
+    "Viết `const current = state.status === 'submitting' && action.requestId === state.requestId;` dùng cho cả `done` và `failed`.",
+    "Trong `slots`, nếu không có gì đổi (kể cả `stale` đã là false) thì trả `state`."
+  ]
+}

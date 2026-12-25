@@ -1,0 +1,20 @@
+{
+  "summary": "Chia địa chỉ, chỉ đường và chặn cửa trong VPC: tính CIDR, route table, NAT, security group, endpoint riêng, VPN và DNS.",
+  "goals": [
+    "Sau bài này bạn chia được một VPC thành subnet không chồng nhau và đủ chỗ lớn lên.",
+    "Bạn lần được một gói tin qua route table, NAT, network ACL và security group để biết nó tắc ở đâu.",
+    "Bạn chọn được giữa đường internet, endpoint riêng và VPN, và đặt TTL trước khi đổi DNS."
+  ],
+  "sources": [
+    { "title": "AWS VPC: Subnet CIDR blocks", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-sizing.html", "kind": "docs" },
+    { "title": "AWS VPC: Subnet route tables", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/subnet-route-tables.html", "kind": "docs" },
+    { "title": "AWS VPC: Security groups và network ACL", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/infrastructure-security.html", "kind": "docs" },
+    { "title": "AWS VPC: NAT gateways", "url": "https://docs.aws.amazon.com/vpc/latest/userguide/vpc-nat-gateway.html", "kind": "docs" },
+    { "title": "AWS PrivateLink concepts", "url": "https://docs.aws.amazon.com/vpc/latest/privatelink/concepts.html", "kind": "docs" },
+    { "title": "Azure Virtual Network FAQ", "url": "https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-faq", "kind": "docs" },
+    { "title": "Google Cloud VPC: Subnets", "url": "https://docs.cloud.google.com/vpc/docs/subnets", "kind": "docs" },
+    { "title": "RFC 1918: Address Allocation for Private Internets", "url": "https://www.rfc-editor.org/rfc/rfc1918", "kind": "docs" },
+    { "title": "RFC 1034: Domain Names, Concepts and Facilities", "url": "https://www.rfc-editor.org/rfc/rfc1034", "kind": "docs" },
+    { "title": "Dockerfile", "url": "Dockerfile", "kind": "monsport" }
+  ]
+}

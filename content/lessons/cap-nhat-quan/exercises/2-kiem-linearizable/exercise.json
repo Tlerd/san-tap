@@ -1,0 +1,10 @@
+{
+  "title": "Kiểm tra một lịch sử có linearizable không",
+  "kind": "go", "file": "lin.go", "lang": "go", "level": 3,
+  "prompt": "Cho lịch sử thao tác trên **một thanh ghi** (một ô chứa một số). Mỗi thao tác có lúc gọi `Start`, lúc trả lời `End`. Lệnh ghi đặt giá trị `Value`; lệnh đọc trả về `Value`.\n\nViết `Linearizable(ops, initial)`: `true` khi xếp được mọi thao tác thành một hàng sao cho:\n\n1. thao tác nào **kết thúc trước khi** thao tác khác **bắt đầu** thì đứng trước;\n2. mỗi lệnh đọc trả đúng giá trị của lệnh ghi gần nhất trước nó trong hàng (chưa có thì `initial`).\n\nLịch sử trong test có dưới 10 thao tác, nên thử mọi cách xếp là đủ.",
+  "hints": [
+    "Đệ quy: chọn một thao tác làm thao tác **kế tiếp** trong hàng, bỏ nó ra, giải phần còn lại với giá trị mới.",
+    "Thao tác `o` được đứng kế tiếp khi không thao tác nào còn lại có `End < o.Start`.",
+    "`for i, o := range ops { if !first(o, ops) { continue }; if !o.Write && o.Value != cur { continue }; rest := slices.Delete(slices.Clone(ops), i, i+1); ... }`. Hết thao tác thì trả `true`."
+  ]
+}

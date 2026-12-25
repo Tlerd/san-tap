@@ -1,0 +1,35 @@
+{
+  "schema": "CREATE TABLE user (id INTEGER PRIMARY KEY, role TEXT NOT NULL, venue_id INTEGER); CREATE TABLE venue (id INTEGER PRIMARY KEY, owner_id INTEGER NOT NULL); CREATE TABLE court (id INTEGER PRIMARY KEY, venue_id INTEGER NOT NULL); CREATE TABLE booking (id INTEGER PRIMARY KEY, court_id INTEGER NOT NULL, customer_id INTEGER NOT NULL, phone TEXT NOT NULL);",
+  "cases": [
+    {
+      "name": "chủ sân thấy đơn ở các cụm của mình",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905'); INSERT INTO user VALUES (7, 'owner', NULL);",
+      "ordered": true
+    },
+    {
+      "name": "nhân viên chỉ thấy cụm mình làm",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905'); INSERT INTO user VALUES (7, 'staff', 11);",
+      "ordered": true
+    },
+    {
+      "name": "khách chỉ thấy đơn của mình và không nhận số điện thoại",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905'); INSERT INTO user VALUES (7, 'customer', NULL);",
+      "ordered": true
+    },
+    {
+      "name": "vai lạ không thấy gì dù là chủ cụm hay có đơn",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905'); INSERT INTO user VALUES (7, 'auditor', 10);",
+      "ordered": true
+    },
+    {
+      "name": "không có trong bảng user thì không thấy gì",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905');",
+      "ordered": true
+    },
+    {
+      "name": "nhân viên chưa gán cụm không thấy gì",
+      "seed": "INSERT INTO venue VALUES (10, 7), (11, 8), (12, 7); INSERT INTO court VALUES (1, 10), (2, 11), (3, 12); INSERT INTO booking VALUES (1, 1, 7, '0901'), (2, 2, 7, '0902'), (3, 1, 9, '0903'), (4, 3, 9, '0904'), (5, 2, 9, '0905'); INSERT INTO user VALUES (7, 'staff', NULL);",
+      "ordered": true
+    }
+  ]
+}

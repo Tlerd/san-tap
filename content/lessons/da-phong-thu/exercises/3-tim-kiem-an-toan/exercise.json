@@ -1,0 +1,10 @@
+{
+  "title": "Vá 3: dựng câu tìm kiếm an toàn",
+  "kind": "go", "file": "search.go", "lang": "go", "level": 2,
+  "prompt": "Chủ sân tìm đơn của sân mình. `BuildSearch(owner, p)` đang nối chuỗi. Vá để trả câu SQL và đúng ba tham số theo thứ tự: `owner`, mẫu `LIKE`, số dòng.\n\n- Lọc `owner_id = ?`, rồi `customer_name LIKE ? ESCAPE '\\'`, cuối câu `LIMIT ?`. Không giá trị nào của người dùng nằm trong câu SQL.\n- Mẫu là `%tên%`, trong đó `\\`, `%`, `_` của người dùng được thoát bằng `\\`.\n- `Sort`: `\"\"` hay `\"name\"` sắp theo `customer_name`, `\"time\"` theo `start_at`. Giá trị khác: `ErrBadSort`.\n- `Limit`: từ 1 tới 50 giữ nguyên, lớn hơn thành 50, còn lại thành 20.\n- Tên dài hơn 100 ký tự (rune): `ErrTooLong`.",
+  "hints": [
+    "Khai `map[string]string{\"\": \"customer_name\", \"name\": \"customer_name\", \"time\": \"start_at\"}` và chỉ nối giá trị của map vào câu.",
+    "`strings.NewReplacer` với ba cặp `\\` thành `\\\\`, `%` thành `\\%`, `_` thành `\\_` thoát trong một lượt.",
+    "Dùng chuỗi raw bằng dấu huyền để viết `ESCAPE '\\'` mà không phải thoát lần nữa trong Go."
+  ]
+}

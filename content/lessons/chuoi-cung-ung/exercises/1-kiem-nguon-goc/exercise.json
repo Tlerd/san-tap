@@ -1,0 +1,10 @@
+{
+  "title": "Cổng deploy: chỉ nhận artifact chứng minh được nguồn gốc",
+  "kind": "go", "file": "verify.go", "lang": "go", "level": 3,
+  "prompt": "CI gửi kèm mỗi artifact một `Envelope`: `Payload` là JSON của `Provenance`, `Sig` là chữ ký Ed25519 trên **đúng các byte** `Payload`.\n\nStarter chỉ kiểm chữ ký. Sửa `Verify(artifact, env, policy)`:\n\n- Chữ ký sai, hoặc khóa công khai không đúng độ dài: `ErrSignature`. Kiểm trước khi tin bất cứ trường nào.\n- `Payload` không phải JSON hợp lệ (dù chữ ký đúng), hoặc `Digest` không bằng SHA-256 dạng hex của `artifact`: `ErrDigest`.\n- `Builder`, `Repo` hoặc `Ref` khác `Policy`: `ErrPolicy`. So khớp **nguyên chuỗi**.\n- Mọi thứ đúng: `nil`.",
+  "hints": [
+    "Thứ tự: `ed25519.Verify`, rồi `json.Unmarshal`, rồi băm artifact, rồi so ba trường.",
+    "`sum := sha256.Sum256(artifact)` và `hex.EncodeToString(sum[:])`. `ed25519.Verify` sẽ panic nếu khóa sai độ dài, nên kiểm `len(p.Key) == ed25519.PublicKeySize`.",
+    "`if pv.Builder != p.Builder || pv.Repo != p.Repo || pv.Ref != p.Ref { return ErrPolicy }`. Đừng dùng `strings.HasPrefix` hay `Contains`."
+  ]
+}

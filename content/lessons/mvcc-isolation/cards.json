@@ -1,0 +1,8 @@
+[
+  { "front": "MVCC giúp người đọc không chặn người ghi bằng cách nào?", "back": "`UPDATE` tạo **phiên bản mới** và giữ bản cũ. Người đọc lấy bản hợp với snapshot của mình." },
+  { "front": "Snapshot của Read Committed và Repeatable Read chụp khi nào?", "back": "Read Committed: đầu **mỗi câu lệnh**. Repeatable Read: câu lệnh đầu tiên của **transaction**." },
+  { "front": "Write skew là gì, và mức nào của PostgreSQL chặn được?", "back": "Hai bên đọc cùng dữ liệu, ghi dòng khác nhau, cùng phá luật. Chỉ **Serializable** tự chặn." },
+  { "front": "`SKIP LOCKED` dùng cho việc gì?", "back": "Nhiều worker lấy việc từ bảng hàng đợi mà không chờ nhau. Không dùng khi cần thấy đủ dữ liệu." },
+  { "front": "Gặp `40001` hoặc `40P01` thì chạy lại cái gì?", "back": "**Cả transaction**, có giới hạn số lần, và không có tác dụng phụ ra ngoài trong đó." },
+  { "front": "Vì sao transaction mở lâu làm bảng phình?", "back": "`VACUUM` không xóa được phiên bản cũ mà snapshot còn mở có thể cần." }
+]

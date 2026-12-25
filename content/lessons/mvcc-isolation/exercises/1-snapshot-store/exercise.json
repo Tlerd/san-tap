@@ -1,0 +1,10 @@
+{
+  "title": "Tự làm MVCC: kho dữ liệu có snapshot và phát hiện ghi đè",
+  "kind": "go", "file": "store.go", "lang": "go", "level": 3,
+  "prompt": "Viết một kho key-value trong bộ nhớ cư xử như **Repeatable Read** của PostgreSQL.\n\n- `Get` thấy dữ liệu đã commit **tại lúc `Begin`**, cộng với những gì chính transaction này đã `Set`.\n- `Set` chưa được ai khác thấy cho tới khi `Commit` thành công.\n- `Commit` trả `ErrConflict` nếu một key mà transaction này ghi đã được người khác commit **sau** lúc nó `Begin`. Khi đó không ghi gì cả.\n- `Update(fn)` mở transaction, chạy `fn`, rồi commit. Gặp `ErrConflict` thì chạy lại `fn` trên transaction mới, tối đa 1000 lần. `fn` trả lỗi khác thì trả lỗi đó ngay và không ghi gì.\n\nBài đơn giản hơn PostgreSQL ở một chỗ: xung đột chỉ được báo lúc `Commit`, không phải lúc ghi.",
+  "hints": [
+    "Đừng ghi đè giá trị cũ. Giữ cho mỗi key một danh sách phiên bản `{seq, value}`, với `seq` là số thứ tự **commit**.",
+    "`Begin` ghi lại số commit mới nhất. `Get` lấy phiên bản cuối cùng có `seq` không lớn hơn số đó.",
+    "`Commit` khóa kho, xét từng key trong tập ghi: phiên bản mới nhất có `seq > tx.snap` thì trả `ErrConflict`. Qua hết mới tăng số commit và nối phiên bản mới."
+  ]
+}

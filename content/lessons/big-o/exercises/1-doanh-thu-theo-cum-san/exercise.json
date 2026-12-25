@@ -1,0 +1,10 @@
+{
+  "title": "Doanh thu theo cụm sân với dữ liệu lớn",
+  "kind": "go", "file": "revenue.go", "lang": "go", "level": 2,
+  "prompt": "Bản starter đúng kết quả nhưng dò cả danh sách sân cho mỗi lượt đặt. Với 100.000 sân và 200.000 lượt, nó không xong kịp.\n\nViết lại `Revenue(courts, bookings)` trả tổng tiền theo `VenueID`:\n\n- Lượt đặt có `CourtID` không tồn tại thì bỏ qua.\n- Cụm sân không có lượt nào thì **không** có khóa trong kết quả.\n- Tổng số bước cỡ `số sân + số lượt`.\n\nĐọc Go: `m := map[int]int{}` rồi `m[k] = v`. Đọc kèm kiểm tra: `v, ok := m[k]`, `ok` là false khi không có khóa.",
+  "hints": [
+    "Đừng để việc tìm sân nằm trong vòng lặp lượt đặt. Làm một lần trước đó.",
+    "Vòng 1: lập map từ `court.ID` sang `court.VenueID`. Vòng 2: tra map cho từng lượt.",
+    "`venueOf := map[int]int{}; for _, c := range courts { venueOf[c.ID] = c.VenueID }; for _, b := range bookings { if v, ok := venueOf[b.CourtID]; ok { total[v] += b.Price } }`."
+  ]
+}

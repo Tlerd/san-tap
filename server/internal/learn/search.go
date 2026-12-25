@@ -42,6 +42,8 @@ func (s *Service) Search(query string) []Hit {
 	if utf8.RuneCountInString(q) < 2 {
 		return hits
 	}
+	// Giáo trình dài: khớp ở tên bài được giữ trước, kẻo chữ trong bài của các chặng đầu chiếm hết chỗ.
+	var inText []Hit
 	snap := s.library.Snapshot()
 	for _, t := range snap.Tracks {
 		for _, entry := range t.Lessons {
@@ -52,18 +54,21 @@ func (s *Service) Search(query string) []Hit {
 					content.Walk(stage.Blocks, func(b content.Block) { texts = append(texts, blockTexts(b)...) })
 				}
 			}
-			for _, text := range texts {
+			for i, text := range texts {
 				if snippet, ok := match(text, q); ok {
-					hits = append(hits, Hit{entry.ID, entry.Title, t.Title, snippet})
+					hit := Hit{entry.ID, entry.Title, t.Title, snippet}
+					if i == 0 {
+						hits = append(hits, hit)
+					} else {
+						inText = append(inText, hit)
+					}
 					break
 				}
 			}
-			if len(hits) == maxHits {
-				return hits
-			}
 		}
 	}
-	return hits
+	hits = append(hits, inText...)
+	return hits[:min(len(hits), maxHits)]
 }
 
 func blockTexts(b content.Block) []string {

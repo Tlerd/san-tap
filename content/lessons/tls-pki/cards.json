@@ -1,0 +1,7 @@
+[
+  { "front": "Ổ khóa HTTPS bảo đảm ba điều gì?", "back": "Mã hóa, toàn vẹn, và bên kia là chủ khóa của **tên miền** đó. Không bảo đảm trang thật thà." },
+  { "front": "`InsecureSkipVerify: true` bỏ mất gì?", "back": "Kiểm chuỗi, hạn và tên. Còn mã hóa nhưng không biết mã hóa cho ai." },
+  { "front": "Tên miền của chứng chỉ nằm ở trường nào?", "back": "**SAN**. CN không còn được dùng." },
+  { "front": "Hạn tối đa chứng chỉ TLS công khai từ 15/03/2029?", "back": "47 ngày, nên phải tự động gia hạn." },
+  { "front": "mTLS hợp lệ đã đủ để cho gọi API chưa?", "back": "Chưa. Còn phải **phân quyền** theo danh tính trong chứng chỉ." }
+]

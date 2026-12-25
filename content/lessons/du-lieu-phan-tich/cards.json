@@ -1,0 +1,8 @@
+[
+  { "front": "OLTP và OLAP khác nhau thế nào?", "back": "OLTP: nhiều câu nhỏ trên vài dòng. OLAP: ít câu quét **rất nhiều dòng, ít cột**." },
+  { "front": "Vì sao column store hợp báo cáo?", "back": "Chỉ đọc các cột cần dùng, và cột nén tốt." },
+  { "front": "Grain của bảng fact là gì?", "back": "Câu trả lời cho \"**một dòng là gì**\". Không trộn hai grain." },
+  { "front": "Hai rủi ro của CDC bằng logical decoding?", "back": "Slot giữ WAL làm đầy đĩa, và thay đổi có thể được gửi **lại**." },
+  { "front": "Dữ liệu tới muộn xử lý thế nào?", "back": "Tính lại phần bị chạm, tính lại cửa sổ gần đây, hoặc ghi điều chỉnh. Ghi rõ số tính đến lúc nào." },
+  { "front": "Vì sao phải viết định nghĩa chỉ số?", "back": "Cùng dữ liệu, khác trạng thái, mốc ngày hay múi giờ cho ra **số khác nhau**." }
+]

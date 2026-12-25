@@ -1,0 +1,18 @@
+{
+  "summary": "Coi dữ liệu server là một bản sao có tuổi: cache theo khóa, gộp request, làm mới, hoàn lại đúng lệnh bị từ chối, và giữ bộ lọc trên URL.",
+  "goals": [
+    "Sau bài này bạn phân biệt được state của giao diện với dữ liệu server, và đặt mỗi thứ đúng chỗ.",
+    "Bạn viết được một cache nhỏ có trả bản cũ rồi làm mới, gộp request trùng và làm mất hiệu lực sau khi ghi.",
+    "Bạn hoàn lại được một thao tác lạc quan mà không xóa mất thao tác khác đang chờ.",
+    "Bạn xử lý được lỗi của form, lỗi tải dữ liệu và biết thứ nào nên nằm trên URL."
+  ],
+  "sources": [
+    { "title": "TanStack Query: Important Defaults", "url": "https://tanstack.com/query/latest/docs/framework/react/guides/important-defaults", "kind": "docs" },
+    { "title": "RFC 5861: HTTP Cache-Control Extensions for Stale Content", "url": "https://www.rfc-editor.org/rfc/rfc5861.html", "kind": "docs" },
+    { "title": "React: useOptimistic", "url": "https://react.dev/reference/react/useOptimistic", "kind": "docs" },
+    { "title": "React: You Might Not Need an Effect", "url": "https://react.dev/learn/you-might-not-need-an-effect", "kind": "docs" },
+    { "title": "MDN: URLSearchParams", "url": "https://developer.mozilla.org/en-US/docs/Web/API/URLSearchParams", "kind": "docs" },
+    { "title": "MDN: Client-side form validation", "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Extensions/Forms/Form_validation", "kind": "docs" },
+    { "title": "useLobbyMatches.ts", "url": "apps/mobile/src/features/lobby/useLobbyMatches.ts", "kind": "monsport" }
+  ]
+}

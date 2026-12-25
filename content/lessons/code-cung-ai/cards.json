@@ -1,0 +1,7 @@
+[
+  { "front": "Viết gì trước khi giao việc cho trợ lý?", "back": "Tiêu chí nghiệm thu có ví dụ tại **biên**, tốt nhất là test chạy được." },
+  { "front": "File nào xem đầu tiên trong diff?", "back": "File test và file cấu hình kiểm tra: có bị làm yếu không." },
+  { "front": "`AGENTS.md` chứa gì?", "back": "Lệnh build/test, quy ước, lưu ý bảo mật. Luật bắt buộc thì viết thành test." },
+  { "front": "Bí mật đã lộ thì sao?", "back": "Thu hồi và cấp mới. Xóa dấu vết là chưa đủ." },
+  { "front": "Code không có giấy phép?", "back": "Mặc định thuộc độc quyền tác giả." }
+]

@@ -1,0 +1,7 @@
+[
+  { "front": "Origin gồm gì, site gồm gì?", "back": "Origin: scheme, host, port. Site: scheme và **tên miền đăng ký**." },
+  { "front": "Vì sao lỗi CORS không có nghĩa là request không tới server?", "back": "Request đơn giản được gửi thẳng. CORS chỉ chặn script **đọc** trả lời." },
+  { "front": "Ba `Content-Type` nào không gây preflight?", "back": "`application/x-www-form-urlencoded`, `multipart/form-data`, `text/plain`." },
+  { "front": "`SameSite=Lax` còn hở hai chỗ nào?", "back": "`GET` đổi dữ liệu khi điều hướng cả trang, và request từ **subdomain cùng site**." },
+  { "front": "Token CSRF signed double-submit ký cái gì?", "back": "**Mã phiên** cùng một số ngẫu nhiên, bằng HMAC với khóa ở server." }
+]

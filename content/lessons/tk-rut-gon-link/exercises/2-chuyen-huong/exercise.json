@@ -1,0 +1,10 @@
+{
+  "title": "Chuyển hướng: hạn, tắt, cache và đếm không chặn",
+  "kind": "go", "file": "redirect.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Redirect(lookup, now, clicks, dropped)` trả một `http.HandlerFunc` gắn ở `GET /{code}`.\n\n- Không có mã: `404`.\n- Đã tắt (`Disabled`), hoặc `now()` từ `ExpiresAt` trở đi: `410`. `ExpiresAt` bằng zero là không hạn.\n- Còn lại: `302` tới `URL`.\n- `302` có header `Cache-Control: private, max-age=N`. `N` là số giây nhỏ hơn trong hai số: `60` và thời gian còn lại của link.\n- Chỉ lượt chuyển hướng thành công gửi `code` vào `clicks`. Không bao giờ chờ: kênh đầy thì tăng `dropped`.",
+  "hints": [
+    "Lấy mã bằng `r.PathValue(\"code\")`. Gọi `now()` một lần cho cả request.",
+    "`left := int(l.ExpiresAt.Sub(at).Seconds())`, chỉ dùng khi `ExpiresAt` không zero, rồi `min(60, left)`.",
+    "`select { case clicks <- code: default: dropped.Add(1) }`, rồi `http.Redirect(w, r, l.URL, http.StatusFound)`."
+  ]
+}

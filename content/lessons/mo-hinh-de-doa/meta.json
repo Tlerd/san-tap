@@ -1,0 +1,18 @@
+{
+  "summary": "Vẽ sơ đồ luồng dữ liệu, hỏi STRIDE trên từng phần tử, chấm rủi ro, rồi xếp nhiều lớp phòng thủ cho chỗ đáng sợ nhất.",
+  "goals": [
+    "Sau bài này bạn viết được tài sản, tác nhân và ba mục tiêu bảo mật của một tính năng.",
+    "Bạn vẽ được sơ đồ luồng dữ liệu, đánh dấu ranh giới tin cậy và hỏi đúng chữ STRIDE cho từng loại phần tử.",
+    "Bạn xếp hạng được rủi ro, chọn cách xử lý và biến abuse case thành test."
+  ],
+  "sources": [
+    { "title": "OWASP Threat Modeling Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Threat_Modeling_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Top 10:2025, A06 Insecure Design", "url": "https://top10.owasp.org/2025/A06_2025-Insecure_Design", "kind": "docs" },
+    { "title": "OWASP Abuse Case Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Abuse_Case_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "Microsoft: Threat Modeling Tool, mô hình STRIDE", "url": "https://learn.microsoft.com/en-us/azure/security/develop/threat-modeling-tool-threats", "kind": "docs" },
+    { "title": "Larry Osterman: Threat Modeling Again, STRIDE per Element", "url": "https://learn.microsoft.com/en-us/archive/blogs/larryosterman/threat-modeling-again-stride-per-element", "kind": "docs" },
+    { "title": "NIST FIPS 199: Standards for Security Categorization", "url": "https://csrc.nist.gov/pubs/fips/199/final", "kind": "docs" },
+    { "title": "NIST CSRC Glossary: defense-in-depth", "url": "https://csrc.nist.gov/glossary/term/defense_in_depth", "kind": "docs" },
+    { "title": "venue-scope.ts", "url": "apps/api/src/modules/bookings/venue-scope.ts", "kind": "monsport" }
+  ]
+}

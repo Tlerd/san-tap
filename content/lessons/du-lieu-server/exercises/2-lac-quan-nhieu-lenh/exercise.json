@@ -1,0 +1,10 @@
+{
+  "title": "Thả tim lạc quan: một lệnh lỗi, các lệnh khác còn nguyên",
+  "kind": "js", "file": "favorites.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Khách bấm tim nhiều sân liên tiếp trên mạng chậm. Viết `createFavorites({ initial, send })`. `initial` là mảng id sân server đã xác nhận. `send({ courtId, on })` trả promise, reject khi server từ chối.\n\nHàm trả về:\n\n- `toggle(courtId)`: đảo trạng thái **đang hiển thị** của sân, thấy ngay, rồi gửi lệnh. Trả promise xong khi lệnh có kết quả. Promise này không reject.\n- `view()`: mảng id đang hiển thị, đã sắp xếp.\n- `pending()`: số lệnh chưa có kết quả.\n- `error()`: thông điệp của lỗi gần nhất, hoặc `null`. `toggle` mới xóa lỗi.\n\nMàn hình bằng điều server đã xác nhận, cộng các lệnh đang chờ theo thứ tự bấm. Server xử lý các lệnh theo thứ tự gửi nhưng response có thể về lộn xộn. Lệnh gửi sau của cùng một sân thắng lệnh gửi trước.",
+  "hints": [
+    "Giữ `confirmed` (Set) và `queue` (mảng lệnh `{ seq, courtId, on }`). Đừng chụp ảnh cũ.",
+    "`view()` bắt đầu từ bản sao của `confirmed`, rồi áp từng lệnh trong `queue`.",
+    "Khi thành công, chỉ ghi vào `confirmed` nếu chưa có lệnh mới hơn của sân đó đã được xác nhận. Nhớ `lastApplied.get(courtId)` là `seq` lớn nhất đã ghi."
+  ]
+}

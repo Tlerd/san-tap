@@ -20,6 +20,8 @@ const LOAD: Record<string, () => Promise<{ scene: SceneDef<any> }>> = {
   'load-balancer-3d': () => import('./load-balancer-3d'),
   'hash-ring': () => import('./hash-ring'),
   'leader-election': () => import('./leader-election'),
+  'browser-layers': () => import('./browser-layers'),
+  'defense-layers': () => import('./defense-layers'),
 };
 
 let webgl: boolean | null = null;

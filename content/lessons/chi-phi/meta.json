@@ -1,0 +1,15 @@
+{
+  "summary": "Đọc hóa đơn theo đơn vị nghiệp vụ, mua đúng phần đáy của tải và chọn thiết kế rẻ nhất đạt SLO.",
+  "goals": [
+    "Sau bài này bạn tính được chi phí trên một đơn và tìm ra khoản đang phình.",
+    "Bạn quyết được cam kết bao nhiêu máy và khi nào dùng spot hay scale về 0.",
+    "Bạn đặt được cảnh báo chi phí theo dự báo và theo ngày bất thường."
+  ],
+  "sources": [
+    { "title": "Google Cloud: Cloud Run pricing (xem ngày 25/12/2026)", "url": "https://cloud.google.com/run/pricing", "kind": "docs" },
+    { "title": "Google Cloud: Budgets and budget alerts", "url": "https://docs.cloud.google.com/billing/docs/how-to/budgets", "kind": "docs" },
+    { "title": "AWS: Spot Instances", "url": "https://docs.aws.amazon.com/AWSEC2/latest/UserGuide/using-spot-instances.html", "kind": "docs" },
+    { "title": "AWS: What are Savings Plans", "url": "https://docs.aws.amazon.com/savingsplans/latest/userguide/what-is-savings-plans.html", "kind": "docs" },
+    { "title": "MONSPORT: Deploy to Google Cloud", "url": "docs/en/van-hanh/2026/10/2026-10-17-deploy-gcp.md", "kind": "monsport" }
+  ]
+}

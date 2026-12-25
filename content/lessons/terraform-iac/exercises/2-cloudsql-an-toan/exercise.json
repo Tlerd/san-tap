@@ -1,0 +1,10 @@
+{
+  "title": "Viết lại file hạ tầng cho an toàn",
+  "kind": "file", "file": "main.tf", "lang": "hcl", "level": 3,
+  "prompt": "File này chạy được nhưng nguy hiểm. Sửa để đạt. Bộ chấm đọc file, không cần cài Terraform.\n\n- Khối `terraform` có `required_version` từ `1.11`, provider `google` có ràng buộc `version`, và backend `gcs` có `bucket`.\n- Database `google_sql_database_instance` được bảo vệ ở cả hai lớp: `deletion_protection` và `lifecycle`.\n- Không còn mật khẩu viết thẳng trong file.\n- Biến `db_password` là `sensitive` và `ephemeral`.\n- `google_sql_user` dùng argument write-only kèm số phiên bản, để mật khẩu không vào state.\n- Bucket ảnh `san-anh-demo` đã được tạo tay. Đưa nó vào quản lý thay vì tạo mới, với địa chỉ `google_storage_bucket.photos`.",
+  "hints": [
+    "`terraform { required_version = \">= 1.11\"  required_providers { google = { source = \"hashicorp/google\"  version = \"~> 7.0\" } }  backend \"gcs\" { bucket = \"...\" } }`, mỗi mục một dòng.",
+    "Thay `password` bằng `password_wo = var.db_password` và `password_wo_version = 1`. Biến không có `default`.",
+    "Thêm `import { to = google_storage_bucket.photos  id = \"san-anh-demo\" }` (hai dòng riêng) và giữ khối resource của bucket."
+  ]
+}

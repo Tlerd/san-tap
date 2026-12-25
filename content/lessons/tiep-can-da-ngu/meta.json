@@ -1,0 +1,20 @@
+{
+  "summary": "Giao diện dùng được bằng bàn phím và trình đọc màn hình, đủ tương phản, đúng số nhiều, đúng múi giờ và tìm được tiếng Việt không dấu.",
+  "goals": [
+    "Sau bài này bạn tự kiểm được một màn hình bằng bàn phím và biết các tiêu chí WCAG 2.2 hay trượt.",
+    "Bạn chọn được thẻ HTML đúng trước khi nghĩ tới ARIA, và báo được trạng thái cho trình đọc màn hình.",
+    "Bạn lưu thời gian theo UTC và hiện đúng ngày theo múi giờ.",
+    "Bạn viết được tìm kiếm tiếng Việt không dấu có tô đúng chữ khớp."
+  ],
+  "sources": [
+    { "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2", "url": "https://www.w3.org/TR/WCAG22/", "kind": "docs" },
+    { "title": "W3C: Using ARIA", "url": "https://www.w3.org/TR/using-aria/", "kind": "docs" },
+    { "title": "W3C WAI: ARIA Authoring Practices Guide", "url": "https://www.w3.org/WAI/ARIA/apg/", "kind": "docs" },
+    { "title": "MDN: String.prototype.normalize()", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/String/normalize", "kind": "docs" },
+    { "title": "MDN: Intl.PluralRules", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/PluralRules", "kind": "docs" },
+    { "title": "MDN: Intl.DateTimeFormat", "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Intl/DateTimeFormat", "kind": "docs" },
+    { "title": "search.ts", "url": "apps/web/src/features/venues/search.ts", "kind": "monsport" },
+    { "title": "Sheet.tsx", "url": "apps/mobile/src/components/Sheet.tsx", "kind": "monsport" },
+    { "title": "format.ts", "url": "packages/client/src/format.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Xếp hạng mối đe dọa theo rủi ro còn lại",
+  "kind": "go", "file": "risk.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Rank(threats, on)`: tính rủi ro **còn lại** của từng mối đe dọa sau khi bật các biện pháp trong `on`, rồi xếp hạng.\n\n- Mỗi biện pháp đang bật trừ `L` điểm khả năng và `I` điểm thiệt hại.\n- Khả năng và thiệt hại **không bao giờ xuống dưới 1**: không biện pháp nào xóa hết rủi ro.\n- Điểm = khả năng × thiệt hại.\n- Xếp điểm cao trước. Bằng điểm thì **thiệt hại** lớn hơn đứng trước. Vẫn bằng thì `ID` theo thứ tự chữ cái.\n- Không sửa slice `threats` của người gọi.",
+  "hints": [
+    "Tính `l` và `i` trên biến sao chép. Chỉ trừ khi `on[c.ID]` là `true`, rồi `max(1, l)`.",
+    "Tạo slice kết quả mới rồi dùng `slices.SortFunc`. Ba tiêu chí ghép bằng `cmp.Or`.",
+    "`slices.SortFunc(out, func(a, b Result) int { return cmp.Or(b.Score-a.Score, b.Impact-a.Impact, strings.Compare(a.ID, b.ID)) })`."
+  ]
+}

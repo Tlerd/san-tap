@@ -1,0 +1,10 @@
+{
+  "title": "Ô tìm sân: gom phím, hủy lượt cũ",
+  "kind": "js", "file": "search.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `createSearch({ search, onResult, onError, delay, timers })`, trả object `{ type(text), stop() }`.\n\n- `type(text)`: đặt lại đồng hồ. Im lặng đủ `delay` ms thì gọi `search(text, { signal })`, hàm này trả promise.\n- Phím mới phải **hủy** (`abort`) lượt đang chạy ngay lúc gõ.\n- Chỉ lượt mới nhất được gọi `onResult(text, data)` hoặc `onError(error)`. Lượt đã hủy không gọi gì, kể cả khi `search` không chịu dừng.\n- `stop()`: bỏ đồng hồ và hủy lượt đang chạy.\n\nDùng `timers.setTimeout` và `timers.clearTimeout`, không dùng hàm toàn cục, để test điều khiển được thời gian.",
+  "hints": [
+    "Giữ hai thứ: mã đồng hồ, và `AbortController` của lượt đang chạy.",
+    "Trong `type`: `clearTimeout`, rồi `controller?.abort()`, rồi hẹn lại.",
+    "Trong callback: `const mine = new AbortController(); controller = mine;`. Sau khi promise xong, chỉ gọi `onResult` hay `onError` khi `!mine.signal.aborted`."
+  ]
+}

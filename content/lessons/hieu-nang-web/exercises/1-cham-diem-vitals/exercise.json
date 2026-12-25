@@ -1,0 +1,10 @@
+{
+  "title": "Tính CLS, INP và p75 từ số đo thô",
+  "kind": "js", "file": "vitals.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Trình duyệt của khách gửi số đo thô về. Viết ba hàm.\n\n- `clsOf(shifts)`: `shifts` là `[{ at, value, hadRecentInput }]` theo thứ tự thời gian, `at` bằng ms. Bỏ lần có `hadRecentInput`. Một cửa sổ nhận thêm lần dịch khi cách lần trước **dưới** 1000ms và cách lần đầu cửa sổ **không quá** 5000ms. Trả tổng lớn nhất.\n- `inpOf(durations)`: thời lượng các tương tác (ms). Bỏ một giá trị cao nhất cho mỗi đủ 50 tương tác, trả giá trị cao nhất còn lại. Không có tương tác thì trả `null`.\n- `summarize(views)`: `views` là `[{ device, lcp }]`. Trả `{ TÊN_THIẾT_BỊ: { p75, rating } }`. p75 là phần tử ở vị trí làm tròn lên của `0.75 × n` sau khi sắp xếp. `rating` theo LCP: `good` khi ≤ 2500, `poor` khi > 4000, còn lại `needs-improvement`.",
+  "hints": [
+    "CLS: giữ `first`, `last`, `sum` của cửa sổ hiện tại và `best`.",
+    "INP: sắp giảm dần, lấy phần tử thứ `Math.floor(n / 50)`.",
+    "`sort()` không tham số so sánh theo chữ. Dùng `sort((a, b) => a - b)`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Closure nhớ giá trị hay nhớ biến?", "back": "Nhớ **biến**. Biến đổi thì hàm đọc thấy giá trị mới." },
+  { "front": "`this` của hàm thường được quyết định lúc nào?", "back": "Lúc **gọi**, theo cách gọi. Arrow function thì lấy `this` nơi nó được viết." },
+  { "front": "Spread `{ ...obj }` chép sâu mấy tầng?", "back": "Một tầng. Object lồng bên trong vẫn dùng chung." },
+  { "front": "Vì sao `sort` nguy hiểm với dữ liệu dùng chung?", "back": "Nó sắp **tại chỗ**. Dùng `toSorted` để có mảng mới." },
+  { "front": "`new Date('2027-03-05')` là mấy giờ?", "back": "Nửa đêm **UTC**, không phải giờ máy." },
+  { "front": "Giữ tiền bằng kiểu gì?", "back": "Số nguyên đơn vị nhỏ nhất (đồng). Tự quyết định phần dư khi chia." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Streaming: gửi khung trước, phần nào xong gửi phần đó",
+  "kind": "js", "file": "stream-page.mjs", "lang": "javascript", "level": 2,
+  "prompt": "Viết `streamPage({ head, tail, parts, write, deadline })`. Mỗi phần tử của `parts` là `{ id, fallback, load }`, `load()` trả promise của một đoạn HTML. `deadline` là một promise, resolve khi hết giờ.\n\nThứ tự ghi:\n\n1. **Ngay lập tức** một mảnh: `head`, rồi với mỗi phần `<div id=\"ID\">FALLBACK</div>`, ghép liền nhau.\n2. Mỗi phần xong: một mảnh `<template data-for=\"ID\">HTML</template>`, theo thứ tự **hoàn thành**.\n3. Phần bị lỗi, hoặc chưa xong khi `deadline` resolve: HTML của nó là `<p>Chưa tải được</p>`.\n4. Cuối cùng ghi `tail` đúng một lần.\n\nCác `load` phải chạy **song song**. Sau khi đã ghi `tail`, không ghi thêm gì, kể cả khi một phần về muộn. Hàm trả promise xong sau khi ghi `tail`.",
+  "hints": [
+    "Gọi `write(...)` cho khung trước mọi `await`.",
+    "Với mỗi phần, dùng `Promise.race([part.load(), deadline.then(() => FAILED)])`, rồi `.catch`.",
+    "Gắn `.then(write)` cho **từng** phần, rồi `await Promise.all` trên các chuỗi đó, rồi `write(tail)`."
+  ]
+}

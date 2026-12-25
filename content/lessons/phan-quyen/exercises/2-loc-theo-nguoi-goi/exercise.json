@@ -1,0 +1,10 @@
+{
+  "title": "Lọc đơn theo người gọi ngay trong SQL",
+  "kind": "sql", "file": "list.sql", "lang": "sql", "level": 3,
+  "prompt": "Người gọi là user `7` (lấy từ phiên). Bảng:\n\n- `user(id, role, venue_id)`: `role` là `customer`, `staff`, `owner`; `venue_id` chỉ có ở nhân viên.\n- `venue(id, owner_id)`, `court(id, venue_id)`.\n- `booking(id, court_id, customer_id, phone)`.\n\nViết **một** câu `SELECT` trả `id`, `phone` của các đơn user 7 được xem, sắp theo `id`:\n\n- `customer`: đơn của chính mình.\n- `staff`: đơn ở sân thuộc cụm `venue_id` của mình.\n- `owner`: đơn ở cụm do mình làm chủ.\n- Vai khác hoặc không có trong bảng: không dòng nào.\n\nCột `phone`: khách nhận `NULL`, nhân viên và chủ sân nhận số.",
+  "hints": [
+    "`JOIN user u ON u.id = 7` gắn vai của người gọi vào mỗi dòng, rồi ghép `court` và `venue`.",
+    "Một `WHERE` gồm ba nhánh `OR`, mỗi nhánh bắt đầu bằng `u.role = '...'`.",
+    "`CASE WHEN u.role = 'customer' THEN NULL ELSE b.phone END AS phone`."
+  ]
+}

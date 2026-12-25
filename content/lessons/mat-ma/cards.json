@@ -1,0 +1,8 @@
+[
+  { "front": "Encode, hash, mã hóa khác nhau ở khóa thế nào?", "back": "Encode và hash **không có khóa**. Mã hóa cần khóa và mở lại được." },
+  { "front": "Vì sao `SHA-256(body)` không xác thực được người gửi?", "back": "Không có bí mật: ai cũng tính được. Cần **HMAC** hoặc chữ ký." },
+  { "front": "Chữ ký số hơn HMAC ở điểm nào khi nhiều bên cần kiểm?", "back": "Bên kiểm chỉ có khóa công khai nên **không tạo được** chữ ký." },
+  { "front": "Điều kiện sống còn của nonce trong AES-GCM?", "back": "Không bao giờ lặp với cùng một khóa." },
+  { "front": "Envelope encryption gồm hai tầng khóa nào?", "back": "**DEK** mã hóa dữ liệu; **KEK** (trong KMS) chỉ mã hóa DEK." },
+  { "front": "Sinh token trong Go dùng gói nào?", "back": "`crypto/rand`, không dùng `math/rand`." }
+]

@@ -1,0 +1,19 @@
+{
+  "summary": "Thiết kế thanh toán trực tuyến cho app đặt sân: trạng thái, webhook, hoàn tiền, đối soát và phạm vi dữ liệu thẻ.",
+  "goals": [
+    "Sau bài này bạn vẽ được máy trạng thái của một lượt thanh toán, kể cả trạng thái chưa biết.",
+    "Bạn xử lý được webhook đến trùng, đến muộn hoặc đến sai thứ tự.",
+    "Bạn viết được đối soát giữa dữ liệu của mình và báo cáo của cổng.",
+    "Bạn giữ dữ liệu thẻ ngoài hệ thống của mình và biết khi nào cần hỏi chuyên gia."
+  ],
+  "sources": [
+    { "title": "Stripe: Receive events in your webhook endpoint", "url": "https://docs.stripe.com/webhooks", "kind": "docs" },
+    { "title": "Stripe: PaymentIntent lifecycle", "url": "https://docs.stripe.com/payments/paymentintents/lifecycle", "kind": "docs" },
+    { "title": "Stripe: Place a hold on a payment method", "url": "https://docs.stripe.com/payments/place-a-hold-on-a-payment-method", "kind": "docs" },
+    { "title": "Stripe: Refunds", "url": "https://docs.stripe.com/refunds", "kind": "docs" },
+    { "title": "Stripe: How disputes work", "url": "https://docs.stripe.com/disputes/how-disputes-work", "kind": "docs" },
+    { "title": "PCI SSC: FAQ về điều kiện SAQ A cho thương mại điện tử (28/02/2025)", "url": "https://blog.pcisecuritystandards.org/faq-clarifies-new-saq-a-eligibility-criteria-for-e-commerce-merchants", "kind": "docs" },
+    { "title": "owner-bookings.service.ts", "url": "apps/api/src/modules/bookings/owner-bookings.service.ts", "kind": "monsport" },
+    { "title": "finance.service.ts", "url": "apps/api/src/modules/finance/finance.service.ts", "kind": "monsport" }
+  ]
+}

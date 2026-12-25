@@ -1,0 +1,10 @@
+{
+  "title": "Review bản nháp hàm hoàn tiền theo tiêu chí",
+  "kind": "go", "file": "refund.go", "lang": "go", "level": 2,
+  "prompt": "Bản nháp do trợ lý viết trông ổn. Đối chiếu với tiêu chí rồi sửa `Refund(price, hoursBefore, byOwner)`:\n\n- AC-1: `hoursBefore >= 24` hoàn đủ `price`.\n- AC-2: từ 2 tới dưới 24 giờ hoàn một nửa, làm tròn **xuống**.\n- AC-3: dưới 2 giờ (kể cả số âm, tức đã qua giờ chơi) hoàn 0.\n- AC-4: chủ sân hủy thì luôn hoàn đủ.\n- AC-5: `price <= 0` hoàn 0.\n\nTrước khi chạy, đọc code và ghi ra giấy bạn đoán nó sai mấy tiêu chí.",
+  "hints": [
+    "Kiểm từng giá trị biên: đúng 24, đúng 2.",
+    "Thứ tự các `if` quan trọng: luật chủ sân và giá không hợp lệ phải xét trước luật giờ.",
+    "`price <= 0` trả 0, rồi `byOwner || hoursBefore >= 24` trả `price`, rồi `hoursBefore >= 2` trả `price / 2`, còn lại 0."
+  ]
+}

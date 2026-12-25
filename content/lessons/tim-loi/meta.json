@@ -1,0 +1,14 @@
+{
+  "summary": "Tái hiện, thu nhỏ, đặt giả thuyết, chia đôi, sửa gốc rồi khóa lại bằng test.",
+  "goals": [
+    "Sau bài này bạn biến một lời báo lỗi mơ hồ thành một ca chạy lại được.",
+    "Bạn đọc được stack trace của Go và dùng git bisect để tìm commit gây lỗi.",
+    "Bạn sửa nguyên nhân chứ không che triệu chứng, và viết test chống tái phát."
+  ],
+  "sources": [
+    { "title": "git-bisect", "url": "https://git-scm.com/docs/git-bisect", "kind": "docs" },
+    { "title": "Go: Diagnostics", "url": "https://go.dev/doc/diagnostics", "kind": "docs" },
+    { "title": "Go package testing", "url": "https://pkg.go.dev/testing", "kind": "docs" },
+    { "title": "boundaries.test.mjs", "url": "harness/boundaries.test.mjs", "kind": "monsport" }
+  ]
+}

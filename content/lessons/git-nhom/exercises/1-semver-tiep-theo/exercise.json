@@ -1,0 +1,10 @@
+{
+  "title": "Tính số phiên bản tiếp theo từ lời nhắn commit",
+  "kind": "go", "file": "semver.go", "lang": "go", "level": 2,
+  "prompt": "Công cụ phát hành của bạn đọc các commit từ bản trước và tính số mới.\n\nViết `Next(current, messages)`:\n\n- `current` dạng `\"1.4.2\"`: đúng ba số không âm. Sai dạng thì trả lỗi.\n- **Phá vỡ** khi dòng đầu có `!` ngay trước `: ` (ví dụ `feat(api)!: ...`), hoặc một dòng sau đó **bắt đầu** bằng `BREAKING CHANGE: ` hay `BREAKING-CHANGE: `. Tăng MAJOR.\n- Loại `feat` tăng MINOR. Loại `fix` tăng PATCH. Loại khác không tăng gì.\n- Chỉ tăng **một lần**, theo mức cao nhất trong cả danh sách. Số bên phải về 0.\n- Không có gì đáng tăng: trả lại `current`.\n\nĐọc Go: `strings.Split(s, \".\")` cắt thành danh sách. `strconv.Atoi(s)` đổi chữ thành số và trả lỗi nếu không được. `fmt.Sprintf(\"%d.%d.%d\", a, b, c)` ghép chuỗi. Hàm `Type` ở phần Làm theo dùng lại được.",
+  "hints": [
+    "Chia hai việc: đọc ba số, rồi tìm mức cao nhất bằng một biến `level` (0 không, 1 patch, 2 minor, 3 major).",
+    "Mỗi lời nhắn: `lines := strings.Split(m, \"\\n\")`. Dòng đầu cho loại và `!`. Các dòng còn lại dùng `strings.HasPrefix`. Dùng `max(level, x)`.",
+    "Cuối cùng `switch level { case 3: major, minor, patch = major+1, 0, 0; case 2: minor, patch = minor+1, 0; case 1: patch++ }`. So sánh `strings.Contains` cho BREAKING là sai: phải là đầu dòng."
+  ]
+}

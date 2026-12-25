@@ -1,0 +1,10 @@
+{
+  "title": "Giữ chỗ có hạn khi TTL xóa trễ",
+  "kind": "go", "file": "hold.go", "lang": "go", "level": 3,
+  "prompt": "Viết một kho giữ chỗ trong bộ nhớ, bắt chước ghi có điều kiện và TTL.\n\n- `Hold(slot, owner, ttl)`: giữ được khi ô chưa ai giữ **hoặc** lượt giữ cũ đã hết hạn. Chính `owner` đang giữ gọi lại thì được gia hạn. Trả `true` nếu giữ được.\n- `Owner(slot)`: người đang giữ. Hết hạn thì coi như không ai giữ, **dù item chưa bị xóa**.\n- `Sweep()`: xóa item đã hết hạn, trả số item đã xóa. Giống TTL, nó có thể chạy rất muộn hoặc không chạy.\n- `Len()`: số item đang nằm trong kho.\n\nHết hạn khi `now >= expiresAt`. Giờ lấy từ `s.now()`. Nhiều goroutine gọi cùng lúc phải an toàn.",
+  "hints": [
+    "Đừng dựa vào `Sweep` để đúng. Mọi nơi đọc item phải so `expiresAt` với `s.now()`.",
+    "Kiểm tra và ghi trong `Hold` phải nằm trong **cùng một** lần khóa mutex.",
+    "Điều kiện từ chối: item tồn tại, `now.Before(expiresAt)`, và `owner` khác người đang giữ."
+  ]
+}

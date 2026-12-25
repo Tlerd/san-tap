@@ -11,8 +11,9 @@ UI text and lesson text: Vietnamese. Code identifiers: English. Code comments in
 | `server/` | Go 1.27 module `santap`, stdlib `net/http`, `modernc.org/sqlite` | backend agent |
 | `app/src/app/`, `app/src/screens/`, `app/src/lib/`, `app/src/components/` | Expo Router routes, screens, API client, block renderer, code editor | shell agent |
 | `app/src/theme.tsx`, `app/src/ui/` | tokens and UI primitives | lead (ask before changing; adding an optional prop is fine) |
-| `app/src/sims/` | 2D simulations | sims agents (A: `sims/a/`, B: `sims/b/`) |
+| `app/src/sims/` | 2D simulations | sims agents (one folder per group: `sims/a/` to `sims/d/`) |
 | `app/src/scenes3d/` | three.js scenes | 3D agent |
+| `content/paths.json` | role paths (backend, fullstack, security, systems): steps of lesson ids | lead |
 | `content/tracks.json` | syllabus: order, titles, sims, scenes, outline | lead |
 | `content/lessons/<id>/` | one lesson | content agents |
 
@@ -128,7 +129,7 @@ Vary the position of the right option.
   "prompt": "md: context, what to write, examples, constraints", "hints": ["small nudge", "bigger", "almost the code"] }
 ```
 
-`level`: 1 fill the gap, 2 write the function, 3 design. `lang`: `go` `sql` `javascript` `dockerfile` `yaml`.
+`level`: 1 fill the gap, 2 write the function, 3 design. `lang`: `go` `sql` `javascript` `typescript` `html` `css` `dockerfile` `yaml` `nginx` `ini` `hcl`. TypeScript: kind `js`, a `.mts` file (`node --check` reads `.ts` as CommonJS); Node strips the types and does not check them, so no `enum`, `namespace`, or parameter properties.
 
 | kind | learner file saved as | check file | how it runs |
 |---|---|---|---|
@@ -177,7 +178,7 @@ Single local learner, no accounts. The server listens on 127.0.0.1 by default.
 
 ```
 GET  /api/health                       {ok:true}
-GET  /api/catalog                      {tracks:[Track], today:Today}
+GET  /api/catalog                      {tracks:[Track], today:Today, paths:[Path]}
 GET  /api/lessons/{id}                 Lesson
 POST /api/lessons/{id}/stage           {stage, done} -> Progress
 POST /api/lessons/{id}/quiz            {answers:[[1],[0,2],[40]]} -> {score, total, items:[{correct, answer, number?, why}], progress}
@@ -199,6 +200,7 @@ type StageId = 'doan' | 'hieu' | 'lam-theo' | 'tu-code' | 'nho-lai' | 'giai-thic
 type Progress = { stages: Record<StageId, boolean>, quizBest: number|null /*0..1*/, exercisesPassed: number, exercisesTotal: number, status: 'new'|'learning'|'done', pct: number }
 type LessonRef = { id, title, minutes, summary, available: boolean, scenes: string[], sims: string[], progress: Progress }
 type Track = { id, title, level: 'Nền'|'Junior'|'Middle'|'Senior', summary, lessons: LessonRef[] }
+type Path = { id, title, summary, steps: { title, outcome, lessons: string[] }[] } // lesson ids; the client joins them with tracks
 type Today = { continueLesson: {id,title,trackTitle}|null, dueCount: number, streak: number, minutesToday: number }
 type Lesson = LessonRef & { track:{id,title,level}, goals: string[], sources: Source[], stages: { id:'doan'|'hieu'|'lam-theo', blocks: Block[] }[], quiz: QuizItem[] /* no answer, no why, no number */, exercises: Exercise[], note: string, prev?: {id,title}, next?: {id,title} }
 type Exercise = { id, title, kind, file, lang, level, prompt: Block[], hints: string[], starter: string, draft: string|null, attempts: number, passed: boolean, solutionUnlocked: boolean }
@@ -227,7 +229,7 @@ Theme and primitives: read `app/src/theme.tsx` and `app/src/ui/index.tsx` first,
 ```ts
 // app/src/sims/types.ts
 export type SimDef = { id: string; title: string; hint: string; Component: React.ComponentType<{ props?: Record<string, unknown> }> }
-// app/src/sims/index.ts (lead) merges sims/a/index.ts and sims/b/index.ts, each exporting `SIMS: SimDef[]`
+// app/src/sims/index.ts (lead) merges the index.ts of each group folder, each exporting `SIMS: SimDef[]`
 // app/src/scenes3d/index.ts (3D agent) exports SCENES: { id, title, hint }[] and
 //   Scene3D: React.ComponentType<{ id: string; props?: Record<string, unknown>; height?: number; onNavigate?: (trackId: string) => void }>
 //   index.web.ts(x) holds the real one, index.ts(x) a native fallback that lists the parts and steps as text

@@ -1,5 +1,7 @@
 import { defaultKeymap, history, historyKeymap, indentWithTab } from '@codemirror/commands';
+import { css } from '@codemirror/lang-css';
 import { go } from '@codemirror/lang-go';
+import { html } from '@codemirror/lang-html';
 import { javascript } from '@codemirror/lang-javascript';
 import { PostgreSQL, sql } from '@codemirror/lang-sql';
 import { yaml } from '@codemirror/lang-yaml';
@@ -16,6 +18,10 @@ const LANG: Record<string, () => Extension> = {
   go: () => [go(), indentUnit.of('\t')],
   sql: () => sql({ dialect: PostgreSQL }),
   javascript: () => javascript(),
+  typescript: () => javascript({ typescript: true }),
+  html: () => html(),
+  // Chỉ CSS tô tên thuộc tính: ở Go và JS, thẻ này là mọi trường của object.
+  css: () => [css(), syntaxHighlighting(HighlightStyle.define([{ tag: t.propertyName, color: SYNTAX.key }]))],
   yaml: () => yaml(),
 };
 
@@ -24,7 +30,8 @@ const style = HighlightStyle.define([
   { tag: [t.string, t.special(t.string), t.character], color: SYNTAX.string },
   { tag: [t.number, t.bool, t.null], color: SYNTAX.number },
   { tag: [t.keyword, t.controlKeyword, t.definitionKeyword, t.moduleKeyword, t.operatorKeyword], color: SYNTAX.keyword },
-  { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName)], color: SYNTAX.type },
+  { tag: [t.typeName, t.className, t.namespace, t.standard(t.typeName), t.labelName], color: SYNTAX.type },
+  { tag: [t.tagName], color: SYNTAX.keyword },
   { tag: [t.function(t.variableName), t.function(t.definition(t.variableName)), t.function(t.propertyName)], color: SYNTAX.fn },
   { tag: [t.definition(t.propertyName), t.attributeName], color: SYNTAX.key },
 ]);

@@ -1,0 +1,8 @@
+[
+  { "front": "Commit lưu gì?", "back": "Một **ảnh chụp** (tree), các commit cha, tác giả, thời gian, lời nhắn. Không lưu diff." },
+  { "front": "Branch và HEAD là gì?", "back": "Branch là tên trỏ tới một commit. HEAD chỉ chỗ bạn đang đứng, thường là một branch." },
+  { "front": "Khi nào merge là fast-forward?", "back": "Khi branch hiện tại là **tổ tiên** của branch kia. Git chỉ dời tên." },
+  { "front": "Hoàn tác commit đã đẩy lên branch chung?", "back": "`git revert`: thêm commit làm ngược, không viết lại lịch sử." },
+  { "front": "`git reset --hard` làm mất gì không lấy lại được?", "back": "Sửa đổi **chưa commit**. Commit cũ còn tìm được qua `git reflog`." },
+  { "front": "Thay `push --force` bằng gì?", "back": "`--force-with-lease` (thêm `--force-if-includes`): từ chối nếu server có thứ bạn chưa tích hợp." }
+]

@@ -1,0 +1,18 @@
+{
+  "summary": "Dự án ghép các bài front-end thành một màn đặt sân: client API có hạn chờ và lỗi có kiểu, reducer cho màn hình, chỗ trống tự nối lại, rồi kiểm tiếp cận, test và triển khai.",
+  "goals": [
+    "Sau bài này bạn tách được màn đặt sân thành ba phần kiểm được không cần giao diện.",
+    "Bạn phân biệt được lỗi bị từ chối, lỗi mạng và kết quả chưa biết khi đặt sân.",
+    "Bạn viết được reducer không cho màn hình rơi vào trạng thái vô lý.",
+    "Bạn tự dựng được cả màn hình trên máy mình và kiểm theo một danh sách."
+  ],
+  "sources": [
+    { "title": "MDN: AbortController", "url": "https://developer.mozilla.org/en-US/docs/Web/API/AbortController", "kind": "docs" },
+    { "title": "MDN: Using the Fetch API", "url": "https://developer.mozilla.org/en-US/docs/Web/API/Fetch_API/Using_Fetch", "kind": "docs" },
+    { "title": "React: Extracting State Logic into a Reducer", "url": "https://react.dev/learn/extracting-state-logic-into-a-reducer", "kind": "docs" },
+    { "title": "W3C: Web Content Accessibility Guidelines (WCAG) 2.2", "url": "https://www.w3.org/TR/WCAG22/", "kind": "docs" },
+    { "title": "api.ts", "url": "packages/client/src/api.ts", "kind": "monsport" },
+    { "title": "BookingSheet.tsx", "url": "apps/mobile/src/features/bookings/BookingSheet.tsx", "kind": "monsport" },
+    { "title": "useVenueAvailability.ts", "url": "apps/mobile/src/features/venues/useVenueAvailability.ts", "kind": "monsport" }
+  ]
+}

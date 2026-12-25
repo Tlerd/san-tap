@@ -1,0 +1,10 @@
+{
+  "title": "Refresh token xoay vòng, phát hiện dùng lại",
+  "kind": "go", "file": "refresh.go", "lang": "go", "level": 3,
+  "prompt": "Hoàn thành `Store`.\n\n- `Issue(userID)` mở một **dòng** token mới và trả refresh token đầu tiên.\n- `Rotate(token)` trả `(userID, tokenMới, nil)` và token cũ hết hiệu lực. Token lạ, hết hạn, hoặc thuộc dòng đã thu hồi thì `ErrGrant`.\n- Dùng lại một token **đã xoay** thì trả `ErrGrant` và thu hồi **cả dòng** đó. Dòng khác của cùng người không bị ảnh hưởng.\n- Mỗi token sống `TTL` kể từ lúc cấp.\n\nLưu khóa là SHA-256 hex của token, không lưu token. Gọi đồng thời hai `Rotate` cùng một token thì chỉ một bên thắng. Giữ field `Tokens`; bạn được đổi kiểu giá trị và thêm field khác.",
+  "hints": [
+    "Mỗi dòng lưu `familyID`, `userID`, `expires`, `used`. Một map `revoked map[int]bool` theo familyID.",
+    "Khi `used` là `true`: đặt `revoked[family] = true` rồi trả lỗi. Đừng xóa bản ghi cũ, vì nó là bằng chứng để phát hiện.",
+    "Giữ một `sync.Mutex` suốt cả `Rotate`: kiểm và đánh dấu `used` phải là một việc liền nhau."
+  ]
+}

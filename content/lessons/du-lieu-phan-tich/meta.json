@@ -1,0 +1,18 @@
+{
+  "summary": "Tách báo cáo khỏi database phục vụ khách: kho dạng cột, star schema, ETL và CDC, dữ liệu tới muộn, và định nghĩa chỉ số.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao OLTP và OLAP cần cách lưu khác nhau.",
+    "Bạn thiết kế được bảng fact và dimension với độ chi tiết rõ ràng.",
+    "Bạn viết được tổng hợp tăng dần chịu được dữ liệu muộn và sự kiện lặp, và ghi rõ định nghĩa mỗi chỉ số."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Materialized Views", "url": "https://www.postgresql.org/docs/current/rules-materializedviews.html", "kind": "docs" },
+    { "title": "PostgreSQL: REFRESH MATERIALIZED VIEW", "url": "https://www.postgresql.org/docs/current/sql-refreshmaterializedview.html", "kind": "docs" },
+    { "title": "PostgreSQL: Logical Decoding Concepts", "url": "https://www.postgresql.org/docs/current/logicaldecoding-explanation.html", "kind": "docs" },
+    { "title": "Debezium: PostgreSQL connector", "url": "https://debezium.io/documentation/reference/stable/connectors/postgresql.html", "kind": "docs" },
+    { "title": "ClickHouse: Introduction", "url": "https://clickhouse.com/docs/intro", "kind": "docs" },
+    { "title": "ClickHouse: ReplacingMergeTree", "url": "https://clickhouse.com/docs/engines/table-engines/mergetree-family/replacingmergetree", "kind": "docs" },
+    { "title": "Microsoft Learn: Star schema", "url": "https://learn.microsoft.com/en-us/power-bi/guidance/star-schema", "kind": "docs" },
+    { "title": "finance.service.ts", "url": "apps/api/src/modules/finance/finance.service.ts", "kind": "monsport" }
+  ]
+}

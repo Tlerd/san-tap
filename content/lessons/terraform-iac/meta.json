@@ -1,0 +1,20 @@
+{
+  "summary": "Terraform so file bạn viết với state và hạ tầng thật, rồi đề xuất thay đổi. Đọc plan và giữ state kín là hai việc sống còn.",
+  "goals": [
+    "Sau bài này bạn giải thích được vai trò của file cấu hình, state và hạ tầng thật khi chạy plan.",
+    "Bạn đọc được plan, nhận ra lệnh sẽ xóa hoặc dựng lại database, và chặn nó.",
+    "Bạn xử lý được drift, tài nguyên tạo tay, và bí mật nằm trong state."
+  ],
+  "sources": [
+    { "title": "Terraform: Purpose of state", "url": "https://developer.hashicorp.com/terraform/language/state/purpose", "kind": "docs" },
+    { "title": "Terraform: State locking", "url": "https://developer.hashicorp.com/terraform/language/state/locking", "kind": "docs" },
+    { "title": "Terraform: plan command", "url": "https://developer.hashicorp.com/terraform/cli/commands/plan", "kind": "docs" },
+    { "title": "Terraform: Manage sensitive data", "url": "https://developer.hashicorp.com/terraform/language/manage-sensitive-data", "kind": "docs" },
+    { "title": "Terraform: lifecycle meta-argument", "url": "https://developer.hashicorp.com/terraform/language/meta-arguments/lifecycle", "kind": "docs" },
+    { "title": "Terraform: Import", "url": "https://developer.hashicorp.com/terraform/language/import", "kind": "docs" },
+    { "title": "Terraform: Modules", "url": "https://developer.hashicorp.com/terraform/language/modules", "kind": "docs" },
+    { "title": "Terraform: gcs backend", "url": "https://developer.hashicorp.com/terraform/language/backend/gcs", "kind": "docs" },
+    { "title": "Ansible: Playbooks introduction", "url": "https://docs.ansible.com/ansible/latest/playbook_guide/playbooks_intro.html", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

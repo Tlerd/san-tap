@@ -1,0 +1,10 @@
+{
+  "title": "Đọc file báo cáo mà không ra khỏi thư mục của chủ sân",
+  "kind": "go", "file": "report.go", "lang": "go", "level": 3,
+  "prompt": "Viết `ReadReport(base, ownerID, name, max)`. Báo cáo của chủ sân nằm trong `base/<ownerID>/`, có thể ở thư mục con. `ownerID` lấy từ phiên nên đáng tin, `name` do client gửi.\n\n- `name` rỗng, tuyệt đối, hoặc đi ra ngoài thư mục: trả `ErrNotAllowed`.\n- Symlink trỏ ra ngoài cũng không được đọc (trả lỗi bất kỳ).\n- File không có: trả lỗi mà `errors.Is(err, fs.ErrNotExist)` nhận ra.\n- File dài hơn `max` byte: trả `ErrTooBig`, không nạp hết vào RAM.\n- Tên hợp lệ có hai dấu chấm liền nhau, như `bao-cao..cuoi.csv`, phải đọc được.\n\nTest tạo thư mục tạm trên máy bạn. Phần symlink chỉ chạy khi hệ điều hành cho tạo symlink.",
+  "hints": [
+    "`filepath.IsLocal(name)` từ chối rỗng, tuyệt đối và `..` đi ra ngoài.",
+    "Mở bằng `os.OpenInRoot(filepath.Join(base, strconv.Itoa(ownerID)), name)`. Nó chặn symlink thoát ra.",
+    "Đọc `io.ReadAll(io.LimitReader(f, int64(max)+1))`. Dài hơn `max` thì là quá cỡ."
+  ]
+}

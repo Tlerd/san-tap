@@ -1,0 +1,21 @@
+{
+  "summary": "Thiết kế hệ thống gửi push, email, SMS: tùy chọn, mẫu, hàng ưu tiên, chống trùng, đổi nhà cung cấp và uy tín gửi thư.",
+  "goals": [
+    "Sau bài này bạn vẽ được đường đi của một thông báo từ sự kiện tới máy người nhận.",
+    "Bạn quyết định được khi nào gửi, hoãn hay bỏ, theo loại tin, tùy chọn và giờ yên tĩnh.",
+    "Bạn xử lý đúng ba kiểu lỗi: tạm thời, vĩnh viễn và không rõ.",
+    "Bạn biết SPF, DKIM, DMARC kiểm gì và phải làm gì khi thư bị trả lại."
+  ],
+  "sources": [
+    { "title": "RFC 8030: Generic Event Delivery Using HTTP Push", "url": "https://www.rfc-editor.org/rfc/rfc8030", "kind": "docs" },
+    { "title": "Firebase: FCM error codes", "url": "https://firebase.google.com/docs/cloud-messaging/error-codes", "kind": "docs" },
+    { "title": "Google: Email sender guidelines", "url": "https://support.google.com/a/answer/81126", "kind": "docs" },
+    { "title": "RFC 7208: Sender Policy Framework (SPF)", "url": "https://www.rfc-editor.org/rfc/rfc7208", "kind": "docs" },
+    { "title": "RFC 6376: DomainKeys Identified Mail (DKIM)", "url": "https://www.rfc-editor.org/rfc/rfc6376", "kind": "docs" },
+    { "title": "RFC 9989: DMARC (05/2026, thay RFC 7489)", "url": "https://www.rfc-editor.org/rfc/rfc9989", "kind": "docs" },
+    { "title": "RFC 8058: One-Click Unsubscribe", "url": "https://www.rfc-editor.org/rfc/rfc8058", "kind": "docs" },
+    { "title": "Nghị định 91/2020/NĐ-CP về tin nhắn rác, thư rác, cuộc gọi rác", "url": "https://vanban.chinhphu.vn/default.aspx?pageid=27160&docid=200773", "kind": "docs" },
+    { "title": "push.service.ts", "url": "apps/api/src/modules/push/push.service.ts", "kind": "monsport" },
+    { "title": "otp-sender.ts", "url": "apps/api/src/modules/otp/otp-sender.ts", "kind": "monsport" }
+  ]
+}

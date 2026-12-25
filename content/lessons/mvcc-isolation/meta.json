@@ -1,0 +1,16 @@
+{
+  "summary": "Mỗi transaction đọc một bản chụp của dữ liệu. Hiểu bản chụp đó thì bạn biết lỗi nào còn lọt, khóa gì, và khi nào phải chạy lại.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao đọc không chặn ghi trong PostgreSQL, qua phiên bản dòng và snapshot.",
+    "Bạn nhận ra lost update và write skew trong một đoạn nghiệp vụ, và chọn đúng cách chặn.",
+    "Bạn viết được vòng chạy lại cả transaction khi gặp lỗi 40001 hoặc 40P01."
+  ],
+  "sources": [
+    { "title": "PostgreSQL 19: Transaction Isolation", "url": "https://www.postgresql.org/docs/current/transaction-iso.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: Explicit Locking", "url": "https://www.postgresql.org/docs/current/explicit-locking.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: SELECT, The Locking Clause", "url": "https://www.postgresql.org/docs/current/sql-select.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: System Columns (xmin, xmax)", "url": "https://www.postgresql.org/docs/current/ddl-system-columns.html", "kind": "docs" },
+    { "title": "PostgreSQL 19: Routine Vacuuming", "url": "https://www.postgresql.org/docs/current/routine-vacuuming.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

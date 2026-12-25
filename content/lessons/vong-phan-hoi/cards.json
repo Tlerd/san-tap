@@ -1,0 +1,8 @@
+[
+  { "front": "Metastable failure là gì?", "back": "Hệ thống kẹt ở trạng thái hỏng và **vẫn hỏng sau khi trigger đã hết**, vì có vòng duy trì." },
+  { "front": "Trigger khác sustaining effect ở đâu?", "back": "Trigger đẩy hệ thống vào trạng thái xấu. **Sustaining effect** giữ nó ở đó, và mới là gốc cần sửa." },
+  { "front": "Sức chứa ẩn là gì?", "back": "Mức tải mà sau một cú hích hệ thống **còn tự hồi**. Nó thấp hơn sức chứa đo lúc khỏe." },
+  { "front": "Vì sao autoscaler có độ trễ dễ dao động?", "back": "Nó quên **máy đã đặt mà chưa tới**, nên đặt trùng rồi cắt quá tay." },
+  { "front": "Trong 12 điểm đòn bẩy của Meadows, chỉnh một con số tham số nằm ở đâu?", "back": "Bậc 12, **yếu nhất**. Sửa vòng, thông tin, luật và mục tiêu thường mạnh hơn." },
+  { "front": "Goodhart's law nhắc gì khi đặt SLO?", "back": "Số đo thành mục tiêu thì bị tối ưu thay cho việc thật. Ghép số tốc độ với số **làm đúng**." }
+]

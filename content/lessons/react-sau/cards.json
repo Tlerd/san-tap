@@ -1,0 +1,8 @@
+[
+  { "front": "Render khác commit?", "back": "Render là gọi component để tính. Commit là sửa DOM chỗ khác đi." },
+  { "front": "React giữ state theo gì?", "back": "Loại, vị trí trong cây và key." },
+  { "front": "Vì sao key theo index nguy hiểm?", "back": "Chèn hay đảo dòng thì state ở lại chỗ cũ, gắn với dữ liệu khác." },
+  { "front": "State dẫn xuất xử lý sao?", "back": "Tính khi render, không lưu thêm." },
+  { "front": "Context đổi thì ai render lại?", "back": "Mọi component đọc context đó, kể cả khi bọc `memo`." },
+  { "front": "Custom hook chia sẻ cái gì?", "back": "Logic. Mỗi lời gọi có state riêng." }
+]

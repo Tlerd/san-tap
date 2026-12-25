@@ -1,0 +1,7 @@
+[
+  { "front": "Lỗi 5% với SLO 99,9% làm tầng 14,4 kêu sau bao lâu?", "back": "Khoảng 18 phút: trung bình 1 giờ phải vượt 1,44%." },
+  { "front": "PDB bảo vệ trước việc gì?", "back": "Đuổi Pod có chủ ý như `kubectl drain`, không chặn node tự chết." },
+  { "front": "Bốn phán quyết canary?", "back": "Chờ (thiếu mẫu), rollback, sự cố chung, tăng traffic." },
+  { "front": "Một kế hoạch diễn tập cần gì?", "back": "Giả thuyết, môi trường, phạm vi, điều kiện dừng, vai trò, mốc cần đo, lệnh quay lại." },
+  { "front": "Vì sao migration không nên nằm trong lệnh khởi động Pod?", "back": "Mỗi Pod mới chạy lại, làm chậm sẵn sàng. Chạy một lần trước khi đổi code." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Cảnh báo trước khi hết tiền",
+  "kind": "go", "file": "alert.go", "lang": "go", "level": 2,
+  "prompt": "`daily` là tiền từng ngày từ đầu tháng tới hôm nay. Viết `Alerts(daily, budget, days)` với `days` là số ngày của tháng. Trả các cảnh báo theo thứ tự:\n\n- `\"over\"`: tổng đã **lớn hơn** `budget`;\n- `\"forecast\"`: chưa vượt, nhưng dự báo cuối tháng lớn hơn `budget`. Dự báo = tổng đã tiêu + (số ngày còn lại) × **trung vị** của tối đa 7 ngày gần nhất;\n- `\"spike\"`: có ít nhất 8 ngày, và hôm nay lớn hơn **2 lần** trung vị của 7 ngày ngay trước nó.\n\n**Trung vị** là số đứng giữa sau khi sắp xếp. Số phần tử chẵn thì lấy trung bình hai số giữa (chia nguyên). Không có cảnh báo: `nil`.",
+  "hints": [
+    "Viết `median(xs []int) int` làm việc trên **bản sao**: `slices.Clone` rồi `slices.Sort`. Sắp xếp trực tiếp làm hỏng thứ tự ngày.",
+    "7 ngày gần nhất: `daily[max(0, len(daily)-7):]`. Cho spike: `daily[len(daily)-8 : len(daily)-1]`.",
+    "Dùng trung vị chứ không trung bình: một ngày nhọn không được làm dự báo phồng lên."
+  ]
+}

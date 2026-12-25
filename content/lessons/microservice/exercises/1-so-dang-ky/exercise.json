@@ -1,0 +1,10 @@
+{
+  "title": "Sổ đăng ký instance: heartbeat hết hạn và chia đều",
+  "kind": "go", "file": "registry.go", "lang": "go", "level": 2,
+  "prompt": "Viết sổ service discovery. Đồng hồ được truyền vào qua `now` để test không phải chờ.\n\n- `Heartbeat(service, addr)`: ghi nhận instance còn sống tại `now()`.\n- Instance **hết hạn** khi `now() - lần cuối >= ttl`.\n- `Deregister(service, addr)`: gạch ngay.\n- `Pick(service)`: trả địa chỉ kế tiếp theo thứ tự chữ của các instance **còn sống**, xoay vòng: địa chỉ nhỏ nhất lớn hơn địa chỉ vừa trả, hết thì quay về nhỏ nhất. Không còn ai: `\"\", false`.\n\n`Pick` và `Heartbeat` được gọi từ nhiều goroutine.",
+  "hints": [
+    "Lưu `map[service]map[addr]time.Time` và `last map[service]string`. Một mutex cho cả hai.",
+    "Đừng xoay bằng chỉ số: khi một instance chết, chỉ số trượt và có instance bị bỏ lượt. Nhớ **địa chỉ** vừa trả.",
+    "Gom địa chỉ còn sống, `slices.Sort`, lấy phần tử đầu lớn hơn `last`; không có thì lấy `alive[0]`."
+  ]
+}

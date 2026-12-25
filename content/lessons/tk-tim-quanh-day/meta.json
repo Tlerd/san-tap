@@ -1,0 +1,16 @@
+{
+  "summary": "Thiết kế tính năng tìm sân quanh đây: chia bản đồ thành ô để index được, không sót sân ở biên, đo khoảng cách thật, rồi mới lọc giờ trống.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao index thường không tìm nhanh theo khoảng cách, và ô geohash giải chuyện đó ra sao.",
+    "Bạn tự viết được mã hóa geohash, danh sách ô lân cận và công thức haversine.",
+    "Bạn thiết kế được luồng tìm gồm lọc thô, lọc đúng, xếp hạng, kiểm tra giờ trống và cache."
+  ],
+  "sources": [
+    { "title": "PostGIS: ST_DWithin", "url": "https://postgis.net/docs/ST_DWithin.html", "kind": "docs" },
+    { "title": "PostGIS: toán tử <-> (K nearest neighbor)", "url": "https://postgis.net/docs/geometry_distance_knn.html", "kind": "docs" },
+    { "title": "Redis: GEOADD (geohash trong sorted set, haversine)", "url": "https://redis.io/docs/latest/commands/geoadd/", "kind": "docs" },
+    { "title": "H3: Introduction", "url": "https://h3geo.org/docs/", "kind": "docs" },
+    { "title": "S2 Geometry: Overview", "url": "http://s2geometry.io/about/overview", "kind": "docs" },
+    { "title": "schema.prisma (model Venue)", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

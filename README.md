@@ -1,15 +1,17 @@
 # Sân Tập
 
-Web học lập trình backend bằng tiếng Việt, chạy trên máy của bạn: từ OOP, MVC tới Docker, Kubernetes và hệ thống phân tán. Mỗi bài đi theo một app đặt sân thể thao.
+Web học backend, fullstack, bảo mật và tư duy hệ thống bằng tiếng Việt, chạy trên máy của bạn: từ OOP, MVC tới Docker, Kubernetes và hệ thống phân tán. Mỗi bài đi theo một app đặt sân thể thao.
 
-Giáo trình có 89 bài và 160 bài tập. Có 23 mô phỏng tương tác và 11 mô hình 3D.
+Giáo trình có 173 bài và 331 bài tập. Có 46 mô phỏng tương tác và 13 mô hình 3D.
+
+Không cần học hết. Trang chủ có bốn hướng: Backend, Fullstack, Bảo mật ứng dụng, Tư duy hệ thống. Mỗi hướng là một danh sách bài theo thứ tự.
 
 ## Mỗi bài có sáu chặng
 
 1. **Đoán**: gặp một sự cố, chọn câu trả lời trước khi đọc, rồi thử trên mô phỏng hoặc mô hình 3D.
 2. **Hiểu**: cơ chế, từng bước.
 3. **Làm theo**: đi qua code mẫu từng đoạn, xếp lại các dòng, xem dự án thật làm thế nào.
-4. **Tự code**: viết Go, SQL, JavaScript, Dockerfile hoặc YAML. Máy chấm ngay.
+4. **Tự code**: viết Go, SQL, JavaScript, TypeScript, HTML, CSS hoặc file cấu hình. Máy chấm ngay.
 5. **Nhớ lại**: trả lời câu hỏi mà không xem bài.
 6. **Giải thích**: viết lại bằng lời của bạn.
 
@@ -17,16 +19,25 @@ Sau đó bài vào lịch ôn lặp lại ngắt quãng.
 
 ## Lộ trình
 
-| Chặng | Trình độ |
-|---|---|
-| Máy tính chạy code thế nào | Nền |
-| Go và lập trình hướng đối tượng | Junior |
-| Web và MVC | Junior |
-| Tổ chức code cho dễ sửa | Middle |
-| API tốt và dữ liệu đúng khi có sự cố | Middle |
-| Docker, Kubernetes và cloud | Middle |
-| Hệ thống chịu tải | Senior |
-| Dữ liệu trên nhiều máy | Senior |
+| Chặng | Trình độ | Số bài |
+|---|---|---|
+| Máy tính chạy code thế nào | Nền | 7 |
+| Công cụ và nền tảng làm nghề | Nền | 7 |
+| Go và lập trình hướng đối tượng | Junior | 9 |
+| Web và MVC | Junior | 7 |
+| Front-end web từ nền tới chạy thật | Junior | 15 |
+| Tổ chức code cho dễ sửa | Middle | 13 |
+| Database sâu cho backend | Middle | 10 |
+| API tốt và dữ liệu đúng khi có sự cố | Middle | 16 |
+| Bảo mật ứng dụng | Middle | 21 |
+| Docker, Kubernetes và cloud | Middle | 12 |
+| Hệ thống chịu tải | Senior | 22 |
+| Dữ liệu trên nhiều máy | Senior | 9 |
+| Tư duy hệ thống và thiết kế | Senior | 15 |
+| AI trong sản phẩm và trong nghề | Middle | 5 |
+| Dự án tổng hợp | Senior | 5 |
+
+[docs/lo-trinh.md](docs/lo-trinh.md) so giáo trình này với roadmap.sh, OWASP và System Design Primer.
 
 ## Chạy
 

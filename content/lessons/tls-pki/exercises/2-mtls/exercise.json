@@ -1,0 +1,10 @@
+{
+  "title": "mTLS: xác thực bằng CA, rồi phân quyền theo tên",
+  "kind": "go", "file": "mtls.go", "lang": "go", "level": 3,
+  "prompt": "API hoàn tiền nội bộ chỉ cho vài service gọi. Viết hai cấu hình.\n\n`ServerConfig(cert, clientCAs, allowed)`:\n\n- Chỉ TLS 1.3.\n- Bắt client trình chứng chỉ do `clientCAs` cấp.\n- Chỉ nhận client có ít nhất một tên SAN (`DNSNames`) nằm trong `allowed`.\n\n`ClientConfig(cert, roots, serverName)`: trình `cert`, chỉ tin `roots`, kiểm server đúng `serverName`.\n\nTest bắt tay thật trên `127.0.0.1`.",
+  "hints": [
+    "Server cần `Certificates`, `ClientCAs`, `ClientAuth: tls.RequireAndVerifyClientCert`, `MinVersion: tls.VersionTLS13`.",
+    "Phân quyền đặt trong `VerifyConnection func(tls.ConnectionState) error`. Nó chạy cả khi phiên được dùng lại.",
+    "Trong đó: `for _, n := range cs.PeerCertificates[0].DNSNames { if slices.Contains(allowed, n) { return nil } }` rồi trả lỗi. Client cần `RootCAs` và `ServerName`, không cần cờ nào khác."
+  ]
+}

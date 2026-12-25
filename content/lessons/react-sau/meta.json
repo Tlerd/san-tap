@@ -1,0 +1,20 @@
+{
+  "summary": "Render và commit, ảnh chụp state, key và danh tính, state dẫn xuất, luật của effect, giá của context, memo và custom hook.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao state nhảy sang dòng khác và đặt key đúng.",
+    "Bạn bỏ được state thừa và effect thừa.",
+    "Bạn biết đo trước khi thêm `memo`, và gom logic lặp vào custom hook."
+  ],
+  "sources": [
+    { "title": "React: Render and Commit", "url": "https://react.dev/learn/render-and-commit", "kind": "docs" },
+    { "title": "React: Preserving and Resetting State", "url": "https://react.dev/learn/preserving-and-resetting-state", "kind": "docs" },
+    { "title": "React: useState", "url": "https://react.dev/reference/react/useState", "kind": "docs" },
+    { "title": "React: You Might Not Need an Effect", "url": "https://react.dev/learn/you-might-not-need-an-effect", "kind": "docs" },
+    { "title": "React: Lifecycle of Reactive Effects", "url": "https://react.dev/learn/lifecycle-of-reactive-effects", "kind": "docs" },
+    { "title": "React: useContext", "url": "https://react.dev/reference/react/useContext", "kind": "docs" },
+    { "title": "React: memo", "url": "https://react.dev/reference/react/memo", "kind": "docs" },
+    { "title": "React Compiler", "url": "https://react.dev/learn/react-compiler/introduction", "kind": "docs" },
+    { "title": "React: Reusing Logic with Custom Hooks", "url": "https://react.dev/learn/reusing-logic-with-custom-hooks", "kind": "docs" },
+    { "title": "Toast.tsx", "url": "apps/web/src/components/Toast.tsx", "kind": "monsport" }
+  ]
+}

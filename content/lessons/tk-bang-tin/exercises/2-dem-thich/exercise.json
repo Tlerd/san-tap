@@ -1,0 +1,10 @@
+{
+  "title": "Lượt thích: không đếm trùng, không mất khi ghi lỗi",
+  "kind": "go", "file": "likes.go", "lang": "go", "level": 2,
+  "prompt": "`Like(user, post)` và `Unlike(user, post)` được gọi từ nhiều goroutine. `Flush` gộp thay đổi của mỗi bài và gọi `write(post, delta)` để cộng vào database.\n\n- Thích hai lần chỉ tính một. Bỏ thích khi chưa thích không làm gì.\n- `Flush` gọi `write` một lần cho mỗi bài có thay đổi khác 0.\n- `write` lỗi cho bài nào thì thay đổi của bài đó phải còn nguyên cho lần `Flush` sau. Trả lỗi đó ra.\n- Không giữ khóa `mu` trong lúc gọi `write`: database chậm không được làm người bấm thích phải chờ.",
+  "hints": [
+    "Trong `Like`: nếu `c.liked[k]` đã đúng thì thoát; không thì đặt đúng và `c.pending[post]++`.",
+    "Trong `Flush`: giữ khóa, lấy cả map `pending` ra và đặt map mới, mở khóa, rồi mới gọi `write`.",
+    "Lỗi thì giữ khóa lại và **cộng** trả: `c.pending[post] += delta`. Gán `=` sẽ đè mất lượt thích đến trong lúc đang ghi."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Unit cost là gì và nhìn nó để biết gì?", "back": "Tiền cho một đơn vị nghiệp vụ. Nó tăng khi số đơn tăng là có thứ phình không theo nghiệp vụ." },
+  { "front": "Nên cam kết mua trước phần nào của tải?", "back": "Phần đáy: máy được cần nhiều giờ hơn điểm hòa (giá cam kết chia giá on demand, nhân 24)." },
+  { "front": "Spot đánh đổi gì?", "back": "Rẻ hơn nhiều, đổi lại có thể bị lấy lại bất cứ lúc nào, AWS báo trước 2 phút." },
+  { "front": "Ngân sách cảnh báo có chặn chi tiêu không?", "back": "Không. Nó chỉ báo, trừ các loại có spend cap riêng." },
+  { "front": "Chọn thiết kế theo chi phí thế nào?", "back": "Loại phương án trượt SLO, rồi lấy cái rẻ nhất." }
+]

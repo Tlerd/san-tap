@@ -1,0 +1,8 @@
+[
+  { "front": "Chọn câu để tối ưu theo cột nào của `pg_stat_statements`?", "back": "`total_exec_time`: mỗi lần nhanh nhưng chạy rất nhiều vẫn tốn nhất." },
+  { "front": "Trong `EXPLAIN ANALYZE`, `loops` ảnh hưởng con số nào?", "back": "`actual time` và `rows` là **trung bình mỗi vòng**. Nhân với `loops` để ra tổng." },
+  { "front": "Ước lượng lệch xa số thật thì nghĩ tới gì?", "back": "Thống kê cũ hoặc cột liên quan nhau. Chạy `ANALYZE` trước." },
+  { "front": "Khi nào Nested Loop tốt?", "back": "Bên ngoài **ít** dòng và bên trong tìm được bằng index." },
+  { "front": "Vì sao `OFFSET` lớn chậm?", "back": "Server vẫn tính các dòng bị bỏ qua." },
+  { "front": "Keyset pagination cần gì trong con trỏ?", "back": "Đúng các cột của `ORDER BY`, có một cột **duy nhất** để phá hòa." }
+]

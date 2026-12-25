@@ -1,0 +1,7 @@
+[
+  { "front": "Vì sao service worker mới phải chờ?", "back": "Bản cũ còn điều khiển tab đang mở. Chờ để một trang không dùng hai phiên bản." },
+  { "front": "Chiến lược cho HTML và cho file có mã băm?", "back": "HTML: network-first có trang offline. File băm: cache-first." },
+  { "front": "Idempotency key của lệnh offline tạo lúc nào?", "back": "Một lần, khi người dùng bấm. Mọi lần gửi lại dùng đúng khóa đó." },
+  { "front": "Lệnh trong hàng đợi nhận 409 thì sao?", "back": "Không gửi lại. Đưa sang danh sách lỗi và báo người dùng." },
+  { "front": "Dữ liệu trong IndexedDB có chắc còn không?", "back": "Không. Trình duyệt có thể dọn khi thiếu chỗ. Server là bản gốc." }
+]

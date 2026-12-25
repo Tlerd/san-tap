@@ -1,0 +1,10 @@
+{
+  "title": "Báo cáo 200 dòng với tối đa 3 lần cấp phát",
+  "kind": "go", "file": "report.go", "lang": "go", "level": 1,
+  "prompt": "Bản starter đúng kết quả nhưng cấp phát hàng trăm lần cho một báo cáo.\n\nViết lại `Report(lines)` sao cho:\n\n- Kết quả giống hệt, mỗi dòng dạng `san 3 luc 19h gia 120000` rồi xuống dòng.\n- Với 200 dòng, tối đa **3** lần cấp phát (đo bằng `testing.AllocsPerRun`).\n\nChỉ dùng thư viện chuẩn.",
+  "hints": [
+    "Hai nguồn cấp phát: chuỗi lớn dần qua `+=`, và `fmt.Sprintf` tạo chuỗi tạm cho mỗi dòng.",
+    "Dùng `strings.Builder` và gọi `Grow` trước với cỡ ước lượng, ví dụ `len(lines)*48`.",
+    "Số thì ghi bằng `b.Write(strconv.AppendInt(tmp[:0], int64(x), 10))` với `var tmp [20]byte`. `tmp` nằm trên stack nên không cấp phát."
+  ]
+}

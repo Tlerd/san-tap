@@ -51,9 +51,58 @@ const BASH: Lang = {
   types: new Set(),
 };
 
+// Chữ giữa các thẻ để nguyên: dấu nháy trong câu chữ không được mở chuỗi.
+const HTML: Lang = {
+  rules: [
+    ['comment', /<!--[\s\S]*?(?:-->|$)/y],
+    ['keyword', /<\/?[A-Za-z!][\w:-]*|\/?>/y],
+    ['key', /(?<=<[A-Za-z][^<>]*\s)[\w:@.-]+/y],
+    ['string', /(?<==\s*)(?:"[^"]*"?|'[^']*'?)/y],
+    ['plain', /[^<>\s/="']+|["']/y],
+  ],
+  keywords: new Set(),
+  types: new Set(),
+};
+const CSS: Lang = {
+  rules: [
+    ['comment', /\/\*[\s\S]*?(?:\*\/|$)/y],
+    DQ,
+    SQ,
+    ['keyword', /@[\w-]+|!important/y],
+    ['key', /(?<=(?:^|[{;])\s*)-{0,2}[A-Za-z][\w-]*(?=\s*:[^{}]*(?:;|\}|$))/y],
+    ['number', /#[\da-fA-F]{3,8}\b|(?<![\w-])-?(?:\d*\.)?\d+(?:%|[A-Za-z]+)?/y],
+    ['type', /[.#][A-Za-z_][\w-]*|::?[A-Za-z-]+/y],
+    ['plain', /-{0,2}[A-Za-z_][\w-]*/y],
+  ],
+  keywords: new Set(),
+  types: new Set(),
+};
+const NGINX: Lang = {
+  rules: [HASH, DQ, SQ, ['type', /\$\{?\w+\}?/y], ['keyword', /(?<=(?:^|[{;])[ \t]*)[a-z_]+/my], ['plain', /[^\s;{}"'$#]+/y]],
+  keywords: new Set(),
+  types: new Set(),
+};
+const INI: Lang = {
+  rules: [
+    ['comment', /(?<=^[ \t]*)[#;][^\n]*/my],
+    ['type', /(?<=^[ \t]*)\[[^\]\n]*\]/my],
+    ['key', /(?<=^[ \t]*)[^\s=[#;][^=\n]*?(?=[ \t]*=)/my],
+    DQ,
+    NUM,
+  ],
+  keywords: words('true false yes no on off'),
+  types: new Set(),
+};
+const HCL: Lang = {
+  rules: [HASH, ...SLASH, DQ, ['key', /(?<=^[ \t]*)[A-Za-z_][\w-]*(?=[ \t]*=(?!=))/my], NUM],
+  keywords: words('resource data variable output module provider terraform locals true false null for in if'),
+  types: words('string number bool list map set object tuple any'),
+};
+
 const LANGS: Record<string, Lang> = {
   go: GO, js: JS, javascript: JS, mjs: JS, jsx: JS, ts: JS, tsx: JS, typescript: JS, json: JS, sql: SQL, yaml: YAML, yml: YAML,
   dockerfile: DOCKER, docker: DOCKER, bash: BASH, sh: BASH, shell: BASH,
+  html: HTML, css: CSS, nginx: NGINX, ini: INI, hcl: HCL, terraform: HCL,
 };
 const HAS_CALLS = new Set<Lang>([GO, JS, SQL]);
 const WORD = /[\p{L}_$][\p{L}\p{M}\p{N}_$]*/uy;

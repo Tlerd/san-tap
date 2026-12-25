@@ -1,0 +1,10 @@
+{
+  "title": "Iterator phân trang: lười, dừng đúng lúc, biết lý do bị hủy",
+  "kind": "go", "file": "pages.go", "lang": "go", "level": 3,
+  "prompt": "API lịch sử đặt sân trả từng trang. Người gọi muốn viết `for b, err := range All(ctx, fetch)`.\n\n`fetch(ctx, cursor)` trả một trang. Trang đầu dùng cursor rỗng. `Next` rỗng là hết.\n\nSửa `All` để:\n\n- Chỉ gọi `fetch` khi cần thêm phần tử. `break` thì không gọi nữa.\n- `fetch` lỗi: yield đúng một cặp (giá trị zero, lỗi bọc bằng `%w`) rồi dừng.\n- Context đã hủy **trước một lần gọi** `fetch`: không gọi, yield `context.Cause(ctx)` rồi dừng.\n- Range lần thứ hai trên cùng iterator phải bắt đầu lại từ trang đầu.",
+  "hints": [
+    "Trả về thẳng một `func(yield func(T, error) bool)`. Mọi việc nằm trong thân hàm đó.",
+    "Khai báo `cursor := \"\"` **bên trong** hàm trả về. Vòng `for` vô hạn: kiểm `ctx.Err()`, gọi `fetch`, yield từng phần tử, rồi xét `Next`.",
+    "Mỗi lần `if !yield(item, nil) { return }`. Sau lỗi: `var zero T; yield(zero, ...); return`. Hết trang: `if page.Next == \"\" { return }`."
+  ]
+}

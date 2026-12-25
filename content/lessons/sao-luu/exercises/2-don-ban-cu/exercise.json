@@ -1,0 +1,10 @@
+{
+  "title": "Dọn bản sao lưu cũ mà không xóa nhầm đường lui",
+  "kind": "go", "file": "retention.go", "lang": "go", "level": 3,
+  "prompt": "Viết `ToDelete(backups, now)` trả id các bản được phép xóa, sắp theo thời gian cũ trước.\n\nLuật giữ:\n\n- Mọi bản có tuổi **dưới 7 ngày**.\n- Tuổi từ 7 tới dưới 35 ngày: giữ bản **mới nhất của mỗi tuần ISO** trong nhóm này.\n- Tuổi từ 35 ngày trở lên: xóa.\n- **Luôn giữ** bản `Verified` mới nhất, dù cũ tới đâu.\n\nTuổi là `now.Sub(At)`, một ngày là 24 giờ. Đầu vào không theo thứ tự.",
+  "hints": [
+    "`at.ISOWeek()` trả cả **năm** và tuần. Dùng cả hai làm khóa, nếu không tuần 1 của hai năm sẽ lẫn.",
+    "Sắp bản sao từ mới tới cũ. Lần đầu gặp một tuần thì giữ, lần sau thì xóa.",
+    "Tìm trước id của bản `Verified` mới nhất rồi loại nó khỏi danh sách xóa."
+  ]
+}

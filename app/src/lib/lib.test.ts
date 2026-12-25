@@ -105,3 +105,33 @@ test('lịch 12 tuần bắt đầu từ thứ hai và kết thúc ở tuần n�
   assert.deepEqual(w[11][2], { date: '2026-01-07', count: 2, future: false });
   assert.equal(w[11][0].date, '2026-01-05');
 });
+
+test('tô màu: html, css và các file cấu hình', () => {
+  const kind = (code: string, lang: string, s: string) => highlight(code, lang).flat().find((t) => t.s === s)?.k;
+  const samples: [string, string][] = [
+    ['html', '<!doctype html>\n<!-- ghi\nchú -->\n<button class="nut" disabled>Đặt sân & trả tiền</button>\n'],
+    ['css', '/* a */\n.nut:hover > #x { color: #0a7055; margin: 0 1.5rem; }\n@media (max-width: 40em) { a { width: calc(100% - 2px) } }'],
+    ['nginx', 'server {\n  listen 80; # cổng\n  location / { proxy_pass http://app:8080; proxy_set_header Host $host; }\n}'],
+    ['ini', '; ghi chú\n[Unit]\nDescription=API "đặt sân" # không phải ghi chú ở giữa\nRestart=on-failure'],
+    ['hcl', 'resource "aws_instance" "api" {\n  count = 2 # hai máy\n  name  = "api-${var.env}" // x\n}'],
+  ];
+  for (const [lang, code] of samples) assert.equal(highlight(code, lang).map((l) => l.map((t) => t.s).join('')).join('\n'), code, lang);
+  assert.equal(kind('<p class="a">x</p>', 'html', '<p'), 'keyword');
+  assert.equal(kind('<p class="a">x</p>', 'html', 'class'), 'key');
+  assert.equal(kind('<p class="a">x</p>', 'html', '"a"'), 'string');
+  assert.equal(highlight('a\n<!-- b\nc -->', 'html')[2][0].k, 'comment');
+  assert.equal(kind("Tom's sân", 'html', "'s sân"), undefined);
+  assert.equal(kind('.nut { color: red; }', 'css', 'color'), 'key');
+  assert.equal(kind('@media print {}', 'css', '@media'), 'keyword');
+  assert.equal(kind('a { width: 10px }', 'css', '10px'), 'number');
+  assert.equal(kind('listen 80; # x', 'nginx', 'listen'), 'keyword');
+  assert.equal(kind('listen 80; # x', 'nginx', '# x'), 'comment');
+  assert.equal(kind('return 200 $host;', 'nginx', '$host'), 'type');
+  assert.equal(kind('; x', 'ini', '; x'), 'comment');
+  assert.equal(kind('# x', 'ini', '# x'), 'comment');
+  assert.equal(kind('[Service]', 'ini', '[Service]'), 'type');
+  assert.equal(kind('ExecStart=/bin/api', 'ini', 'ExecStart'), 'key');
+  assert.equal(kind('variable "x" {}', 'hcl', 'variable'), 'keyword');
+  assert.equal(kind('  count = 2', 'hcl', 'count'), 'key');
+  assert.equal(kind('a = true # x', 'hcl', '# x'), 'comment');
+});

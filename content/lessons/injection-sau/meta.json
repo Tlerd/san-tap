@@ -1,0 +1,23 @@
+{
+  "summary": "Một nguyên nhân, nhiều hình dạng: SQL, lệnh hệ điều hành, đường dẫn, template, log, giải mã dữ liệu và regex.",
+  "goals": [
+    "Sau bài này bạn nhìn một đoạn code và chỉ ra chỗ dữ liệu bị đọc thành lệnh.",
+    "Bạn viết được truy vấn tìm kiếm và lời gọi lệnh ngoài mà dữ liệu không đổi được cấu trúc.",
+    "Bạn mở file theo tên do người dùng gửi mà không thoát khỏi thư mục cho phép.",
+    "Bạn biết vì sao một regex có thể treo server Node, còn gói regexp của Go thì chạy tuyến tính."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025, A05 Injection", "url": "https://top10.owasp.org/2025/A05_2025-Injection", "kind": "docs" },
+    { "title": "OWASP SQL Injection Prevention Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP OS Command Injection Defense Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/OS_Command_Injection_Defense_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Deserialization Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Deserialization_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Regular expression Denial of Service", "url": "https://community.owasp.org/attacks/Regular_expression_Denial_of_Service_-_ReDoS", "kind": "docs" },
+    { "title": "Go blog: Traversal-resistant file APIs", "url": "https://go.dev/blog/osroot", "kind": "docs" },
+    { "title": "Go: package os/exec", "url": "https://pkg.go.dev/os/exec", "kind": "docs" },
+    { "title": "Go: package regexp", "url": "https://pkg.go.dev/regexp", "kind": "docs" },
+    { "title": "Go: package text/template", "url": "https://pkg.go.dev/text/template", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" },
+    { "title": "rust-proxy.ts", "url": "apps/api/src/rust-proxy.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Tải nhiều sân với giới hạn đồng thời",
+  "kind": "js", "file": "pool.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Chủ sân xem 40 sân. Gửi cả 40 request một lúc thì nặng cho server.\n\nViết `settleLimited(items, limit, work)`:\n\n- Gọi `work(item)` cho mỗi phần tử, **không quá** `limit` việc chạy cùng lúc.\n- Một việc xong thì việc kế bắt đầu **ngay**, không đợi cả nhóm.\n- Trả mảng kết quả giống `Promise.allSettled`, **đúng thứ tự** của `items`: `{ status: 'fulfilled', value }` hoặc `{ status: 'rejected', reason }`.\n- Một việc lỗi không dừng các việc khác. `work` ném lỗi đồng bộ cũng tính là rejected.\n\nKhông dùng thư viện.",
+  "hints": [
+    "Chia lô `limit` rồi `await` từng lô là sai: lô chỉ nhanh bằng việc chậm nhất.",
+    "Tạo `limit` \"người làm\". Mỗi người lặp: lấy chỉ số kế tiếp, làm, ghi vào đúng ô, rồi lấy tiếp.",
+    "`let next = 0; async function worker() { while (next < items.length) { const i = next++; try { out[i] = { status: 'fulfilled', value: await work(items[i]) }; } catch (reason) { out[i] = { status: 'rejected', reason }; } } }` rồi `await Promise.all(...)` các worker."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "useState tí hon: ảnh chụp và gom cập nhật",
+  "kind": "js", "file": "store.mjs", "lang": "javascript", "level": 3,
+  "prompt": "Viết `mount(component)`. `component(useState)` trả một object \"giao diện\". `mount` trả root có:\n\n- `root.view`: kết quả lần render gần nhất.\n- `root.renders`: số lần đã render.\n- `root.flush()`: áp mọi cập nhật đang chờ, render lại **tối đa một lần**.\n\n`useState(initial)` trả `[value, set]`:\n\n- Hook nhận diện theo **thứ tự gọi**. `initial` chỉ dùng ở lần đầu.\n- `set(x)` không đổi gì ngay. Nó xếp hàng. `x` là giá trị, hoặc hàm `(cũ) => mới`.\n- Cùng một `set` qua mọi lần render.\n- Sau khi áp hàng đợi, nếu không state nào khác cũ theo `Object.is` thì không render lại.",
+  "hints": [
+    "Giữ mảng `hooks` và biến đếm `index`, đặt lại 0 trước mỗi lần render.",
+    "Mỗi hook là `{ value, queue: [], set }`. `set` chỉ `push` vào `queue`. Tạo `set` một lần cùng lúc tạo hook.",
+    "`flush`: với mỗi hook, chạy `queue` lên `value` (`typeof u === 'function' ? u(v) : u`), đánh dấu nếu `!Object.is`, xóa hàng đợi. Có dấu thì render."
+  ]
+}

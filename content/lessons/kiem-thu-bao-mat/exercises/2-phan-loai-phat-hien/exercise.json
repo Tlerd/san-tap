@@ -1,0 +1,10 @@
+{
+  "title": "Cổng CI phân loại phát hiện lỗ hổng",
+  "kind": "go", "file": "gate.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Severity(score)` và `Gate(findings, ignores, today)`.\n\n`Severity` theo dải CVSS: `0` là `none`, dưới 4 là `low`, dưới 7 là `medium`, dưới 9 là `high`, còn lại `critical`.\n\nLuật của cổng (của bài này):\n\n- Mục bỏ qua **chỉ có hiệu lực** khi trùng `ID`, có `Reason` không rỗng và `today` **trước** `Until`.\n- Phát hiện đã bỏ qua hợp lệ: không xuất hiện ở đâu.\n- Mã **gọi tới được** (`Reachable`) và mức `high` trở lên: **chặn**.\n- Còn lại: **cảnh báo**.\n\nTrả hai slice ID, mỗi slice sắp theo thứ tự chữ cái.",
+  "hints": [
+    "Viết `ignored(id)` duyệt `ignores`: cả ba điều kiện phải đúng cùng lúc.",
+    "`strings.TrimSpace(ig.Reason) != \"\"` và `today.Before(ig.Until)`.",
+    "Dùng `slices.Sort` cho hai slice trước khi trả."
+  ]
+}

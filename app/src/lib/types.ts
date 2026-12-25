@@ -24,7 +24,9 @@ export type LessonRef = {
 
 export type Track = { id: string; title: string; level: Level; summary: string; lessons: LessonRef[] };
 export type Today = { continueLesson: { id: string; title: string; trackTitle: string } | null; dueCount: number; streak: number; minutesToday: number };
-export type Catalog = { tracks: Track[]; today: Today };
+export type RolePath = { id: string; title: string; summary: string; steps: { title: string; outcome: string; lessons: string[] }[] };
+/** `paths` có thể thiếu khi máy chủ còn là bản cũ. */
+export type Catalog = { tracks: Track[]; today: Today; paths?: RolePath[] };
 
 export type Source = { title: string; url: string; kind: 'docs' | 'book' | 'paper' | '200lab' | 'monsport' };
 

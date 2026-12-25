@@ -1,0 +1,10 @@
+{
+  "title": "Count-min sketch tìm khóa nặng",
+  "kind": "go", "file": "sketch.go", "lang": "go", "level": 2,
+  "prompt": "Viết count-min sketch `d` hàng, `w` cột.\n\n- `Add(key, n)`: ở **mỗi hàng**, cộng `n` vào ô của khóa. Mỗi hàng phải băm khác nhau.\n- `Count(key)`: giá trị nhỏ nhất trong các ô của khóa.\n- `Merge(other)`: cộng từng ô. Khác `w` hoặc `d` thì trả lỗi và không đổi gì.\n\nBộ nhớ phải cố định, không giữ map theo khóa.",
+  "hints": [
+    "Băm khóa một lần bằng `sha256`, lấy hai số `a`, `b`, rồi cột của hàng `i` là `(a + i×b) % w`.",
+    "Bảng là `[][]uint64` cỡ `d × w`, tạo trong `New`.",
+    "`Count` bắt đầu từ `math.MaxUint64` rồi lấy `min` qua các hàng. `Merge` kiểm tra kích thước trước khi cộng."
+  ]
+}

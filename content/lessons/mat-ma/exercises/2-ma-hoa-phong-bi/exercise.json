@@ -1,0 +1,10 @@
+{
+  "title": "Mã hóa phong bì: mỗi bản ghi một khóa, xoay master key rẻ",
+  "kind": "go", "file": "envelope.go", "lang": "go", "level": 3,
+  "prompt": "Viết ba hàm. `master` là khóa 32 byte, coi như nằm trong KMS.\n\n- `Seal(master, recordID, plain)`: sinh **data key mới** 32 byte, mã hóa `plain` bằng AES-GCM với data key, rồi gói data key bằng `master`. `recordID` làm AAD cho **cả hai** lần mã hóa.\n- `Open(master, recordID, env)`: mở ngược lại. Sai khóa, sai `recordID`, hay dữ liệu bị sửa thì trả lỗi.\n- `Rewrap(oldMaster, newMaster, recordID, env)`: chỉ gói lại data key bằng khóa mới. `Data` giữ nguyên từng byte.\n\nDùng `cipher.NewGCMWithRandomNonce`: `Seal(nil, nil, plain, aad)` tự sinh nonce và đặt nó ở đầu kết quả.",
+  "hints": [
+    "Viết `gcm(key)`: `aes.NewCipher(key)` rồi `cipher.NewGCMWithRandomNonce(block)`. Data key: `dek := make([]byte, 32); rand.Read(dek)` với `crypto/rand`.",
+    "`Data = g(dek).Seal(nil, nil, plain, []byte(recordID))`, `WrappedKey = g(master).Seal(nil, nil, dek, []byte(recordID))`.",
+    "`Rewrap`: mở `WrappedKey` bằng `oldMaster`, gói lại bằng `newMaster`, giữ `env.Data`."
+  ]
+}

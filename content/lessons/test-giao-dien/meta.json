@@ -1,0 +1,24 @@
+{
+  "summary": "Tầng test cho giao diện, tìm phần tử theo vai trò, giả ở ranh giới mạng, Playwright, test chập chờn, chờ trạng thái thay vì chờ giờ.",
+  "goals": [
+    "Sau bài này bạn chọn được tầng test cho một hành vi của giao diện.",
+    "Bạn viết được test tìm phần tử như người dùng tìm, và chờ đúng thứ cần chờ.",
+    "Bạn gỡ được một test lúc xanh lúc đỏ bằng cách tìm ra thứ không được kiểm soát."
+  ],
+  "sources": [
+    { "title": "Testing Library: Guiding Principles", "url": "https://testing-library.com/docs/guiding-principles/", "kind": "docs" },
+    { "title": "Testing Library: About Queries", "url": "https://testing-library.com/docs/queries/about/", "kind": "docs" },
+    { "title": "The Testing Trophy and Testing Classifications", "url": "https://kentcdodds.com/blog/the-testing-trophy-and-testing-classifications", "kind": "docs" },
+    { "title": "The Practical Test Pyramid", "url": "https://martinfowler.com/articles/practical-test-pyramid.html", "kind": "docs" },
+    { "title": "Vitest: Mocking Timers", "url": "https://vitest.dev/guide/mocking/timers", "kind": "docs" },
+    { "title": "Mock Service Worker", "url": "https://mswjs.io/docs/", "kind": "docs" },
+    { "title": "Playwright: Locators", "url": "https://playwright.dev/docs/locators", "kind": "docs" },
+    { "title": "Playwright: Auto-waiting", "url": "https://playwright.dev/docs/actionability", "kind": "docs" },
+    { "title": "Playwright: Best Practices", "url": "https://playwright.dev/docs/best-practices", "kind": "docs" },
+    { "title": "Playwright: Retries", "url": "https://playwright.dev/docs/test-retries", "kind": "docs" },
+    { "title": "Playwright: Visual comparisons", "url": "https://playwright.dev/docs/test-snapshots", "kind": "docs" },
+    { "title": "Toast.test.tsx", "url": "apps/web/src/components/Toast.test.tsx", "kind": "monsport" },
+    { "title": "BookingForm.test.tsx", "url": "apps/web/src/features/bookings/BookingForm.test.tsx", "kind": "monsport" },
+    { "title": "verify-flow lib.mjs", "url": ".agents/skills/verify-flow/scripts/lib.mjs", "kind": "monsport" }
+  ]
+}

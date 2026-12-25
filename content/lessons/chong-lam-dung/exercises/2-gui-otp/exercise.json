@@ -1,0 +1,10 @@
+{
+  "title": "Cổng gửi OTP chống bơm SMS",
+  "kind": "go", "file": "otp.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Send(phone, ip, solved, now)` trả một `Decision`. Xét theo đúng thứ tự:\n\n- `phone` không bắt đầu bằng `+84`: `Block`.\n- Số này vừa được gửi cách đây chưa đủ `Cooldown`: `Wait`.\n- Trong 24 giờ qua đã gửi đủ `DailyCap` tin cho mọi người: `Block`.\n- `ip` này đã được gửi từ `ChallengeAfter` tin trở lên trong 1 giờ qua và `solved` là false: `Challenge`.\n- Còn lại: `Send`, và ghi nhận lượt này.\n\nChỉ lượt trả `Send` mới được ghi nhận. Lượt đúng 24 giờ, 1 giờ hay đúng `Cooldown` trước đây thì không còn tính. `now` luôn tăng. Không cần lo gọi song song.",
+  "hints": [
+    "Giữ một slice các lượt đã gửi, mỗi lượt có `phone`, `ip`, `at`. Duyệt nó để đếm.",
+    "Còn trong cửa sổ: `now.Sub(s.at) < window`.",
+    "Đếm xong cả ba số rồi mới quyết định, theo đúng thứ tự trong đề. Chỉ `append` ở nhánh `Send`."
+  ]
+}

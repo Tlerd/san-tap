@@ -1,0 +1,52 @@
+terraform {
+  required_version = ">= 1.11"
+
+  required_providers {
+    google = {
+      source  = "hashicorp/google"
+      version = "~> 7.0"
+    }
+  }
+
+  backend "gcs" {
+    bucket = "san-tfstate-demo"
+  }
+}
+
+variable "db_password" {
+  type      = string
+  sensitive = true
+  ephemeral = true
+}
+
+resource "google_sql_database_instance" "db" {
+  name                = "booking-db"
+  database_version    = "POSTGRES_17"
+  region              = "asia-southeast1"
+  deletion_protection = true
+
+  settings {
+    tier = "db-f1-micro"
+  }
+
+  lifecycle {
+    prevent_destroy = true
+  }
+}
+
+resource "google_sql_user" "app" {
+  name                = "app"
+  instance            = google_sql_database_instance.db.name
+  password_wo         = var.db_password
+  password_wo_version = 1
+}
+
+import {
+  to = google_storage_bucket.photos
+  id = "san-anh-demo"
+}
+
+resource "google_storage_bucket" "photos" {
+  name     = "san-anh-demo"
+  location = "ASIA-SOUTHEAST1"
+}

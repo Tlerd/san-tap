@@ -1,0 +1,10 @@
+{
+  "title": "Đổi nhà cung cấp mà không gửi đôi",
+  "kind": "go", "file": "send.go", "lang": "go", "level": 2,
+  "prompt": "Viết `(s *Sender) Send(to, body)`, thử lần lượt `s.Providers` và trả một trạng thái.\n\n- `to` đã nằm trong danh sách chặn: trả `\"suppressed\"`, không gọi ai.\n- Lỗi `nil`: `\"sent\"`.\n- Lỗi bọc `ErrPermanent`: chặn `to`, trả `\"suppressed\"`, không thử nhà khác.\n- Lỗi bọc `ErrTemporary`: thử nhà tiếp theo.\n- Mọi lỗi khác, gồm cả hết giờ: trả `\"unknown\"`, không thử nhà khác, không chặn.\n- Hết nhà cung cấp mà vẫn tạm thời: `\"retry\"`.",
+  "hints": [
+    "Dùng `errors.Is`, vì lỗi thật thường được bọc thêm thông tin.",
+    "Trong vòng lặp dùng `switch`: `err == nil`, `errors.Is(err, ErrPermanent)`, `errors.Is(err, ErrTemporary)`, `default`.",
+    "Map danh sách chặn có thể đang nil khi `Sender` mới tạo."
+  ]
+}

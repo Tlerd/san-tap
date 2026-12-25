@@ -1,0 +1,6 @@
+[Unit]
+Description=Santap API
+
+[Service]
+Environment=DB_PASSWORD=sieu-bi-mat
+ExecStart=/bin/sh -c 'nohup ./server &'

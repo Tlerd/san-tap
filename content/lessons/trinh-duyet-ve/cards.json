@@ -1,0 +1,8 @@
+[
+  { "front": "Kể các bước từ HTML tới điểm ảnh.", "back": "DOM, CSSOM, style, layout, paint, composite." },
+  { "front": "Vì sao đọc `offsetWidth` sau khi ghi style lại đắt?", "back": "Trình duyệt phải tính layout ngay để trả số đúng. Lặp lại là layout thrashing." },
+  { "front": "Sự kiện click đi theo đường nào?", "back": "Capture từ gốc xuống target, rồi bubble từ target ngược lên." },
+  { "front": "Event delegation là gì?", "back": "Một listener ở cha, dùng `event.target.closest(...)` để biết phần tử con nào." },
+  { "front": "`defer` khác `async` thế nào?", "back": "`defer` chạy sau khi parse xong, giữ thứ tự. `async` chạy ngay khi tải xong, không giữ thứ tự." },
+  { "front": "Vì sao token trong `localStorage` rủi ro?", "back": "Mọi script trên trang đọc được, gồm script do XSS chèn vào." }
+]

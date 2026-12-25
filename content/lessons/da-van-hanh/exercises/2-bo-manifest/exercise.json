@@ -1,0 +1,10 @@
+{
+  "title": "Deployment, Service và PDB khớp nhau",
+  "kind": "file", "file": "release.yaml", "lang": "yaml", "level": 3,
+  "prompt": "Ba tài liệu YAML này apply được mà vẫn hỏng khi có việc. Sửa để đạt. App nghe cổng `8080`, có `/livez` và `/readyz`, khởi động mất tới 30 giây.\n\n- Deployment: ít nhất 3 bản, `maxUnavailable: 0`, image có tag cố định.\n- Có startup, readiness, liveness probe. Liveness **không** dùng `/readyz`. Startup cho ít nhất 30 giây.\n- Có requests CPU, RAM và limit RAM.\n- `terminationGracePeriodSeconds` từ 30.\n- Rải Pod theo `kubernetes.io/hostname` bằng `topologySpreadConstraints`.\n- Service trỏ đúng Pod và đúng cổng.\n- PDB chọn đúng Pod và vẫn cho phép đuổi ít nhất một Pod.",
+  "hints": [
+    "So từng nhãn: `spec.template.metadata.labels`, `Service.spec.selector`, `PDB.spec.selector.matchLabels`.",
+    "`startupProbe` có `periodSeconds` nhân `failureThreshold` từ 30 trở lên. `targetPort` là `8080` hoặc tên của `containerPort`.",
+    "`topologySpreadConstraints: [{maxSkew: 1, topologyKey: kubernetes.io/hostname, whenUnsatisfiable: ScheduleAnyway, labelSelector: {matchLabels: {app: booking}}}]` và `minAvailable: 2`."
+  ]
+}

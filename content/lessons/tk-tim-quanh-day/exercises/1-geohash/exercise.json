@@ -1,0 +1,10 @@
+{
+  "title": "Mã hóa geohash và lấy ô lân cận",
+  "kind": "go", "file": "geohash.go", "lang": "go", "level": 3,
+  "prompt": "- `Encode(lat, lon, n)`: trả mã geohash `n` ký tự. Bit đầu tiên chia **kinh độ**, sau đó luân phiên. Bit 1 là nửa lớn hơn. Cứ 5 bit thành một ký tự trong `alphabet`.\n- `Neighborhood(lat, lon, n)`: trả ô chứa điểm và các ô kề nó, không lặp, thứ tự tùy ý. Bình thường là 9 ô. Kinh độ vòng qua ±180. Không có ô nào vượt quá cực.",
+  "hints": [
+    "Giữ hai khoảng `[lo, hi]` cho kinh độ và vĩ độ. Mỗi bit: lấy điểm giữa, nếu giá trị ≥ giữa thì bit 1 và `lo = giữa`, ngược lại `hi = giữa`.",
+    "Với `n` ký tự có `5n` bit: kinh độ được `(5n+1)/2` bit, vĩ độ `5n/2` bit. Cạnh ô là `360 / 2^bitKinh` và `180 / 2^bitVĩ` độ.",
+    "Cộng `-1, 0, 1` lần cạnh ô vào tọa độ gốc rồi `Encode` lại. Bỏ khi vĩ độ ra ngoài `[-90, 90]`, cộng hoặc trừ 360 cho kinh độ, và dùng map để bỏ trùng."
+  ]
+}

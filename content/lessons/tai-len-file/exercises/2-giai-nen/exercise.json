@@ -1,0 +1,10 @@
+{
+  "title": "Giải nén zip mà không bị ghi lạc hay nổ dung lượng",
+  "kind": "go", "file": "unzip.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Extract(data, maxFiles, maxBytes)` trả map tên file sang nội dung. Không ghi gì ra đĩa.\n\n- Zip hỏng: `ErrZip`.\n- Tên không hợp lệ theo `fs.ValidPath`, hoặc chứa `\\`: `ErrEntry`.\n- Entry không phải file thường hay thư mục (ví dụ symlink): `ErrEntry`.\n- Hai file trùng tên: `ErrEntry`.\n- Nhiều hơn `maxFiles` file, hoặc **tổng** nội dung vượt `maxBytes`: `ErrTooBig`.\n\nThư mục thì bỏ qua và không tính. Gặp lỗi thì trả map `nil`.",
+  "hints": [
+    "`zip.NewReader(bytes.NewReader(data), int64(len(data)))`. Mỗi `f` có `f.Name`, `f.Mode()`.",
+    "Thư mục: `f.Mode().IsDir()`. File thường: `f.Mode().IsRegular()`. Thư mục có tên kết thúc bằng `/`, nên xét nó trước `fs.ValidPath`.",
+    "Giữ biến `left := maxBytes`. Đọc bằng `io.ReadAll(io.LimitReader(rc, left+1))`, quá `left` thì dừng."
+  ]
+}

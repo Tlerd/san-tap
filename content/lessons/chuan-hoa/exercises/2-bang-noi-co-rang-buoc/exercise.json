@@ -1,0 +1,10 @@
+{
+  "title": "Bảng nối người chơi và trận, để database tự giữ luật",
+  "kind": "sql", "file": "schema.sql", "lang": "sql", "level": 3,
+  "prompt": "Đã có `game(id, title)` và `users(id, name)`. Khóa ngoại đang được bật.\n\nViết `CREATE TABLE game_player` với ba cột `game_id`, `user_id`, `status`, sao cho:\n\n- Một người chỉ có **một** dòng trong một trận.\n- Cả ba cột bắt buộc có giá trị. `status` chỉ nhận `'ACTIVE'` hoặc `'LEFT'`.\n- `game_id` trỏ tới `game(id)`: xóa trận thì dòng tham gia biến mất theo.\n- `user_id` trỏ tới `users(id)`: không được xóa người đang có dòng tham gia.",
+  "hints": [
+    "Luật \"một người một dòng\" là khóa chính trên **hai** cột, khai ở cuối bảng.",
+    "Mỗi cột cần `NOT NULL`. `status` thêm `CHECK (status IN (...))`.",
+    "`game_id INTEGER NOT NULL REFERENCES game(id) ON DELETE CASCADE`, còn `user_id` để hành động mặc định."
+  ]
+}

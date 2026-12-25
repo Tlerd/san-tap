@@ -1,0 +1,10 @@
+{
+  "title": "Áp sự kiện của cổng vào ý định thanh toán",
+  "kind": "go", "file": "intent.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Apply(p, e)`: trả ý định mới và **một** việc cần làm.\n\nTrạng thái: `created`, `processing`, `failed`, `canceled`, `succeeded`. Sự kiện `e.Type` là `processing`, `failed` hoặc `succeeded`.\n\nLuật:\n\n- `e.ID` đã thấy: không đổi gì, việc `\"\"`.\n- `succeeded` không bao giờ đổi nữa.\n- `succeeded` với số tiền khác `p.Amount`: không đổi trạng thái, việc `\"review\"`.\n- `succeeded` đúng tiền khi đang `canceled`: thành `succeeded`, việc `\"refund\"`.\n- `succeeded` đúng tiền ở trạng thái khác: thành `succeeded`, việc `\"confirm\"`.\n- `processing` chỉ áp từ `created` hoặc `failed`. `failed` chỉ áp từ `created` hoặc `processing`.\n\nMọi sự kiện mới đều được ghi vào `Seen`. Không sửa map của `p` đầu vào.",
+  "hints": [
+    "Kiểm trùng trước mọi thứ. Sau đó `p.Seen = maps.Clone(p.Seen)` (chú ý map nil), rồi ghi `e.ID`.",
+    "Nếu `p.State == \"succeeded\"` thì trả về ngay. Sau đó `switch e.Type`.",
+    "Nhánh succeeded: sai tiền trả `\"review\"`. Đúng tiền: `action := \"confirm\"; if p.State == \"canceled\" { action = \"refund\" }`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Helm và Kustomize khác nhau ở đâu?", "back": "Helm điền values vào template. Kustomize vá lên YAML hoàn chỉnh." },
+  { "front": "Thứ tự ưu tiên values của Helm?", "back": "`values.yaml` của chart, rồi `-f`, rồi `--set`. Cái sau thắng." },
+  { "front": "`prune` và `selfHeal` làm gì?", "back": "`prune`: xóa thứ đã bỏ khỏi Git. `selfHeal`: ghi đè sửa tay. Cả hai mặc định tắt." },
+  { "front": "Sync wave dùng để làm gì?", "back": "Áp theo thứ tự số tăng dần, đợi đợt trước khỏe. Ví dụ migration ở `-1`." },
+  { "front": "Rollback trong GitOps?", "back": "`git revert`, để Argo CD kéo cluster về." },
+  { "front": "Bí mật trong GitOps?", "back": "Tạo ở cluster đích. Git chỉ giữ tên hoặc bản mã hóa." }
+]

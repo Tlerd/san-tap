@@ -1,0 +1,10 @@
+{
+  "title": "Doanh thu từ dòng sự kiện CDC gửi lặp",
+  "kind": "go", "file": "rollup.go", "lang": "go", "level": 3,
+  "prompt": "Mỗi `Change` cho biết **trạng thái mới** của một đơn: `ID`, `LSN` (vị trí trong WAL, càng lớn càng mới), `Deleted`, `Day`, `Paid`, `Amount`. Sự kiện có thể tới lặp hoặc cũ.\n\nViết `Apply(c)` và `Total(day)`:\n\n- `Total(day)` là tổng `Amount` của các đơn đang tồn tại, `Paid`, thuộc ngày đó.\n- Sự kiện có `LSN` không lớn hơn `LSN` đã thấy của đơn đó thì bỏ qua.\n- Đơn đổi ngày, đổi tiền, bỏ thu tiền hoặc bị xóa đều phải ra số đúng.\n- Sự kiện cũ tới sau lệnh xóa không được làm đơn sống lại.\n\nKhông duyệt lại mọi đơn trong `Total`: có thể có hàng triệu đơn.",
+  "hints": [
+    "Giữ hai thứ: trạng thái cuối của **mỗi đơn** (`map[int]Change`) và tổng theo ngày (`map[string]int`).",
+    "Khi nhận bản mới: trừ phần đóng góp của bản cũ khỏi tổng ngày cũ, rồi cộng bản mới.",
+    "Lệnh xóa vẫn phải được **lưu lại** làm bia mộ, để còn so `LSN`."
+  ]
+}

@@ -1,0 +1,19 @@
+{
+  "summary": "Dự án cuối phần vận hành: đóng gói API đặt sân, triển khai, đặt ngưỡng báo động, rồi tự phá trên môi trường thử để tập xử lý sự cố.",
+  "goals": [
+    "Sau bài này bạn ghép được image, manifest và cảnh báo thành một lần phát hành có đường quay lại.",
+    "Bạn tính được sau bao lâu một lỗi làm chuông kêu và đã tốn bao nhiêu error budget.",
+    "Bạn viết và chạy được một buổi diễn tập sự cố có giả thuyết, giới hạn thiệt hại và điều kiện dừng."
+  ],
+  "sources": [
+    { "title": "Docker: Multi-stage builds", "url": "https://docs.docker.com/build/building/multi-stage/", "kind": "docs" },
+    { "title": "OCI image spec: Annotations", "url": "https://github.com/opencontainers/image-spec/blob/main/annotations.md", "kind": "docs" },
+    { "title": "Kubernetes: Deployments", "url": "https://kubernetes.io/docs/concepts/workloads/controllers/deployment/", "kind": "docs" },
+    { "title": "Kubernetes: Specifying a Disruption Budget", "url": "https://kubernetes.io/docs/tasks/run-application/configure-pdb/", "kind": "docs" },
+    { "title": "Kubernetes: Pod topology spread constraints", "url": "https://kubernetes.io/docs/concepts/scheduling-eviction/topology-spread-constraints/", "kind": "docs" },
+    { "title": "Google SRE Workbook: Alerting on SLOs", "url": "https://sre.google/workbook/alerting-on-slos/", "kind": "book" },
+    { "title": "Google SRE Book: Testing for Reliability", "url": "https://sre.google/sre-book/testing-reliability/", "kind": "book" },
+    { "title": "Principles of Chaos Engineering", "url": "https://principlesofchaos.org/", "kind": "docs" },
+    { "title": "deploy.yml của MONSPORT", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

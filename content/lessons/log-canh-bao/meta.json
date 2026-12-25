@@ -1,0 +1,17 @@
+{
+  "summary": "Ghi đúng sự kiện, biết log bị sửa, báo động ít mà đúng, và để mọi đường lỗi kết thúc ở trạng thái đóng.",
+  "goals": [
+    "Sau bài này bạn chọn được sự kiện bảo mật cần ghi và thứ không bao giờ được ghi.",
+    "Bạn làm được audit log mà việc sửa, xóa hay cắt bớt dòng bị phát hiện.",
+    "Bạn viết được thao tác hỏng thì từ chối, hoàn tác và dọn tài nguyên, thay vì lỡ cho qua."
+  ],
+  "sources": [
+    { "title": "OWASP Top 10:2025 A09 Security Logging and Alerting Failures", "url": "https://top10.owasp.org/2025/A09_2025-Security_Logging_and_Alerting_Failures", "kind": "docs" },
+    { "title": "OWASP Top 10:2025 A10 Mishandling of Exceptional Conditions", "url": "https://top10.owasp.org/2025/A10_2025-Mishandling_of_Exceptional_Conditions/", "kind": "docs" },
+    { "title": "OWASP Logging Cheat Sheet", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Logging_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "Google SRE Workbook: Alerting on SLOs", "url": "https://sre.google/workbook/alerting-on-slos/", "kind": "book" },
+    { "title": "Go: package log/slog", "url": "https://pkg.go.dev/log/slog", "kind": "docs" },
+    { "title": "venue-scope.ts", "url": "apps/api/src/modules/bookings/venue-scope.ts", "kind": "monsport" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

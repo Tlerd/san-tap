@@ -1,0 +1,10 @@
+{
+  "title": "Hỏi cổng thanh toán mà không tin vội câu trả lời",
+  "kind": "go", "file": "partner.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Paid(ctx, client, url, orderID, amount, timeout)`. Hàm `GET` tới `url` và chỉ trả `nil` khi đối tác xác nhận đúng đơn đã trả đủ.\n\nTrả lời hợp lệ là status `200`, body JSON `{\"orderId\":\"...\",\"amount\":250000,\"status\":\"PAID\"}`. Được phép có thêm trường khác.\n\nTrả `ErrPartner` khi:\n\n- lỗi mạng, hoặc quá `timeout`;\n- status khác `200`, kể cả redirect. **Không** đi theo redirect;\n- body dài hơn 64 KB, hoặc không phải đúng một object JSON;\n- `orderId` hay `amount` không khớp, hoặc `status` khác `PAID`.\n\nKhông sửa `client` của nơi gọi.",
+  "hints": [
+    "`ctx, cancel := context.WithTimeout(ctx, timeout)` rồi `http.NewRequestWithContext`.",
+    "Chép client: `c := *client` và đặt `c.CheckRedirect` trả `http.ErrUseLastResponse`.",
+    "`data, err := io.ReadAll(io.LimitReader(res.Body, 64<<10+1))`, từ chối nếu dài hơn `64<<10`, rồi `json.Unmarshal`."
+  ]
+}

@@ -1,0 +1,8 @@
+[
+  { "front": "Thứ tự xét của cascade?", "back": "Nguồn và important, style trên phần tử, layer, specificity, thứ tự viết." },
+  { "front": "Specificity đếm gì?", "back": "Ba cột: id, class/attribute/pseudo-class, thẻ/pseudo-element." },
+  { "front": "Vì sao flex item không co dưới chữ dài?", "back": "`min-width: auto` là bề rộng nội dung nhỏ nhất. Đặt `min-width: 0`." },
+  { "front": "`flex: 1` viết đầy đủ là gì?", "back": "`1 1 0%`: giãn, co, xuất phát từ 0." },
+  { "front": "Media query khác container query?", "back": "Một cái hỏi cửa sổ, một cái hỏi hộp chứa." },
+  { "front": "Vì sao `z-index` lớn vẫn bị che?", "back": "Nó chỉ so trong stacking context của mình." }
+]

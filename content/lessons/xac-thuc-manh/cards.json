@@ -1,0 +1,8 @@
+[
+  { "front": "Credential stuffing khác brute force thế nào?", "back": "Stuffing dùng cặp **đã lộ**, mỗi tài khoản một lần. Brute force thử nhiều mật khẩu cho một tài khoản." },
+  { "front": "NIST 800-63B-4: độ dài tối thiểu khi mật khẩu là yếu tố duy nhất?", "back": "**15** ký tự (8 khi đi cùng yếu tố khác)." },
+  { "front": "Vì sao passkey chống lừa đảo còn TOTP thì không?", "back": "Passkey gắn với **RP ID** và origin, trình duyệt không cho dùng ở tên miền khác." },
+  { "front": "Hai luật khi kiểm TOTP?", "back": "Cho lệch một bước thời gian, và **không nhận lại** mã đã dùng." },
+  { "front": "Token đặt lại mật khẩu cần gì?", "back": "Ngẫu nhiên, lưu **hash**, dùng một lần, có hạn; đổi xong bỏ mọi phiên." },
+  { "front": "Cách chặn session fixation?", "back": "Cấp **mã phiên mới** sau đăng nhập và mỗi lần đổi quyền." }
+]

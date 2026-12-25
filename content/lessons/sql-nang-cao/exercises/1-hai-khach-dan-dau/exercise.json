@@ -1,0 +1,10 @@
+{
+  "title": "Hai khách chi nhiều nhất của từng sân",
+  "kind": "sql", "file": "top.sql", "lang": "sql", "level": 2,
+  "prompt": "Bảng `booking(id, court_id, customer, price, status)`. Một khách có thể đặt một sân nhiều lần.\n\nViết **một** câu trả về tối đa **2 khách mỗi sân**, ba cột: `court_id`, `customer`, tổng tiền.\n\n- Chỉ tính đơn `CONFIRMED`.\n- Xếp hạng theo tổng tiền giảm dần. Bằng tiền thì tên đứng trước theo ABC được ưu tiên.\n- Sắp kết quả theo `court_id`, rồi theo hạng.",
+  "hints": [
+    "Làm hai tầng. Trước hết `GROUP BY court_id, customer` để có tổng của từng khách ở từng sân.",
+    "Trên kết quả đó, dùng `ROW_NUMBER() OVER (PARTITION BY court_id ORDER BY total DESC, customer)`.",
+    "Khung: `WITH t AS (... GROUP BY ...), r AS (SELECT *, ROW_NUMBER() OVER (...) AS rn FROM t) SELECT court_id, customer, total FROM r WHERE rn <= 2 ORDER BY court_id, rn;`"
+  ]
+}

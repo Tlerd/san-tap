@@ -1,0 +1,18 @@
+{
+  "summary": "Gộp, xếp hạng và cộng dồn bằng window function, chia câu dài bằng CTE, sinh giờ trống bằng đệ quy, và ghi đè an toàn bằng upsert.",
+  "goals": [
+    "Sau bài này bạn nhận ra khi nào JOIN làm tổng bị nhân lên, và sửa được.",
+    "Bạn viết được truy vấn top N mỗi nhóm và cộng dồn bằng window function.",
+    "Bạn dùng được CTE đệ quy, anti join và upsert, và biết SQLite khác PostgreSQL ở đâu."
+  ],
+  "sources": [
+    { "title": "PostgreSQL: Window Functions (tutorial)", "url": "https://www.postgresql.org/docs/current/tutorial-window.html", "kind": "docs" },
+    { "title": "PostgreSQL: WITH Queries (CTE)", "url": "https://www.postgresql.org/docs/current/queries-with.html", "kind": "docs" },
+    { "title": "PostgreSQL: Aggregate Functions", "url": "https://www.postgresql.org/docs/current/functions-aggregate.html", "kind": "docs" },
+    { "title": "PostgreSQL: Subquery Expressions (NOT IN, EXISTS)", "url": "https://www.postgresql.org/docs/current/functions-subquery.html", "kind": "docs" },
+    { "title": "PostgreSQL: INSERT ... ON CONFLICT", "url": "https://www.postgresql.org/docs/current/sql-insert.html", "kind": "docs" },
+    { "title": "SQLite: Window Functions", "url": "https://www.sqlite.org/windowfunctions.html", "kind": "docs" },
+    { "title": "SQLite: UPSERT", "url": "https://www.sqlite.org/lang_upsert.html", "kind": "docs" },
+    { "title": "booking-sync.ts", "url": "apps/api/src/modules/bookings/booking-sync.ts", "kind": "monsport" }
+  ]
+}

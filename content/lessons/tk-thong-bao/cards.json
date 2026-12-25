@@ -1,0 +1,7 @@
+[
+  { "front": "Đọc tùy chọn thông báo lúc nào?", "back": "**Lúc gửi**, không chỉ lúc xếp hàng." },
+  { "front": "Vì sao OTP cần hàng và worker riêng?", "back": "Để nó không đứng sau đợt quảng cáo dài." },
+  { "front": "DMARC đòi gì?", "back": "SPF **hoặc** DKIM đạt, và tên miền khớp với địa chỉ `From`." },
+  { "front": "Ba kiểu lỗi khi gửi?", "back": "Tạm thời thì thử lại, vĩnh viễn thì chặn, không rõ thì tra trạng thái." },
+  { "front": "Push trả 404 hay token UNREGISTERED thì sao?", "back": "Xóa đăng ký đó khỏi database." }
+]

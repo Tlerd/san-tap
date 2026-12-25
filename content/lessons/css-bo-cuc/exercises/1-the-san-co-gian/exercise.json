@@ -1,0 +1,10 @@
+{
+  "title": "Bảng thẻ sân không tràn ở 320px",
+  "kind": "file", "file": "board.css", "lang": "css", "level": 2,
+  "prompt": "HTML: `.board` chứa nhiều `.slot`. Mỗi `.slot` chứa một `.card`, trong đó có `.card-name` và `.price`.\n\nSửa CSS sao cho:\n\n- Mọi hộp dùng `box-sizing: border-box`.\n- `.board` là grid tự đổi số cột (`auto-fit` hoặc `auto-fill` với `minmax`), cột tối thiểu không quá 300px.\n- `.card` là flex. `.card-name` co được và chữ dài ngắt dòng hoặc bị cắt ba chấm. `.price` không bị bóp.\n- `.slot` là container. Khi ô hẹp (hoặc rộng), `.card` đổi hướng hoặc được wrap bằng `@container`.\n- Màu dùng ít nhất một biến CSS khai ở `:root`.\n- Không đặt `width` hay `min-width` cố định lớn hơn 320px.",
+  "hints": [
+    "Lỗi gốc của thẻ: flex item không co dưới nội dung nhỏ nhất.",
+    "`.card-name { min-width: 0; overflow-wrap: anywhere }` và `.price { flex: none }`.",
+    "`.slot { container-type: inline-size }` rồi `@container (max-width: 260px) { .card { flex-direction: column } }`."
+  ]
+}

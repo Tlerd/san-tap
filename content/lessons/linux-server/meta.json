@@ -1,0 +1,26 @@
+{
+  "summary": "Từ file chạy trên laptop tới trang HTTPS công khai: khóa SSH, tường lửa, systemd, Nginx và chứng chỉ.",
+  "goals": [
+    "Sau bài này bạn đăng nhập server bằng khóa SSH và chỉ mở những cổng cần thiết.",
+    "Bạn viết được unit systemd chạy app bằng người dùng thường, tự khởi động lại và đọc được log.",
+    "Bạn cấu hình Nginx làm reverse proxy có HTTPS, WebSocket, và biết khi nào tin X-Forwarded-For."
+  ],
+  "sources": [
+    { "title": "ssh-keygen(1)", "url": "https://man7.org/linux/man-pages/man1/ssh-keygen.1.html", "kind": "docs" },
+    { "title": "sshd_config(5)", "url": "https://man7.org/linux/man-pages/man5/sshd_config.5.html", "kind": "docs" },
+    { "title": "Ubuntu Server: Firewall", "url": "https://ubuntu.com/server/docs/how-to/security/firewalls/", "kind": "docs" },
+    { "title": "systemd.service", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.service.html", "kind": "docs" },
+    { "title": "systemd.exec", "url": "https://www.freedesktop.org/software/systemd/man/latest/systemd.exec.html", "kind": "docs" },
+    { "title": "journalctl", "url": "https://www.freedesktop.org/software/systemd/man/latest/journalctl.html", "kind": "docs" },
+    { "title": "nginx: ngx_http_proxy_module", "url": "https://nginx.org/en/docs/http/ngx_http_proxy_module.html", "kind": "docs" },
+    { "title": "nginx: command-line switches", "url": "https://nginx.org/en/docs/switches.html", "kind": "docs" },
+    { "title": "nginx: WebSocket proxying", "url": "https://nginx.org/en/docs/http/websocket.html", "kind": "docs" },
+    { "title": "nginx: ngx_http_core_module", "url": "https://nginx.org/en/docs/http/ngx_http_core_module.html", "kind": "docs" },
+    { "title": "nginx: ngx_http_realip_module", "url": "https://nginx.org/en/docs/http/ngx_http_realip_module.html", "kind": "docs" },
+    { "title": "Let's Encrypt: Challenge Types", "url": "https://letsencrypt.org/docs/challenge-types/", "kind": "docs" },
+    { "title": "Let's Encrypt: Decreasing Certificate Lifetimes to 45 Days", "url": "https://letsencrypt.org/2025/12/02/from-90-to-45.html", "kind": "docs" },
+    { "title": "Certbot user guide", "url": "https://eff-certbot.readthedocs.io/en/stable/using.html", "kind": "docs" },
+    { "title": "Express behind proxies", "url": "https://expressjs.com/en/guide/behind-proxies.html", "kind": "docs" },
+    { "title": "setup-app.ts", "url": "apps/api/src/setup-app.ts", "kind": "monsport" }
+  ]
+}

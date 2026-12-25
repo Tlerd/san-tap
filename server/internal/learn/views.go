@@ -43,8 +43,9 @@ type Today struct {
 }
 
 type Catalog struct {
-	Tracks []Track `json:"tracks"`
-	Today  Today   `json:"today"`
+	Tracks []Track        `json:"tracks"`
+	Today  Today          `json:"today"`
+	Paths  []content.Path `json:"paths"` // never null
 }
 
 type Link struct {

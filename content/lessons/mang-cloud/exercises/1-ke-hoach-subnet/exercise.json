@@ -1,0 +1,10 @@
+{
+  "title": "Cấp subnet mới không chồng lên cái cũ",
+  "kind": "go", "file": "subnet.go", "lang": "go", "level": 2,
+  "prompt": "Viết lại hai hàm, chỉ cho IPv4:\n\n- `Usable(prefix, cloud)` trả số địa chỉ gắn được trong subnet. `cloud` là `\"aws\"`, `\"azure\"` (giữ 5) hoặc `\"gcp\"` (giữ 4, dải chính). Cloud khác, chuỗi sai, hoặc prefix nhỏ hơn mức cloud cho phép (AWS tối đa `/28`, hai cloud kia `/29`) thì trả lỗi.\n- `Next(vpc, used, bits)` trả khối `/bits` **đầu tiên** trong `vpc` không chồng lên khối nào trong `used`. Hết chỗ, chuỗi sai, hoặc `bits` nhỏ hơn prefix của VPC thì trả lỗi.\n\n`used` có thể có nhiều cỡ khác nhau. Được đổi import.",
+  "hints": [
+    "`netip.ParsePrefix`, `p.Bits()`, `p.Overlaps(q)` và `p.Contains(addr)` làm được gần hết. Cỡ khối là `1 << (32 - bits)`.",
+    "Đổi địa chỉ đầu VPC sang `uint32` bằng `binary.BigEndian.Uint32(a.AsSlice())`, rồi nhảy từng bước bằng cỡ khối. Đổi ngược bằng `netip.AddrFrom4`.",
+    "Lặp `i` từ 0 tới `1<<(bits-vpc.Bits())`; ứng viên là `netip.PrefixFrom(addr(base + i*size), bits)`. Ứng viên không chồng khối nào thì trả về."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Seam là gì?", "back": "Chỗ đổi được hành vi mà không sửa code tại chỗ đó (Feathers)." },
+  { "front": "Strangler fig khác branch by abstraction ở đâu?", "back": "Strangler chặn ở biên ngoài như URL. Branch by abstraction đặt interface bên trong." },
+  { "front": "Ba luật của chạy bóng?", "back": "Không ảnh hưởng người dùng, không ghi thật, lọc khác biệt vô hại trước khi so." },
+  { "front": "Hai số của một món nợ kỹ thuật?", "back": "Lãi: giờ mất mỗi tháng. Gốc: giờ để sửa. Hoàn vốn = gốc / lãi." },
+  { "front": "Vì sao phần trăm rollout phải ổn định theo người dùng?", "back": "Để một người không nhảy giữa hai bản, và tăng phần trăm chỉ thêm người." }
+]

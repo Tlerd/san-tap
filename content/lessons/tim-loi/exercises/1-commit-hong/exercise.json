@@ -1,0 +1,10 @@
+{
+  "title": "Viết bisect tìm commit đầu tiên bị lỗi",
+  "kind": "go", "file": "bisect.go", "lang": "go", "level": 2,
+  "prompt": "Commit được đánh số. Biết `good` chạy đúng, `bad` bị lỗi, `good < bad`. Lỗi đã vào thì ở lại mọi commit sau.\n\n`check(i)` trả `Good`, `Bad`, hoặc `Skip` (commit đó không build được). Viết `FirstBad(good, bad, check)`:\n\n- Trả các ứng viên còn lại cho \"commit đầu tiên bị lỗi\", tăng dần. Không có `Skip` cản đường thì chỉ có **một** số.\n- Không gọi `check` cho `good`, `bad`, và không gọi hai lần cho cùng một số.\n- Không có `Skip` thì số lần gọi không quá làm tròn lên của `log2(bad - good)`.\n\nĐọc Go: `check func(int) Verdict` là một hàm được truyền vào, gọi `check(5)` như mọi hàm.",
+  "hints": [
+    "Giữ `good` và `bad` làm hai mép đã biết. Dừng khi không còn commit nào ở giữa chưa thử.",
+    "Lấy giữa. Nếu `Skip`, ghi nhớ số đó và thử số khác gần giữa nằm trong khoảng. Hết số để thử thì thoát vòng.",
+    "Sau vòng lặp, mọi số từ `good+1` tới `bad` đều có thể là đáp án (những số ở giữa đều là `Skip`, cộng thêm `bad`)."
+  ]
+}

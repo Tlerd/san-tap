@@ -1,0 +1,8 @@
+[
+  { "front": "`traceparent` gồm gì?", "back": "Phiên bản, trace id (32 hex), parent id (16 hex), cờ." },
+  { "front": "Khi gọi tiếp dịch vụ khác, đổi gì trong `traceparent`?", "back": "Giữ trace id, thay parent id bằng id span của mình." },
+  { "front": "Vì sao không để `user_id` làm nhãn metric?", "back": "Mỗi giá trị là một chuỗi số liệu mới. Số chuỗi nổ tung." },
+  { "front": "p99 của nhiều Pod tính thế nào?", "back": "Cộng bộ đếm từng khoảng theo `le`, rồi `histogram_quantile`. Không trung bình các p99." },
+  { "front": "Ba tầng burn rate cho SLO 99,9%?", "back": "14,4 (1 giờ, 5 phút) và 6 (6 giờ, 30 phút): gọi. 1 (3 ngày, 6 giờ): ticket." },
+  { "front": "Việc đầu tiên khi xử lý sự cố?", "back": "Giảm thiệt hại (rollback, tắt, chặn), rồi mới tìm nguyên nhân." }
+]

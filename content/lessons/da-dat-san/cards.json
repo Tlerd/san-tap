@@ -1,0 +1,7 @@
+[
+  { "front": "Luật nào đặt ở database?", "back": "Luật phải đúng với **mọi người ghi**: không chồng giờ, không trùng khóa, cột bắt buộc." },
+  { "front": "Thứ tự trong service đặt sân có khóa?", "back": "Tìm khóa, kiểm luật và tính giá, chèn, bị từ chối thì **tìm khóa lần nữa**." },
+  { "front": "Khoảng `[)` nghĩa là gì?", "back": "Tính đầu, không tính cuối: hai đơn đứng cạnh nhau không chồng." },
+  { "front": "Vì sao request không có field giá?", "back": "Client sửa được mọi thứ nó gửi. Server tự tính." },
+  { "front": "Trong PostgreSQL, `23P01` và `23505` là gì?", "back": "`23P01` vi phạm ràng buộc loại trừ, `23505` vi phạm unique." }
+]
