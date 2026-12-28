@@ -1,4 +1,5 @@
-// Command santap is the server of the learning app. Run it from server/.
+// Command santap is the server of the learning app. Run it from server/, or
+// double-click it inside a release folder (see portable.go).
 package main
 
 import (
@@ -38,16 +39,26 @@ func run(log *slog.Logger) error {
 		}
 		return flag.String(name, fallback, usage+" (env "+env+")")
 	}
+	pack := findBundle()
+	defContent, defWeb, defDB := "../content", "../app/dist", "data/santap.db"
+	if pack.ok() {
+		defContent, defWeb, defDB = pack.path("content"), pack.path("web"), pack.dbPath()
+	}
 	addr := option("addr", "ADDR", "127.0.0.1:8088", "listen address")
-	contentDir := option("content", "CONTENT_DIR", "../content", "content folder")
-	webDir := option("web", "WEB_DIR", "../app/dist", "built web app")
-	dbPath := option("db", "DB_PATH", "data/santap.db", "SQLite file")
+	contentDir := option("content", "CONTENT_DIR", defContent, "content folder")
+	webDir := option("web", "WEB_DIR", defWeb, "built web app")
+	dbPath := option("db", "DB_PATH", defDB, "SQLite file")
 	origins := option("origins", "ALLOWED_ORIGINS", "http://localhost:8081", "extra web origins, comma separated")
 	hosts := option("hosts", "ALLOWED_HOSTS", "", "extra Host names, comma separated")
 	flag.Parse()
 
 	if _, err := content.LoadTracks(*contentDir); err != nil {
 		return fmt.Errorf("content folder %q (run from server/ or set CONTENT_DIR): %w", *contentDir, err)
+	}
+	if pack.ok() && alreadyRunning(*addr) {
+		log.Info("Sân Tập đang chạy rồi, mở trình duyệt", "url", "http://"+*addr)
+		openBrowser("http://" + *addr)
+		return nil
 	}
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt, syscall.SIGTERM)
 	defer stop()
@@ -60,7 +71,7 @@ func run(log *slog.Logger) error {
 
 	library := content.NewLibrary(*contentDir, time.Now, log)
 	library.Snapshot() // báo lỗi bài học ngay khi khởi động
-	service := learn.NewService(library, db, judge.New(judge.Config{GoBin: os.Getenv("GO_BIN")}), time.Now)
+	service := learn.NewService(library, db, judge.New(judge.Config{GoBin: firstOf(os.Getenv("GO_BIN"), pack.goBin()), NodeBin: firstOf(os.Getenv("NODE_BIN"), pack.nodeBin())}), time.Now)
 	handler := httpapi.New(service, httpapi.Config{
 		WebDir: *webDir, AllowedOrigins: list(*origins), AllowedHosts: list(*hosts),
 	}, log)
@@ -86,6 +97,10 @@ func run(log *slog.Logger) error {
 	served := make(chan error, 1)
 	go func() { served <- server.Serve(listener) }()
 	log.Info("listening", "url", "http://"+listener.Addr().String())
+	if pack.ok() {
+		fmt.Println("Sân Tập đang chạy: http://" + listener.Addr().String() + "  (đóng cửa sổ này để tắt)")
+		go waitAndOpen(ctx, listener.Addr().String())
+	}
 
 	select {
 	case err := <-served:
@@ -114,4 +129,13 @@ func list(s string) []string {
 		}
 	}
 	return out
+}
+
+func firstOf(values ...string) string {
+	for _, v := range values {
+		if v != "" {
+			return v
+		}
+	}
+	return ""
 }

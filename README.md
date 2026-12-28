@@ -6,6 +6,26 @@ Giáo trình có 186 bài và 357 bài tập. Có 46 mô phỏng tương tác v�
 
 Không cần học hết. Trang chủ có bốn hướng: Backend, Fullstack, Bảo mật ứng dụng, Tư duy hệ thống. Mỗi hướng là một danh sách bài theo thứ tự.
 
+## Tải về và dùng ngay
+
+Không cần cài gì. Vào trang [**Releases**](https://github.com/Tlerd/san-tap/releases/latest), tải đúng file cho máy của bạn:
+
+| Máy của bạn | File cần tải |
+|---|---|
+| Windows | `SanTap-…-windows-amd64.zip` |
+| macOS chip Apple (M1, M2, M3, M4…) | `SanTap-…-darwin-arm64.zip` |
+| macOS chip Intel | `SanTap-…-darwin-amd64.zip` |
+| Linux | `SanTap-…-linux-amd64.zip` |
+
+1. Giải nén file zip (chuột phải, chọn **Extract All** trên Windows; nhấp đúp trên macOS).
+2. Mở thư mục `SanTap` vừa giải nén:
+   - **Windows:** nhấp đúp `SanTap.exe`. Nếu hiện "Windows protected your PC", bấm **More info**, rồi **Run anyway**.
+   - **macOS:** nhấp đúp `Mo San Tap.command`. Lần đầu nếu bị chặn: chuột phải vào file, chọn **Open**, rồi **Open**.
+   - **Linux:** mở terminal trong thư mục đó, chạy `./SanTap`.
+3. Trình duyệt tự mở http://127.0.0.1:8088. Học xong thì đóng cửa sổ console là tắt.
+
+Tiến độ học lưu riêng trên máy từng người. Có bản mới thì tải về, giải nén thay thư mục cũ: tiến độ vẫn còn.
+
 ## Mỗi bài có sáu chặng
 
 1. **Đoán**: gặp một sự cố, chọn câu trả lời trước khi đọc, rồi thử trên mô phỏng hoặc mô hình 3D.
@@ -40,7 +60,7 @@ Sau đó bài vào lịch ôn lặp lại ngắt quãng.
 
 [docs/lo-trinh.md](docs/lo-trinh.md) so giáo trình này với roadmap.sh, OWASP và System Design Primer.
 
-## Chạy
+## Chạy từ mã nguồn (cho người phát triển)
 
 Cần Go 1.27 và Node 26.
 
@@ -60,9 +80,11 @@ Tiến độ học khi chạy bằng Docker nằm trong volume riêng, không ch
 
 Kiểm tra mọi thứ: `node scripts/check.mjs`.
 
+Đóng gói bản tải về: `node scripts/release.mjs` (cho máy đang dùng). Đẩy tag `v*` lên GitHub thì workflow `release` đóng gói cho Windows, macOS, Linux và đăng lên Releases.
+
 ### Học theo nhóm
 
-Mỗi thành viên chạy một bản trên máy của mình, tiến độ lưu riêng trên máy đó:
+Cách dễ nhất là mỗi người tải bản ở mục **Tải về và dùng ngay**. Ai muốn chạy từ mã nguồn:
 
 ```
 git clone https://github.com/Tlerd/san-tap.git
