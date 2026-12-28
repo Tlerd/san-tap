@@ -1,0 +1,24 @@
+{
+  "summary": "Giao việc cho coding agent: cho đúng ngữ cảnh, đòi kế hoạch và tiêu chí trước, rồi kiểm báo cáo \"đã xong\" bằng diff và test.",
+  "goals": [
+    "Sau bài này bạn giải thích được context window, token, file ngữ cảnh, plan mode, skill, MCP và subagent bằng ví dụ app đặt sân.",
+    "Bạn viết được một đề bài có kế hoạch, tiêu chí nghiệm thu và ca phải bị từ chối.",
+    "Bạn đọc diff để tìm migration bị thiếu, và viết được test chứng minh tài khoản này không đọc được đơn của tài khoản kia."
+  ],
+  "sources": [
+    { "title": "Claude Code Docs: How Claude remembers your project", "url": "https://code.claude.com/docs/en/memory", "kind": "docs" },
+    { "title": "Claude Code Docs: Explore the context window", "url": "https://code.claude.com/docs/en/context-window", "kind": "docs" },
+    { "title": "Claude Code Docs: Permission modes (plan mode)", "url": "https://code.claude.com/docs/en/permission-modes", "kind": "docs" },
+    { "title": "Claude Code Docs: Skills", "url": "https://code.claude.com/docs/en/skills", "kind": "docs" },
+    { "title": "Claude Code Docs: Subagents", "url": "https://code.claude.com/docs/en/sub-agents", "kind": "docs" },
+    { "title": "Claude Code Docs: Best practices", "url": "https://code.claude.com/docs/en/best-practices", "kind": "docs" },
+    { "title": "AGENTS.md", "url": "https://agents.md/", "kind": "docs" },
+    { "title": "Model Context Protocol: What is MCP?", "url": "https://modelcontextprotocol.io/docs/getting-started/intro", "kind": "docs" },
+    { "title": "Claude Platform Docs: Glossary", "url": "https://platform.claude.com/docs/en/about-claude/glossary", "kind": "docs" },
+    { "title": "Claude Platform Docs: Reduce hallucinations", "url": "https://platform.claude.com/docs/en/test-and-evaluate/strengthen-guardrails/reduce-hallucinations", "kind": "docs" },
+    { "title": "OWASP: Insecure Direct Object Reference Prevention", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Insecure_Direct_Object_Reference_Prevention_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "OWASP: Password Storage", "url": "https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html", "kind": "docs" },
+    { "title": "AGENTS.md của MONSPORT", "url": "AGENTS.md", "kind": "monsport" },
+    { "title": "idor.e2e.test.ts", "url": "apps/api/src/modules/idor.e2e.test.ts", "kind": "monsport" }
+  ]
+}

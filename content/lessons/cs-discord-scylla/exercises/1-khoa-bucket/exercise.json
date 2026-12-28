@@ -1,0 +1,10 @@
+{
+  "title": "Đọc tin mới nhất qua nhiều bucket thời gian",
+  "kind": "go", "file": "bucket.go", "lang": "go", "level": 2,
+  "prompt": "Mã tin và mã kênh đều là Snowflake: `id >> 22` là số mili giây tính từ mốc bắt đầu. Mỗi bucket dài 10 ngày (`bucketMs`), bucket đầu tiên là 0.\n\n1. Viết `Bucket(id int64) int64`.\n2. Viết `Recent(channelID, before int64, limit int, fetch Fetch) []int64`: trả tối đa `limit` mã tin **nhỏ hơn** `before`, mới nhất trước.\n\n`fetch(channelID, bucket, before, limit)` đã cho sẵn: nó trả các mã tin nhỏ hơn `before` trong **một** bucket, mới nhất trước, tối đa `limit`.\n\nRàng buộc: đủ số thì dừng. Không đọc bucket trước lúc kênh được tạo (mã kênh cho biết lúc đó).",
+  "hints": [
+    "`Bucket` gồm hai bước: dịch phải 22 bit, rồi chia cho `bucketMs`.",
+    "`for b := Bucket(before); b >= Bucket(channelID) && len(out) < limit; b--`",
+    "Mỗi vòng chỉ xin phần còn thiếu: `fetch(channelID, b, before, limit-len(out))`, rồi `append`."
+  ]
+}

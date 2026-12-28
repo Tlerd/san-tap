@@ -1,0 +1,17 @@
+{
+  "summary": "Google biến cuộc cãi giữa ra tính năng và giữ ổn định thành một con số: error budget. Kèm chính sách, cảnh báo nhiều cửa sổ và giới hạn toil.",
+  "goals": [
+    "Sau bài này bạn viết được một chính sách error budget: hết budget thì dừng gì, cái gì vẫn được làm.",
+    "Bạn viết được cảnh báo burn rate nhiều cửa sổ, phân biệt gọi người trực với mở ticket.",
+    "Bạn nhận ra toil và biết Google giới hạn toil và tải on-call thế nào."
+  ],
+  "sources": [
+    { "title": "Google SRE Book: Embracing Risk", "url": "https://sre.google/sre-book/embracing-risk/", "kind": "book" },
+    { "title": "Google SRE Workbook: Example Error Budget Policy", "url": "https://sre.google/workbook/error-budget-policy/", "kind": "book" },
+    { "title": "Google SRE Workbook: Alerting on SLOs", "url": "https://sre.google/workbook/alerting-on-slos/", "kind": "book" },
+    { "title": "Google SRE Book: Eliminating Toil", "url": "https://sre.google/sre-book/eliminating-toil/", "kind": "book" },
+    { "title": "Google SRE Book: Being On-Call", "url": "https://sre.google/sre-book/being-on-call/", "kind": "book" },
+    { "title": "Google SRE Book: Postmortem Culture", "url": "https://sre.google/sre-book/postmortem-culture/", "kind": "book" },
+    { "title": "Kế hoạch maintain của MONSPORT (đã bị thay thế)", "url": "docs/vi/design/2026/11/2026-11-10-ke-hoach-maintain.md", "kind": "monsport" }
+  ]
+}

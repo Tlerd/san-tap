@@ -1,0 +1,7 @@
+[
+  { "front": "Partition key của tin nhắn Discord sau năm 2017?", "back": "`(channel_id, bucket)`, trong phân vùng sắp theo `message_id`." },
+  { "front": "Bucket theo thời gian giải quyết gì, và **không** giải quyết gì?", "back": "Giới hạn kích thước phân vùng. Không giảm tải dồn vào bucket hiện tại." },
+  { "front": "Request coalescing làm gì?", "back": "Các request giống nhau đang chạy cùng lúc chỉ gây **một** query, rồi chia kết quả." },
+  { "front": "Vì sao định tuyến theo kênh tới cùng instance?", "back": "Gộp xảy ra trong một process, nên request giống nhau phải **gặp nhau**." },
+  { "front": "Tombstone là gì và hại khi nào?", "back": "Dấu đã xóa trong Cassandra. Xóa nhiều thì đọc phải lướt qua rất nhiều dấu." }
+]

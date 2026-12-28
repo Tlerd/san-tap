@@ -221,6 +221,21 @@
       "go",
       "go"
      ]
+    },
+    {
+     "id": "hotfix-hoi-quy",
+     "title": "Sự cố trên production: edge case, hotfix, regression và memory leak",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "git-graph"
+     ],
+     "outline": "edge cases (empty, boundary, negative, duplicate), regression and regression test, hotfix branch from the release tag vs fix forward vs rollback, merge conflict when the hotfix goes back to main, bottleneck: measure before optimise, memory leak symptoms (memory grows, unbounded cache or goroutine), refer to tim-loi and hieu-nang-go; exercises: fix edge cases of an order total with table tests, bound a leaking cache",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
     }
    ]
   },
@@ -2893,6 +2908,200 @@
       "git-graph"
      ],
      "outline": "spec and acceptance tests first, small diffs, context files, review generated code, typical faults, verify, learning vs outsourcing, licence and secret rules",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "lam-viec-voi-agent",
+     "title": "Làm việc với coding agent: context, plan, spec và kiểm báo cáo 'đã xong'",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "llm-agent-loop"
+     ],
+     "outline": "context window and tokens, CLAUDE.md / AGENTS.md, plan mode, spec and acceptance criteria, skills, MCP, subagents, hallucination (non-existent API), refactor keeping behaviour; a good brief for an orders app (schema, migration, pagination, session auth, authorization against IDOR, password hash, .env in .gitignore, tests, branch, staging); reading the diff: missing migration, proving IDOR with a test; do not stuff terms into prompts; exercises: brief checker that flags missing acceptance criteria, IDOR test for order access",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "case-study",
+   "title": "Học từ case study thật",
+   "level": "Senior",
+   "summary": "Mười một quyết định kỹ thuật có thật: vấn đề gì, họ chọn gì, đánh đổi gì, và khi nào bạn không nên làm theo.",
+   "lessons": [
+    {
+     "id": "cs-netflix-chaos",
+     "title": "Netflix: chủ động gây sự cố để biết hệ thống chịu được",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "circuit-breaker",
+      "retry-storm"
+     ],
+     "outline": "Netflix Chaos Monkey and Simian Army, Principles of Chaos Engineering (steady state, hypothesis, real-world events, run in production, minimise blast radius), game day, fault injection in tests, when NOT to (no monitoring, no rollback, small team); exercise: fault-injecting wrapper with seeded rate, steady-state check",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-google-sre",
+     "title": "Google SRE: SLO, error budget và toil",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "incident-timeline"
+     ],
+     "outline": "SRE book ideas: SLI/SLO/SLA recap (refer to quan-sat), error budget policy as a deal between dev and ops, burn rate alerts multiwindow, toil and the 50% cap, blameless culture, on-call load; exercises: error budget remaining, multiwindow burn-rate alert",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-stripe-idempotency",
+     "title": "Stripe: idempotency key và API versioning",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "idempotency-key"
+     ],
+     "outline": "Stripe Idempotency-Key header, key scope, stored response replay, parameter mismatch error, key expiry, retries with backoff and jitter; API versioning pinned per account, date-based versions, version change modules transforming responses; refer to idempotency lesson; exercises: idempotency store with fingerprint mismatch, response transform chain from newest to pinned version",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-cloudflare-postmortem",
+     "title": "Cloudflare: đọc postmortem công khai để học",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "incident-timeline",
+      "rolling-update"
+     ],
+     "outline": "public postmortems as learning: 2019-07-02 regex WAF CPU exhaustion (global deploy without staged rollout), 2025-11-18 bot management feature file doubling in size; structure of a good postmortem, staged rollout, kill switch, config is code, limits on input size; exercises: staged rollout gate halting on error rate, config loader rejecting oversized feature file and keeping last good",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-discord-scylla",
+     "title": "Discord: chuyển hàng nghìn tỷ tin nhắn sang ScyllaDB",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "quorum-rw",
+      "partition-log"
+     ],
+     "outline": "Discord message storage: MongoDB to Cassandra (2017), partition by channel and time bucket, hot partitions, GC pauses, compaction; ScyllaDB migration (2022-2023), data services layer in Rust with request coalescing, consistent hash routing by channel, migrator; lessons: shard key decides hot spots, protect DB with coalescing; exercises: bucket key from snowflake id, request coalescing (singleflight)",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-figma-postgres",
+     "title": "Figma: mở rộng PostgreSQL thay vì đổi database",
+     "minutes": 45,
+     "scenes": [],
+     "sims": [
+      "replication-lag"
+     ],
+     "outline": "Figma 2020-2024: one big RDS Postgres, vertical partitioning by table groups, then horizontal sharding (colos, logical vs physical shards, DBProxy query routing, shadow application readiness), why they kept Postgres; refer to sharding lesson; exercises: route query to shard by shard key with logical-to-physical map, reject cross-shard query without key",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-shopify-modular",
+     "title": "Shopify: modular monolith thay vì microservices",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "dependency-ripple"
+     ],
+     "outline": "Shopify core Rails monolith, componentization, Packwerk boundaries and privacy checks, public entrypoints, why not microservices (network, deploy, data consistency, team size), when to split; refer to modular-monolith lesson; exercises: import boundary checker over a dependency list, find violations of public API rule",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-whatsapp-team-nho",
+     "title": "WhatsApp: đội nhỏ phục vụ hàng trăm triệu người",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "goroutine-scheduler",
+      "realtime-compare"
+     ],
+     "outline": "WhatsApp around 2014-2015: Erlang/BEAM on FreeBSD, millions of connections per server, small engineering team, focus on one product, few moving parts, lightweight processes and mailboxes; Go goroutines analogy and its limits; numbers labelled with source and year; exercises: per-connection mailbox with bounded queue, capacity estimate of servers needed",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-zerodha-boring",
+     "title": "Zerodha: chọn công nghệ nhàm chán mà chắc",
+     "minutes": 40,
+     "scenes": [],
+     "sims": [
+      "queue-latency"
+     ],
+     "outline": "Zerodha engineering blog: small team, self-hosted, Postgres and Go, avoid hype, 'choose boring technology' (Dan McKinley innovation tokens), cost of each new tool (ops, on-call, learning), decision checklist; exercises: Postgres-style job queue semantics with SKIP LOCKED simulated, innovation token budget scorer",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-37signals-roi-cloud",
+     "title": "37signals: rời cloud để giảm chi phí",
+     "minutes": 40,
+     "scenes": [
+      "cloud-datacenter"
+     ],
+     "sims": [],
+     "outline": "37signals 2022-2023 cloud exit: rented servers, Kamal deploy, stated savings with source, what they gave up (elasticity, managed services, staff time), when cloud is still right (spiky load, small scale, no ops team); refer to chi-phi lesson; exercises: break-even month between cloud bill and owned hardware, monthly cost model with peak capacity",
+     "readFrom": [],
+     "exercises": [
+      "go",
+      "go"
+     ]
+    },
+    {
+     "id": "cs-so-do-tre",
+     "title": "Jeff Dean: những con số độ trễ nên thuộc",
+     "minutes": 35,
+     "scenes": [
+      "memory-tower"
+     ],
+     "sims": [
+      "latency-ladder"
+     ],
+     "outline": "Latency numbers every programmer should know (Jeff Dean, Peter Norvig), orders of magnitude not exact values, how they changed since 2010, back-of-the-envelope with them; refer to uoc-luong; exercises: estimate request time from a list of operations, pick the design with fewer round trips",
      "readFrom": [],
      "exercises": [
       "go",

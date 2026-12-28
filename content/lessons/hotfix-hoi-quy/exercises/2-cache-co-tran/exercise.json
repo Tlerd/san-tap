@@ -1,0 +1,10 @@
+{
+  "title": "Đặt trần cho một cache đang rò",
+  "kind": "go", "file": "cache.go", "lang": "go", "level": 2,
+  "prompt": "`Cache` lưu kết quả tìm sân theo từ khóa. Nó không bao giờ bỏ mục nào, nên bộ nhớ chỉ tăng.\n\nSửa để:\n\n- `NewCache(max)`: không bao giờ giữ quá `max` mục.\n- Có sẵn thì trả ngay, không gọi `load`.\n- Đầy thì bỏ **đúng một** mục cũ nhất để nhận mục mới (FIFO hoặc LRU đều được).\n- `max <= 0`: không lưu gì, lần nào cũng gọi `load`.\n- Nhiều goroutine gọi `Get` cùng lúc vẫn an toàn.\n\n`Len()` trả số mục đang giữ. Giữ nguyên chữ ký của `NewCache`, `Get`, `Len`.",
+  "hints": [
+    "Ngoài map, giữ một slice `order` ghi các khóa theo thứ tự được thêm vào.",
+    "Trước khi thêm mục mới, nếu `len(c.data) >= c.max` thì `delete(c.data, c.order[0])` và `c.order = c.order[1:]`.",
+    "Khóa `c.mu` cho cả hàm `Get`, và `return load(key)` sớm khi `c.max <= 0`."
+  ]
+}

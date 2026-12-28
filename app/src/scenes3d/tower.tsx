@@ -159,6 +159,13 @@ const PROPS: Record<string, Prop> = {
     e.box(0.14, 0.14, 0.94, 'ink', { parent: g, x: 1.3, y: 0.95, z: 0.2, r: 0.03 });
     e.box(0.34, 0.34, 0.34, 'court', { parent: g, x: 1.95, y: 0.38, z: 0.2, r: 0.07 });
   },
+  // Giá sách: mỗi cuốn là một case study, một cuốn đang mở.
+  'case-study': (e, g) => {
+    e.box(2.6, 0.08, 0.7, 'board', { parent: g, x: -0.4, y: 0.5, r: 0.02 });
+    e.box(2.6, 0.08, 0.7, 'board', { parent: g, x: -0.4, r: 0.02 });
+    [-1.5, -1.2, -0.9, -0.6, -0.3, 0, 0.3].forEach((x, i) => e.box(0.22, 0.4 - (i % 3) * 0.05, 0.5, (['court', 'violet', 'mark', 'ink'] as Paint[])[i % 4], { parent: g, x, y: 0.56, r: 0.03 }));
+    for (const r of [-0.12, 0.12]) e.box(0.5, 0.04, 0.6, 'white', { parent: g, x: 1.5 + r * 2, y: 0.1, r: 0.01 });
+  },
   // Sân đang dựng, có cần cẩu.
   'du-an': (e, g) => {
     e.box(2.4, 0.08, 1.6, 'board', { parent: g, x: -0.6, r: 0.02 });

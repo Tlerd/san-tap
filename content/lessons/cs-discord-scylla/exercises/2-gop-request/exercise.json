@@ -1,0 +1,10 @@
+{
+  "title": "Tự viết bộ gộp request",
+  "kind": "go", "file": "coalesce.go", "lang": "go", "level": 3,
+  "prompt": "Viết `(*Group).Do(key string, fn func() (string, error)) (string, error)` chỉ bằng thư viện chuẩn:\n\n- Nhiều goroutine gọi cùng `key` **trong lúc** `fn` đang chạy: `fn` chạy đúng một lần, ai cũng nhận cùng kết quả và cùng lỗi.\n- Key khác nhau không chờ nhau.\n- Xong rồi thì quên: lần gọi sau chạy `fn` lại. Đây là gộp, không phải cache.\n- Giá trị zero `Group{}` phải dùng được ngay.",
+  "hints": [
+    "Cần `map[string]*call`, mỗi `call` có một `done chan struct{}`, `val` và `err`.",
+    "Khóa mutex chỉ để xem và sửa map. **Mở khóa trước** khi gọi `fn` hoặc chờ `done`.",
+    "Người đầu tiên: tạo call, mở khóa, chạy `fn`, gán kết quả, xóa key khỏi map, `close(c.done)`. Người sau: mở khóa rồi `<-c.done`."
+  ]
+}

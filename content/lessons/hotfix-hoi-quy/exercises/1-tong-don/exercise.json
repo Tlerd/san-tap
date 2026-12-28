@@ -1,0 +1,10 @@
+{
+  "title": "Vá các ca biên của tổng tiền đơn",
+  "kind": "go", "file": "order.go", "lang": "go", "level": 2,
+  "prompt": "`Total(items, voucher)` tính số tiền phải trả của một đơn, tính bằng đồng. Bản đang chạy đã trả tổng âm. Sửa theo các quyết định nghiệp vụ sau.\n\n- Không có món: trả `ErrEmpty`.\n- Số lượng `<= 0`, giá âm, hoặc `voucher` âm: trả `ErrInvalid`.\n- Giá `0` là hợp lệ (món tặng).\n- Hai dòng cùng `SKU` (mã món): trả `ErrDuplicate`.\n- `voucher` lớn hơn tiền hàng: phải trả `0`, không âm.\n\nKhi trả lỗi, số tiền trả về là `0`. Test dùng bảng ca, mỗi ca một dòng.",
+  "hints": [
+    "Kiểm hết đầu vào trước khi tính: `len(items) == 0`, rồi `voucher < 0`, rồi từng món.",
+    "Để phát hiện trùng, giữ `seen := map[string]bool{}` và kiểm `seen[it.SKU]` trước khi ghi.",
+    "Cuối hàm: `return max(sum-voucher, 0), nil`."
+  ]
+}

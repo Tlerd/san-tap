@@ -1,0 +1,10 @@
+{
+  "title": "Ghim phiên bản và biến đổi response ngược thời gian",
+  "kind": "go", "file": "version.go", "lang": "go", "level": 3,
+  "prompt": "`Gateway.Render(account, header, latest)` trả response đúng phiên bản.\n\n**Chọn phiên bản đích**\n\n- `header` khác rỗng: dùng nó cho riêng request này, không đổi ghim.\n- Ngược lại dùng bản đã ghim của `account`. Chưa ghim thì ghim vào `g.Latest`.\n\n**Biến đổi**\n\n- Áp `Down` của mọi `Change` có `Version` **sau** phiên bản đích, từ mới tới cũ.\n- `g.Changes` **không** chắc đã sắp xếp.\n- Không sửa `latest` và không đổi thứ tự `g.Changes`. Các hàm `Down` chỉ sửa field tầng trên.\n\nBài chạy tuần tự, không cần khóa. Phiên bản có dạng `YYYY-MM-DD`.",
+  "hints": [
+    "Sao chép bằng `maps.Clone(latest)` và `slices.Clone(g.Changes)`.",
+    "`slices.SortFunc(changes, func(a, b Change) int { return strings.Compare(b.Version, a.Version) })` xếp mới trước.",
+    "Chỉ ghi vào `g.pins` khi `header` rỗng và account chưa có. Áp `Down` khi `c.Version > target`."
+  ]
+}

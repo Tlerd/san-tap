@@ -1,0 +1,15 @@
+{
+  "summary": "Discord đổi từ MongoDB sang Cassandra rồi ScyllaDB: khóa phân vùng quyết định điểm nóng, và lớp gộp request che chắn database.",
+  "goals": [
+    "Sau bài này bạn thiết kế được khóa phân vùng theo kênh và khoảng thời gian, và tính được kích thước một phân vùng.",
+    "Bạn viết được vòng đọc lùi qua nhiều bucket mà không quét thừa.",
+    "Bạn viết được bộ gộp request để nhiều người đọc cùng lúc chỉ tốn một query.",
+    "Bạn nói được vì sao đa số app không nên đổi sang Cassandra hay ScyllaDB."
+  ],
+  "sources": [
+    { "title": "Discord (2017): How Discord Stores Billions of Messages", "url": "https://discord.com/blog/how-discord-stores-billions-of-messages", "kind": "docs" },
+    { "title": "Discord (2023): How Discord Stores Trillions of Messages", "url": "https://discord.com/blog/how-discord-stores-trillions-of-messages", "kind": "docs" },
+    { "title": "Go: package singleflight", "url": "https://pkg.go.dev/golang.org/x/sync/singleflight", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

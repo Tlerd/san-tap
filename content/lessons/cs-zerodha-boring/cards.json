@@ -1,0 +1,7 @@
+[
+  { "front": "**Thẻ đổi mới** (McKinley) là gì?", "back": "Ẩn dụ: mỗi công ty chỉ đủ sức dùng khoảng ba công nghệ lạ, mỗi cái tốn một thẻ." },
+  { "front": "`SKIP LOCKED` làm gì?", "back": "Bỏ qua dòng đang bị khóa thay vì chờ. Hợp với bảng kiểu hàng đợi, không hợp cho truy vấn thường." },
+  { "front": "Hàng đợi giữ khóa tới khi commit cho đảm bảo gì?", "back": "**At-least-once**: chết giữa chừng thì việc được làm lại, nên việc phải chịu được lặp." },
+  { "front": "Giá ẩn của một công cụ mới gồm gì?", "back": "Trực, sao lưu và khôi phục, theo dõi, học, và đường lui." },
+  { "front": "Zerodha có cấm đồ mới không?", "back": "Không. Họ dùng Flutter bản alpha, Typst và thư viện tự viết khi có bài toán cụ thể và đội đủ sức." }
+]

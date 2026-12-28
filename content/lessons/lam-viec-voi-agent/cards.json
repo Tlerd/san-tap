@@ -1,0 +1,8 @@
+[
+  { "front": "**Context window** là gì, và thứ gì chiếm chỗ trong đó?", "back": "Lượng chữ model thấy trong một lần: lời dặn, file ngữ cảnh, file đã đọc, output lệnh, lịch sử chat." },
+  { "front": "Vì sao quy tắc trong `CLAUDE.md` chưa đủ để chặn một việc nguy hiểm?", "back": "Nó chỉ là ngữ cảnh. Việc bắt buộc chặn thì dùng quyền hạn, hook hoặc test." },
+  { "front": "Khác nhau giữa **spec** và **tiêu chí nghiệm thu**?", "back": "Spec mô tả cần làm gì. Tiêu chí là các câu trong đó trả lời được đúng hay sai." },
+  { "front": "**Skill** khác **subagent** ở đâu?", "back": "Skill là bản hướng dẫn được nạp khi cần. Subagent là agent phụ có context riêng và trả về tóm tắt." },
+  { "front": "Test IDOR tối thiểu cần những ca nào?", "back": "Chủ đơn xem được; người chưa đăng nhập bị từ chối; người khác bị từ chối và không lộ dữ liệu." },
+  { "front": "Diff đổi model dữ liệu nhưng không có migration. Hỏi gì?", "back": "Ở production ai thêm thay đổi này, bằng bước nào?" }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Nạp feature file: từ chối bản xấu, giữ bản tốt gần nhất",
+  "kind": "go", "file": "loader.go", "lang": "go", "level": 2,
+  "prompt": "Mô hình chấm bot của app đặt sân đọc một file, mỗi dòng là tên một feature. File được sinh lại định kỳ, nên có ngày nó xấu.\n\nSửa `Load(r io.Reader) error` sao cho:\n\n- File dài hơn `maxBytes` byte: trả `ErrTooBig`. **Không đọc hết** file khổng lồ vào bộ nhớ.\n- Nhiều hơn `maxFeatures` feature: trả `ErrTooMany`.\n- Một tên xuất hiện hai lần: trả `ErrDuplicate`.\n- Không có feature nào: trả `ErrEmpty`.\n- Dòng trống được bỏ qua.\n- Bất kỳ lỗi nào, kể cả lỗi đọc: `Features()` vẫn trả bản tốt trước đó.\n\nGiữ nguyên chữ ký của `NewStore`, `Load`, `Features`. Đúng bằng trần thì được.",
+  "hints": [
+    "`io.LimitReader(r, int64(s.maxBytes)+1)` đọc tối đa trần cộng một byte. Dư một byte nghĩa là quá cỡ.",
+    "Dựng danh sách mới trong một biến riêng. Chỉ gán vào `s.features` ở dòng cuối, sau khi mọi kiểm tra đã qua.",
+    "Phát hiện trùng bằng `seen := map[string]bool{}`. Trần số feature kiểm tra sau khi đã gom đủ, hoặc ngay khi vượt."
+  ]
+}

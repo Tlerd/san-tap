@@ -1,0 +1,7 @@
+[
+  { "front": "Blog WhatsApp 2012 báo cáo bao nhiêu kết nối trên một server?", "back": "Hơn **2 triệu** kết nối TCP (FreeBSD, Erlang, 24 CPU logic)." },
+  { "front": "Số kỹ sư và người dùng hằng tháng của WhatsApp, tháng 02/2014?", "back": "32 kỹ sư (Sequoia), hơn 450 triệu người dùng hằng tháng (blog WhatsApp)." },
+  { "front": "Hộp thư không trần có rủi ro gì?", "back": "Bên nhận chậm thì hàng cứ dài và ăn bộ nhớ." },
+  { "front": "Gửi không chờ vào channel trong Go viết thế nào?", "back": "`select` với một `case ch <- v` và một `default`." },
+  { "front": "Công thức ước số máy?", "back": "Đỉnh / (sức đo được × tỉ lệ dùng), làm tròn lên, cộng máy dự phòng." }
+]

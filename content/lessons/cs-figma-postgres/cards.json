@@ -1,0 +1,7 @@
+[
+  { "front": "Các nấc Figma đi trước khi chia ngang?", "back": "Máy to hơn, read replica, PgBouncer, database mới cho tính năng mới, rồi tách dọc nhóm bảng." },
+  { "front": "Hai tiêu chí chọn nhóm bảng để tách dọc?", "back": "**Tác động** lên tải và **độ tách rời** (ít JOIN, ít transaction chung)." },
+  { "front": "Colo là gì?", "back": "Nhóm bảng cùng shard key và cách chia, nên còn JOIN và transaction trong một giá trị khóa." },
+  { "front": "Vì sao shard logic trước, vật lý sau?", "back": "Thử được định tuyến khi dữ liệu còn một chỗ, và lùi lại rất nhanh." },
+  { "front": "Vì sao Figma giữ Postgres?", "back": "Thời hạn gấp, rủi ro di trú, chuyên môn sẵn có, mô hình quan hệ phức tạp." }
+]

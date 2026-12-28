@@ -1,0 +1,10 @@
+{
+  "title": "Ba luật burn rate: gọi người trực, mở ticket, hay im",
+  "kind": "go", "file": "alert.go", "lang": "go", "level": 3,
+  "prompt": "`history` là số liệu từng phút, **phần tử cuối là phút mới nhất**. `Decide(history, slo)` trả `\"page\"`, `\"ticket\"` hoặc `\"\"`.\n\n| Kết quả | Cửa sổ dài | Cửa sổ ngắn | Burn rate từ |\n|---|---|---|---|\n| `page` | 60 phút | 5 phút | 14.4 |\n| `page` | 360 phút | 30 phút | 6 |\n| `ticket` | 4320 phút (3 ngày) | 360 phút | 1 |\n\nMột luật chỉ đúng khi **cả hai** cửa sổ đạt ngưỡng. Có luật `page` nào đúng thì trả `page`. Lịch sử ngắn hơn cửa sổ thì dùng phần đang có. Cửa sổ không có request thì burn rate là 0.",
+  "hints": [
+    "Viết `burn(minutes, slo)`: cộng tổng `Bad` và `Total` của cả cửa sổ rồi mới chia cho `1 - slo`.",
+    "Đặt ba luật vào một slice `{long, short int; limit float64; result string}`, hai luật `page` đứng trước.",
+    "Duyệt slice, trả `result` của luật đầu tiên có `burn(last(long)) >= limit && burn(last(short)) >= limit`."
+  ]
+}

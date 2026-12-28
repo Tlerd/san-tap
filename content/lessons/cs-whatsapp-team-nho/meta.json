@@ -1,0 +1,19 @@
+{
+  "summary": "Một đội kỹ sư nhỏ giữ hàng trăm triệu người dùng bằng Erlang, ít bộ phận và một sản phẩm tập trung: con số thật, đánh đổi, và phần nào Go không chép được.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao một kết nối đang chờ có thể rất rẻ, và cái gì mới đắt.",
+    "Bạn viết được hộp thư có giới hạn cho mỗi kết nối, không làm người gửi bị kẹt.",
+    "Bạn ước được số server cần, có chừa dư và máy dự phòng."
+  ],
+  "sources": [
+    { "title": "WhatsApp Blog: 1 million is so 2011 (2012)", "url": "https://blog.whatsapp.com/1-million-is-so-2011", "kind": "docs" },
+    { "title": "Rick Reed: Scaling to Millions of Simultaneous Connections (Erlang Factory SF, 2012)", "url": "https://www.erlang-factory.com/upload/presentations/558/efsf2012-whatsapp-scaling.pdf", "kind": "docs" },
+    { "title": "Rick Reed: That's 'Billion' with a 'B' (Erlang Factory SF, 2014)", "url": "https://www.erlang-factory.com/static/upload/media/1394350183453526efsf2014whatsappscaling.pdf", "kind": "docs" },
+    { "title": "WhatsApp Blog: Facebook (2014)", "url": "https://blog.whatsapp.com/facebook?lang=en", "kind": "docs" },
+    { "title": "Sequoia: Four Numbers That Explain Why Facebook Acquired WhatsApp (2014)", "url": "https://sequoiacap.com/article/four-numbers-that-explain", "kind": "docs" },
+    { "title": "Erlang Efficiency Guide: Processes", "url": "https://www.erlang.org/doc/system/eff_guide_processes.html", "kind": "docs" },
+    { "title": "Erlang Reference Manual: Processes", "url": "https://www.erlang.org/doc/system/ref_man_processes.html", "kind": "docs" },
+    { "title": "Go FAQ: Why goroutines instead of threads?", "url": "https://go.dev/doc/faq#goroutines", "kind": "docs" },
+    { "title": "lobby-events.service.ts", "url": "apps/api/src/modules/matches/lobby-events.service.ts", "kind": "monsport" }
+  ]
+}

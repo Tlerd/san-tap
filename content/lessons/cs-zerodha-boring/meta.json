@@ -1,0 +1,18 @@
+{
+  "summary": "Zerodha giữ đội nhỏ, tự vận hành và ưu tiên thứ đã hiểu rõ; cùng ý tưởng thẻ đổi mới của Dan McKinley: khi nào thêm công cụ mới là đáng.",
+  "goals": [
+    "Sau bài này bạn tính được giá thật của một công cụ mới: trực, học, sao lưu, nâng cấp.",
+    "Bạn viết được ngữ nghĩa hàng đợi kiểu SKIP LOCKED để hai worker không nhận cùng một việc.",
+    "Bạn có một danh sách câu hỏi để quyết có thêm công nghệ hay không, và biết khi nào đồ cũ không đủ."
+  ],
+  "sources": [
+    { "title": "Zerodha Tech: Hello, World! (2020)", "url": "https://zerodha.tech/blog/hello-world/", "kind": "docs" },
+    { "title": "Zerodha Tech: Scaling with common sense (2020)", "url": "https://zerodha.tech/blog/scaling-with-common-sense/", "kind": "docs" },
+    { "title": "Zerodha Tech: Working with PostgreSQL (2021)", "url": "https://zerodha.tech/blog/working-with-postgresql/", "kind": "docs" },
+    { "title": "Zerodha Tech: Being future ready (2021)", "url": "https://zerodha.tech/blog/being-future-ready-with-common-sense/", "kind": "docs" },
+    { "title": "Zerodha Tech: 1.5+ million PDFs in 25 minutes (2024)", "url": "https://zerodha.tech/blog/1-5-million-pdfs-in-25-minutes/", "kind": "docs" },
+    { "title": "Dan McKinley: Choose Boring Technology (2015)", "url": "https://mcfunley.com/choose-boring-technology", "kind": "docs" },
+    { "title": "PostgreSQL: SELECT, The Locking Clause", "url": "https://www.postgresql.org/docs/current/sql-select.html", "kind": "docs" },
+    { "title": "ADR 0004: sự kiện phòng chờ qua PostgreSQL NOTIFY", "url": "docs/en/adr/2026/10/2026-10-18-0004-su-kien-phong-cho-qua-postgres-notify.md", "kind": "monsport" }
+  ]
+}

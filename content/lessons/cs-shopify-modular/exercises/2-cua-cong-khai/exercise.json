@@ -1,0 +1,10 @@
+{
+  "title": "Cửa công khai và danh sách nợ chỉ được ngắn đi",
+  "kind": "go", "file": "ratchet.go", "lang": "go", "level": 2,
+  "prompt": "Code cũ đã có vi phạm. Bạn muốn CI đỏ khi có vi phạm **mới**, và nhắc xóa dòng nợ đã trả.\n\nLuật cửa công khai: module khác chỉ được import đường dẫn gốc (`payment`) hoặc đường dẫn nằm trong `public` (`payment/public`, `payment/public/money`). Trong cùng module thì import gì cũng được.\n\nViết `Ratchet(todo, imports)`:\n\n- `todo` là danh sách import vi phạm đã được ghi nợ.\n- `fresh`: các import phạm luật cửa mà **không** có trong `todo`, theo thứ tự của `imports`.\n- `stale`: các dòng trong `todo` không còn là vi phạm đang tồn tại, theo thứ tự của `todo`.\n\nBài này chỉ xét luật cửa, không xét phụ thuộc đã khai.",
+  "hints": [
+    "Tách bài làm hai: một hàm `private(imp) bool`, rồi so hai danh sách.",
+    "Sau module đích là phần còn lại của đường dẫn. Hợp lệ khi phần đó rỗng, bằng `public`, hoặc bắt đầu bằng `public/`.",
+    "Gom các vi phạm đang tồn tại vào `map[Import]bool`. `stale` là dòng `todo` không có trong map đó, kể cả khi import vẫn còn nhưng đã hợp lệ."
+  ]
+}

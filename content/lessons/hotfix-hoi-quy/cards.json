@@ -1,0 +1,8 @@
+[
+  { "front": "Rollback và `git revert` khác nhau thế nào?", "back": "Rollback đổi bản đang phục vụ. Revert tạo commit mới đảo ngược thay đổi trong repo." },
+  { "front": "Nhánh hotfix tách từ đâu, và vì sao?", "back": "Từ tag đang chạy, để bản mới chỉ khác đúng bản sửa." },
+  { "front": "Hotfix xong khi nào?", "back": "Khi đã phát hành, có regression test, và đã nằm trong `main`." },
+  { "front": "Gỡ conflict giữa hotfix và `main` thế nào?", "back": "Giữ cả hai ý định, rồi chạy test trước khi kết thúc merge." },
+  { "front": "Dấu hiệu của memory leak?", "back": "Bộ nhớ sau dọn rác tăng dần, khởi động lại thì khỏe, rồi lặp lại." },
+  { "front": "Vì sao đo trước khi tối ưu?", "back": "Tăng tốc một phần nhỏ gần như không đổi tổng thời gian." }
+]

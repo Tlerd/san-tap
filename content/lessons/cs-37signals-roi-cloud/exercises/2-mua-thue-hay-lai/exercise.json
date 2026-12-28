@@ -1,0 +1,10 @@
+{
+  "title": "Mua bao nhiêu máy, thuê phần còn lại",
+  "kind": "go", "file": "mix.go", "lang": "go", "level": 3,
+  "prompt": "`load[h]` là số máy app cần ở giờ `h` của một ngày. Một tháng là 30 ngày giống nhau. Bạn được chọn số máy **nền** `n` để sở hữu (từ 0 tới đỉnh tải).\n\nTiền một tháng của lựa chọn `n` (số ví dụ, đơn vị nghìn đồng):\n\n- Nếu `n > 0`: có `n + Spare` máy riêng, mỗi máy `PerServer` (khấu hao, chỗ đặt, điện), cộng `OpsMonthly` tiền công vận hành một lần.\n- Nếu `n == 0`: không tốn gì cho máy riêng, không máy dự phòng, không công vận hành.\n- Mỗi giờ, phần tải vượt `n` được **thuê**: `(load[h] - n)` máy × `CloudHour`, nhân 30 ngày.\n\nViết `Best(load []int, p Price) (n int, cost int)`: số máy nền rẻ nhất và tiền của nó. Bằng tiền thì lấy `n` **nhỏ hơn**. `n == 0` nghĩa là ở hẳn cloud; `n` bằng đỉnh nghĩa là rời hẳn cloud.",
+  "hints": [
+    "Viết `monthly(load, p, n) int` trước, rồi thử mọi `n` từ 0 tới `slices.Max(load)`.",
+    "Phần thuê: cộng `max(0, x-n)` qua mọi giờ, rồi nhân `CloudHour * 30`. Phần máy riêng chỉ cộng khi `n > 0`.",
+    "Bắt đầu với `n = 0`, chỉ đổi khi `cost < bestCost`."
+  ]
+}

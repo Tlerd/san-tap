@@ -1,0 +1,10 @@
+{
+  "title": "Bắt import chưa khai báo giữa các module",
+  "kind": "go", "file": "boundary.go", "lang": "go", "level": 1,
+  "prompt": "Viết `Check(deps, imports)`, một Packwerk thu nhỏ cho app đặt sân.\n\n- `deps` ghi mỗi module được dùng những module nào.\n- Mỗi `Import` có `From` và `To` là đường dẫn, ví dụ `match/service`. Module là đoạn đầu tiên.\n- Trả về các import **vi phạm**, giữ nguyên thứ tự đầu vào.\n- Trong cùng module thì luôn hợp lệ.\n- Chỉ phụ thuộc **trực tiếp** mới hợp lệ: A dùng B, B dùng C không cho A dùng C.\n\nVí dụ: với `match: [booking]`, `booking: [payment]`, import từ `match` tới `payment` là vi phạm.",
+  "hints": [
+    "Lấy tên module bằng `strings.Cut(path, \"/\")`. Đừng so tiền tố chuỗi.",
+    "Với mỗi import: bỏ qua nếu cùng module, rồi tìm module đích trong `deps[from]`. Không đi tiếp sang phụ thuộc của phụ thuộc.",
+    "`slices.Contains(deps[from], to)` trả lời đúng câu hỏi. Nếu false thì `append` import đó vào kết quả."
+  ]
+}

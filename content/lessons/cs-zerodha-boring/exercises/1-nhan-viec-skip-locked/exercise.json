@@ -1,0 +1,10 @@
+{
+  "title": "Giành việc kiểu SKIP LOCKED",
+  "kind": "go", "file": "queue.go", "lang": "go", "level": 2,
+  "prompt": "Mô phỏng trong bộ nhớ cách `FOR UPDATE SKIP LOCKED` phát việc cho nhiều worker.\n\n- `New(ids...)` tạo hàng đợi, thứ tự `ids` là thứ tự cũ tới mới.\n- `Claim(worker)` giành việc **cũ nhất chưa ai giữ** và trả `(id, true)`. Không còn việc thì trả `(0, false)`. Không bao giờ chờ việc đang bị giữ.\n- `Commit(worker, id)` đánh dấu xong, việc biến mất.\n- `Rollback(worker, id)` nhả việc, nó trở lại **đúng vị trí cũ**.\n- `Commit` và `Rollback` trả `false` và không đổi gì nếu `worker` không giữ việc đó.\n\nNhiều goroutine gọi cùng lúc.",
+  "hints": [
+    "Đừng lấy việc ra khỏi danh sách khi `Claim`. Chỉ ghi ai đang giữ nó, như một khóa dòng.",
+    "Giữ `order []int` và `owner map[int]string`. Một mutex bảo vệ cả việc tìm lẫn việc ghi owner.",
+    "`Claim`: khóa mutex, duyệt `order`, gặp id chưa có trong `owner` thì ghi và trả về. `Commit` kiểm `owner[id] == worker`, rồi xóa khỏi cả hai."
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Ước số server cho phòng chờ",
+  "kind": "go", "file": "capacity.go", "lang": "go", "level": 2,
+  "prompt": "Viết `Servers(peak, one, pct, spare)` trả số máy cần.\n\n- `peak` là tải đỉnh: `Conns` (kết nối đồng thời) và `Msgs` (tin mỗi giây).\n- `one` là sức **đo được** của một máy, cùng hai đơn vị.\n- `pct` là phần trăm sức bạn chấp nhận dùng, ví dụ `60`.\n- `spare` là số máy dự phòng cộng thêm.\n\nMột máy làm cả hai việc trên, và hai giới hạn được xét riêng: số máy phải đủ cho **cả** kết nối lẫn tin. Làm tròn lên. Mọi đầu vào đều dương, `spare` có thể bằng 0.",
+  "hints": [
+    "Viết hàm phụ `need(peak, per, pct)` cho một loại tải, gọi hai lần.",
+    "Sức dùng được là `per * pct / 100`. Làm tròn lên bằng `(peak + usable - 1) / usable`.",
+    "Lấy `max` của hai kết quả rồi mới cộng `spare`. Cộng hai kết quả lại là thừa máy."
+  ]
+}

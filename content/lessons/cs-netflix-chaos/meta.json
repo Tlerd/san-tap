@@ -1,0 +1,15 @@
+{
+  "summary": "Netflix cố ý tắt máy trên production để buộc hệ thống phải chịu được hỏng. Bạn học cách làm thí nghiệm ấy cho an toàn, và khi nào chưa nên làm.",
+  "goals": [
+    "Sau bài này bạn viết được một thí nghiệm chaos: trạng thái ổn định, giả thuyết, lỗi đưa vào, nhóm đối chứng.",
+    "Bạn viết được lớp tiêm lỗi có seed, có công tắc tắt và chỉ chạm một nhóm người dùng nhỏ.",
+    "Bạn biết những điều kiện phải có trước khi phá thứ gì trên production."
+  ],
+  "sources": [
+    { "title": "Principles of Chaos Engineering (cập nhật 3/2019)", "url": "https://principlesofchaos.org/", "kind": "docs" },
+    { "title": "Netflix/chaosmonkey (README)", "url": "https://github.com/Netflix/chaosmonkey", "kind": "docs" },
+    { "title": "Chaos Monkey: định dạng file cấu hình", "url": "https://netflix.github.io/chaosmonkey/Configuration-file-format/", "kind": "docs" },
+    { "title": "Netflix/SimianArmy wiki: The Chaos Monkey Army (kho đã lưu trữ 3/2021)", "url": "https://github.com/Netflix/SimianArmy/wiki/The-Chaos-Monkey-Army", "kind": "docs" },
+    { "title": "booking-sync.test.ts", "url": "apps/api/src/modules/bookings/booking-sync.test.ts", "kind": "monsport" }
+  ]
+}

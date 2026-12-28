@@ -1,0 +1,10 @@
+{
+  "title": "Hộp thư có trần cho mỗi kết nối",
+  "kind": "go", "file": "mailbox.go", "lang": "go", "level": 2,
+  "prompt": "Mỗi kết nối phòng chờ cần một hộp thư. Người phát không được kẹt vì một điện thoại chậm.\n\nViết kiểu `Mailbox`:\n\n- `NewMailbox(size)` tạo hộp chứa tối đa `size` tin.\n- `Send(msg)` không bao giờ chờ. Trả `ErrFull` khi đầy, `ErrClosed` khi đã đóng, `nil` khi đã nhận.\n- `Messages()` trả channel để goroutine ghi đọc ra, theo đúng thứ tự gửi.\n- `Close()` đóng hộp. Gọi hai lần không được panic. Tin đã nhận trước đó vẫn đọc được.\n\n`Send` và `Close` được gọi từ nhiều goroutine cùng lúc.",
+  "hints": [
+    "Channel có đệm là đủ làm hàng đợi. `select` với `default` cho bạn gửi không chờ.",
+    "Gửi vào channel đã đóng sẽ panic. Cần một cờ `closed` và một mutex.",
+    "Trong cùng một lần giữ khóa: kiểm `closed`, rồi gửi bằng `select`. `Close` cũng giữ khóa đó, chỉ đóng nếu chưa đóng."
+  ]
+}

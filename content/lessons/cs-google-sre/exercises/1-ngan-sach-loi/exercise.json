@@ -1,0 +1,10 @@
+{
+  "title": "Chính sách error budget: còn bao nhiêu và được phát hành gì",
+  "kind": "go", "file": "policy.go", "lang": "go", "level": 2,
+  "prompt": "`days` là số liệu theo ngày, **phần tử cuối là hôm nay**. Chính sách tính trên **28 ngày** gần nhất.\n\n- `BudgetLeft(days, slo)`: `1 - tổng Bad / (tổng Total × (1 - slo))`. Không có request thì `1`. Được phép âm.\n- `CanRelease(days, slo, change)`: `change` là `\"p0\"` hoặc `\"security\"` thì luôn `true`. Loại khác chỉ `true` khi budget chưa bị vượt (`BudgetLeft >= 0`).\n- `NeedsPostmortem(days, slo, incidentBad)`: `true` khi riêng sự cố đó làm hỏng **hơn 20%** budget của 28 ngày.",
+  "hints": [
+    "Lấy 28 ngày cuối: `days[max(0, len(days)-28):]`.",
+    "Cộng tổng trước rồi mới chia. Budget tính bằng lượt là `float64(total) * (1 - slo)`.",
+    "`NeedsPostmortem`: `float64(incidentBad) > 0.2 * budget`."
+  ]
+}

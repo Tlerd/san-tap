@@ -1,0 +1,7 @@
+[
+  { "front": "Stripe API v1 lưu gì theo idempotency key?", "back": "Status code và body của lần đầu đã chạy endpoint, kể cả `500`." },
+  { "front": "Khi nào kết quả **không** được lưu vào key?", "back": "Khi endpoint chưa chạy: tham số sai, giới hạn tốc độ, hoặc đụng request cùng key đang chạy." },
+  { "front": "Stripe giữ idempotency key của v1 bao lâu?", "back": "Ít nhất 24 giờ, sau đó có thể xóa. Dùng lại key đã xóa là request mới." },
+  { "front": "*Version pinning* của Stripe là gì?", "back": "Tài khoản được ghim phiên bản ở lần gọi đầu. Header `Stripe-Version` ghi đè cho một request." },
+  { "front": "Response cho client cũ được tạo thế nào?", "back": "Tạo dạng mới nhất rồi áp các hàm biến đổi ngược thời gian tới phiên bản đã ghim." }
+]

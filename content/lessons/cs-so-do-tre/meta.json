@@ -1,0 +1,14 @@
+{
+  "summary": "Những con số độ trễ của Jeff Dean và Peter Norvig: nhớ bậc độ lớn, đếm số vòng đi-về, rồi mới chọn thiết kế.",
+  "goals": [
+    "Sau bài này bạn xếp được RAM, SSD, mạng nội bộ và mạng xuyên lục địa theo bậc độ lớn.",
+    "Bạn cộng được thời gian một request từ danh sách thao tác và chỉ ra phần trội nhất.",
+    "Bạn so được hai thiết kế bằng số vòng đi-về nối tiếp, và biết khi nào phải đo thật."
+  ],
+  "sources": [
+    { "title": "Jeff Dean: Designs, Lessons and Advice from Building Large Distributed Systems (LADIS 2009)", "url": "https://research.cs.cornell.edu/ladis2009/talks/dean-keynote-ladis2009.pdf", "kind": "paper" },
+    { "title": "Peter Norvig: Teach Yourself Programming in Ten Years", "url": "https://norvig.com/21-days.html", "kind": "docs" },
+    { "title": "Colin Scott: Latency Numbers Every Programmer Should Know (bảng tương tác)", "url": "https://colin-scott.github.io/personal_website/research/interactive_latency.html", "kind": "docs" },
+    { "title": "availability_service.rs của MONSPORT", "url": "apps/api-rs/src/modules/venues/availability_service.rs", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Shopify chọn **modular monolith** thay vì microservices để tránh giá gì?", "back": "Nhiều pipeline và hạ tầng, dữ liệu phân tán, độ trễ và lỗi mạng, phối hợp deploy khi refactor." },
+  { "front": "Packwerk kiểm tra gì?", "back": "Tham chiếu hằng số Ruby (phân tích tĩnh) so với phụ thuộc đã khai giữa các package." },
+  { "front": "`package_todo.yml` dùng để làm gì?", "back": "Ghi vi phạm **đã có** để tạm cho qua. Nó để trả dần, không để thêm." },
+  { "front": "Vì sao Packwerk 3.0 bỏ kiểm tra riêng tư?", "back": "Nó đẩy người ta lo thiết kế API thay vì làm sạch **đồ thị phụ thuộc**." },
+  { "front": "Ranh giới module che được loại thay đổi nào, không che loại nào?", "back": "Che được đổi bên trong. Không che được đổi **hợp đồng**." }
+]

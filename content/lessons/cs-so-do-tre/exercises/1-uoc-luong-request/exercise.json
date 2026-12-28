@@ -1,0 +1,10 @@
+{
+  "title": "Ước lượng một request từ danh sách thao tác",
+  "kind": "go", "file": "estimate.go", "lang": "go", "level": 2,
+  "prompt": "Bảng `cost` trong file cho thời gian của **một** lần mỗi loại thao tác (số ví dụ theo bậc độ lớn).\n\nMột request là danh sách `Op`, các dòng chạy **nối tiếp nhau**. Trong một dòng:\n\n- `Parallel == false`: `Count` lần chạy lần lượt.\n- `Parallel == true`: `Count` lần gửi cùng lúc, nên cả dòng tốn bằng **một** lần. `Count == 0` thì không tốn gì.\n\nViết `Estimate(ops)` trả tổng thời gian và **loại** tốn nhiều thời gian nhất (cộng mọi dòng cùng loại). Bằng nhau thì lấy tên đứng trước theo bảng chữ cái. Danh sách không tốn gì thì loại là `\"\"`. Gặp loại không có trong `cost` thì trả lỗi.",
+  "hints": [
+    "Duyệt từng `Op`, tra `cost[op.Kind]` theo dạng `v, ok :=`. Không `ok` thì trả `fmt.Errorf`.",
+    "Số lần tính tiền: `n := op.Count`, rồi nếu `Parallel` thì `n = min(n, 1)`.",
+    "Cộng dồn vào `map[string]time.Duration`. Duyệt `slices.Sorted(maps.Keys(by))` và chỉ đổi khi **lớn hơn** hẳn."
+  ]
+}

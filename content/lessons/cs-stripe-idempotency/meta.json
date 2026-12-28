@@ -1,0 +1,16 @@
+{
+  "summary": "Hai quyết định của Stripe giúp client không vỡ: trả lại đúng kết quả cũ khi gửi lại, và ghim phiên bản API cho từng tài khoản.",
+  "goals": [
+    "Sau bài này bạn nói được Stripe lưu gì theo idempotency key, không lưu gì, và giữ bao lâu.",
+    "Bạn viết được lớp idempotency theo đúng các quy tắc ấy.",
+    "Bạn viết được chuỗi biến đổi đưa response mới nhất về đúng phiên bản mà client đã ghim."
+  ],
+  "sources": [
+    { "title": "Stripe API: Idempotent requests", "url": "https://docs.stripe.com/api/idempotent_requests", "kind": "docs" },
+    { "title": "Stripe: Advanced error handling", "url": "https://docs.stripe.com/error-low-level", "kind": "docs" },
+    { "title": "Stripe Blog: Designing robust and predictable APIs with idempotency (2017)", "url": "https://stripe.com/blog/idempotency", "kind": "docs" },
+    { "title": "Stripe Blog: APIs as infrastructure, future-proofing Stripe with versioning (2017)", "url": "https://stripe.com/blog/api-versioning", "kind": "docs" },
+    { "title": "Stripe API: Versioning", "url": "https://docs.stripe.com/api/versioning", "kind": "docs" },
+    { "title": "setup-app.ts", "url": "apps/api/src/setup-app.ts", "kind": "monsport" }
+  ]
+}

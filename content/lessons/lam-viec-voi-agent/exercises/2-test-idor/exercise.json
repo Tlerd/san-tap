@@ -1,0 +1,10 @@
+{
+  "title": "Viết phép kiểm chứng minh đơn hàng không bị lộ",
+  "kind": "go", "file": "idor.go", "lang": "go", "level": 3,
+  "prompt": "Agent nói \"đã xử lý IDOR\". Bạn viết `CheckOrderAccess(h)` để tự chứng minh. Hàm gọi handler `h` và trả tên các luật bị vi phạm, **sắp theo bảng chữ cái**.\n\nHandler phục vụ `GET /orders/1`. Đơn 1 là của `an`, nội dung có chuỗi `Secret`. Để bài gọn, header `X-User` đóng vai phiên đăng nhập: không có header nghĩa là chưa đăng nhập. App thật **không** được tin header do client gửi.\n\n- `chu-don`: `an` phải nhận 200 và nội dung có `Secret`.\n- `an-danh`: chưa đăng nhập phải nhận 401, 403 hoặc 404.\n- `nguoi-khac`: `binh` phải nhận 403 hoặc 404.\n\nVới `an-danh` và `nguoi-khac`, nội dung trả về có `Secret` cũng là vi phạm, dù mã trạng thái đúng. Mã 500 không phải là từ chối.\n\nHandler đúng cho kết quả rỗng. Phép kiểm sẽ được thử trên nhiều handler hỏng theo nhiều kiểu.\n\nĐọc Go: `httptest.NewRequest`, `httptest.NewRecorder`, `h.ServeHTTP(rec, req)`, rồi xem `rec.Code` và `rec.Body.String()`.",
+  "hints": [
+    "Viết một hàm phụ `get(h, user)` tạo request, chỉ đặt header khi `user` khác rỗng, và trả mã cùng nội dung.",
+    "Ba lần gọi: `an`, rỗng, `binh`. Đừng quên lần gọi của chủ đơn: handler từ chối tất cả cũng là hỏng.",
+    "Vi phạm khi từ chối: `(code != 403 && code != 404) || strings.Contains(body, Secret)`. Riêng khách lạ cho thêm 401."
+  ]
+}

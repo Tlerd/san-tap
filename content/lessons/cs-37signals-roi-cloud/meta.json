@@ -1,0 +1,19 @@
+{
+  "summary": "37signals rời AWS để tự sở hữu máy: số họ công bố, cái họ phải gánh thêm, và cách tính xem bạn có giống họ không.",
+  "goals": [
+    "Sau bài này bạn kể được 37signals đã bỏ gì, giữ gì và công bố tiết kiệm bao nhiêu, kèm năm của từng con số.",
+    "Bạn tính được tháng hoàn vốn và chi phí hằng tháng khi máy phải đủ cho giờ cao điểm.",
+    "Bạn chỉ ra được khi nào không nên bắt chước họ, kể cả với app đặt sân."
+  ],
+  "sources": [
+    { "title": "DHH: Why we're leaving the cloud (19/10/2022)", "url": "https://world.hey.com/dhh/why-we-re-leaving-the-cloud-654b47e0", "kind": "docs" },
+    { "title": "DHH: We have left the cloud (23/06/2023)", "url": "https://world.hey.com/dhh/we-have-left-the-cloud-251760fb", "kind": "docs" },
+    { "title": "DHH: The Big Cloud Exit FAQ (19/12/2023)", "url": "https://world.hey.com/dhh/the-big-cloud-exit-faq-20274010", "kind": "docs" },
+    { "title": "DHH: Our cloud-exit savings will now top ten million over five years (17/10/2024)", "url": "https://world.hey.com/dhh/our-cloud-exit-savings-will-now-top-ten-million-over-five-years-c7d9b5bd", "kind": "docs" },
+    { "title": "DHH: It's five grand a day to miss our S3 exit (26/03/2025)", "url": "https://world.hey.com/dhh/it-s-five-grand-a-day-to-miss-our-s3-exit-b8293563", "kind": "docs" },
+    { "title": "37signals Dev: Moving mountains of data off S3 (08/01/2026)", "url": "https://dev.37signals.com/moving-mountains-of-data-off-s3/", "kind": "docs" },
+    { "title": "basecamp/kamal", "url": "https://github.com/basecamp/kamal", "kind": "docs" },
+    { "title": "Kamal: Proxy configuration", "url": "https://kamal-deploy.org/docs/configuration/proxy/", "kind": "docs" },
+    { "title": "Dockerfile của MONSPORT", "url": "Dockerfile", "kind": "monsport" }
+  ]
+}

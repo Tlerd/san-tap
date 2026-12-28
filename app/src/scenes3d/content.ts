@@ -33,6 +33,7 @@ export const TEXTS: SceneText[] = [
       { id: 'du-lieu-phan-tan', name: 'Dữ liệu trên nhiều máy', label: 'Dữ liệu phân tán', does: 'Nhiều bản sao nối với nhau, cùng đồng ý về một sự thật.', fact: 'Với 5 node, Raft cần 3 phiếu để bầu leader.' },
       { id: 'tu-duy-he-thong', name: 'Tư duy hệ thống và thiết kế', label: 'Tư duy hệ thống', does: 'Nhìn các vòng phản hồi và ranh giới, rồi mới vẽ thiết kế.', fact: 'Định luật Little: số việc đang chờ và làm bằng tốc độ đến nhân thời gian ở lại, tính trung bình.' },
       { id: 'ai-ung-dung', name: 'AI trong sản phẩm và trong nghề', label: 'AI', does: 'Gọi model như một dịch vụ không chắc chắn: kiểm đầu ra và giới hạn quyền.', fact: 'Cùng một câu hỏi, model có thể trả lời khác nhau.' },
+      { id: 'case-study', name: 'Học từ case study thật', label: 'Case study', does: 'Đọc quyết định thật của các công ty: vấn đề, lựa chọn, đánh đổi.', fact: 'Bài học hay nhất thường nằm trong postmortem, không nằm trong thông cáo báo chí.' },
       { id: 'du-an', name: 'Dự án tổng hợp', label: 'Dự án', does: 'Ghép mọi tầng dưới thành một tính năng chạy thật.', fact: 'Bản sao lưu chưa khôi phục thử thì chưa biết có dùng được không.' },
     ],
   },

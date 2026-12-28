@@ -1,0 +1,10 @@
+{
+  "title": "Soát đề bài trước khi giao cho agent",
+  "kind": "go", "file": "brief.go", "lang": "go", "level": 2,
+  "prompt": "Một đề bài có danh sách tính năng và tiêu chí nghiệm thu. Viết `Lint(features, criteria)` trả các cảnh báo, **sắp theo bảng chữ cái**.\n\n- `mo-ho:<id>`: tiêu chí không kiểm được. Đó là khi `When` hoặc `Want` rỗng (kể cả chỉ có khoảng trắng), hoặc `Want` chứa `hoạt động tốt`, `chạy đúng` hay `hợp lý` (không phân biệt hoa thường).\n- `la:<id>`: tiêu chí nhắc tới tính năng không có trong `features`.\n- `thieu:<tên>`: tính năng không có tiêu chí **kiểm được** nào.\n- `tu-choi:<tên>`: tính năng `Private` đã có tiêu chí kiểm được, nhưng chưa có tiêu chí kiểm được nào với `Denied: true`.\n\nTiêu chí mơ hồ không được tính cho `thieu` và `tu-choi`. Một tiêu chí có thể vừa mơ hồ vừa lạc.\n\nĐọc Go: `strings.TrimSpace`, `strings.ToLower`, `strings.Contains`, `slices.Sort`.",
+  "hints": [
+    "Làm hai vòng. Vòng một đi qua tiêu chí: báo `mo-ho`, `la`, và ghi nhớ tính năng nào đã được phủ. Vòng hai đi qua tính năng.",
+    "Dùng hai map: `covered[name]` và `denied[name]`. Chỉ ghi vào chúng khi tiêu chí không mơ hồ.",
+    "Vòng hai: `if !covered[f.Name] { thieu } else if f.Private && !denied[f.Name] { tu-choi }`. Cuối cùng `slices.Sort(out)`."
+  ]
+}

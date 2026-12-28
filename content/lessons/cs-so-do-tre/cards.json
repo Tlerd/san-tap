@@ -1,0 +1,7 @@
+[
+  { "front": "Một lần đọc RAM, một vòng trong datacenter, một vòng xuyên lục địa: cỡ bao nhiêu?", "back": "Khoảng **100 ns**, **0,5 ms**, **150 ms** (bảng Dean 2009, chỉ là bậc độ lớn)." },
+  { "front": "Vì sao chỉ cần nhớ bậc độ lớn?", "back": "Máy nào cũng khác đôi chút, nhưng quyết định chỉ đổi khi chênh nhau cỡ 10 lần." },
+  { "front": "Cộng thời gian việc nối tiếp và song song khác nhau thế nào?", "back": "Nối tiếp: **cộng**. Song song: lấy việc **chậm nhất**." },
+  { "front": "N+1 query là gì, vì sao đắt?", "back": "1 query lấy danh sách rồi N query cho từng dòng. Mỗi query trả thêm một vòng mạng." },
+  { "front": "Độ trễ và băng thông khác nhau thế nào?", "back": "Độ trễ là chờ bao lâu cho byte đầu. Băng thông là mỗi giây chuyển được bao nhiêu." }
+]

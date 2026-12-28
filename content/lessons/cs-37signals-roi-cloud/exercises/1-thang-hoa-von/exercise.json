@@ -1,0 +1,10 @@
+{
+  "title": "Bao giờ máy riêng hoàn vốn",
+  "kind": "go", "file": "breakeven.go", "lang": "go", "level": 2,
+  "prompt": "Bạn so hai đường tiền cộng dồn (đơn vị triệu đồng, số ví dụ).\n\n- Ở lại cloud: mỗi tháng trả `CloudMonthly`.\n- Chuyển sang máy riêng: trả `Upfront` ngay, rồi mỗi tháng trả `OwnMonthly` (chỗ đặt, điện, công người). Trong `Overlap` tháng đầu vẫn phải trả **thêm** `CloudMonthly` vì chạy đôi.\n\nViết `BreakEven(p Plan, horizon int) (month int, ok bool)`: tháng đầu tiên (bắt đầu từ 1) mà tổng phía máy riêng **không lớn hơn** tổng phía cloud. Nếu trong `horizon` tháng không xảy ra thì trả `0, false`.",
+  "hints": [
+    "Cộng dồn từng tháng bằng một vòng lặp từ 1 tới `horizon`, giữ hai biến `cloud` và `own`.",
+    "`own` bắt đầu bằng `Upfront`. Mỗi tháng cộng `OwnMonthly`, và cộng thêm `CloudMonthly` nếu `m <= Overlap`.",
+    "Sau khi cộng xong tháng `m`: `if own <= cloud { return m, true }`."
+  ]
+}

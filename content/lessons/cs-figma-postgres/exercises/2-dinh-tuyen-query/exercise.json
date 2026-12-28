@@ -1,0 +1,10 @@
+{
+  "title": "Lập kế hoạch query: một shard, mọi shard, hay từ chối",
+  "kind": "go", "file": "plan.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Plan(q Query, tables map[string]Table, shards int) ([]int, error)`, trả danh sách shard phải chạy.\n\nLuật, xét theo thứ tự:\n\n1. Không nêu bảng nào, hoặc bảng không có trong `tables`: `ErrUnknownTable`.\n2. Nhiều bảng mà khác `Colo`, hoặc `JoinOnKey` sai: `ErrCrossShardJoin`.\n3. `q.Filters` có cột shard key của **bảng đầu tiên**: đúng một shard, `shardOf(value, shards)`.\n4. Thiếu khóa, là lệnh ghi (`q.Write`) hoặc `AllowScatter` sai: `ErrNoShardKey`.\n5. Còn lại: mọi shard, từ 0 tới `shards-1`.\n\nCác bảng cùng colo dùng cùng cột shard key.",
+  "hints": [
+    "Lấy `first, ok := tables[q.Tables[0]]` sau khi chắc `q.Tables` không rỗng.",
+    "Duyệt **mọi** bảng: thiếu trong map là `ErrUnknownTable`. Kiểm tra hết rồi mới xét colo.",
+    "Tên cột khóa là `first.Key`. `v, ok := q.Filters[first.Key]`. Đừng lấy đại giá trị của cột `id`."
+  ]
+}

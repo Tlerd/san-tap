@@ -1,0 +1,10 @@
+{
+  "title": "Chọn thiết kế ít phải chờ hơn",
+  "kind": "go", "file": "design.go", "lang": "go", "level": 3,
+  "prompt": "Một thiết kế là danh sách lời gọi database. Mỗi `Call` mất `rtt + Work` (đi-về mạng cộng thời gian database làm). `After` là chỉ số các lời gọi **đứng trước nó trong danh sách** mà nó phải chờ. Lời gọi không chờ nhau thì chạy cùng lúc (giả sử đủ kết nối).\n\nViết:\n\n- `Latency(d, rtt)`: thời điểm lời gọi cuối cùng xong.\n- `Pick(designs, rtt)`: tên thiết kế nhanh nhất. Bằng nhau thì chọn thiết kế **ít lời gọi hơn** (đỡ tải database). Vẫn bằng thì chọn cái đứng trước. `designs` có ít nhất một phần tử.",
+  "hints": [
+    "Giữ slice `done`, với `done[i]` là lúc lời gọi `i` xong. Vì `After` chỉ trỏ về trước, một vòng lặp là đủ.",
+    "Lúc bắt đầu của lời gọi `i` là giá trị lớn nhất của `done[j]` với `j` trong `After`. Rồi `done[i] = start + rtt + Work`.",
+    "Đáp số của `Latency` là giá trị lớn nhất trong `done`, không nhất thiết là phần tử cuối."
+  ]
+}

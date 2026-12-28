@@ -1,0 +1,7 @@
+[
+  { "front": "Bốn bước của một thí nghiệm chaos?", "back": "Định nghĩa steady state, đặt giả thuyết cho hai nhóm, đưa biến cố đời thật vào, tìm chênh lệch để bác bỏ." },
+  { "front": "Vì sao cần nhóm đối chứng?", "back": "Số đo tự dao động. Hai nhóm cùng lúc chịu cùng điều kiện, nên chênh lệch là do lỗi tiêm vào." },
+  { "front": "*Blast radius* là gì, thu nhỏ nó bằng cách nào?", "back": "Phạm vi bị ảnh hưởng nếu thí nghiệm xấu. Giới hạn nhóm người dùng, thời gian, và có nút dừng." },
+  { "front": "Chaos Monkey làm gì?", "back": "Tắt ngẫu nhiên máy ảo và container đang chạy production, để kỹ sư phải xây service chịu được hỏng." },
+  { "front": "Khi nào chưa nên tiêm lỗi trên production?", "back": "Chưa giám sát được, chưa rollback được, hoặc không ai có thời gian sửa điều tìm ra." }
+]

@@ -1,0 +1,10 @@
+{
+  "title": "Cổng phát hành theo tầng: dừng và quay lui khi có dấu hiệu xấu",
+  "kind": "go", "file": "gate.go", "lang": "go", "level": 2,
+  "prompt": "Bạn đẩy bộ luật giá mới qua các tầng, ví dụ `[]int{1, 10, 50, 100}` phần trăm.\n\nViết `Rollout(d Deployer, stages []int, minRequests int, maxErrorRate float64) (int, error)`:\n\n- Ở mỗi tầng, gọi `d.Set(percent)` rồi `d.Observe()` để lấy số request và số lỗi của bản mới ở tầng đó.\n- Ít hơn `minRequests` request: `d.Set(0)` và trả `ErrNotEnoughData`.\n- Tỷ lệ lỗi **lớn hơn** `maxErrorRate`: `d.Set(0)` và trả `ErrHalted`. Bằng đúng ngưỡng thì vẫn qua.\n- Số trả về là tỷ lệ cao nhất đã **đạt yêu cầu** (0 nếu tầng đầu đã trượt).\n- Qua hết các tầng thì trả tầng cuối và `nil`.\n\n`minRequests` luôn từ 1 trở lên.",
+  "hints": [
+    "Lặp qua `stages`, giữ một biến `passed` là tầng cuối cùng đã đạt.",
+    "Kiểm tra số mẫu **trước** khi chia. `0 / 0` ra `NaN`, và `NaN > ngưỡng` là `false`, nên tầng trống sẽ lọt.",
+    "Mỗi nhánh trượt: `d.Set(0)` rồi `return passed, ErrNotEnoughData` hoặc `ErrHalted`."
+  ]
+}

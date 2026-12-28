@@ -1,0 +1,10 @@
+{
+  "title": "Lớp idempotency theo quy tắc kiểu Stripe v1",
+  "kind": "go", "file": "layer.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Layer.Do(account, key, params, validate, exec)`.\n\n- `key` rỗng: chạy `validate` rồi `exec`, không lưu gì.\n- `key` dài hơn 255 ký tự: status 400.\n- Phạm vi key là `(account, key)`.\n- Key đã có (đang chạy hoặc đã xong) mà `params` khác: status 422.\n- Key đang chạy, cùng `params`: status 409.\n- Key đã xong, cùng `params`: trả đúng `Response` đã lưu.\n- `validate` trả lỗi: status 400, **không lưu gì**.\n- Kết quả của `exec` luôn được lưu, **kể cả 500**.\n- Key đã xong, đủ 24 giờ kể từ lúc tạo: coi như chưa từng có.\n- Không giữ mutex khi đang chạy `exec`.\n\nLấy giờ qua `now`. Mã 422 là lựa chọn của bài này.",
+  "hints": [
+    "`map[[2]string]*record` cho khóa `(account, key)`. `record` có `params`, `done`, `resp`, `created`.",
+    "Trong một lần giữ mutex: bỏ record đã hết hạn, xét khác `params`, rồi đang chạy, rồi đã xong. Chưa có thì `validate`, chèn record, mở mutex.",
+    "Sau `exec` thì khóa lại và ghi `done`, `resp`. Đừng phân biệt 200 hay 500."
+  ]
+}

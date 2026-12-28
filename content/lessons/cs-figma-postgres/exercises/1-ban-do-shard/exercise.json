@@ -1,0 +1,10 @@
+{
+  "title": "Bản đồ shard: không hở, không chồng, tách được",
+  "kind": "go", "file": "topology.go", "lang": "go", "level": 2,
+  "prompt": "Có `logical` shard logic, đánh số từ 0. Mỗi database giữ một dải `[From, To)`.\n\nViết:\n\n- `New(logical, ranges)`: trả `ErrBadTopology` nếu có shard không thuộc ai, thuộc hai nơi, dải rỗng hoặc ra ngoài `[0, logical)`. Thứ tự các dải trong đầu vào tùy ý.\n- `Route(key)`: database giữ shard `hashKey(key) % logical`.\n- `Split(db, newDB)`: trả bản đồ **mới**, trong đó nửa trên của dải `db` chuyển sang `newDB`. Dải lẻ thì `db` giữ phần nhiều hơn. Lỗi `ErrBadTopology` nếu `db` không tồn tại, `newDB` đã có, hoặc dải chỉ có 1 shard. **Không sửa** bản đồ cũ.\n\nMỗi database có đúng một dải. Dùng `hashKey` có sẵn.",
+  "hints": [
+    "Sắp các dải theo `From`, rồi kiểm tra chúng nối đuôi nhau: bắt đầu ở 0, `From` bằng `To` của dải trước, kết thúc ở `logical`.",
+    "Sắp trên bản sao (`slices.Clone`) để không đổi slice của người gọi.",
+    "`Split`: `mid := r.From + (r.To-r.From+1)/2`. Dải cũ thành `[From, mid)`, dải mới `[mid, To)`. Clone trước khi sửa."
+  ]
+}

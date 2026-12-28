@@ -1,0 +1,8 @@
+[
+  { "front": "Đọc postmortem, cần tách hai thứ nào?", "back": "**Mồi nổ** (thay đổi làm sự cố bắt đầu) và các **điều kiện** làm nó lan rộng và lâu." },
+  { "front": "Vì sao luật WAF ở chế độ chạy thử (2019) vẫn làm cạn CPU?", "back": "Chạy thử chỉ không **chặn**. Regex vẫn chạy trên mọi request." },
+  { "front": "Sự cố Cloudflare 18/11/2025 nổ ra thế nào?", "back": "Feature file có dòng trùng, vượt trần 200 feature, bộ đọc **panic** thay vì giữ bản cũ." },
+  { "front": "File cấu hình mới không hợp lệ lúc đang chạy thì làm gì?", "back": "Giữ **bản tốt gần nhất**, từ chối bản mới, cảnh báo." },
+  { "front": "Cổng phát hành gặp 0 request ở tầng canary thì làm gì?", "back": "**Không đi tiếp**. Chưa đủ mẫu không có nghĩa là khỏe." },
+  { "front": "Cái giá của phát hành theo tầng?", "back": "Thay đổi, kể cả bản vá khẩn, tới mọi người **chậm hơn**. Cần một đường khẩn cấp có kiểm soát." }
+]

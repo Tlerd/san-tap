@@ -1,0 +1,10 @@
+{
+  "title": "Chấm một thí nghiệm: đứng vững, bác bỏ, chưa đủ, hay dừng ngay",
+  "kind": "go", "file": "verdict.go", "lang": "go", "level": 2,
+  "prompt": "`Judge(rule, control, experiment)` trả một trong bốn chuỗi. Xét **theo thứ tự này**:\n\n1. `\"abort\"`: nhóm thí nghiệm có số lượt hỏng từ `rule.AbortFailures` trở lên. Không chờ đủ mẫu.\n2. `\"inconclusive\"`: một trong hai nhóm có ít hơn `rule.MinRequests` lượt.\n3. `\"disproved\"`: tỉ lệ thành công của nhóm đối chứng trừ tỉ lệ của nhóm thí nghiệm lớn hơn `rule.MaxDrop`.\n4. `\"holds\"`: còn lại.\n\n`MinRequests` luôn lớn hơn 0.",
+  "hints": [
+    "Số lượt hỏng là `Requests - Success`.",
+    "Đổi sang `float64` trước khi chia. Chia hai số `int` sẽ ra 0 hoặc 1.",
+    "So với nhóm đối chứng, không so với một mốc cố định: `rate(control)-rate(experiment) > rule.MaxDrop`."
+  ]
+}

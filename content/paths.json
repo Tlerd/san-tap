@@ -17,7 +17,8 @@
       "git-nen",
       "linux-lenh",
       "big-o",
-      "tim-loi"
+      "tim-loi",
+      "hotfix-hoi-quy"
      ]
     },
     {
@@ -129,6 +130,7 @@
      "title": "Dự án",
      "outcome": "Có một dịch vụ hoàn chỉnh để đưa vào CV.",
      "lessons": [
+      "lam-viec-voi-agent",
       "da-dat-san",
       "da-van-hanh"
      ]
@@ -251,7 +253,8 @@
       "llm-goi-api",
       "da-dat-san",
       "da-giao-dien",
-      "da-van-hanh"
+      "da-van-hanh",
+      "lam-viec-voi-agent"
      ]
     }
    ]
@@ -419,6 +422,23 @@
       "tk-thong-bao",
       "tk-thanh-toan",
       "capstone"
+     ]
+    },
+    {
+     "title": "Học từ case study thật",
+     "outcome": "Kể được vì sao từng công ty chọn như vậy, và khi nào bạn không nên chọn giống họ.",
+     "lessons": [
+      "cs-netflix-chaos",
+      "cs-google-sre",
+      "cs-stripe-idempotency",
+      "cs-cloudflare-postmortem",
+      "cs-discord-scylla",
+      "cs-figma-postgres",
+      "cs-shopify-modular",
+      "cs-whatsapp-team-nho",
+      "cs-zerodha-boring",
+      "cs-37signals-roi-cloud",
+      "cs-so-do-tre"
      ]
     }
    ]

@@ -1,0 +1,15 @@
+{
+  "summary": "Shopify giữ monolith và dựng ranh giới bên trong: họ làm gì, công cụ Packwerk bắt được gì, đánh đổi gì và khi nào bạn không nên làm theo.",
+  "goals": [
+    "Sau bài này bạn giải thích được vì sao Shopify chọn modular monolith thay vì tách microservices.",
+    "Bạn viết được công cụ kiểm tra phụ thuộc và cửa công khai, kèm danh sách nợ chỉ được phép ngắn đi.",
+    "Bạn nhận ra ranh giới giúp được gì, không giúp được gì, và khi nào chưa cần dựng."
+  ],
+  "sources": [
+    { "title": "Shopify Engineering: Deconstructing the Monolith (2019)", "url": "https://shopify.engineering/deconstructing-monolith-designing-software-maximizes-developer-productivity", "kind": "docs" },
+    { "title": "Shopify Engineering: Under Deconstruction, The State of Shopify's Monolith (2020)", "url": "https://shopify.engineering/shopify-monolith", "kind": "docs" },
+    { "title": "Rails at Scale (Shopify): A Packwerk Retrospective (2024)", "url": "https://railsatscale.com/2024-01-26-a-packwerk-retrospective/", "kind": "docs" },
+    { "title": "Packwerk: USAGE.md", "url": "https://github.com/Shopify/packwerk/blob/main/USAGE.md", "kind": "docs" },
+    { "title": ".dependency-cruiser.cjs", "url": ".dependency-cruiser.cjs", "kind": "monsport" }
+  ]
+}

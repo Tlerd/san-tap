@@ -1,0 +1,15 @@
+{
+  "summary": "Figma giữ PostgreSQL và mở rộng từng nấc: máy to, replica, tách nhóm bảng, rồi mới chia ngang qua một lớp định tuyến.",
+  "goals": [
+    "Sau bài này bạn kể được các nấc mở rộng của Figma và lý do chọn thứ tự đó.",
+    "Bạn viết được bản đồ shard logic sang database thật, không hở và không chồng.",
+    "Bạn viết được bộ lập kế hoạch query từ chối JOIN xuyên nhóm và lệnh ghi thiếu shard key.",
+    "Bạn biết khi nào app của mình chưa cần bất kỳ nấc nào."
+  ],
+  "sources": [
+    { "title": "Figma (2023): The growing pains of database architecture", "url": "https://www.figma.com/blog/how-figma-scaled-to-multiple-databases/", "kind": "docs" },
+    { "title": "Figma (2024): How Figma's databases team lived to tell the scale", "url": "https://www.figma.com/blog/how-figmas-databases-team-lived-to-tell-the-scale/", "kind": "docs" },
+    { "title": "PostgreSQL: Logical Replication", "url": "https://www.postgresql.org/docs/current/logical-replication.html", "kind": "docs" },
+    { "title": "schema.prisma", "url": "apps/api/prisma/schema.prisma", "kind": "monsport" }
+  ]
+}

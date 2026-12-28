@@ -1,0 +1,15 @@
+{
+  "summary": "Hai postmortem công khai của Cloudflare cho thấy cấu hình cũng là code, và cần được phát hành dần, chặn kích thước, tắt được.",
+  "goals": [
+    "Sau bài này bạn đọc được một postmortem và tách mồi nổ khỏi những điều kiện làm nó lan rộng.",
+    "Bạn viết được cổng phát hành theo tầng, tự dừng và quay lui khi lỗi vượt ngưỡng hoặc thiếu mẫu.",
+    "Bạn viết được bộ nạp cấu hình từ chối file quá cỡ và giữ lại bản tốt gần nhất.",
+    "Bạn nói được khi nào không cần bắt chước quy trình của một công ty lớn."
+  ],
+  "sources": [
+    { "title": "Cloudflare (2019): Details of the Cloudflare outage on July 2, 2019", "url": "https://blog.cloudflare.com/details-of-the-cloudflare-outage-on-july-2-2019/", "kind": "docs" },
+    { "title": "Cloudflare (2025): Cloudflare outage on November 18, 2025", "url": "https://blog.cloudflare.com/18-november-2025-outage/", "kind": "docs" },
+    { "title": "Go: package regexp", "url": "https://pkg.go.dev/regexp", "kind": "docs" },
+    { "title": "main.ts", "url": "apps/api/src/main.ts", "kind": "monsport" }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "title": "Chấm đề xuất bằng thẻ đổi mới",
+  "kind": "go", "file": "tokens.go", "lang": "go", "level": 3,
+  "prompt": "Viết `Review(running, proposals, tokens)`: xét các đề xuất công nghệ **theo thứ tự**.\n\nMỗi đề xuất có `Tech`, `Problem` (bài toán đo được) và `CurrentCanDo` (thứ đang chạy làm được không). Trả về một phán quyết cho mỗi đề xuất, theo luật xét từ trên xuống:\n\n1. `\"đã có\"`: công nghệ đang chạy, hoặc đã được duyệt ở trên. Không tốn thẻ.\n2. `\"thiếu bài toán\"`: `Problem` rỗng hoặc chỉ có khoảng trắng.\n3. `\"dùng cái đang có\"`: `CurrentCanDo` là true.\n4. `\"hết thẻ\"`: không còn thẻ.\n5. `\"duyệt\"`: tốn một thẻ.\n\nTên công nghệ so không phân biệt hoa thường. Chỉ đề xuất được duyệt mới tốn thẻ.",
+  "hints": [
+    "Giữ một tập công nghệ đã có, khóa là tên đã `strings.ToLower`.",
+    "`switch` không có biểu thức giữ đúng thứ tự luật: case nào đúng trước thì thắng.",
+    "Trong case duyệt: giảm `tokens`, thêm tên vào tập đã có. Các case khác không đổi gì."
+  ]
+}

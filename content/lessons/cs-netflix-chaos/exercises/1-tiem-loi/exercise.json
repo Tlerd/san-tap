@@ -1,0 +1,10 @@
+{
+  "title": "Lớp tiêm lỗi có seed, có công tắc, chỉ chạm nhóm thí nghiệm",
+  "kind": "go", "file": "chaos.go", "lang": "go", "level": 2,
+  "prompt": "`Injector.Call(userID)` bọc lời gọi `next` tới dịch vụ gợi ý.\n\n- `Enabled()` trả `false`, hoặc `InGroup(userID)` trả `false`: chuyển thẳng cho `next`.\n- Ngược lại, với xác suất `Rate` (từ 0 tới 1): trả `ErrInjected` và **không gọi** `next`.\n- Cùng `Seed` và cùng thứ tự lời gọi trong nhóm thì ra cùng một chuỗi lỗi. Lời gọi ngoài nhóm không được làm lệch chuỗi đó.\n- `Injected()` trả số lỗi đã tiêm.\n- Nhiều goroutine gọi cùng lúc phải an toàn.\n\nGiữ nguyên chữ ký của `New`, `Call`, `Injected`.",
+  "hints": [
+    "Dùng `rand.New(rand.NewPCG(cfg.Seed, 0))` của `math/rand/v2` và giữ nó trong `Injector`. Đừng dùng `rand.Float64()` chung của package: nó không theo seed.",
+    "Kiểm tra công tắc và nhóm **trước** khi rút số ngẫu nhiên. `*rand.Rand` không an toàn cho nhiều goroutine, nên rút trong `mutex`.",
+    "`if !enabled || !inGroup { return next(userID) }`, rồi khóa, `hit := r.Float64() < rate`, tăng bộ đếm nếu trúng, mở khóa, `if hit { return ErrInjected }`."
+  ]
+}

@@ -1,0 +1,7 @@
+[
+  { "front": "Error budget giải quyết mâu thuẫn gì?", "back": "Tốc độ ra tính năng đối đầu độ ổn định: một con số chốt trước thay cho cãi nhau." },
+  { "front": "Theo chính sách mẫu của Google, vượt budget bốn tuần thì sao?", "back": "Dừng mọi thay đổi và phát hành, trừ lỗi P0 và bản vá bảo mật." },
+  { "front": "Ba cặp cửa sổ và burn rate được đề xuất?", "back": "1h/5m: 14,4 và 6h/30m: 6 thì gọi người. 3 ngày/6h: 1 thì mở ticket." },
+  { "front": "*Toil* có đặc điểm gì, Google giới hạn bao nhiêu?", "back": "Thủ công, lặp lại, tự động hóa được, không giá trị lâu dài, tăng theo quy mô. Dưới 50% thời gian." },
+  { "front": "Postmortem *blameless* giả định điều gì?", "back": "Mọi người đã hành động hợp lý với thông tin lúc đó. Sửa hệ thống, không sửa người." }
+]

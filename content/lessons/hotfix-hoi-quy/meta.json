@@ -1,0 +1,18 @@
+{
+  "summary": "Khi bản đang chạy làm sai: chặn thiệt hại trước, chọn rollback, fix forward hay hotfix, khóa lỗi bằng test, và tìm chỗ chậm hay rò bằng số đo.",
+  "goals": [
+    "Sau bài này bạn liệt kê được ca biên của một phép tính tiền và viết test theo bảng cho chúng.",
+    "Bạn chọn được giữa rollback, fix forward và hotfix, rồi đưa bản sửa về main qua conflict mà không mất nó.",
+    "Bạn nhận ra dấu hiệu rò bộ nhớ, đặt trần cho cache, và đo trước khi tối ưu."
+  ],
+  "sources": [
+    { "title": "Google SRE Book: Managing Incidents", "url": "https://sre.google/sre-book/managing-incidents/", "kind": "book" },
+    { "title": "Google SRE Book: Release Engineering", "url": "https://sre.google/sre-book/release-engineering/", "kind": "book" },
+    { "title": "Git: git-revert", "url": "https://git-scm.com/docs/git-revert", "kind": "docs" },
+    { "title": "Git: git-merge", "url": "https://git-scm.com/docs/git-merge", "kind": "docs" },
+    { "title": "Git: git-cherry-pick", "url": "https://git-scm.com/docs/git-cherry-pick", "kind": "docs" },
+    { "title": "Go Wiki: TableDrivenTests", "url": "https://go.dev/wiki/TableDrivenTests", "kind": "docs" },
+    { "title": "Go: Diagnostics", "url": "https://go.dev/doc/diagnostics", "kind": "docs" },
+    { "title": "deploy.yml", "url": ".github/workflows/deploy.yml", "kind": "monsport" }
+  ]
+}

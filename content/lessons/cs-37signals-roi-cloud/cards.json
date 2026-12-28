@@ -1,0 +1,7 @@
+[
+  { "front": "37signals trả bao nhiêu cho cloud năm 2022, và sau đó công bố đỡ bao nhiêu mỗi năm?", "back": "3,2 triệu USD năm 2022; bài 10/2024 nói đỡ gần **2 triệu USD mỗi năm**. Đây là số công ty tự công bố." },
+  { "front": "Hai trường hợp bài 2022 cho rằng cloud vẫn hợp?", "back": "App đơn giản ít traffic (nhất là lúc đầu), và tải **rất thất thường**." },
+  { "front": "Vì sao mua máy cho giờ cao điểm có thể phí?", "back": "Máy đã mua trả tiền cả lúc rảnh. Ví dụ cần 54 giờ máy mà sở hữu 192 giờ là chỉ dùng 28%." },
+  { "front": "Hai khoản hay bị bỏ quên khi tính rời cloud?", "back": "Chi phí **chạy hằng tháng** (gồm công người) và giai đoạn **chạy đôi**." },
+  { "front": "Kamal là gì?", "back": "Công cụ deploy mã nguồn mở của Basecamp: đưa container lên máy của bạn qua SSH, không dừng dịch vụ." }
+]
