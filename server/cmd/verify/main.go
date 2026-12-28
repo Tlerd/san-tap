@@ -7,6 +7,7 @@ import (
 	"fmt"
 	"os"
 	"os/signal"
+	"path/filepath"
 
 	"santap/internal/judge"
 	"santap/internal/verify"
@@ -14,8 +15,12 @@ import (
 
 func main() {
 	contentDir := flag.String("content", envOr("CONTENT_DIR", "../content"), "content folder")
-	monsportDir := flag.String("monsport", envOr("MONSPORT_DIR", "D:/MON-Sport"), "MONSPORT repo (read only)")
+	monsportDir := flag.String("monsport", envOr("MONSPORT_DIR", findMonsport()), "MONSPORT repo (read only); empty skips the quote check")
 	flag.Parse()
+
+	if *monsportDir == "" {
+		fmt.Fprintln(os.Stderr, "verify: không thấy repo MONSPORT (đặt MONSPORT_DIR hoặc để MON-Sport cạnh san-tap); bỏ qua kiểm trích dẫn MONSPORT")
+	}
 
 	ctx, stop := signal.NotifyContext(context.Background(), os.Interrupt)
 	defer stop()
@@ -44,4 +49,16 @@ func envOr(key, fallback string) string {
 		return v
 	}
 	return fallback
+}
+
+// findMonsport looks for a MON-Sport clone next to this repo, so each member
+// can keep both repos side by side wherever they like. Empty when absent.
+func findMonsport() string {
+	for _, p := range []string{"../../MON-Sport", "../MON-Sport"} {
+		if st, err := os.Stat(p); err == nil && st.IsDir() {
+			abs, _ := filepath.Abs(p)
+			return abs
+		}
+	}
+	return ""
 }

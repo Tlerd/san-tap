@@ -1,6 +1,6 @@
 # Sân Tập: build contract
 
-Personal learning web app. A Vietnamese developer goes from OOP to MVC to senior system design, by predicting, simulating, coding, and recalling. One running example ties every lesson together: a sports-court booking app (the learner's own project MONSPORT, `D:/MON-Sport`, read-only for us).
+Personal learning web app. A Vietnamese developer goes from OOP to MVC to senior system design, by predicting, simulating, coding, and recalling. One running example ties every lesson together: a sports-court booking app (the learner's own project MONSPORT, `../MON-Sport` (a clone next to this repo, or `MONSPORT_DIR`), read-only for us).
 
 UI text and lesson text: Vietnamese. Code identifiers: English. Code comments inside lesson code samples: Vietnamese is fine.
 
@@ -154,7 +154,7 @@ Rules for checks: the starter must compile and FAIL. The solution must PASS. Tes
 Verify with the real judge (built by the backend agent; when it is not there yet, write other lessons first):
 
 ```
-cd /d/200_study/server && go run ./cmd/verify <lessonId> [<lessonId>...]
+cd server && go run ./cmd/verify <lessonId> [<lessonId>...]
 ```
 
 It checks the format of every file, that solutions pass, and that starters fail. Zero findings is the definition of done.

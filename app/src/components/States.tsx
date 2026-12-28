@@ -6,7 +6,7 @@ import { messageOf, type SaveStatus } from '@/lib/hooks';
 import { font, useTheme } from '@/theme';
 import { Btn, Panel, Row, Txt } from '@/ui';
 
-export const START_COMMAND = 'cd D:/200_study\nnode scripts/start.mjs';
+export const START_COMMAND = 'cd san-tap\nnode scripts/start.mjs';
 
 export function Loading({ label }: { label: string }) {
   const { c } = useTheme();

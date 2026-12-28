@@ -2,7 +2,7 @@
 
 Web học backend, fullstack, bảo mật và tư duy hệ thống bằng tiếng Việt, chạy trên máy của bạn: từ OOP, MVC tới Docker, Kubernetes và hệ thống phân tán. Mỗi bài đi theo một app đặt sân thể thao.
 
-Giáo trình có 173 bài và 331 bài tập. Có 46 mô phỏng tương tác và 13 mô hình 3D.
+Giáo trình có 186 bài và 357 bài tập. Có 46 mô phỏng tương tác và 13 mô hình 3D.
 
 Không cần học hết. Trang chủ có bốn hướng: Backend, Fullstack, Bảo mật ứng dụng, Tư duy hệ thống. Mỗi hướng là một danh sách bài theo thứ tự.
 
@@ -22,7 +22,7 @@ Sau đó bài vào lịch ôn lặp lại ngắt quãng.
 | Chặng | Trình độ | Số bài |
 |---|---|---|
 | Máy tính chạy code thế nào | Nền | 7 |
-| Công cụ và nền tảng làm nghề | Nền | 7 |
+| Công cụ và nền tảng làm nghề | Nền | 8 |
 | Go và lập trình hướng đối tượng | Junior | 9 |
 | Web và MVC | Junior | 7 |
 | Front-end web từ nền tới chạy thật | Junior | 15 |
@@ -34,7 +34,8 @@ Sau đó bài vào lịch ôn lặp lại ngắt quãng.
 | Hệ thống chịu tải | Senior | 22 |
 | Dữ liệu trên nhiều máy | Senior | 9 |
 | Tư duy hệ thống và thiết kế | Senior | 15 |
-| AI trong sản phẩm và trong nghề | Middle | 5 |
+| AI trong sản phẩm và trong nghề | Middle | 6 |
+| Học từ case study thật | Senior | 11 |
 | Dự án tổng hợp | Senior | 5 |
 
 [docs/lo-trinh.md](docs/lo-trinh.md) so giáo trình này với roadmap.sh, OWASP và System Design Primer.
@@ -58,6 +59,18 @@ docker compose up --build
 Tiến độ học khi chạy bằng Docker nằm trong volume riêng, không chung với bản chạy trực tiếp.
 
 Kiểm tra mọi thứ: `node scripts/check.mjs`.
+
+### Học theo nhóm
+
+Mỗi thành viên chạy một bản trên máy của mình, tiến độ lưu riêng trên máy đó:
+
+```
+git clone https://github.com/Tlerd/san-tap.git
+cd san-tap
+node scripts/start.mjs
+```
+
+Người học không cần repo MONSPORT: đoạn code trích đã nằm sẵn trong bài. Người viết bài thì clone [MON-Sport](https://github.com/Tlerd/MON-Sport) vào cùng thư mục cha với `san-tap` (hoặc đặt biến `MONSPORT_DIR`), để `verify` kiểm được trích dẫn.
 
 ## Cấu trúc
 
