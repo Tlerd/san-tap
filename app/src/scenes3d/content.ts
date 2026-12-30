@@ -1,3 +1,25 @@
+import { text as gitGraph } from './text/git-graph.ts';
+import { text as processThreads } from './text/process-threads.ts';
+import { text as diskStorage } from './text/disk-storage.ts';
+import { text as dataStructures } from './text/data-structures.ts';
+import { text as objectBlocks } from './text/object-blocks.ts';
+import { text as mvcRequest } from './text/mvc-request.ts';
+import { text as btreeIndex } from './text/btree-index.ts';
+import { text as mvccRows } from './text/mvcc-rows.ts';
+import { text as authFlow } from './text/auth-flow.ts';
+import { text as eventLoop } from './text/event-loop.ts';
+import { text as renderPipeline } from './text/render-pipeline.ts';
+import { text as cacheLayers } from './text/cache-layers.ts';
+import { text as messageQueue } from './text/message-queue.ts';
+import { text as trafficGuard } from './text/traffic-guard.ts';
+import { text as apiContract } from './text/api-contract.ts';
+import { text as cryptoKeys } from './text/crypto-keys.ts';
+import { text as attackPaths } from './text/attack-paths.ts';
+import { text as deliveryPipeline } from './text/delivery-pipeline.ts';
+import { text as observability } from './text/observability.ts';
+import { text as replicationLog } from './text/replication-log.ts';
+import { text as llmAgent } from './text/llm-agent.ts';
+
 /** Lời của các cảnh 3D. Không import three, để bản chữ trên native dùng chung. */
 export type Step = {
   title: string;
@@ -307,6 +329,27 @@ export const TEXTS: SceneText[] = [
       { id: 'data', label: 'Dữ liệu đặt sân', name: 'Dữ liệu đặt sân', does: 'Thứ cần bảo vệ: ai đặt sân nào, lúc nào, số điện thoại gì.', fact: 'Không thu thập dữ liệu thì không thể làm lộ nó.' },
     ],
   },
+  gitGraph,
+  processThreads,
+  diskStorage,
+  dataStructures,
+  objectBlocks,
+  mvcRequest,
+  btreeIndex,
+  mvccRows,
+  authFlow,
+  eventLoop,
+  renderPipeline,
+  cacheLayers,
+  messageQueue,
+  trafficGuard,
+  apiContract,
+  cryptoKeys,
+  attackPaths,
+  deliveryPipeline,
+  observability,
+  replicationLog,
+  llmAgent,
 ];
 
 export const textOf = (id: string): SceneText | undefined => TEXTS.find((t) => t.id === id);

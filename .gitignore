@@ -18,3 +18,4 @@ scripts/next-reads.mjs
 *.exe
 dist/
 .vercel/
+__pycache__/
