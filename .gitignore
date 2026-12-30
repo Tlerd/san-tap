@@ -16,3 +16,4 @@ scripts/next-reads.mjs
 *.db-wal
 *.exe
 dist/
+.vercel/

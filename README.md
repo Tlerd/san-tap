@@ -8,6 +8,8 @@ Không cần học hết. Trang chủ có bốn hướng: Backend, Fullstack, B�
 
 ## Tải về và dùng ngay
 
+Trang giới thiệu: **https://san-tap-kappa.vercel.app**. Trang tự chọn đúng bản cho máy bạn.
+
 Không cần cài gì. Vào trang [**Releases**](https://github.com/Tlerd/san-tap/releases/latest), tải đúng file cho máy của bạn:
 
 | Máy của bạn | File cần tải |
@@ -82,6 +84,8 @@ Kiểm tra mọi thứ: `node scripts/check.mjs`.
 
 Đóng gói bản tải về: `node scripts/release.mjs` (cho máy đang dùng). Đẩy tag `v*` lên GitHub thì workflow `release` đóng gói cho Windows, macOS, Linux và đăng lên Releases.
 
+Trang giới thiệu nằm ở `site/index.html`, một file HTML tĩnh, chạy trên Vercel. Nút tải lấy link từ bản mới nhất trên Releases, nên ra bản mới không phải sửa trang. Sửa trang xong thì đưa lên bằng `cd site` rồi `vercel deploy --prod`.
+
 ### Học theo nhóm
 
 Cách dễ nhất là mỗi người tải bản ở mục **Tải về và dùng ngay**. Ai muốn chạy từ mã nguồn:
@@ -102,6 +106,7 @@ Người học không cần repo MONSPORT: đoạn code trích đã nằm sẵn 
 | `app/` | Giao diện Expo, React Native Web, mô phỏng 2D, mô hình 3D bằng three.js |
 | `content/` | Bài học, câu hỏi, bài tập dưới dạng file |
 | `deploy/` | Cấu hình Kubernetes để chạy thử |
+| `site/` | Trang giới thiệu có nút tải về (Vercel) |
 | `docs/contract.md` | Định dạng bài học và API |
 
 ## An toàn

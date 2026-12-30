@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sân Tập — học lập trình từ nền tới senior</title>
+<meta name="description" content="Web học lập trình bằng tiếng Việt, chạy trên máy bạn: Go, web, database, bảo mật, Docker, Kubernetes, hệ thống chịu tải và case study thật. Tải về, nhấp đúp là học.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234a2fa3'/%3E%3Crect x='7' y='8' width='18' height='16' rx='2' fill='none' stroke='%23fff' stroke-width='2.4'/%3E%3Cpath d='M16 8v16M7 16h18' stroke='%23fff' stroke-width='2.4'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --ink: #1c1a2e; --muted: #5d5a73; --line: #e6e3f0; --bg: #faf9fd; --card: #fff;
+    --brand: #4a2fa3; --brand-2: #6b4fd1; --court: #1f8a5b; --soft: #f0ecfb;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root { --ink: #ece9f7; --muted: #a9a5c0; --line: #2d2a42; --bg: #13121c; --card: #1b1a27; --soft: #241f3a; --brand-2: #9b86ec; }
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+  body { margin: 0; font: 17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  a { color: var(--brand-2); }
+  .wrap { max-width: 1040px; margin: 0 auto; padding: 0 20px; }
+  header.top { display: flex; align-items: center; justify-content: space-between; padding: 18px 0; }
+  .logo { display: flex; align-items: center; gap: 10px; font-weight: 700; font-size: 19px; color: var(--ink); text-decoration: none; }
+  .logo svg { width: 30px; height: 30px; }
+  nav a { margin-left: 18px; color: var(--muted); text-decoration: none; font-size: 15px; }
+  nav a:hover, nav a:focus-visible { color: var(--ink); }
+  .hero { padding: 56px 0 40px; display: grid; grid-template-columns: 1.15fr .85fr; gap: 40px; align-items: center; }
+  h1 { font-size: clamp(32px, 5vw, 50px); line-height: 1.12; margin: 0 0 18px; letter-spacing: -.02em; }
+  h1 em { font-style: normal; color: var(--brand-2); }
+  .lead { color: var(--muted); font-size: 19px; margin: 0 0 28px; max-width: 34em; }
+  .btn { display: inline-flex; align-items: center; gap: 10px; padding: 14px 22px; border-radius: 12px; font-weight: 650; text-decoration: none; border: 2px solid transparent; }
+  .btn:focus-visible { outline: 3px solid var(--brand-2); outline-offset: 3px; }
+  .btn-main { background: var(--brand); color: #fff; font-size: 18px; }
+  .btn-main:hover { background: var(--brand-2); }
+  .btn-ghost { border-color: var(--line); color: var(--ink); background: var(--card); }
+  .btn-ghost:hover { border-color: var(--brand-2); }
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
+  .note { font-size: 14px; color: var(--muted); margin-top: 12px; }
+  .tower { background: var(--card); border: 1px solid var(--line); border-radius: 18px; padding: 18px; }
+  .floor { display: flex; justify-content: space-between; align-items: center; padding: 7px 12px; margin: 4px 0; border-radius: 8px; background: var(--soft); font-size: 14px; }
+  .floor b { font-weight: 600; }
+  .lvl { font-size: 12px; padding: 2px 8px; border-radius: 99px; border: 1px solid var(--line); color: var(--muted); white-space: nowrap; }
+  section { padding: 48px 0; border-top: 1px solid var(--line); }
+  h2 { font-size: 30px; margin: 0 0 8px; letter-spacing: -.01em; }
+  .sub { color: var(--muted); margin: 0 0 28px; }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+  .stat { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .stat strong { display: block; font-size: 30px; color: var(--brand-2); line-height: 1.1; }
+  .stat span { color: var(--muted); font-size: 15px; }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; counter-reset: s; }
+  .step { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 18px; }
+  .step h3 { margin: 0 0 6px; font-size: 18px; }
+  .step h3::before { counter-increment: s; content: counter(s); display: inline-grid; place-items: center; width: 26px; height: 26px; margin-right: 8px; border-radius: 50%; background: var(--brand); color: #fff; font-size: 14px; }
+  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .dl { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; }
+  .dl a { display: flex; justify-content: space-between; align-items: center; padding: 18px 20px; border-radius: 14px; border: 2px solid var(--line); background: var(--card); color: var(--ink); text-decoration: none; }
+  .dl a:hover, .dl a:focus-visible { border-color: var(--brand-2); outline: none; }
+  .dl a.mine { border-color: var(--brand); box-shadow: 0 0 0 3px var(--soft); }
+  .dl small { color: var(--muted); display: block; font-size: 14px; }
+  .dl .tag { font-size: 12px; background: var(--brand); color: #fff; padding: 2px 8px; border-radius: 99px; visibility: hidden; }
+  .dl a.mine .tag { visibility: visible; }
+  .open { margin-top: 26px; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .open div { background: var(--soft); border-radius: 12px; padding: 14px 16px; font-size: 15px; }
+  .open b { display: block; margin-bottom: 4px; }
+  footer { padding: 30px 0 50px; border-top: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+  @media (max-width: 820px) {
+    .hero { grid-template-columns: 1fr; padding-top: 28px; }
+    .stats { grid-template-columns: repeat(2, 1fr); }
+    .steps, .open, .dl { grid-template-columns: 1fr; }
+    nav { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="logo" href="#">
+      <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#4a2fa3"/><rect x="7" y="8" width="18" height="16" rx="2" fill="none" stroke="#fff" stroke-width="2.4"/><path d="M16 8v16M7 16h18" stroke="#fff" stroke-width="2.4"/></svg>
+      Sân Tập
+    </a>
+    <nav aria-label="Mục chính">
+      <a href="#lo-trinh">Lộ trình</a>
+      <a href="#cach-hoc">Cách học</a>
+      <a href="#tai-ve">Tải về</a>
+      <a href="https://github.com/Tlerd/san-tap">GitHub</a>
+    </nav>
+  </header>
+
+  <div class="hero">
+    <div>
+      <h1>Học lập trình <em>từ nền tới senior</em>, bằng tiếng Việt, ngay trên máy bạn.</h1>
+      <p class="lead">Mỗi bài bắt đầu từ một sự cố thật trong app đặt sân, cho bạn đoán, thử mô phỏng, rồi tự viết code và được chấm ngay. Không cần tài khoản, không cần mạng khi học.</p>
+      <div class="cta">
+        <a class="btn btn-main" id="main-dl" href="https://github.com/Tlerd/san-tap/releases/latest">
+          <svg width="20" height="20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12m0 0-5-5m5 5 5-5M4 20h16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span id="main-label">Tải Sân Tập miễn phí</span>
+        </a>
+        <a class="btn btn-ghost" href="#tai-ve">Chọn máy khác</a>
+      </div>
+      <p class="note" id="main-note">Windows, macOS và Linux. Nhấp đúp là chạy, không phải cài Go hay Node.</p>
+    </div>
+    <div class="tower" aria-label="Một phần lộ trình">
+      <div class="floor"><b>Case study thật: Netflix, Stripe, Discord…</b><span class="lvl">Senior</span></div>
+      <div class="floor"><b>Dữ liệu trên nhiều máy</b><span class="lvl">Senior</span></div>
+      <div class="floor"><b>Hệ thống chịu tải</b><span class="lvl">Senior</span></div>
+      <div class="floor"><b>Docker, Kubernetes và cloud</b><span class="lvl">Middle</span></div>
+      <div class="floor"><b>Bảo mật ứng dụng</b><span class="lvl">Middle</span></div>
+      <div class="floor"><b>Database sâu cho backend</b><span class="lvl">Middle</span></div>
+      <div class="floor"><b>Web và MVC</b><span class="lvl">Junior</span></div>
+      <div class="floor"><b>Go và lập trình hướng đối tượng</b><span class="lvl">Junior</span></div>
+      <div class="floor"><b>Máy tính chạy code thế nào</b><span class="lvl">Nền</span></div>
+    </div>
+  </div>
+</div>
+
+<section id="lo-trinh">
+  <div class="wrap">
+    <h2>Một tòa nhà 16 tầng</h2>
+    <p class="sub">Mỗi tầng là một chặng học. Chọn hướng Backend, Fullstack, Bảo mật hoặc Tư duy hệ thống, hoặc đi hết từ dưới lên.</p>
+    <div class="stats">
+      <div class="stat"><strong>186</strong><span>bài học</span></div>
+      <div class="stat"><strong>357</strong><span>bài tập code có máy chấm</span></div>
+      <div class="stat"><strong>46</strong><span>mô phỏng tương tác</span></div>
+      <div class="stat"><strong>13</strong><span>mô hình 3D</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="cach-hoc">
+  <div class="wrap">
+    <h2>Học để nhớ, không chỉ để đọc</h2>
+    <p class="sub">Mỗi bài đi qua sáu chặng, rồi vào lịch ôn lặp lại ngắt quãng.</p>
+    <div class="steps">
+      <div class="step"><h3>Đoán</h3><p>Gặp một sự cố, chọn câu trả lời trước khi đọc, rồi thử trên mô phỏng.</p></div>
+      <div class="step"><h3>Hiểu</h3><p>Cơ chế từng bước, có số liệu và nói rõ khi nào không nên dùng.</p></div>
+      <div class="step"><h3>Làm theo</h3><p>Đi qua code mẫu từng đoạn, xếp lại các dòng code cho đúng thứ tự.</p></div>
+      <div class="step"><h3>Tự code</h3><p>Viết Go, SQL, JavaScript hoặc file cấu hình. Máy chấm ngay trên máy bạn.</p></div>
+      <div class="step"><h3>Nhớ lại</h3><p>Trả lời câu hỏi mà không nhìn bài, để kiến thức thật sự ở lại.</p></div>
+      <div class="step"><h3>Giải thích</h3><p>Viết lại bằng lời của bạn. Viết được là hiểu thật.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="tai-ve">
+  <div class="wrap">
+    <h2>Tải về</h2>
+    <p class="sub" id="dl-sub">Bản mới nhất trên GitHub. Mỗi file khoảng 120 MB vì có sẵn bộ chấm bài.</p>
+    <div class="dl">
+      <a data-os="windows" href="https://github.com/Tlerd/san-tap/releases/latest"><span><b>Windows</b><small>Windows 10, 11 (64-bit)</small></span><span class="tag">Máy của bạn</span></a>
+      <a data-os="darwin-arm64" href="https://github.com/Tlerd/san-tap/releases/latest"><span><b>macOS chip Apple</b><small>M1, M2, M3, M4 trở lên</small></span><span class="tag">Máy của bạn</span></a>
+      <a data-os="darwin-amd64" href="https://github.com/Tlerd/san-tap/releases/latest"><span><b>macOS chip Intel</b><small>Máy Mac đời trước 2020</small></span><span class="tag">Máy của bạn</span></a>
+      <a data-os="linux" href="https://github.com/Tlerd/san-tap/releases/latest"><span><b>Linux</b><small>64-bit (x86-64)</small></span><span class="tag">Máy của bạn</span></a>
+    </div>
+    <div class="open">
+      <div><b>Windows</b>Giải nén, nhấp đúp <code>SanTap.exe</code>. Nếu hiện "Windows protected your PC": bấm More info, rồi Run anyway.</div>
+      <div><b>macOS</b>Giải nén, nhấp đúp <code>Mo San Tap.command</code>. Lần đầu bị chặn: chuột phải vào file, chọn Open, rồi Open.</div>
+      <div><b>Linux</b>Giải nén, mở terminal trong thư mục đó, chạy <code>./SanTap</code>.</div>
+    </div>
+    <p class="note">Trình duyệt tự mở trang học. Tiến độ lưu trên máy bạn và vẫn còn khi tải bản mới. Mã nguồn mở trên <a href="https://github.com/Tlerd/san-tap">GitHub</a>.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">Sân Tập — web học lập trình miễn phí, mã nguồn mở. Bài học có nguồn ghi rõ ở cuối mỗi bài.</div>
+</footer>
+
+<script>
+(function () {
+  var REPO = 'Tlerd/san-tap';
+  var LABEL = { 'windows': 'Windows', 'darwin-arm64': 'macOS chip Apple', 'darwin-amd64': 'macOS chip Intel', 'linux': 'Linux' };
+  var MATCH = { 'windows': 'windows-amd64', 'darwin-arm64': 'darwin-arm64', 'darwin-amd64': 'darwin-amd64', 'linux': 'linux-amd64' };
+
+  function detect() {
+    var ua = navigator.userAgent || '';
+    var plat = (navigator.userAgentData && navigator.userAgentData.platform) || navigator.platform || '';
+    if (/Win/i.test(plat) || /Windows/i.test(ua)) return 'windows';
+    if (/Mac/i.test(plat) || /Mac OS X/i.test(ua)) {
+      if (/iPhone|iPad/i.test(ua)) return null;
+      // Safari không cho biết loại chip; trên Mac, WebGL thường lộ tên GPU Apple.
+      try {
+        var gl = document.createElement('canvas').getContext('webgl');
+        var ext = gl && gl.getExtension('WEBGL_debug_renderer_info');
+        var gpu = ext ? gl.getParameter(ext.UNMASKED_RENDERER_WEBGL) : '';
+        if (/Intel/i.test(gpu)) return 'darwin-amd64';
+      } catch (e) {}
+      return 'darwin-arm64';
+    }
+    if (/Android/i.test(ua)) return null;
+    if (/Linux/i.test(plat) || /Linux/i.test(ua)) return 'linux';
+    return null;
+  }
+
+  var mine = detect();
+  var main = document.getElementById('main-dl');
+  if (mine) {
+    document.getElementById('main-label').textContent = 'Tải cho ' + LABEL[mine];
+    var card = document.querySelector('.dl a[data-os="' + mine + '"]');
+    if (card) card.classList.add('mine');
+  } else {
+    main.href = '#tai-ve';
+    document.getElementById('main-note').textContent = 'Sân Tập chạy trên máy tính Windows, macOS hoặc Linux. Mở trang này trên máy tính để tải.';
+  }
+
+  // Lấy link file thật của bản mới nhất; lỗi mạng thì giữ link tới trang Releases.
+  fetch('https://api.github.com/repos/' + REPO + '/releases/latest')
+    .then(function (r) { return r.ok ? r.json() : null; })
+    .then(function (rel) {
+      if (!rel || !rel.assets) return;
+      document.getElementById('dl-sub').textContent = 'Bản ' + rel.tag_name + ' trên GitHub. Mỗi file khoảng 120 MB vì có sẵn bộ chấm bài.';
+      Object.keys(MATCH).forEach(function (os) {
+        var asset = rel.assets.filter(function (a) { return a.name.indexOf(MATCH[os]) !== -1; })[0];
+        if (!asset) return;
+        var card = document.querySelector('.dl a[data-os="' + os + '"]');
+        if (card) card.href = asset.browser_download_url;
+        if (os === mine) main.href = asset.browser_download_url;
+      });
+    })
+    .catch(function () {});
+})();
+</script>
+</body>
+</html>
