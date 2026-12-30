@@ -34,7 +34,7 @@ func static(dir string) http.Handler {
 		name := strings.TrimPrefix(path.Clean("/"+r.URL.Path), "/")
 		candidates := []string{name, name + ".html", path.Join(name, "index.html"), "index.html"}
 		// A missing asset is an error, not a page of the app.
-		if strings.HasPrefix(name, "_expo/") {
+		if isAsset(name) {
 			candidates = candidates[:1]
 		}
 		for _, c := range candidates {
@@ -42,7 +42,7 @@ func static(dir string) http.Handler {
 				return
 			}
 		}
-		if strings.HasPrefix(name, "_expo/") {
+		if isAsset(name) {
 			http.NotFound(w, r)
 			return
 		}
@@ -50,6 +50,23 @@ func static(dir string) http.Handler {
 		w.Header().Set("Cache-Control", "no-cache")
 		_, _ = io.WriteString(w, notBuilt)
 	})
+}
+
+// isAsset reports paths that only ever name files: bundles and 3D models.
+func isAsset(name string) bool {
+	for _, dir := range []string{"_expo", "models"} {
+		if name == dir || strings.HasPrefix(name, dir+"/") {
+			return true
+		}
+	}
+	return false
+}
+
+// Windows lấy MIME từ registry, có máy trả sai hoặc không biết loại file.
+var mimeTypes = map[string]string{
+	".js":  "text/javascript; charset=utf-8",
+	".css": "text/css; charset=utf-8",
+	".glb": "model/gltf-binary",
 }
 
 func serveFile(w http.ResponseWriter, r *http.Request, files fs.FS, name string) bool {
@@ -76,8 +93,7 @@ func serveFile(w http.ResponseWriter, r *http.Request, files fs.FS, name string)
 	case strings.HasSuffix(name, ".html"):
 		w.Header().Set("Cache-Control", "no-cache")
 	}
-	// Windows lấy MIME từ registry, có máy trả sai cho .js.
-	if t := map[string]string{".js": "text/javascript; charset=utf-8", ".css": "text/css; charset=utf-8"}[path.Ext(name)]; t != "" {
+	if t := mimeTypes[path.Ext(name)]; t != "" {
 		w.Header().Set("Content-Type", t)
 	}
 	http.ServeContent(w, r, name, info.ModTime(), seeker)

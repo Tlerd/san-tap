@@ -26,6 +26,8 @@ export type Built<S> = {
 };
 export type Setter<S> = (f: (s: S) => S) => void;
 export type SceneDef<S> = {
+  /** Id file glTF trong /models/<model>.glb (tải bằng GLTFLoader + MeshoptDecoder). */
+  model?: string;
   init: (props: Record<string, unknown>) => S;
   build: (e: Engine, first: S) => Built<S>;
   status: (s: S) => Status;

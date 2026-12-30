@@ -37,7 +37,7 @@ function hasWebGL(): boolean {
   return webgl;
 }
 
-type Ready = { id: string; El: React.ComponentType<SceneProps & { onFail: () => void }> };
+type Ready = { id: string; El: React.ComponentType<SceneProps & { onFail: (note?: string) => void }> };
 
 export const Scene3D: React.ComponentType<SceneProps> = (p) => {
   const { c } = useTheme();
@@ -73,5 +73,5 @@ export const Scene3D: React.ComponentType<SceneProps> = (p) => {
         <Txt v="small" tone="muted">Đang dựng cảnh 3D…</Txt>
       </View>
     );
-  return <ready.El {...p} onFail={() => setFailed('Trình duyệt đã ngắt WebGL, nên phần 3D được thay bằng chữ. Tải lại trang để thử lại.')} />;
+  return <ready.El {...p} onFail={(note) => setFailed(note ?? 'Trình duyệt đã ngắt WebGL, nên phần 3D được thay bằng chữ. Tải lại trang để thử lại.')} />;
 };

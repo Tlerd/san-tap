@@ -1,92 +1,117 @@
 import React from 'react';
+import { Text, View } from 'react-native';
+import { font, radius, size, space, useTheme } from '../theme';
 import { Segmented, Toggle } from '../ui';
-import { V, type THREE } from './engine';
+import { V, palette, type FlowHandle, type Paint, type THREE } from './engine';
 import { CPU_MS, TASKS, speedup, wallMs, type Work } from './logic/cpu';
+import { boardFlowProfile, type BoardChannel } from './logic/flow';
 import { defineScene } from './types';
 
-type S = { open: boolean; work: Work; cores: 1 | 2 | 4 };
+type S = { open: boolean; work: Work; cores: 1 | 2 | 4; flows: boolean };
 const INNER = ['core', 'l1', 'l2', 'l3'];
 
+const CHANNELS: { id: BoardChannel; label: string; paint: Paint; width: number }[] = [
+  { id: 'mem', label: 'Bus bộ nhớ', paint: 'violet', width: 0.044 },
+  { id: 'pcie-gpu', label: 'PCIe tới GPU', paint: 'ink', width: 0.046 },
+  { id: 'pcie-ssd', label: 'PCIe tới SSD', paint: 'mint', width: 0.044 },
+  { id: 'net', label: 'Mạng', paint: 'mark', width: 0.046 },
+  { id: 'power', label: 'Nguồn', paint: 'red', width: 0.056 },
+];
+
+function firstMesh(obj: THREE.Object3D | null): THREE.Mesh | null {
+  let hit: THREE.Mesh | null = null;
+  obj?.traverse((o) => {
+    if (!hit && (o as THREE.Mesh).isMesh) hit = o as THREE.Mesh;
+  });
+  return hit;
+}
+
+function FlowLegend() {
+  const { c, dark } = useTheme();
+  const colors = palette(c, dark);
+  return (
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', columnGap: space.md, rowGap: space.xs }}>
+      {CHANNELS.map((ch) => (
+        <View key={ch.id} style={{ flexDirection: 'row', alignItems: 'center', gap: 6 }}>
+          <View style={{ width: 10, height: 10, borderRadius: radius.pill, backgroundColor: colors[ch.paint] }} />
+          <Text style={{ fontFamily: font.body, fontSize: size.xs, color: c.muted }}>{ch.label}</Text>
+        </View>
+      ))}
+    </View>
+  );
+}
+
 export const scene = defineScene<S>({
-  init: () => ({ open: false, work: 'cpu', cores: 1 }),
+  model: 'computer-anatomy',
+  init: () => ({ open: false, work: 'cpu', cores: 1, flows: true }),
   viewKey: (s) => String(s.open),
   reveal: (s, id) => (INNER.includes(id) ? { ...s, open: true } : s),
   build(e) {
-    e.sheet(15, 11, { y: -0.3 });
-    e.box(12.4, 0.3, 8.8, 'board', { y: -0.3, r: 0.12 });
-    for (const [x, z] of [[-5.8, -4], [5.8, -4], [-5.8, 4], [5.8, 4]]) e.cyl(0.16, 0.05, 'base3', { x, z });
+    e.sheet(15, 11, { y: -0.26 });
 
-    const cpu = e.group({ x: -1.7, z: -0.7, part: 'cpu' });
-    e.box(3.3, 0.14, 3.3, 'base3', { parent: cpu, r: 0.05 });
-    e.box(2.9, 0.12, 2.9, 'white', { parent: cpu, y: 0.14, r: 0.04 });
-    const inner = e.group({ parent: cpu, y: 0.26 });
-    const cores: THREE.Object3D[] = [];
-    const first: Record<string, THREE.Object3D> = {};
-    [[-0.7, -0.85], [0.7, -0.85], [-0.7, 0.85], [0.7, 0.85]].forEach(([x, z], i) => {
-      const core = e.group({ parent: inner, x, z, part: 'core' });
-      e.box(1.25, 0.05, 0.98, 'base2', { parent: core, r: 0.02 });
-      const unit = e.group({ parent: core, part: 'core', x: -0.28, y: 0.05 });
-      e.box(0.58, 0.2, 0.82, 'ink', { parent: unit, r: 0.05 });
-      const l1 = e.group({ parent: core, part: 'l1', x: 0.17, y: 0.05 });
-      e.box(0.2, 0.16, 0.82, 'mark', { parent: l1, r: 0.03 });
-      const l2 = e.group({ parent: core, part: 'l2', x: 0.45, y: 0.05 });
-      e.box(0.28, 0.12, 0.82, 'violet', { parent: l2, r: 0.03 });
-      cores.push(unit.children[0]);
-      if (i === 2) Object.assign(first, { core: unit, l1, l2 });
-    });
-    const l3 = e.group({ parent: inner, part: 'l3' });
-    e.box(2.65, 0.14, 0.56, 'court', { parent: l3, r: 0.04 });
-    const lid = e.group({ parent: cpu, y: 0.26 });
-    e.box(2.6, 0.26, 2.6, 'base', { parent: lid, r: 0.12 });
-    e.decal('CPU', 0.8, 'ink', { parent: lid, y: 0.27, z: 0.7, flat: true });
+    const must = (name: string) => {
+      const o = e.node(name);
+      if (!o) throw new Error(`Thiếu node ${name} trong mô hình`);
+      return o;
+    };
 
-    const ram = e.group({ x: 2.15, z: -0.7, part: 'ram' });
-    for (let i = 0; i < 4; i++) {
-      const x = (i - 1.5) * 0.52;
-      e.box(0.26, 0.14, 3.5, 'base3', { parent: ram, x, r: 0.03 });
-      e.box(0.1, 1.15, 3.2, 'violet', { parent: ram, x, y: 0.1, r: 0.03 });
-      for (let k = 0; k < 5; k++) e.box(0.07, 0.62, 0.44, 'chip', { parent: ram, x: x + 0.07, y: 0.4, z: (k - 2) * 0.6, r: 0.02 });
+    const cpu = must('part:cpu');
+    const ram = must('part:ram');
+    const ssd = must('part:ssd');
+    const nic = must('part:nic');
+    const gpu = must('part:gpu');
+    const power = must('part:power');
+    const l3 = must('part:l3');
+    const l1 = must('part:l1');
+    const l2 = must('part:l2');
+    const inner = must('node:inner');
+    const lid = must('node:lid');
+    const fan0 = must('node:fan0');
+    const fan1 = must('node:fan1');
+
+    const coreNodes = [0, 1, 2, 3].map((i) => must(`node:core${i}`));
+    const coreMeshes = coreNodes.map((n) => firstMesh(n));
+    // Giữ đúng vật liệu gốc (PBR của glTF) cho nhân đang chạy và đổi sang xám cho nhân nghỉ.
+    const activeCoreMat = coreMeshes[0]?.material ?? e.mat('ink');
+    const idleCoreMat = e.mat('base3');
+
+    // Chữ in trên nắp CPU và SSD, vẽ bằng decal sắc nét.
+    e.decal('CPU', 0.68, 'ink', { parent: lid, y: 0.266, z: 0.42, flat: true });
+    e.decal('SSD', 0.25, 'white', { parent: ssd, x: 0.32, y: 0.296, flat: true });
+
+    // Tạo dòng tín hiệu từ các đường flow:<kênh>:<n> trong file glTF.
+    const handles: Record<BoardChannel, FlowHandle[]> = {
+      mem: [],
+      'pcie-gpu': [],
+      'pcie-ssd': [],
+      net: [],
+      power: [],
+    };
+    for (const ch of CHANNELS) {
+      const lines = e.flows(ch.id);
+      handles[ch.id] = lines.map((pts) =>
+        e.flow(pts, { color: ch.paint, width: ch.width, speed: 1.5, on: true }),
+      );
     }
 
-    const ssd = e.group({ x: -1.7, z: 3.1, part: 'ssd' });
-    e.box(3.5, 0.1, 1.05, 'chip', { parent: ssd, y: 0.08, r: 0.03 });
-    for (let i = 0; i < 2; i++) e.box(0.85, 0.12, 0.75, 'base2', { parent: ssd, x: 0.25 + i * 1, y: 0.18, r: 0.04 });
-    e.box(0.5, 0.12, 0.5, 'base3', { parent: ssd, x: -0.6, y: 0.18, r: 0.04 });
-    e.box(0.18, 0.24, 1.2, 'base3', { parent: ssd, x: -1.75, r: 0.03 });
-    e.decal('SSD', 0.3, 'ink', { parent: ssd, x: 0.25, y: 0.31, flat: true });
-
-    const nic = e.group({ x: 4.7, z: -2.6, part: 'nic' });
-    e.box(1.9, 0.14, 1.9, 'chip', { parent: nic, r: 0.04 });
-    e.box(1.4, 0.75, 1, 'base2', { parent: nic, y: 0.14, z: -0.3, r: 0.06 });
-    for (const x of [-0.34, 0.34]) e.box(0.46, 0.4, 0.06, 'chip', { parent: nic, x, y: 0.28, z: 0.2, r: 0.02 });
-    e.box(0.34, 0.3, 0.5, 'mark', { parent: nic, x: 0.34, y: 0.33, z: 0.45, r: 0.05 });
-    e.bar(V(0.34, 0.48, 0.7), V(1.9, 0.12, 1.2), 0.13, 'base3', nic, 0.13);
-
-    const gpu = e.group({ x: 3.1, z: 2.75, part: 'gpu' });
-    e.box(4.8, 0.95, 1.7, 'base3', { parent: gpu, y: 0.1, r: 0.14 });
-    for (const x of [-1.2, 1.2]) {
-      e.cyl(0.66, 0.08, 'chip', { parent: gpu, x, y: 1.03 });
-      for (let k = 0; k < 3; k++) e.box(1.1, 0.05, 0.16, 'base2', { parent: gpu, x, y: 1.11, r: 0.02 }).rotation.y = (k * Math.PI) / 3;
-    }
-
-    const power = e.group({ x: -4.75, z: -3, part: 'power' });
-    e.box(2.1, 1.25, 1.9, 'base2', { parent: power, r: 0.1 });
-    e.cyl(0.62, 0.06, 'chip', { parent: power, y: 1.23 });
-    e.cyl(0.18, 0.1, 'base', { parent: power, y: 1.25 });
-
-    // Đường dẫn trên bo mạch.
-    const wire = (pts: [number, number][]) => pts.slice(1).forEach((p, i) => e.bar(V(pts[i][0], 0.015, pts[i][1]), V(p[0], 0.015, p[1]), 0.09, 'mint', undefined, 0.03));
-    for (const d of [-0.5, 0, 0.5]) wire([[0, -0.7 + d], [1.2, -0.7 + d]]);
-    for (const d of [-0.25, 0.1]) wire([[-1.7 + d, 1], [-1.7 + d, 2.6]]);
-    wire([[0, -1.9], [0.7, -2.95], [3.8, -2.95]]);
-    wire([[0, 0.6], [0.6, 1.5], [2, 1.5], [2, 2]]);
-    wire([[-4.7, -2], [-4.7, -0.7], [-3.3, -0.7]]);
+    let gpuFlowOn = true;
+    e.onFrame = (_now, dt) => {
+      if (!e.motion || !gpuFlowOn) return false;
+      const spin = (dt / 1000) * 1.9;
+      fan0.rotation.y += spin;
+      fan1.rotation.y -= spin;
+      return true;
+    };
 
     return {
-      parts: { cpu, ram, ssd, nic, gpu, power, l3, ...first },
+      parts: { cpu, ram, ssd, nic, gpu, power, l3, core: coreNodes[2], l1, l2 },
       view: e.narrow ? { az: 28, el: 52 } : { az: 22, el: 42 },
       minFocus: 2.6,
-      labelAt: { cpu: V(-3.1, 0.35, -2.35), ssd: V(-3.3, 0.35, 3.1) },
+      labelAt: {
+        cpu: V(-3.1, 0.35, -2.35),
+        ssd: V(-3.3, 0.35, 3.1),
+        power: V(-4.75, 0.72, -3.0),
+      },
       update(s, now) {
         const dur = now ? 0 : 700;
         inner.visible = true;
@@ -94,7 +119,20 @@ export const scene = defineScene<S>({
           inner.visible = s.open;
           e.invalidate();
         });
-        cores.forEach((m, i) => ((m as THREE.Mesh).material = e.mat(i < s.cores ? 'ink' : 'base3')));
+        coreMeshes.forEach((m, i) => {
+          if (m) m.material = i < s.cores ? activeCoreMat : idleCoreMat;
+        });
+
+        const profile = boardFlowProfile(s.flows, s.work, s.cores);
+        for (const ch of CHANNELS) {
+          const p = profile[ch.id];
+          handles[ch.id].forEach((h, i) => {
+            const on = p.on && i < p.lanes;
+            h.setOn(on);
+            if (on) h.setSpeed(p.speed);
+          });
+        }
+        gpuFlowOn = profile['pcie-gpu'].on;
         e.invalidate();
       },
     };
@@ -118,8 +156,10 @@ export const scene = defineScene<S>({
   Actions: ({ s, set }) => (
     <>
       <Toggle label="Mở nắp CPU để thấy nhân và cache" value={s.open} onChange={(open) => set((v) => ({ ...v, open }))} />
+      <Toggle label="Hiện dòng tín hiệu" value={s.flows} onChange={(flows) => set((v) => ({ ...v, flows }))} />
       <Segmented<Work> label="Loại việc" value={s.work} onChange={(work) => set((v) => ({ ...v, work }))} options={[{ value: 'cpu', label: 'Tính toán' }, { value: 'io', label: 'Chờ database' }]} />
       <Segmented label="Số nhân dùng" value={String(s.cores)} onChange={(n) => set((v) => ({ ...v, open: true, cores: Number(n) as S['cores'] }))} options={['1', '2', '4'].map((value) => ({ value, label: `${value} nhân` }))} />
+      <FlowLegend />
     </>
   ),
 });

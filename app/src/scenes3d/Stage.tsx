@@ -3,11 +3,11 @@ import { Pressable, Text, View } from 'react-native';
 import { font, radius, size, space, useReducedMotion, useTheme, toneColors } from '../theme';
 import { Btn, Caption, Inline, Panel, Row, Segmented, Txt, focusRing } from '../ui';
 import { textOf, type SceneText } from './content';
-import { Engine, THREE, V } from './engine';
+import { Engine, THREE, V, loadModel, peekModel } from './engine';
 import type { Built, Counter, SceneDef, SceneProps } from './types';
 
 type Tab = 'steps' | 'act' | 'parts';
-type StageProps = SceneProps & { onFail: () => void };
+type StageProps = SceneProps & { onFail: (note?: string) => void };
 const cache = new WeakMap<object, React.ComponentType<StageProps>>();
 
 /** Vỏ chung: khung 3D ở trên, ba cách học ở dưới. */
@@ -60,6 +60,10 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
   const built = useRef<Built<S> | null>(null);
   const homeBox = useRef(new THREE.Box3());
   const [ready, setReady] = useState(0);
+  const cachedModel = def.model ? peekModel(def.model) : null;
+  const [loadedModel, setLoadedModel] = useState<{ id: string; scene: THREE.Group } | null>(null);
+  const modelScene = cachedModel ?? (loadedModel && loadedModel.id === def.model ? loadedModel.scene : null);
+  const modelReady = !def.model || modelScene !== null;
   const [s, setS] = useState<S>(() => def.init(props ?? {}));
   const now = useRef(s);
   now.current = s;
@@ -72,12 +76,31 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
   const live = useRef({ tab, onFail });
   live.current = { tab, onFail };
 
+  // Tải file glTF (có bộ nhớ đệm) trước khi dựng cảnh.
+  useEffect(() => {
+    const mid = def.model;
+    if (!mid || peekModel(mid)) return;
+    let alive = true;
+    loadModel(mid).then(
+      (scene) => {
+        if (alive) setLoadedModel({ id: mid, scene });
+      },
+      () => {
+        if (alive) live.current.onFail('Không tải được mô hình 3D. Kiểm tra mạng rồi tải lại trang.');
+      },
+    );
+    return () => {
+      alive = false;
+    };
+  }, [def.model]);
+
   // Dựng cảnh. Đổi sáng/tối hoặc giảm chuyển động thì dựng lại, trạng thái vẫn ở React.
   useEffect(() => {
-    if (!host.current) return;
+    if (!modelReady || !host.current) return;
     let e: Engine;
     try {
-      e = new Engine(host.current, c, dark, !reduced, () => live.current.onFail());
+      const gltf = def.model && modelScene ? modelScene.clone(true) : null;
+      e = new Engine(host.current, c, dark, !reduced, () => live.current.onFail(), gltf);
     } catch {
       live.current.onFail();
       return;
@@ -118,7 +141,7 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
       e.dispose();
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dark, reduced, def]);
+  }, [dark, reduced, def, modelReady, modelScene]);
 
   useEffect(() => {
     if (ready) built.current?.update(s, false);
@@ -203,6 +226,14 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
   const info = text.parts.find((p) => p.id === part);
   const status = def.status(s);
   const h = height ?? (wide ? 440 : 380);
+
+  if (!modelReady) {
+    return (
+      <View style={{ height: height ?? 420, alignItems: 'center', justifyContent: 'center', backgroundColor: c.paper }}>
+        <Txt v="small" tone="muted">Đang dựng cảnh 3D…</Txt>
+      </View>
+    );
+  }
 
   return (
     <View style={{ gap: space.md }}>

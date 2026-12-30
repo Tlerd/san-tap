@@ -1,14 +1,18 @@
 import * as THREE from 'three';
 import { OrbitControls } from 'three/examples/jsm/controls/OrbitControls.js';
+import { RoomEnvironment } from 'three/examples/jsm/environments/RoomEnvironment.js';
 import { RoundedBoxGeometry } from 'three/examples/jsm/geometries/RoundedBoxGeometry.js';
+import { MeshoptDecoder } from 'three/examples/jsm/libs/meshopt_decoder.module.js';
+import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 import type { Colors } from '../theme';
+import { buildPolyline, chainSegments, parseFlowName, partIdFromName, samplePolyline, type Polyline, type Vec3 } from './logic/flow';
 
 /** Màu vật liệu trong cảnh. Các tên trùng theme lấy thẳng từ theme. */
 export type Paint =
   | 'ink' | 'inkSoft' | 'court' | 'courtSoft' | 'mark' | 'markSoft' | 'red' | 'redSoft'
   | 'white' | 'base' | 'base2' | 'base3' | 'chip' | 'board' | 'leaf' | 'sheet' | 'grid' | 'violet' | 'mint';
 
-function palette(c: Colors, dark: boolean): Record<Paint, string> {
+export function palette(c: Colors, dark: boolean): Record<Paint, string> {
   const own = dark
     ? { white: '#D9DDF0', base: '#4A5078', base2: '#3A3F63', base3: '#767DA6', chip: '#0F1024', board: '#1E6A56', leaf: '#3E9C7D', violet: '#7C6AD6', mint: '#2F8F74' }
     : { white: '#FFFFFF', base: '#DCE5F1', base2: '#BFCDE0', base3: '#8496B2', chip: '#262244', board: '#178A69', leaf: '#4FB08F', violet: '#9583E0', mint: '#67C2A2' };
@@ -21,14 +25,83 @@ type Tween = { obj: THREE.Object3D | null; key: string; t: number; dur: number; 
 export type Pose = { x?: number; y?: number; z?: number; s?: number; ry?: number };
 export type BoxOpt = { r?: number; x?: number; y?: number; z?: number; parent?: THREE.Object3D; alpha?: number; shadow?: boolean };
 export type View = { az: number; el: number };
+export type FlowOpt = { color?: Paint | string; speed?: number; pulses?: number; width?: number; on?: boolean };
+export type FlowHandle = {
+  setOn(on: boolean): void;
+  setSpeed(speed: number): void;
+  setColor(color: Paint | string): void;
+  readonly on: boolean;
+};
+
+type FlowItem = {
+  line: Polyline;
+  group: THREE.Group;
+  pulses: THREE.InstancedMesh;
+  pulseMat: THREE.MeshBasicMaterial;
+  ribbonMat: THREE.MeshBasicMaterial;
+  count: number;
+  width: number;
+  speed: number;
+  phase: number;
+  on: boolean;
+};
+
+const rawName = (o: THREE.Object3D): string =>
+  typeof o.userData?.name === 'string' && o.userData.name ? o.userData.name : o.name;
+
+// Bộ nhớ đệm glTF theo id mô hình, tránh tải lại khi mở lại bài học.
+const modelCache = new Map<string, Promise<THREE.Group>>();
+const modelReady = new Map<string, THREE.Group>();
+let sharedLoader: GLTFLoader | null = null;
+
+function getLoader(): GLTFLoader {
+  if (!sharedLoader) {
+    sharedLoader = new GLTFLoader();
+    sharedLoader.setMeshoptDecoder(MeshoptDecoder);
+  }
+  return sharedLoader;
+}
+
+export function peekModel(id: string): THREE.Group | null {
+  return modelReady.get(id) ?? null;
+}
+
+export function loadModel(id: string): Promise<THREE.Group> {
+  const hit = modelCache.get(id);
+  if (hit) return hit;
+  const p = Promise.resolve(MeshoptDecoder.ready)
+    .then(
+      () =>
+        new Promise<THREE.Group>((resolve, reject) => {
+          getLoader().load(
+            `/models/${encodeURIComponent(id)}.glb`,
+            (gltf) => resolve(gltf.scene),
+            undefined,
+            (err) => reject(err instanceof Error ? err : new Error(String(err))),
+          );
+        }),
+    )
+    .then((scene) => {
+      modelReady.set(id, scene);
+      return scene;
+    })
+    .catch((err) => {
+      modelCache.delete(id);
+      throw err;
+    });
+  modelCache.set(id, p);
+  return p;
+}
 
 const ease = (k: number) => (k < 0.5 ? 4 * k * k * k : 1 - Math.pow(-2 * k + 2, 3) / 2);
 const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
+const Z_AXIS = V(0, 0, 1);
 
 /** Dựng renderer, camera, điều khiển, nhãn. Chỉ vẽ khi có gì đó thay đổi. */
 export class Engine {
   readonly scene = new THREE.Scene();
   readonly root = new THREE.Group();
+  readonly gltf: THREE.Group | null = null;
   readonly camera = new THREE.PerspectiveCamera(26, 1, 0.1, 400);
   readonly renderer: THREE.WebGLRenderer;
   readonly controls: OrbitControls;
@@ -46,9 +119,16 @@ export class Engine {
   private overlay: HTMLDivElement;
   private labels = new Map<string, Label>();
   private tweens: Tween[] = [];
+  private flowItems: FlowItem[] = [];
+  private namedNodes = new Map<string, THREE.Object3D>();
   private geos = new Map<string, THREE.BufferGeometry>();
   private mats = new Map<string, THREE.Material>();
   private extra: { dispose(): void }[] = [];
+  private flowMat4 = new THREE.Matrix4();
+  private flowQuat = new THREE.Quaternion();
+  private flowPos = new THREE.Vector3();
+  private flowDir = new THREE.Vector3();
+  private flowScale = new THREE.Vector3();
   private raf = 0;
   private last = 0;
   private visible = true;
@@ -71,6 +151,7 @@ export class Engine {
     readonly dark: boolean,
     readonly motion: boolean,
     onLost: () => void,
+    gltf?: THREE.Group | null,
   ) {
     this.paint = palette(c, dark);
     this.canvas = document.createElement('canvas');
@@ -94,6 +175,10 @@ export class Engine {
     this.sun.shadow.normalBias = 0.03;
     this.sun.shadow.intensity = dark ? 0.55 : 0.32;
     this.scene.add(hemi, this.sun, this.sun.target, this.root, this.marker);
+    if (gltf) {
+      this.gltf = gltf;
+      this.setupGltf(gltf);
+    }
 
     this.controls = new OrbitControls(this.camera, this.canvas);
     this.controls.enablePan = false;
@@ -170,7 +255,282 @@ export class Engine {
     else {
       cancelAnimationFrame(this.raf);
       this.raf = 0;
+      this.last = 0;
     }
+  }
+
+  private setupGltf(gltf: THREE.Group) {
+    // Môi trường phản xạ nhẹ để kim loại (đồng, vàng, nhôm) trong glTF có độ bóng tự nhiên.
+    const pmrem = new THREE.PMREMGenerator(this.renderer);
+    const env = new RoomEnvironment();
+    const envRT = pmrem.fromScene(env, 0.04);
+    this.scene.environment = envRT.texture;
+    this.scene.environmentIntensity = this.dark ? 0.5 : 0.72;
+    env.dispose();
+    pmrem.dispose();
+    this.keep(envRT);
+
+    gltf.traverse((o) => {
+      const name = rawName(o);
+      if (name && !this.namedNodes.has(name)) this.namedNodes.set(name, o);
+      const pid = partIdFromName(name);
+      if (pid) o.userData.part = pid;
+      if (name.startsWith('flow:')) {
+        o.visible = false;
+        o.userData.ghost = true;
+        o.userData.pass = true;
+        o.traverse((ch) => {
+          ch.visible = false;
+          ch.userData.ghost = true;
+          ch.userData.pass = true;
+        });
+      }
+      if ((o as THREE.Mesh).isMesh) {
+        const isTrace = name.startsWith('trace:') || (!!o.parent && rawName(o.parent).startsWith('trace:'));
+        o.receiveShadow = true;
+        o.castShadow = !isTrace;
+      }
+    });
+    this.root.add(gltf);
+    this.root.updateMatrixWorld(true);
+  }
+
+  /** Tìm object trong glTF (hoặc toàn cảnh) theo tên gốc (part:cpu, node:lid…). */
+  node(name: string): THREE.Object3D | null {
+    const hit = this.namedNodes.get(name);
+    if (hit) return hit;
+    let found: THREE.Object3D | null = null;
+    this.root.traverse((o) => {
+      if (!found && (rawName(o) === name || o.name === name)) found = o;
+    });
+    return found;
+  }
+
+  /** Đọc các đường tín hiệu `flow:<channel>:<n>` từ glTF thành mảng điểm theo toạ độ của `root`. */
+  flows(channel: string): THREE.Vector3[][] {
+    const entries: { index: number; obj: THREE.Object3D }[] = [];
+    const scope = this.gltf ?? this.root;
+    scope.traverse((o) => {
+      const parsed = parseFlowName(rawName(o));
+      if (parsed && parsed.channel === channel) entries.push({ index: parsed.index, obj: o });
+    });
+    entries.sort((a, b) => a.index - b.index);
+    if (!entries.length) return [];
+
+    this.root.updateMatrixWorld(true);
+    const rootInv = this.root.matrixWorld.clone().invert();
+    const toRoot = new THREE.Matrix4();
+    const tmp = new THREE.Vector3();
+    const out: THREE.Vector3[][] = [];
+
+    for (const { obj } of entries) {
+      let lineObj: THREE.Object3D | null = null;
+      obj.traverse((ch) => {
+        if (!lineObj && ((ch as THREE.LineSegments).isLineSegments || (ch as THREE.Line).isLine)) lineObj = ch;
+      });
+      if (!lineObj) continue;
+      const geo = (lineObj as THREE.Line).geometry;
+      const pos = geo.getAttribute('position');
+      if (!pos || pos.count < 2) continue;
+
+      toRoot.multiplyMatrices(rootInv, (lineObj as THREE.Object3D).matrixWorld);
+      const readPt = (i: number): Vec3 => {
+        tmp.fromBufferAttribute(pos, i).applyMatrix4(toRoot);
+        return { x: tmp.x, y: tmp.y, z: tmp.z };
+      };
+
+      let pts: Vec3[];
+      if ((lineObj as THREE.LineSegments).isLineSegments) {
+        const idx = geo.getIndex();
+        const segs: [Vec3, Vec3][] = [];
+        if (idx) {
+          for (let i = 0; i + 1 < idx.count; i += 2) segs.push([readPt(idx.getX(i)), readPt(idx.getX(i + 1))]);
+        } else {
+          for (let i = 0; i + 1 < pos.count; i += 2) segs.push([readPt(i), readPt(i + 1)]);
+        }
+        pts = chainSegments(segs);
+      } else {
+        pts = [];
+        for (let i = 0; i < pos.count; i++) pts.push(readPt(i));
+      }
+
+      if (pts.length >= 2) out.push(pts.map((p) => V(p.x, p.y, p.z)));
+    }
+    return out;
+  }
+
+  private resolveColor(color?: Paint | string): string {
+    if (!color) return this.paint.mark;
+    return color in this.paint ? this.paint[color as Paint] : color;
+  }
+
+  /** Vẽ dòng tín hiệu: vệt sáng nền + các xung phát sáng chạy dọc đường gấp khúc (1 draw call mỗi đường). */
+  flow(points: THREE.Vector3[], opt: FlowOpt = {}): FlowHandle {
+    const line = buildPolyline(points);
+    const width = opt.width ?? 0.046;
+    const speed = opt.speed ?? 1.6;
+    const on = opt.on ?? true;
+    const count = Math.max(1, opt.pulses ?? Math.max(2, Math.round(line.total / 0.95)));
+    const hex = this.resolveColor(opt.color);
+
+    const group = new THREE.Group();
+    group.userData.ghost = true;
+    group.userData.pass = true;
+    group.visible = on;
+
+    // Vệt sáng nền dạng dải phẳng để độ dày đồng đều trên mọi GPU/trình duyệt.
+    const ribbonGeo = this.keep(this.buildRibbonGeo(line.points, width * (this.motion ? 0.8 : 1.05)));
+    const ribbonMat = this.keep(
+      new THREE.MeshBasicMaterial({
+        color: hex,
+        transparent: true,
+        opacity: this.motion ? 0.46 : 0.88,
+        depthWrite: false,
+        side: THREE.DoubleSide,
+      }),
+    );
+    const ribbon = new THREE.Mesh(ribbonGeo, ribbonMat);
+    ribbon.userData.ghost = true;
+    ribbon.userData.pass = true;
+    group.add(ribbon);
+
+    // Các viên xung phát sáng: một InstancedMesh dùng chung hình con nhộng.
+    const pulseGeo = this.geo('flow-capsule', () => {
+      const g = new THREE.CapsuleGeometry(0.5, 2.2, 4, 8);
+      g.rotateX(Math.PI / 2);
+      return g;
+    });
+    const pulseColor = new THREE.Color(hex).lerp(new THREE.Color('#ffffff'), 0.34);
+    const pulseMat = this.keep(
+      new THREE.MeshBasicMaterial({
+        color: pulseColor,
+        transparent: true,
+        opacity: this.motion ? 0.96 : 0.9,
+        depthWrite: false,
+      }),
+    );
+    const pulses = new THREE.InstancedMesh(pulseGeo, pulseMat, count);
+    pulses.castShadow = false;
+    pulses.receiveShadow = false;
+    pulses.frustumCulled = false;
+    pulses.userData.ghost = true;
+    pulses.userData.pass = true;
+    group.add(pulses);
+
+    this.root.add(group);
+    const item: FlowItem = {
+      line,
+      group,
+      pulses,
+      pulseMat,
+      ribbonMat,
+      count,
+      width,
+      speed,
+      phase: (this.flowItems.length * 0.17) % 1,
+      on,
+    };
+    this.flowItems.push(item);
+    this.updateFlowInstances(item);
+    this.invalidate();
+
+    return {
+      get on() {
+        return item.on;
+      },
+      setOn: (next) => {
+        if (item.on === next) return;
+        item.on = next;
+        item.group.visible = next;
+        this.invalidate();
+      },
+      setSpeed: (next) => {
+        const s = Math.max(0, next);
+        if (item.speed === s) return;
+        item.speed = s;
+        this.invalidate();
+      },
+      setColor: (next) => {
+        const h = this.resolveColor(next);
+        item.ribbonMat.color.set(h);
+        item.pulseMat.color.set(h).lerp(new THREE.Color('#ffffff'), 0.28);
+        this.invalidate();
+      },
+    };
+  }
+
+  private buildRibbonGeo(pts: Vec3[], width: number): THREE.BufferGeometry {
+    const geo = new THREE.BufferGeometry();
+    if (pts.length < 2) return geo;
+    const half = width * 0.5;
+    const segNorms: [number, number][] = [];
+    for (let i = 0; i < pts.length - 1; i++) {
+      const dx = pts[i + 1].x - pts[i].x;
+      const dz = pts[i + 1].z - pts[i].z;
+      const len = Math.hypot(dx, dz);
+      segNorms.push(len < 1e-6 ? [0, 1] : [-dz / len, dx / len]);
+    }
+    const verts: number[] = [];
+    const indices: number[] = [];
+    for (let i = 0; i < pts.length; i++) {
+      let ox: number;
+      let oz: number;
+      if (i === 0) {
+        [ox, oz] = [segNorms[0][0] * half, segNorms[0][1] * half];
+      } else if (i === pts.length - 1) {
+        const last = segNorms[segNorms.length - 1];
+        [ox, oz] = [last[0] * half, last[1] * half];
+      } else {
+        const [n1x, n1z] = segNorms[i - 1];
+        const [n2x, n2z] = segNorms[i];
+        let bx = n1x + n2x;
+        let bz = n1z + n2z;
+        const bl = Math.hypot(bx, bz);
+        if (bl < 1e-5) {
+          [ox, oz] = [n1x * half, n1z * half];
+        } else {
+          bx /= bl;
+          bz /= bl;
+          const dot = Math.max(0.42, bx * n1x + bz * n1z);
+          [ox, oz] = [(bx * half) / dot, (bz * half) / dot];
+        }
+      }
+      const p = pts[i];
+      verts.push(p.x + ox, p.y - 0.004, p.z + oz);
+      verts.push(p.x - ox, p.y - 0.004, p.z - oz);
+      if (i > 0) {
+        const b = (i - 1) * 2;
+        indices.push(b, b + 1, b + 2, b + 1, b + 3, b + 2);
+      }
+    }
+    geo.setAttribute('position', new THREE.Float32BufferAttribute(verts, 3));
+    geo.setIndex(indices);
+    return geo;
+  }
+
+  private updateFlowInstances(item: FlowItem) {
+    const { line, pulses, count, width, phase } = item;
+    const rad = width * 1.15;
+    const lenScale = width * 1.55;
+    for (let i = 0; i < count; i++) {
+      const u = ((i / count) + (this.motion ? phase : 0.5 / count)) % 1;
+      const s = samplePolyline(line, u);
+      // Mềm ở hai đầu dây để xung không bật/tắt gắt.
+      const edge = Math.min(1, Math.min(u, 1 - u) / 0.08);
+      const k = 0.2 + 0.8 * edge;
+      this.flowPos.set(s.pos.x, s.pos.y + 0.008, s.pos.z);
+      this.flowDir.set(s.dir.x, s.dir.y, s.dir.z);
+      if (this.flowDir.lengthSq() > 1e-8) {
+        this.flowDir.normalize();
+        this.flowQuat.setFromUnitVectors(Z_AXIS, this.flowDir);
+      } else {
+        this.flowQuat.identity();
+      }
+      this.flowScale.set(rad * k, rad * k, lenScale * k);
+      this.flowMat4.compose(this.flowPos, this.flowQuat, this.flowScale);
+      pulses.setMatrixAt(i, this.flowMat4);
+    }
+    pulses.instanceMatrix.needsUpdate = true;
   }
 
   get narrow() {
@@ -197,6 +557,15 @@ export class Engine {
         const i = this.tweens.indexOf(w);
         if (i >= 0) this.tweens.splice(i, 1);
         w.done?.();
+      }
+    }
+    if (this.motion && this.flowItems.length) {
+      const dtSec = dt / 1000;
+      for (const f of this.flowItems) {
+        if (!f.on || f.speed <= 0 || f.line.total <= 1e-4) continue;
+        f.phase = (f.phase + (f.speed * dtSec) / f.line.total) % 1;
+        this.updateFlowInstances(f);
+        busy = true;
       }
     }
     if (this.onFrame?.(now, dt)) busy = true;
@@ -712,7 +1081,7 @@ export class Engine {
       let part: string | null = null;
       for (let o: THREE.Object3D | null = h.object; o; o = o.parent) {
         if (!o.visible || o.userData.fly || o.userData.pass) seen = false;
-        part ??= (o.userData.part as string | undefined) ?? null;
+        part ??= (o.userData.part as string | undefined) ?? partIdFromName(rawName(o));
       }
       if (seen) return part;
     }
@@ -730,12 +1099,17 @@ export class Engine {
     this.dead = true;
     cancelAnimationFrame(this.raf);
     this.tweens = [];
+    this.flowItems = [];
+    this.namedNodes.clear();
     this.cleanups.forEach((f) => f());
     this.controls.dispose();
+    // Gỡ bản sao glTF trước khi dọn để không xoá geometry/material dùng chung trong cache.
+    if (this.gltf) this.root.remove(this.gltf);
     this.root.traverse((o) => (o as THREE.InstancedMesh).isInstancedMesh && (o as THREE.InstancedMesh).dispose());
     this.geos.forEach((g) => g.dispose());
     this.mats.forEach((m) => m.dispose());
     this.extra.forEach((x) => x.dispose());
+    this.scene.environment = null;
     this.sun.dispose();
     this.renderer.dispose();
     this.renderer.forceContextLoss();

@@ -1,6 +1,7 @@
 node_modules/
 app/dist/
 app/.expo/
+app/blender/out/
 server/data/
 server/bin/
 docs/ghi-chu/

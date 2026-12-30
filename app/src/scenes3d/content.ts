@@ -48,6 +48,7 @@ export const TEXTS: SceneText[] = [
       { title: 'Nhân chạy lệnh', text: 'Nhân lặp lại ba việc: lấy lệnh, giải mã, thực hiện. Một nhân 3 GHz có 3 tỷ nhịp mỗi giây.', focus: ['cpu'], path: ['l1', 'core'], set: { open: true } },
       { title: 'Ghi kết quả', text: 'Kết quả nằm trong cache trước, rồi mới về RAM. Mất điện lúc này là mất dữ liệu, vì cả cache lẫn RAM đều cần điện để nhớ.', focus: ['l1', 'ram'], path: ['core', 'l1', 'l2', 'l3', 'ram'], set: { open: true } },
       { title: 'Ra card mạng', text: 'Card mạng tự đọc gói tin từ RAM rồi gửi đi. Nhân không phải chép từng byte, nên rảnh để chạy việc khác.', focus: ['ram', 'nic'], path: ['ram', 'nic'], set: { open: false } },
+      { title: 'Đường mạch đồng trên bo', text: 'Tín hiệu đi giữa các linh kiện qua các vệt đồng in trên bo mạch: bus bộ nhớ nối CPU với RAM, làn PCIe nối tới SSD và GPU, còn đường nguồn đi qua dàn VRM vào CPU.', set: { open: false, flows: true } },
     ],
     parts: [
       { id: 'cpu', label: 'CPU', name: 'CPU (bộ xử lý)', does: 'Lấy lệnh từ bộ nhớ, giải mã, thực hiện, rồi sang lệnh kế tiếp. Trong một con chip có nhiều nhân, mỗi nhân chạy riêng.', fact: 'Nhân 3 GHz: một nhịp dài khoảng 0,3 ns.' },
@@ -59,7 +60,7 @@ export const TEXTS: SceneText[] = [
       { id: 'ssd', label: 'SSD', name: 'SSD (ổ lưu trữ)', does: 'Giữ file khi tắt máy. Database nằm ở đây, nên mọi dữ liệu quan trọng phải tới được đây.', fact: 'Khoảng 100 µs, chậm hơn RAM cỡ 1.000 lần.' },
       { id: 'nic', label: 'Card mạng', name: 'Card mạng (NIC)', does: 'Đổi gói tin thành tín hiệu trên dây và ngược lại. Có gói tới, nó báo cho CPU bằng một ngắt (interrupt).', fact: 'Một gói Ethernet thường chở tối đa 1.500 byte.' },
       { id: 'gpu', label: 'GPU', name: 'GPU (bộ xử lý đồ hoạ)', does: 'Hàng nghìn đơn vị tính nhỏ, cùng làm một phép trên nhiều dữ liệu. Hợp với hình ảnh và AI, không hợp với code rẽ nhánh.', fact: 'Backend đặt sân gần như không dùng tới.' },
-      { id: 'power', label: 'Nguồn', name: 'Bộ nguồn', does: 'Đổi điện lưới thành điện áp thấp cho các linh kiện. Máy chủ thường có hai bộ, hỏng một vẫn chạy.', fact: 'CPU chạy ở khoảng 1 V.' },
+      { id: 'power', label: 'Nguồn', name: 'Bộ nguồn', does: 'Đầu cắm nguồn 24-pin, 8-pin và dàn VRM hạ điện áp xuống thật thấp cho CPU. Máy chủ thường có hai bộ nguồn, hỏng một vẫn chạy.', fact: 'CPU chạy ở khoảng 1 V.' },
     ],
   },
   {

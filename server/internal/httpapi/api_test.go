@@ -260,3 +260,25 @@ func TestStatic(t *testing.T) {
 	check("/..%5C..%5Cgo.mod", 200, "<p>app</p>", "no-cache")
 	check("/api/unknown", 404, "error", "")
 }
+
+func TestStaticModels(t *testing.T) {
+	dir := t.TempDir()
+	for name, body := range map[string]string{"index.html": "<p>app</p>", "models/board.glb": "glTF"} {
+		p := filepath.Join(dir, name)
+		_ = os.MkdirAll(filepath.Dir(p), 0o700)
+		if err := os.WriteFile(p, []byte(body), 0o600); err != nil {
+			t.Fatal(err)
+		}
+	}
+	a := newApp(t, dir)
+	w := a.send("GET", "/models/board.glb", "", nil)
+	if w.Code != 200 || w.Body.String() != "glTF" || w.Header().Get("Content-Type") != "model/gltf-binary" {
+		t.Errorf("model: %d %q %q", w.Code, w.Body, w.Header().Get("Content-Type"))
+	}
+	// Thiếu file mô hình thì trả 404, không trả trang HTML của app.
+	for _, path := range []string{"/models/gone.glb", "/models/gone", "/models/"} {
+		if w := a.send("GET", path, "", nil); w.Code != 404 || strings.Contains(w.Body.String(), "<p>app</p>") {
+			t.Errorf("%s: %d %q", path, w.Code, w.Body)
+		}
+	}
+}
