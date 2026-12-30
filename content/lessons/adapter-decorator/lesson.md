@@ -71,6 +71,10 @@ func (s loggingSender) Send(phone, code string) error {
 
 Đó là **Decorator**. Vì đầu vào và đầu ra cùng kiểu, bạn xếp chồng được nhiều lớp. Bên gọi không biết có lớp nào. Trong Go, middleware HTTP chính là dạng này: `func(http.Handler) http.Handler`.
 
+:::scene object-blocks {"mode":"adapter"}
+Tắt Adapter rồi bật lại: nhìn lời gọi dừng ở đâu.
+:::
+
 ## Thứ tự bọc là hành vi
 
 Lớp ngoài thấy lời gọi trước và thấy kết quả sau cùng. Giả sử gửi lỗi tạm thời hai lần rồi mới được:

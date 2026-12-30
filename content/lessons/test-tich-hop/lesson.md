@@ -44,6 +44,10 @@ Bài Test đầu tiên dùng repo giả và đồng hồ giả. Chúng nhanh, nh
 
 Chia số lượng theo rủi ro. Nhiều unit test cho luật. Một số integration test cho mọi câu query và ràng buộc. Vài đường end-to-end cho những việc mà hỏng là mất khách.
 
+:::scene mvc-request {"mode":"test"}
+Chọn một lỗi rồi đổi tầng test: tầng nào đỏ, tầng nào vẫn xanh?
+:::
+
 ## Test HTTP bằng httptest
 
 Không cần mở cổng để thử một handler. `httptest.NewRecorder` đóng vai response, `httptest.NewRequest` dựng request.

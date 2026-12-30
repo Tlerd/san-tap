@@ -54,6 +54,10 @@ Service worker chỉ chạy trên HTTPS, hoặc `localhost`. Trình duyệt có 
 
 Response chỉ đọc được body một lần. Muốn vừa lưu vừa trả về, lưu `response.clone()`. Chỉ lưu response thành công, nếu không một trang `500` sẽ sống mãi.
 
+:::scene render-pipeline {"mode": "offline"}
+So cache-first với network-first cho HTML, rồi bật mất mạng và xem lệnh ghi chờ ở đâu.
+:::
+
 ## Dữ liệu người dùng: IndexedDB
 
 Cache API giữ cặp request và response. **IndexedDB** là database nhỏ trong trình duyệt cho dữ liệu có cấu trúc, như lịch hôm nay hay lệnh đang chờ. Mặc định trình duyệt được phép dọn dữ liệu khi máy thiếu chỗ. Safari còn xóa dữ liệu do script tạo nếu bảy ngày dùng trình duyệt không có tương tác với trang. Server vẫn là bản gốc.

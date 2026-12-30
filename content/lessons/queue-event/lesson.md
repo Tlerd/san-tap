@@ -39,6 +39,10 @@ Trong event log, mỗi **consumer group** tự nhớ mình đọc tới đâu, g
 
 **Retention** là thời gian log giữ tin. Kafka mặc định giữ 7 ngày. Consumer tắt lâu hơn thế thì mất tin. Group mới phải chọn rõ: đọc từ đầu hay chỉ đọc tin mới.
 
+:::scene message-queue {"mode": "log"}
+Đổi giữa Event log và Queue rồi bấm Một nhịp, xem tin làm xong nằm lại hay biến mất.
+:::
+
 ## Partition và thứ tự
 
 Một log được chia thành nhiều **partition**. Thứ tự chỉ được giữ **trong một partition**. Trong một consumer group thông thường, mỗi partition giao cho đúng một consumer tại một thời điểm.

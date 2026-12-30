@@ -100,6 +100,10 @@ Bên nhận làm theo thứ tự:
 
 Vì sao đánh dấu sau? Nếu đánh dấu trước rồi xử lý lỗi, lần gửi lại bị coi là trùng và sự kiện mất hẳn. Trong database, việc đánh dấu và việc xử lý nên nằm chung một transaction. Bài outbox và inbox làm đúng điều đó.
 
+:::scene api-contract {"mode": "webhook", "case": "dup"}
+Thử bốn tình huống: thật, giả, phát lại và gửi hai lần.
+:::
+
 :::key
 Webhook là một request lạ từ Internet, có thể giả, cũ, lặp hoặc sai thứ tự. Ký để chống giả, timestamp để chống cũ, ID sự kiện để chống lặp.
 :::

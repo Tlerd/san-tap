@@ -48,6 +48,10 @@ Nếu người dùng nghĩ lâu hơn, mỗi phiên thành 150 giây, tốc độ
 
 Người đến thứ 12.000 phải đợi quá lâu cho 3.000 chỗ. Khi hết chỗ, hãy **ngừng cho vào** và nói thật cho hàng đợi. Đừng để họ chờ tiếp.
 
+:::scene traffic-guard {"mode": "room", "rate": 2}
+Đổi tốc độ cho vào rồi bấm Chạy, xem khi nào số chỗ mới là thứ giới hạn.
+:::
+
 ## Vé vào cửa có chữ ký
 
 Khi tới lượt, server phát **vé vào** (admission token). Vé ghi: sự kiện, người dùng, hạn dùng. Server ký các trường đó bằng **HMAC**, một mã tính từ nội dung và khóa bí mật.

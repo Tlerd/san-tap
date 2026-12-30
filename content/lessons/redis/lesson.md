@@ -62,6 +62,10 @@ Redis không giữ danh sách LRU chính xác. Nó **lấy mẫu** vài key và 
 
 Dữ liệu không được phép mất thì đừng để chung với cache. Dùng instance riêng với `noeviction`, hoặc tốt hơn, để nó trong database. Key giữ chỗ có TTL, nên cả `volatile-lru` cũng có thể đuổi nó.
 
+:::scene cache-layers {"mode": "redis"}
+Ghi thêm key cache hai lần và đổi chính sách: xem key giữ chỗ còn hay mất.
+:::
+
 ## Một luồng lệnh, và hệ quả của nó
 
 Redis xử lý lệnh **gần như đơn luồng**: tại một thời điểm chỉ chạy một lệnh. Nhờ vậy mỗi lệnh là **nguyên tử**. Mười nghìn `INCR` đồng thời cho đúng mười nghìn.

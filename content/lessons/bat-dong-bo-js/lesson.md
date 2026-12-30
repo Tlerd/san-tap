@@ -39,6 +39,10 @@ Chọn "Thứ tự của await". Đoán bằng các nút "Đoán", rồi bấm "
 - Một chuỗi microtask tự sinh mãi sẽ làm trang đứng, không vẽ được.
 - `0` là thời gian chờ tối thiểu, không phải "chạy ngay".
 
+:::scene event-loop {"scenario": "await"}
+Bấm “Một nhịp” và nhìn phần sau `await` vào hàng microtask. Rồi chọn “Việc nặng” và bật chia khúc.
+:::
+
 ## Promise có ba trạng thái
 
 **Promise** là object đại diện cho kết quả chưa có. Nó ở một trong ba trạng thái: **pending** (đang chờ), **fulfilled** (có giá trị), **rejected** (có lỗi). Đã rời pending thì không đổi nữa. `resolve` lần hai bị bỏ qua.

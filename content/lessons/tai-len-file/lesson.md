@@ -78,6 +78,10 @@ File riêng, ví dụ giấy phép của chủ sân, phải kiểm quyền rồi
 
 Khi client gửi thẳng lên kho, server không thấy nội dung. Với Cloud Storage, **policy document** của form POST có điều kiện `content-length-range` để kho tự chặn cỡ. Sau đó vẫn phải kiểm nội dung trước khi coi file là dùng được.
 
+:::scene crypto-keys {"mode": "upload", "uploadDefense": "full-pipeline", "fileKind": "polyglot-html"}
+Thử gửi `san.html` giả ảnh qua hai lớp kiểm, rồi đổi sang ảnh sân hợp lệ để xem luồng quarantine và cấp signed URL.
+:::
+
 :::key
 Trần ở mọi chỗ, kiểm bằng nội dung, mã hóa lại, tên do server đặt, cất và phục vụ tách khỏi app.
 :::

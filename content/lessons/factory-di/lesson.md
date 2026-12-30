@@ -78,6 +78,10 @@ Ba luật giữ factory khỏe:
 - Tổ hợp nguy hiểm bị cấm, ví dụ production dùng bản ghi log.
 - Nó chỉ dựng. Factory tự đọc file, gọi mạng, dựng thứ không liên quan là quá tải.
 
+:::scene object-blocks {"mode":"factory"}
+Đổi cấu hình, kể cả giá trị gõ nhầm: nhìn factory cắm khối nào.
+:::
+
 ## Cả bộ phải cùng họ
 
 Thanh toán cần cổng thu tiền **và** số biên lai. Production dùng cổng thật và biên lai `HD-`. Sandbox dùng cổng thử và biên lai `TEST-`. Cổng thử đi với biên lai thật là sổ sách sai.

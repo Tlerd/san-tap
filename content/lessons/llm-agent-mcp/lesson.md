@@ -49,6 +49,10 @@ Chú ý: schema không có `userId`. Người dùng là ai do **server** biết 
 
 Mỗi `tool_use` phải có một `tool_result`, kể cả khi công cụ lỗi. Lỗi thì đặt `is_error: true` và viết rõ nên làm gì. "Không có đơn 99" giúp model sửa, "failed" thì không.
 
+:::scene llm-agent {"mode": "tools"}
+Ở "Thử thay đổi", bấm "Chạy", duyệt khi được hỏi, rồi bật "Công cụ idempotent" và so số lần hoàn tiền.
+:::
+
 ## Bốn hàng rào quanh vòng lặp
 
 | Hàng rào | Chặn gì |

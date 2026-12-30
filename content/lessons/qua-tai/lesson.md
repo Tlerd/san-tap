@@ -58,6 +58,10 @@ Vì sao đếm **số đang dở** mà không đếm request mỗi giây? Deploy
 
 Phân biệt hai mã lỗi. `429 Too Many Requests` nghĩa là **bạn** gửi quá nhiều. `503` nghĩa là **tôi** đang quá tải.
 
+:::scene traffic-guard {"mode": "overload", "rate": 6, "limit": false}
+Bấm Chạy để thấy việc làm ra vô ích, rồi bật chặn hàng chờ và chạy lại.
+:::
+
 ## Hàng đợi phải có chặn
 
 Hàng đợi giúp hấp thụ đợt dồn **ngắn**. Nó không tăng sức làm. Hàng đợi tốt có ba luật:

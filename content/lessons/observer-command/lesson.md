@@ -48,6 +48,10 @@ Một loa phường ở sân: người thông báo không cần biết ai đang 
 
 Lấy hàm ra khỏi danh sách cần một cách nhận ra nó. Go không cho so sánh hai hàm với nhau, nên hãy cấp cho mỗi lần đăng ký một số thứ tự.
 
+:::scene object-blocks {"mode":"observer"}
+Chọn tình huống "Gửi tin" bị panic, rồi tắt recover: đếm ai còn được gọi.
+:::
+
 ## Đồng bộ hay bất đồng bộ
 
 Gọi **đồng bộ** nghĩa là `Publish` đợi mọi người nghe xong. Đơn giản và đúng thứ tự, nhưng một người nghe chậm 10 giây làm API xác nhận chậm 10 giây.

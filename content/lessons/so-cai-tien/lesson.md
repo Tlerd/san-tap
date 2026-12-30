@@ -77,6 +77,10 @@ Luật đi kèm: **mọi** đường ghi phải tăng `version`, kể cả scrip
 
 Nếu tiền đi qua dịch vụ ngoài, hãy đổi sang `refunding` và commit trước, rồi mới gọi. Crash giữa chừng để đơn kẹt ở `refunding`. Đó là việc của job đối soát trong bài lease.
 
+:::scene api-contract {"mode": "guard", "case": "ifcode"}
+Xem hoàn tiền hai lần với câu if, rồi đổi sang UPDATE có điều kiện.
+:::
+
 ## Một cột số dư thì mất dấu
 
 Ví đơn giản nhất là một cột `balance`. Chuyển tiền là trừ ví này, cộng ví kia. Nếu hai lệnh tự commit riêng và process chết ở giữa, tiền biến mất.

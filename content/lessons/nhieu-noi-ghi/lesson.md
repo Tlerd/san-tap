@@ -60,6 +60,10 @@ Chỉ trường hợp cuối là xung đột thật. Vector phát hiện nó, kh
 
 Trộn xong, vector mới lấy **số lớn nhất của từng ô**, rồi nơi trộn tăng ô của mình. Hệ Dynamo của Amazon dùng vector clock để nhận ra các nhánh như vậy.
 
+:::scene replication-log {"mode": "multi"}
+Ở "Thử thay đổi", sửa đơn ở cả hai nơi, nối mạng rồi đồng bộ, lần đầu không dùng version vector, lần sau có dùng.
+:::
+
 ## Xóa cũng là một lần ghi
 
 Sân hủy một món thuê kèm và xóa dòng. Lần đồng bộ sau, trung tâm vẫn còn dòng đó và thấy sân "thiếu". Nó chép trả lại. Món đã xóa sống lại.

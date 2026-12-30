@@ -91,6 +91,10 @@ Giả sử `rules` chứa `Flat{80000}` rồi `Member{...}`. Vòng lặp chạy 
 
 Người viết vòng lặp không cần biết có bao nhiêu kiểu. Đó là điểm khác với `switch`: danh sách các loại không còn nằm trong code đang dùng chúng.
 
+:::scene object-blocks {"mode":"polymorphism"}
+Đổi gói giá đang cắm: bên gọi giữ nguyên, tín hiệu và kết quả đổi.
+:::
+
 ## Con trỏ hay giá trị mới thỏa interface
 
 | Method khai báo với | `Flat{}` thỏa `Rule`? | `&Flat{}` thỏa `Rule`? |

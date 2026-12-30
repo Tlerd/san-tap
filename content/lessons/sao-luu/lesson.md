@@ -60,6 +60,10 @@ Phần còn lại là việc tay: chép những đơn bị xóa sang production,
 
 Replica chống **máy hỏng**. Backup chống **dữ liệu sai**: xóa nhầm, bug ghi đè, mã độc. Replica trễ cố ý vài giờ giúp được một phần, nhưng quên nhìn là hết giờ.
 
+:::scene disk-storage
+Đưa vài đơn xuống ổ, sao lưu, thêm một đơn, rồi DELETE nhầm và khôi phục.
+:::
+
 ## 3-2-1, mã hóa và ransomware
 
 Quy tắc **3-2-1**: 3 bản dữ liệu, trên 2 loại phương tiện, 1 bản ở nơi khác.

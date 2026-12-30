@@ -82,6 +82,10 @@ Nonce cố định thì vô dụng. Công cụ tự gắn nonce vào **mọi** t
 
 Bật thử bằng `Content-Security-Policy-Report-Only`: trình duyệt báo vi phạm mà chưa chặn.
 
+:::scene attack-paths {"mode": "xss", "sink": "innerHTML", "encode": false, "csp": true}
+Thử bật và tắt mã hóa đầu ra cùng CSP cho cả `innerHTML` và `href`, rồi bấm Chạy xem script bị chặn ở lớp nào.
+:::
+
 ## Trusted Types và HttpOnly
 
 **Trusted Types** chặn XSS trong DOM từ gốc. Với `require-trusted-types-for 'script'`, gán chuỗi thường vào `innerHTML` sẽ ném lỗi. Chỉ giá trị đi qua **policy** bạn viết mới được nhận. Theo MDN, API này đạt mức Baseline mới từ tháng 2/2026, nên trình duyệt cũ chưa có.

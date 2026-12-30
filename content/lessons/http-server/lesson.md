@@ -93,6 +93,10 @@ Nếu có người gọi `DELETE /bookings`, path khớp nhưng method không kh
 
 Server chạy mỗi request trong một goroutine riêng. Vậy mọi biến dùng chung, ví dụ một map lưu booking, phải có mutex. Bài goroutine đã dạy bạn vì sao.
 
+:::scene mvc-request {"mode":"http"}
+Chọn từng tình huống rồi bấm Chạy: xem request dừng ở trạm nào, mã gì.
+:::
+
 ## Đọc JSON và viết JSON
 
 **JSON** là dạng văn bản để gửi dữ liệu có cấu trúc. Đọc body bằng `json.NewDecoder(r.Body)`. Hai việc nên làm thêm:

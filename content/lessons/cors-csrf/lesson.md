@@ -83,6 +83,10 @@ Hai chỗ hở của `Lax`: route `GET` mà đổi dữ liệu, và **subdomain 
 
 Lỗi XSS thì vô hiệu cả hai lớp, vì script chạy ngay trong origin của bạn.
 
+:::scene attack-paths {"mode": "csrf", "reqKind": "form-post", "samesite": "none", "csrfGuard": false}
+Bấm Chạy để xem form POST kèm `SameSite=None` hủy đơn dù console đỏ CORS, rồi bật `SameSite=Lax`, JSON preflight hoặc kiểm `Sec-Fetch-Site`.
+:::
+
 ## Ba header nên có
 
 - **`frame-ancestors`** trong CSP: ai được nhúng trang của bạn vào khung. Nó chặn **clickjacking**, trò che khung lên nút giả để bạn bấm nhầm.

@@ -72,6 +72,10 @@ Java gắn `this` với object. JavaScript quyết định `this` **lúc gọi**
 
 **Arrow function** `() => {}` không có `this` riêng. Nó dùng `this` của nơi nó được viết. Vì vậy `setTimeout(court.label, 0)` mất `this`, còn `setTimeout(() => court.label(), 0)` thì không.
 
+:::scene event-loop {"scenario": "order"}
+Đoán thứ tự in của bốn lệnh, rồi bấm “Chạy” và nhìn callback chờ ở hàng nào.
+:::
+
 ## Prototype: chỗ tìm tiếp khi không thấy
 
 Mỗi object có một liên kết ẩn tới **prototype**. Đọc `court.label` mà `court` không có, engine tìm ở prototype, rồi prototype của nó, tới `null`. `class` là cách viết gọn cho chuỗi này: method nằm một bản trên `Court.prototype`, mọi instance dùng chung. Đây là tra cứu lúc chạy, không phải bảng kế thừa cố định như Java.

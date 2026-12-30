@@ -49,6 +49,10 @@ Bốn việc kiểm nhanh: rút chuột ra và dùng Tab, Enter, Esc. Phóng to 
 
 **ARIA** là bộ thuộc tính nói cho công nghệ trợ giúp biết phần tử là gì. Quy tắc đầu tiên của W3C: có thẻ HTML sẵn làm được thì dùng thẻ đó. ARIA chỉ đổi điều được **đọc ra**. Gắn `role="button"` cho `div` không thêm focus hay phím Enter.
 
+:::scene render-pipeline {"mode": "a11y"}
+Bấm “Chạy” với thẻ `div`, rồi bật thẻ `button` và nghe trình đọc màn hình khác đi thế nào.
+:::
+
 ## Focus trong hộp thoại và lưới
 
 Mở hộp thoại: đưa focus vào trong, giữ Tab quay vòng trong đó, Esc để đóng, đóng xong trả focus về nút đã mở. Lưới giờ có 60 ô mà Tab từng ô thì quá mệt. Mẫu lưới của WAI để cả lưới là **một** điểm Tab, rồi dùng mũi tên để đi trong lưới.

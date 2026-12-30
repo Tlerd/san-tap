@@ -38,6 +38,10 @@ query vào database = request đọc × (1 − hit ratio)
 
 Hit ratio tụt từ 99% xuống 90% nghe nhỏ. Database lại chịu gấp mười. Vì vậy hãy theo dõi con số này, và tính trước lúc cache trống hoàn toàn.
 
+:::scene cache-layers {"mode": "path"}
+Gửi request vài lần, chờ, rồi sửa giá: nhìn tầng nào trả lời và khi nào khách thấy giá cũ.
+:::
+
 ### Thiết kế key
 
 Key phải chứa **mọi thứ làm kết quả khác đi**: `availability:court:7:2026-12-27`. Thiếu ngày thì người xem chủ nhật thấy lịch thứ bảy. Thiếu user id ở dữ liệu riêng tư thì người này thấy dữ liệu người kia.

@@ -91,6 +91,10 @@ Trên GitHub, **branch protection** chặn việc làm ẩu bằng máy. Bạn b
 
 Một bản đã phát hành thì không được sửa nội dung. Số `0.y.z` là giai đoạn đầu, cái gì cũng có thể đổi.
 
+:::scene git-graph {"mode":"hotfix"}
+Gắn tag cho main rồi phát hành, xem server đổi sang đúng commit mang tag đó.
+:::
+
 ## Đọc code lạ
 
 Đừng đọc từ file đầu tới file cuối. Bắt đầu từ một hành vi, rồi lần theo:

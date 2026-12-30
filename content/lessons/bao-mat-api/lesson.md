@@ -57,6 +57,10 @@ Cách sửa là hai kiểu dữ liệu riêng. **DTO** (kiểu chỉ để nhậ
 
 Với đầu vào JSON trong Go, thêm `DisallowUnknownFields` để trường lạ bị từ chối thay vì bị bỏ qua lặng lẽ. Lưu ý: `encoding/json` khớp tên khóa không phân biệt hoa thường. Vì vậy đừng lọc bằng cách tìm chuỗi `"price"` trong body; hãy để kiểu đầu vào quyết định.
 
+:::scene attack-paths {"mode": "api", "flaw": "mass-assign", "dtoStrict": false}
+Bấm Chạy để xem `PATCH` chứa `priceVnd` sửa giá đơn, rồi bật lớp DTO chặt và thử thêm hai lỗ hổng BOLA và thiếu trần `limit`.
+:::
+
 ## API4: mọi thứ đều cần trần
 
 Một request có thể tốn CPU, RAM, ổ đĩa, hoặc **tiền** của dịch vụ ngoài. Đặt trần cho:

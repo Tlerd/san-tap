@@ -51,6 +51,10 @@ Luật quan trọng:
 
 Hàng đợi cũng cần context. Ghi `traceparent` vào tin nhắn, nếu không trace đứt ở đó.
 
+:::scene observability {"mode": "trace", "propagate": false}
+Ở "Thử thay đổi", bật "Chuyền traceparent sang thanh toán" và xem span thanh toán có quay về đúng trace không.
+:::
+
 ### Nối log với trace
 
 Cho mỗi dòng log một trường `trace_id`. Thấy lỗi trong log thì mở đúng trace. Thấy trace chậm thì lọc đúng các dòng log. Đừng ghi token, mật khẩu hay số điện thoại đầy đủ vào log hay thuộc tính span.

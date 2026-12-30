@@ -65,6 +65,10 @@ Hãy tách hai việc thành hai consumer group: một group chỉ dựng bảng
 
 Handler phát lại cũng không nên hỏi trạng thái hiện tại của hệ khác. Giá sân hôm nay không phải giá lúc đặt.
 
+:::scene message-queue {"mode": "replay"}
+Bấm Chạy, đếm số thư gửi lại, rồi tách gửi thư ra group khác và chạy lại.
+:::
+
 ## Dựng bên cạnh rồi mới chuyển
 
 Đừng xóa bảng đang dùng. Trong lúc dựng lại, người dùng sẽ thấy số dở dang.

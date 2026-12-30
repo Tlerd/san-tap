@@ -100,6 +100,10 @@ Mỗi `context.With...` tạo một nút con. Hủy một nút thì **mọi con 
 
 `WithValue` chỉ dành cho dữ liệu của request đi qua nhiều lớp. Đừng nhét tham số tùy chọn hay kết nối database vào đó: người đọc chữ ký hàm sẽ không biết. Khóa phải là kiểu do bạn tự định nghĩa, để package khác không đè lên.
 
+:::scene process-threads {"cores":2}
+Bấm Một nhịp hai lần rồi Hủy context, xem goroutine nào dừng.
+:::
+
 ## Lỗi là một cái cây
 
 `fmt.Errorf("...: %w", err)` bọc **một** lỗi. `errors.Join(a, b)` bọc **nhiều** lỗi, bỏ qua các giá trị nil, và trả nil nếu tất cả đều nil. Vì vậy lỗi là một cây, và các hàm sau đi khắp cây:

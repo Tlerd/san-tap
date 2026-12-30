@@ -74,6 +74,10 @@ Có một bẫy về thời gian. Xét ba mốc:
 
 Nếu cache tin response A là mới, 19:00 lại hiện trống. Cách chữa: mỗi khóa giữ một **số thế hệ**. Invalidation tăng số. Response của thế hệ cũ thì bỏ.
 
+:::scene render-pipeline {"mode": "data"}
+Bấm “Chạy” để thấy response A về trễ, rồi bật số thế hệ và chạy lại.
+:::
+
 ## Lạc quan khi có nhiều lệnh đang chờ
 
 Khách thả tim ba sân liên tiếp. Cách "chụp danh sách cũ rồi gán lại khi lỗi" hỏng ở đây. Lệnh một lỗi, bạn gán lại ảnh chụp trước lệnh một, và xóa luôn tim của lệnh hai, ba.

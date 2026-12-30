@@ -59,6 +59,10 @@ PostgreSQL nhận đủ bốn tên trong chuẩn SQL, nhưng chỉ có ba hành 
 
 Ở Read Committed, `UPDATE` gặp dòng đang bị sửa sẽ chờ. Sau đó nó chạy trên bản mới nhất và xét lại `WHERE`. Vì vậy `SET slots = slots - 1 WHERE slots > 0` đúng ngay ở mức mặc định. Còn đọc `slots` vào code rồi ghi lại thì không.
 
+:::scene mvcc-rows {"scenario":"skew","level":"rr"}
+Đi từng nhịp ở Repeatable Read, rồi đổi sang Serializable và xem ai bị hủy.
+:::
+
 ## Khóa dòng: ba kiểu chờ
 
 Khóa ngoài việc "xếp hàng chờ" còn hai lựa chọn khác:

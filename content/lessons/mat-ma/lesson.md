@@ -69,6 +69,10 @@ AEAD còn nhận **AAD** (dữ liệu đi kèm): không được mã hóa nhưng
 
 **Chữ ký số** ký bằng khóa riêng và kiểm bằng khóa công khai. Khác HMAC ở một điểm quyết định: người kiểm **không giả được** chữ ký. Vì vậy khi một bên phát hành và nhiều bên kiểm, chữ ký hợp hơn khóa chung. JWT ở bài sau dùng đúng ý này. TLS cũng vậy, sẽ có bài riêng.
 
+:::scene crypto-keys {"mode": "crypto", "primitive": "hmac", "tamper": true}
+Đổi giữa SHA-256, HMAC, AES-GCM và Ed25519 khi kẻ gian sửa nội dung, rồi bấm Chạy để xem công cụ nào chặn được.
+:::
+
 ## Ngẫu nhiên: nguồn phải đúng
 
 Khóa, token, mã OTP và salt phải lấy từ **CSPRNG** (bộ sinh ngẫu nhiên an toàn cho mật mã). Trong Go là `crypto/rand`, không phải `math/rand`. Bộ sinh thường cho chuỗi đoán được. Cũng đừng coi UUID là bí mật: UUID bản 1 không ngẫu nhiên.

@@ -98,6 +98,10 @@ FROM booking;
 
 **Top N mỗi nhóm** cần hai tầng. Tầng trong đánh số, tầng ngoài lọc `rn <= 2`. `LIMIT 2` không làm được, vì nó cắt cả kết quả chứ không cắt từng sân.
 
+:::scene btree-index {"index":"court","query":"court"}
+Bật "Index phủ kín" và bấm Chạy: các khóa của sân 3 nằm liền nhau, đã theo giờ.
+:::
+
 ## Cộng dồn và khung cửa sổ
 
 `SUM(price) OVER (ORDER BY paid_day)` cho tổng cộng dồn. Có một bẫy ở khung mặc định. Giả sử ngày 1 thu 200 nghìn, ngày 2 có hai khoản 150 và 100, ngày 3 thu 300.

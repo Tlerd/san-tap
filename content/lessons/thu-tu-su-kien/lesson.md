@@ -36,6 +36,10 @@ Bài queue đã nói: cùng key thì cùng partition, và thứ tự chỉ giữ
 
 Vì vậy bên nhận phải tự trả lời: "tin này mới hơn cái tôi đang giữ không?".
 
+:::scene message-queue {"mode": "order", "keyed": false}
+Bấm Chạy để thấy sân bị lùi phiên bản, rồi bật key hoặc chốt version và so.
+:::
+
 ## Chốt version ở bên nhận
 
 Nơi làm chủ dữ liệu tăng `version` của sân trong cùng transaction với thay đổi, lúc đang khóa dòng. Sự kiện mang số đó. Bên nhận ghi **có điều kiện**:

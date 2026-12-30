@@ -45,6 +45,10 @@ Sự kiện thật trả lời "có" cho câu một và "không" cho câu hai.
 
 Cái giá: không ai nhìn một chỗ mà thấy được cả luồng. Nếu bạn **mong** một bên phải làm, và cần biết kết quả, đó là lệnh. Đừng giấu nó trong một sự kiện.
 
+:::scene message-queue {"mode": "log", "groups": 2}
+Bật rồi tắt group báo cáo, xem producer có phải đổi gì không.
+:::
+
 ## Khi nào gọi trực tiếp tốt hơn
 
 Gọi trực tiếp khi người dùng cần câu trả lời ngay, hoặc việc chính không được thành công nếu bước này hỏng. "Sân còn trống không" và "giữ tiền cọc" thuộc loại này. Một bên gửi và một bên nhận, deploy cùng nhau, cũng chưa cần broker.

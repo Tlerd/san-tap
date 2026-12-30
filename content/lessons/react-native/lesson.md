@@ -72,6 +72,10 @@ Hai lỗi hay gặp: chỉ có `slots`, nên lúc đang tải hiện "hết gi�
 
 `fetch` chỉ báo lỗi khi không tới được server. Server trả `500` thì `fetch` vẫn coi là xong. Bạn phải tự kiểm `response.ok`.
 
+:::scene mvc-request {"mode":"api"}
+Chạy cả bốn tình huống: nhìn màn hình điện thoại đổi trạng thái.
+:::
+
 ## Reducer: ghi mọi chuyển trạng thái vào một chỗ
 
 Ba biến `loading`, `error`, `slots` có thể mâu thuẫn: vừa đang tải vừa có lỗi. **Reducer** là hàm `(state, action) => state mới`. Một field `status` chỉ nhận một trong bốn giá trị.

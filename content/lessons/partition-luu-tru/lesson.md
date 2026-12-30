@@ -41,6 +41,10 @@ Công thức này giả định mỗi partition được xử lý **lần lượ
 
 Ngoại lệ về trần: Kafka 4.x có **share group**, cho phép số consumer vượt số partition. Đổi lại, bạn mất đảm bảo thứ tự mà consumer group thường cho.
 
+:::scene message-queue {"mode": "load", "consumers": 1}
+Kéo số consumer từ 1 lên 4, xem lag và xem consumer thứ tư có việc không.
+:::
+
 ## Thêm partition làm key đổi chỗ
 
 Partition được chọn bằng `hash(key) % số_partition`. Đổi mẫu số thì kết quả đổi.

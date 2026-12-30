@@ -1,7 +1,8 @@
 import React from 'react';
-import { Btn, Row, Segmented, Slider } from '../ui';
+import { Btn, Row, Segmented, Slider, Txt } from '../ui';
 import { Keyed, Many, THREE, V, type Paint } from './engine';
 import { LOAD, instancesPerZone, serving, simulate, totals, type Scaling } from './logic/cloud';
+import { zoneSignals } from './logic/cloud-signals';
 import { defineScene } from './types';
 
 type S = { view: 'zones' | 'scale'; spread: 1 | 3; down: number | null; mode: Scaling; vms: number; hour: number };
@@ -10,73 +11,67 @@ const ZN = ['A', 'B', 'C'];
 const BX = (h: number) => (h - 11.5) * 0.52;
 const U = 0.42;
 
+/** Đổi màu cả cụm mesh, `null` thì trả về vật liệu gốc của mô hình. */
+function painter(o: THREE.Object3D) {
+  const list: { m: THREE.Mesh; own: THREE.Mesh['material'] }[] = [];
+  o.traverse((c) => {
+    const m = c as THREE.Mesh;
+    if (m.isMesh) list.push({ m, own: m.material });
+  });
+  return (mat: THREE.Material | null) => list.forEach((x) => (x.m.material = mat ?? x.own));
+}
+
 export const scene = defineScene<S>({
+  model: 'cloud-datacenter',
   init: () => ({ view: 'zones', spread: 1, down: null, mode: 'vm', vms: 5, hour: 24 }),
   viewKey: (s) => s.view,
   reveal: (s) => ({ ...s, view: 'zones' }),
   build(e) {
+    // zones: phần code vẽ (bản chạy, đèn cửa sổ, máy ảo). Toà nhà và cáp nằm trong mô hình.
     const zones = e.group();
     const scale = e.group();
-    e.sheet(16.5, 9.5);
-    const region = e.group({ parent: zones, part: 'region' });
-    e.box(14.6, 0.14, 7.4, 'courtSoft', { parent: region, r: 0.07 });
-    const parts: Record<string, THREE.Object3D> = { region };
-    const slabs: THREE.Mesh[] = [];
+    e.sheet(16.5, 10.4, { z: 0.4 });
+    const must = (name: string) => {
+      const o = e.node(name);
+      if (!o) throw new Error(`Thiếu node ${name} trong mô hình`);
+      return o;
+    };
+    const appModel = must('node:app');
+    appModel.removeFromParent();
+    const parts: Record<string, THREE.Object3D> = {};
+    for (const id of ['region', 'az-0', 'az-1', 'az-2', 'building', 'rack', 'server', 'cpu']) parts[id] = must(`part:${id}`);
+    const pads = [0, 1, 2].map((i) => painter(must(`node:pad-${i}`)));
     const wins = new Many(e, e.boxGeo(0.34, 0.2, 0.05, 0.01), 40, { parent: zones, shadow: false });
-    ZX.forEach((x, i) => {
-      const g = e.group({ parent: zones, x, y: 0.14, part: `az-${i}` });
-      parts[`az-${i}`] = g;
-      slabs.push(e.box(3.9, 0.12, 6.2, 'base', { parent: g, r: 0.05 }));
-      // Máy phát điện riêng của zone.
-      e.box(0.8, 0.5, 0.6, 'base3', { parent: g, x: 1.25, y: 0.12, z: -2.5, r: 0.05 });
-      e.cyl(0.09, 0.45, 'chip', { parent: g, x: 1.4, y: 0.6, z: -2.5 });
-      if (i > 0) {
-        e.box(3, 2, 2.6, 'base2', { parent: g, y: 0.12, z: -0.6, r: 0.06 });
-        e.box(0.7, 0.24, 0.6, 'base3', { parent: g, x: -0.7, y: 2.12, z: -0.8, r: 0.04 });
-        e.box(0.7, 0.24, 0.6, 'base3', { parent: g, x: 0.5, y: 2.12, z: -0.8, r: 0.04 });
-      }
-    });
-    // Toà nhà zone A cắt mở: thấy rack bên trong.
-    const building = e.group({ parent: parts['az-0'], y: 0.12, z: -0.6, part: 'building' });
-    e.box(3, 0.08, 2.6, 'white', { parent: building, r: 0.02 });
-    e.box(3, 2, 0.1, 'base2', { parent: building, z: -1.28, r: 0.02 });
-    e.box(0.1, 2, 2.6, 'base2', { parent: building, x: -1.48, r: 0.02 });
-    const units = new Many(e, e.boxGeo(0.6, 0.13, 0.7, 0.02), 24, { parent: building });
-    let k = 0;
-    const racks = [-0.85, 0, 0.85].map((x, r) => {
-      const g = e.group({ parent: building, x, y: 0.08, z: -0.6, part: r === 1 ? 'rack' : undefined });
-      for (const dx of [-0.34, 0.34]) for (const dz of [-0.36, 0.36]) e.box(0.05, 1.7, 0.05, 'chip', { parent: g, x: dx, z: dz, r: 0.01 });
-      e.box(0.74, 0.05, 0.78, 'chip', { parent: g, y: 1.7, r: 0.01 });
-      for (let u = 0; u < 8; u++) if (!(r === 1 && u === 3)) units.set(k++, x, 0.08 + 0.14 + u * 0.195, -0.6, u % 3 === 2 ? 'violet' : 'base3');
-      return g;
-    });
-    units.done(k);
-    parts.building = building;
-    parts.rack = racks[1];
-    const server = e.group({ parent: racks[1], y: 0.66, z: 0.62, part: 'server' });
-    e.box(0.6, 0.03, 0.8, 'base3', { parent: server, r: 0.005 });
-    for (const x of [-0.29, 0.29]) e.box(0.02, 0.09, 0.8, 'base3', { parent: server, x, y: 0.03, r: 0.004 });
-    e.box(0.6, 0.09, 0.02, 'violet', { parent: server, y: 0.03, z: 0.39, r: 0.004 });
-    for (let i = 0; i < 4; i++) e.box(0.02, 0.07, 0.22, 'mint', { parent: server, x: -0.22 + i * 0.035, y: 0.03, z: -0.22, r: 0.004 });
-    const cpu = e.group({ parent: server, x: 0.12, y: 0.03, z: -0.2, part: 'cpu' });
-    e.box(0.2, 0.02, 0.2, 'board', { parent: cpu, r: 0.004 });
-    e.box(0.15, 0.03, 0.15, 'white', { parent: cpu, y: 0.02, r: 0.008 });
-    const vm = e.group({ parent: server, y: 0.03, z: 0.16, part: 'vm' });
-    e.box(0.5, 0.02, 0.26, 'ink', { parent: vm, r: 0.004 });
+
+    // Máy ảo trên server: vỏ trong suốt để thấy container bên trong.
+    const vm = e.group({ parent: parts.server, y: 0.038, z: 0.16, part: 'vm' });
+    e.box(0.5, 0.012, 0.26, 'ink', { parent: vm, r: 0.004 });
     for (const x of [-0.16, 0, 0.16]) {
-      e.box(0.13, 0.13, 0.2, 'violet', { parent: vm, x, y: 0.02, alpha: 0.4, r: 0.01 });
-      for (const z of [-0.045, 0.045]) e.box(0.07, 0.06, 0.06, x === 0 ? 'mark' : 'court', { parent: vm, x, y: 0.02, z, r: 0.01 });
+      e.box(0.13, 0.13, 0.2, 'violet', { parent: vm, x, y: 0.012, alpha: 0.4, r: 0.01 });
+      for (const z of [-0.045, 0.045]) e.box(0.07, 0.06, 0.06, x === 0 ? 'mark' : 'court', { parent: vm, x, y: 0.012, z, r: 0.01 });
     }
-    Object.assign(parts, { server, cpu, vm });
+    parts.vm = vm;
 
     // Bản chạy của app đặt trước toà nhà.
     const inst = e.group({ parent: zones });
+    const bodies = new WeakMap<THREE.Object3D, ReturnType<typeof painter>>();
     const copies = new Keyed<{ z: number; i: number }>(e, (_, parent) => {
       const g = e.group({ parent });
-      e.box(0.72, 0.6, 0.72, 'court', { parent: g, r: 0.12 });
-      e.decal('App', 0.28, e.c.onInk, { parent: g, y: 0.3, z: 0.37 });
+      const model = appModel.clone(true);
+      g.add(model);
+      let body: THREE.Object3D = model;
+      model.traverse((o) => {
+        if (o.userData.name === 'node:app-body' || o.name === 'node:app-body') body = o;
+      });
+      bodies.set(g, painter(body));
+      e.decal('App', 0.26, e.c.onInk, { parent: g, y: 0.29, z: 0.37 });
       return g;
     }, inst);
+
+    const lines = (channel: string, color: 'mark' | 'violet' | 'court', width: number, speed: number) => e.flows(channel).map((pts) => e.flow(pts, { color, width, speed, on: false }));
+    const requests = lines('in', 'mark', 0.085, 1.6);
+    const links = lines('link', 'violet', 0.04, 1.2);
+    const power = lines('power', 'court', 0.04, 0.6);
 
     // Biểu đồ tải theo giờ.
     const load = new Many(e, e.boxGeo(0.4, 1, 0.5, 0.03), 24, { parent: scale });
@@ -95,18 +90,26 @@ export const scene = defineScene<S>({
       minFocus: 0.32,
       quiet: ['rack', 'server', 'vm', 'cpu'],
       labelAt: { region: V(6.2, 0.2, 3.6), 'az-0': V(ZX[0] - 0.9, 0.3, 3.3), 'az-1': V(ZX[1] - 0.9, 0.3, 3.3), 'az-2': V(ZX[2] - 0.9, 0.3, 3.3) },
-      home: (s) => (s.view === 'zones' ? new THREE.Box3(V(-7.3, 0, -3.6), V(7.3, 2.4, 3.6)) : new THREE.Box3(V(-6.5, 0, -1), V(6.5, 9 * U, 1))),
+      home: (s) => (s.view === 'zones' ? new THREE.Box3(V(-7.3, 0, -3.6), V(7.3, 2.4, 4.4)) : new THREE.Box3(V(-6.5, 0, -1), V(6.5, 9 * U, 1))),
       update(s, now) {
         zones.visible = s.view === 'zones';
         scale.visible = !zones.visible;
+        if (e.gltf) e.gltf.visible = zones.visible;
+        const sig = zoneSignals(s.spread, s.down);
+        requests.forEach((h, i) => {
+          h.setOn(zones.visible && sig.traffic[i] !== 'off');
+          h.setColor(sig.traffic[i] === 'lost' ? 'red' : 'mark');
+        });
+        links.forEach((h, i) => h.setOn(zones.visible && sig.links[i]));
+        power.forEach((h, i) => h.setOn(zones.visible && sig.power[i]));
         const list = instancesPerZone(s.spread).flatMap((n, z) => Array.from({ length: n }, (_, i) => ({ z, i })));
         copies.sync(list, (c) => `${c.z}-${c.i}`, (c) => ({ x: ZX[c.z] - 0.95 + c.i * 0.95, y: 0.26, z: 1.45 }), {
           first: now,
-          paint: (c, o) => ((o.children[0] as THREE.Mesh).material = e.mat(s.down === c.z ? 'red' : 'court')),
+          paint: (c, o) => bodies.get(o)?.(s.down === c.z ? e.mat('red') : null),
         });
         let w = 0;
         ZX.forEach((x, i) => {
-          slabs[i].material = e.mat(s.down === i ? 'redSoft' : 'base');
+          pads[i](s.down === i ? e.mat('red', 0.4) : null);
           if (i > 0) for (let r = 0; r < 3; r++) for (let c = 0; c < 5; c++) wins.set(w++, x - 1.04 + c * 0.52, 0.75 + r * 0.55, 0.71, s.down === i ? 'chip' : e.dark ? 'mark' : 'markSoft');
           e.flag(`az-${i}`, s.down === i ? `Zone ${ZN[i]} mất điện` : `Zone ${ZN[i]}`, s.down === i ? 'red' : null);
         });
@@ -183,6 +186,7 @@ export const scene = defineScene<S>({
               <Btn key={n} small tone={s.down === i ? 'court' : 'red'} label={s.down === i ? `Bật lại zone ${n}` : `Tắt zone ${n}`} onPress={() => set((v) => ({ ...v, down: v.down === i ? null : i }))} />
             ))}
           </Row>
+          <Txt v="small" tone="muted">Vàng: request đi vào zone, đỏ là tới nơi đã chết. Tím: cáp nối giữa các zone. Xanh: điện vào toà nhà.</Txt>
         </>
       ) : (
         <>

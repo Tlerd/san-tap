@@ -80,6 +80,10 @@ Người chơi không cần tải biểu đồ doanh thu của chủ sân. Đổ
 
 File build mang tên như `index-4f3a9c.js`. Phần sau là **hash** của nội dung. Nội dung đổi thì tên đổi, nên server cho trình duyệt cache rất lâu. Còn `index.html` phải được hỏi lại, vì nó trỏ tới tên mới.
 
+:::scene render-pipeline {"mode": "build"}
+Bật “sửa một dòng ở trang quản trị”, rồi tắt tách chunk và xem khách phải tải lại gì.
+:::
+
 Một cái bẫy: khách mở trang từ trước lần deploy. Họ bấm sang trang tải lười, mà file cũ đã bị xóa. Vite phát sự kiện `vite:preloadError` để bạn bắt và tải lại trang.
 
 **Source map** nối dòng trong file đã nén về dòng trong `src`, để đọc được stack trace. Vite mặc định không tạo. Bật `hidden` thì có file map nhưng bundle không trỏ tới nó. Đừng phục vụ file map công khai nếu không muốn lộ mã nguồn.

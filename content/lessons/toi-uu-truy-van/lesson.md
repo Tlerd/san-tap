@@ -69,6 +69,10 @@ Số trong nút con lặp là **trung bình mỗi lần**. Muốn tổng phải 
 
 Đừng quên dòng `Filter` và `Rows Removed by Filter`. Index tìm ra nhiều dòng rồi bỏ gần hết nghĩa là index chưa khớp điều kiện.
 
+:::scene btree-index {"index":"court","query":"court"}
+Lấy một phần tư bảng: chạy "Qua index" rồi "Quét cả bảng", xem cách nào đọc ít trang hơn.
+:::
+
 ## Thống kê cũ
 
 Planner không đếm bảng mỗi lần. Nó dùng **thống kê** lấy mẫu do `ANALYZE` ghi lại. Tiến trình **autovacuum** tự chạy `ANALYZE` khi bảng đổi đủ nhiều, nhưng không ngay lập tức.

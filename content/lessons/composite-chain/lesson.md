@@ -50,6 +50,10 @@ Ba điều cần canh:
 
 Nếu gói không bao giờ lồng nhau, giữ hai vòng lặp. Đó là kiểu dữ liệu hẹp đang canh giúp bạn.
 
+:::scene object-blocks {"mode":"composite"}
+Xem giá cả gói, rồi cho gói chứa chính nó và tắt chốt chặn vòng lặp.
+:::
+
 ## Chain of Responsibility: dừng hay chuyển tiếp
 
 Bạn muốn mọi request đặt sân phải đăng nhập, rồi phải đúng vai trò. Viết vào `createBooking` thì luật HTTP lẫn vào luật đặt sân. Thay vào đó, xếp các chốt thành một chuỗi. Mỗi chốt có đúng hai lựa chọn:

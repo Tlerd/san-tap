@@ -60,6 +60,10 @@ Hai chỗ hay quên:
 
 Nếu `fsync` trả lỗi, bạn **không biết** dữ liệu đã xuống hay chưa. Đừng báo khách là thành công.
 
+:::scene disk-storage
+Tạo đơn, write rồi bấm Mất điện; làm lại, lần này fsync trước khi mất điện.
+:::
+
 ## WAL: viết nhật ký trước, sửa sổ sau
 
 Một đơn đặt sân có thể làm đổi nhiều chỗ: bảng booking, vài index, bảng thông báo. **Index** là cấu trúc phụ giúp tìm nhanh. Các chỗ đó nằm rải rác trên ổ. Nếu `fsync` từng chỗ ở mỗi đơn thì vừa chậm, vừa có thể mất điện giữa chừng, để lại một nửa.

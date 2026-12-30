@@ -91,6 +91,10 @@ dir="${1:?thiếu thư mục}"
 
 `-e` dừng khi có lệnh lỗi (trừ một số ngữ cảnh như trong `if` hay trước `||`). `-u` coi biến chưa đặt là lỗi. `pipefail` làm cả ống báo lỗi khi một mắt xích lỗi. Bình thường mã của ống là mã của lệnh cuối. Luôn bọc biến trong ngoặc kép: `"$dir"`, vì tên có dấu cách sẽ bị chẻ đôi.
 
+:::scene disk-storage {"linux":true}
+Đưa một đơn xuống ổ rồi bấm rm file: chỉ bản backup còn giữ nó.
+:::
+
 :::pitfall rm -rf không có thùng rác
 `rm -rf` xóa cả cây thư mục, không hỏi, và không có nút hoàn tác. Một biến rỗng trong `rm -rf "$dir/"` thành `rm -rf /`. Trước khi xóa, chạy `ls` hoặc `find` với đúng đường dẫn đó để xem. An toàn hơn: `mv` vào một thư mục thùng rác, xóa sau vài ngày, hoặc dùng `rm -ri` để được hỏi từng file.
 :::

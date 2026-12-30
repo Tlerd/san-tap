@@ -104,6 +104,10 @@ Tham số thứ hai lấy từ session, không bao giờ từ body hay đường
 
 Chủ sân cũng vậy: lọc theo sân mà họ sở hữu, không tin `venue_id` do client gửi.
 
+:::scene auth-flow {"mode":"password","attack":"idor"}
+Bấm Chạy để thấy đơn của An bị hủy, rồi bật kiểm chủ đơn và chạy lại.
+:::
+
 ## Đăng xuất
 
 Xóa cookie ở trình duyệt chưa đủ. Kẻ đã chép được cookie vẫn dùng được. Đăng xuất thật là **server** ngừng chấp nhận nó. Với session, xóa dòng. Cần "đăng xuất mọi thiết bị" thì xóa mọi phiên của user, ví dụ sau khi đổi mật khẩu.

@@ -52,6 +52,10 @@ OWASP khuyên ưu tiên ABAC và ReBAC khi cần mịn. Thực tế thường tr
 
 OWASP ASVS 5.0 chương V8 yêu cầu đúng ba mức này (8.2.1 đến 8.2.3). Lỗi mức trường hay đến từ việc trả nguyên object hay gán thẳng body vào model. Hãy liệt kê trường được phép ở cả hai chiều.
 
+:::scene auth-flow {"mode":"role","who":"other","act":"view"}
+Đổi người gọi và việc muốn làm, rồi bật kiểm đầy đủ và xem các ô đỏ biến mất.
+:::
+
 ## Nhiều chủ sân trong một database
 
 Mỗi chủ sân là một **tenant** (khách thuê): dữ liệu chung bảng nhưng phải tách nhau. Cách cơ bản là mọi truy vấn lọc theo chủ, lấy từ phiên, không từ client.

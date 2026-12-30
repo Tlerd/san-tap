@@ -74,6 +74,10 @@ Ví dụ trọng tài điều hành giải đấu: họ biết trận nào xong,
 
 Nó đáng khi việc đọc cần hình dạng hoặc tải rất khác việc ghi. Cái giá: read model cập nhật **sau**, nên người vừa ghi có thể chưa thấy. CQRS không bắt buộc hai database, và không bắt buộc event sourcing.
 
+:::scene message-queue {"mode": "replay", "split": true}
+Bấm Chạy, xem bảng đọc (read model) đuổi theo log: nó luôn cập nhật sau.
+:::
+
 ## Event sourcing: sự kiện là sự thật
 
 CRUD lưu **trạng thái hiện tại**. **Event sourcing** lưu **chuỗi sự kiện**, và trạng thái được tính lại từ chúng:

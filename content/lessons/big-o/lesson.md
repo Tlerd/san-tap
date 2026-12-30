@@ -48,6 +48,10 @@ Bên trong, map là **bảng băm** (hash table). Hàm băm đổi khóa thành 
 
 Đổi lại: map tốn bộ nhớ hơn slice, và thứ tự duyệt không cố định. Cách dùng hay gặp nhất: **lập chỉ mục một lần**, rồi tra nhiều lần. Lập mất `O(sân)`, tra mọi lượt mất `O(lượt)`. Tổng `502.000` bước thay vì `1.000.000.000`.
 
+:::scene data-structures {"kind":"array"}
+Bấm Chạy để dò mảng, rồi đổi sang Bảng băm: nhìn số chỗ phải xem khi n là 1 triệu.
+:::
+
 ## Binary search
 
 Nếu danh sách **đã sắp**, hãy xem phần tử giữa. Lớn hơn thứ cần tìm thì bỏ nửa sau, nhỏ hơn thì bỏ nửa trước. Mỗi bước còn một nửa. Một triệu phần tử cần tối đa 20 bước, vì `2^20` là khoảng một triệu.

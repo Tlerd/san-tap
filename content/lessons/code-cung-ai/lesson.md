@@ -39,6 +39,10 @@ AC-4: chủ sân hủy: luôn hoàn 100%.
 
 Số `24` và `2` là **biên**: chỗ code hay sai nhất, nên test đúng tại đó. Viết test, thấy đỏ, rồi mới để trợ lý làm cho xanh. Và dặn rõ: không được sửa test.
 
+:::scene llm-agent {"mode": "code"}
+Ở "Thử thay đổi", chạy vòng agent hai lần, có và không có ca phải bị từ chối, rồi đọc câu báo cuối.
+:::
+
 ## Diff nhỏ
 
 **Diff** là phần khác nhau giữa trước và sau. Diff 40 dòng bạn đọc kỹ được. Diff 900 dòng bạn chỉ lướt. Chia việc thành bước, mỗi bước một commit, chạy kiểm tra giữa các bước. Nói rõ file nào được sửa.

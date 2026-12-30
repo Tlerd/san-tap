@@ -97,6 +97,10 @@ Hai lớp bảo vệ, mỗi lớp một việc:
 
 Hủy timer khi đơn đã trả chỉ là dọn dẹp. Thứ giữ cho đơn không bị hủy nhầm là điều kiện trạng thái. Ân hạn không xóa hết cuộc đua: tiền tới quá muộn thì phải **bù** bằng hoàn tiền.
 
+:::scene api-contract {"mode": "guard", "case": "timer"}
+Đi từng bước, xem câu có điều kiện chặn tiền tới muộn ra sao.
+:::
+
 ## Đổi code khi còn đơn đang chờ
 
 Đơn chờ nhiều ngày sẽ sống qua nhiều lần deploy. Bài trước dùng checkpoint theo tên bước. Đổi tên, tách, hay chèn bước làm bản mới không đọc được checkpoint cũ.

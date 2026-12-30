@@ -77,6 +77,10 @@ Gửi lại ngay lập tức là đánh tiếp vào một server đang ngã. Ba 
 
 Và chỉ retry ở **một tầng**. SDK thử 3 lần, code bạn thử 3 lần, job thử 3 lần: một thao tác thành 27 lời gọi.
 
+:::scene traffic-guard {"mode": "retry", "policy": "now"}
+Bấm Chạy với Gửi lại ngay, rồi với Backoff, so số lời gọi đập vào cổng.
+:::
+
 :::key
 Timeout nghĩa là **chưa biết**. Gửi lại chỉ khi an toàn, chờ lâu dần, chờ ngẫu nhiên, có trần số lần, deadline và ngân sách.
 :::

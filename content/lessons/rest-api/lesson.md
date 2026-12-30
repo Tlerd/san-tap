@@ -69,6 +69,10 @@ Ba mã hay bị lẫn là 400, 422 và 409. `{"courtId": "ba"}` sai kiểu, đó
 
 Ranh giới 400 và 422 là quy ước, mỗi đội chọn hơi khác. Điều quan trọng là chọn một lần, viết ra, và mọi endpoint theo cùng bảng. `Retry-After` là header nói chờ bao lâu, tính bằng giây hoặc ghi một thời điểm. Nó đi cùng 429 và 503.
 
+:::scene api-contract {"mode": "rest", "case": "taken"}
+Đổi tình huống và đi từng bước, xem mỗi mã bảo app làm gì tiếp.
+:::
+
 ## Mã lỗi cho máy, câu chữ cho người
 
 Status chỉ cho nhóm lỗi. Hai lỗi cùng là 409 có thể cần xử lý khác nhau: giờ đã có người, hay đơn đã hủy rồi. Nếu body chỉ có một câu tiếng người, client buộc phải so chuỗi. Ngày bạn sửa một dấu chấm, code của họ hỏng mà dashboard của bạn không nhúc nhích.

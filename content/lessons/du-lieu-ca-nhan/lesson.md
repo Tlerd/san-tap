@@ -73,6 +73,10 @@ Một dòng dữ liệu thường có nhiều bản: database, cache, file, log,
 
 **Pseudonymisation** (giả danh) là thay định danh bằng mã, ví dụ HMAC của số điện thoại. Còn giữ khóa thì còn nối lại được, nên đừng coi đó là khử nhận dạng.
 
+:::scene crypto-keys {"mode": "privacy", "erasureMethod": "erasure-log", "restoreBackup": true}
+Đổi giữa "Chỉ đánh dấu ẩn" và "Xóa + sổ xóa tách riêng" khi khôi phục backup đêm qua, rồi bấm Chạy xem khách đã xóa có sống lại không.
+:::
+
 ## Log truy cập và khi bị lộ
 
 Ghi ai đã xem hay xuất dữ liệu khách nào, không chép chính dữ liệu vào log.

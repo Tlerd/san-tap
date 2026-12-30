@@ -47,6 +47,10 @@ Lời hứa phải đứng vững: ghi job xuống database **trước** khi tr�
 
 Mạng rớt thì client không biết job đã được tạo chưa. Vì vậy client gửi cùng một khóa khi thử lại, và server trả **đúng job cũ**. Cùng khóa mà nội dung khác thì từ chối. Bài idempotency đã nói kỹ phần này.
 
+:::scene message-queue {"mode": "log", "kind": "queue"}
+Bấm Một nhịp: việc vào hàng ngay, worker làm xong sau đó mới xoá khỏi queue.
+:::
+
 ## Trạng thái và điểm kết thúc
 
 | Trạng thái | Nghĩa | Kết thúc? |

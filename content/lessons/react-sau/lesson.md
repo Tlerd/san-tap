@@ -54,6 +54,10 @@ State nằm trong React, không nằm trong hàm của bạn. React giữ nó th
 
 Dùng `request.id`. `Math.random()` tạo key mới mỗi lần, nên mất state liên tục. Key còn là công cụ: `<Form key={courtId} />` làm trống form khi đổi sân.
 
+:::scene render-pipeline {"mode": "react"}
+Bấm “Chạy” với key là vị trí, rồi bật key theo id và nhìn chữ đang gõ đi đâu.
+:::
+
 ## State dẫn xuất
 
 Cái gì tính được từ props hay state thì tính ngay khi render. Lưu thêm một bản là tạo hai nguồn sự thật.

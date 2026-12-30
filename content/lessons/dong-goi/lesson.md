@@ -55,6 +55,10 @@ Vì vậy hãy hỏi ba câu:
 
 Công cụ admin ở đầu bài trượt ở câu 2: ai cũng được ghi.
 
+:::scene object-blocks {"mode":"encapsulation"}
+Chọn "Gán thẳng Status", rồi tắt "Giấu field": nhìn Status của đơn đã hủy.
+:::
+
 ## Go đóng gói ở cấp package
 
 Java và TypeScript có `private` ở cấp **class**. Go không có class, và đơn vị che giấu là **package** (thư mục code). Tên viết thường thì package khác không thấy.

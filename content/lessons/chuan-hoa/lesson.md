@@ -50,6 +50,10 @@ BCNF chặt hơn 3NF một chút. Ví dụ giả định: bảng `(court_id, hou
 
 **Khóa tự nhiên** là dữ liệu có nghĩa, như số điện thoại. **Khóa thay thế** (surrogate) là `id` vô nghĩa. Số điện thoại đổi được, nên dùng `id` làm khóa chính. Vẫn khai `UNIQUE` trên khóa tự nhiên, nếu không sẽ có hai tài khoản cùng số.
 
+:::scene btree-index {"index":"id","query":"id","indexes":3}
+Kéo số index rồi bấm "Thêm một đơn", xem mỗi đơn mới phải ghi vào những đâu.
+:::
+
 ## Khóa ngoại: chuyện gì xảy ra khi xóa
 
 | Hành động | Xóa dòng cha thì | Hợp với |

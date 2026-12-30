@@ -60,6 +60,10 @@ Trước khi phá, hãy **chụp**: xuất log, snapshot đĩa, lưu cấu hình
 
 Đừng xóa hay sửa dữ liệu bị ảnh hưởng. Đánh dấu nó, rồi đối soát.
 
+:::scene observability {"mode": "incident"}
+Ở "Thử thay đổi", làm hai lần theo hai thứ tự khác nhau và so số lượt bị lợi dụng cùng tình trạng bằng chứng.
+:::
+
 ## Báo tin
 
 Người ngoài đội cần tin đều đặn, kể cả khi chưa có gì mới.

@@ -109,6 +109,10 @@ Cách này không phụ thuộc code. Một script nhập liệu, một service 
 | Ràng buộc | Đúng với mọi đường ghi | Chỉ diễn đạt được một số luật |
 | Serializable | Không cần nghĩ khóa cái gì | Phải tự chạy lại, tải cao thì hủy nhiều |
 
+:::scene mvcc-rows {"scenario":"double"}
+Bấm Chạy để thấy đặt trùng, rồi bật FOR UPDATE và thử từng mức cô lập.
+:::
+
 ## Deadlock: khi hai bên giữ khóa chờ nhau
 
 An khóa sân 3 rồi muốn khóa sân 5. Bình khóa sân 5 rồi muốn khóa sân 3. Không ai đi tiếp được. Đó là **deadlock**. PostgreSQL phát hiện và hủy một bên với lỗi `40P01`.

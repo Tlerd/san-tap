@@ -50,6 +50,10 @@ Fencing chặn được gì tùy vào việc nơi ghi biết token nào:
 
 Với hóa đơn, thêm `UNIQUE (order_id)` là lớp thứ hai. Fencing vẫn cần khi lần ghi muộn là sửa hay ghi đè, thứ mà ràng buộc duy nhất không thấy.
 
+:::scene api-contract {"mode": "guard", "case": "fence"}
+Đi từng bước, xem nơi ghi từ chối token cũ của worker A.
+:::
+
 ## Chia việc: SKIP LOCKED
 
 Khi việc là nhiều dòng nhỏ, không cần một lease cho cả job. PostgreSQL cho mỗi worker khóa vài dòng và **bỏ qua** dòng người khác đang khóa:

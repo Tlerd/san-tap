@@ -86,6 +86,10 @@ Ví dụ: nạp nhầm 500.000 đồng thay vì 50.000. Ghi `Corrected` với �
 
 Upcast chỉ được biết điều suy ra được. Sự kiện cũ không ghi lý do hủy thì điền `unknown`, đừng đoán. Bài phát lại sự kiện đã nói kỹ về tương thích. Đổi upcast cũng là đổi cách tính, nên tăng version snapshot.
 
+:::scene message-queue {"mode": "replay", "split": true}
+Bấm Chạy, xem bảng doanh thu được tính lại hoàn toàn từ các sự kiện trong log.
+:::
+
 :::key
 Ghi kèm version đã đọc, để khóa duy nhất từ chối người đến sau, rồi **quyết định lại**. Snapshot chỉ là cache vứt được. Sự kiện cũ không sửa: đổi khi đọc, hoặc ghi thêm.
 :::

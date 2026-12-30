@@ -34,6 +34,10 @@ Nhớ lại bậc tăng của hai kiểu tìm: theo từng phần tử và theo 
 
 **Cây tìm kiếm** xếp khóa nhỏ bên trái, lớn bên phải, nên mỗi bước bỏ được cả một nhánh. Nếu cây bị lệch thành một chuỗi thì lại thành `O(n)`. Vì vậy cây dùng thật phải tự **cân bằng**. Index của database là một họ cây như vậy, bài Index sẽ mở nó ra.
 
+:::scene data-structures {"kind":"tree"}
+Bấm Chạy, rồi bật Cây lệch và chạy lại: so số bước, sau đó thử Đồ thị.
+:::
+
 ## Heap: hàng đợi ưu tiên
 
 **Heap** (đống) là cây mà mỗi nút không lớn hơn các con của nó. Nên phần tử nhỏ nhất luôn ở gốc. Nó **không** sắp toàn bộ: hai nhánh không so với nhau.

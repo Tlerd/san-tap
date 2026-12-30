@@ -70,6 +70,10 @@ nếu không:       chờ (1 − token) / rate giây
 
 Giữ `token` là số thực. Làm tròn xuống số nguyên rồi đặt lại mốc thời gian sẽ đánh mất phần lẻ. Request đến dày thì thùng không bao giờ đầy lại.
 
+:::scene traffic-guard {"mode": "bucket", "rate": 8}
+Bấm Một nhịp: đợt đầu dùng token dự trữ, sau đó chỉ qua đúng tốc độ nạp.
+:::
+
 ## Bộ đếm phải dùng chung và nguyên tử
 
 App có 4 instance, mỗi cái tự đếm trong bộ nhớ, thì giới hạn thật gấp tới 4 lần. Đặt bộ đếm ở nơi chung: Redis hoặc database.

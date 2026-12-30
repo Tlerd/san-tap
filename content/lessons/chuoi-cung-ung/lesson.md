@@ -79,6 +79,10 @@ GitHub có **artifact attestations**: theo tài liệu, tự nó đạt mức Bu
 
 Chữ ký đúng mà **không ai kiểm** thì vô ích. Lúc deploy phải kiểm bốn thứ: chữ ký đúng khóa tin cậy, mã băm khớp artifact, builder được phép, repo và nhánh đúng. Attestation không nói code an toàn. Nó chỉ nói artifact đến từ đâu.
 
+:::scene delivery-pipeline {"mode": "supply", "threat": "tampered-artifact", "verifyAll": false}
+Bấm Chạy để xem image bị tráo lọt lên cloud hoặc install script chạy trộm, rồi bật khóa lockfile và kiểm chữ ký SLSA để chặn.
+:::
+
 ## Phân loại cảnh báo lỗ hổng
 
 Máy quét sẽ báo nhiều. **Triage** là xếp xem cái nào xử lý trước:

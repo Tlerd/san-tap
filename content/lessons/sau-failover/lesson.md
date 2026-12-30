@@ -56,6 +56,10 @@ Hàm đầu cho vị trí WAL đã nhận và ghi xuống đĩa. Hàm sau cho v�
 
 Luật thứ hai: biết lúc nào **không tự làm**. Lấy vị trí cuối của primary mà hệ giám sát còn nhớ, trừ đi vị trí của ứng viên tốt nhất. `pg_wal_lsn_diff` cho kết quả theo byte. Vượt ngưỡng thì gọi người. Con số đó chỉ là ước tính: giám sát lấy mẫu, nên mất thật có thể nhiều hơn.
 
+:::scene replication-log {"mode": "failover"}
+Ở "Thử thay đổi", cho primary chết, promote từng replica và so số giao dịch mất, rồi bật máy cũ khi chưa chặn nó.
+:::
+
 ## Chặn máy cũ: mọi đường ghi
 
 Primary "chết" có thể chỉ đang đứng hoặc bị cắt mạng. Trước khi promote, phải chắc nó **không nhận ghi được nữa**. Đường chắc nhất là tắt máy (STONITH).

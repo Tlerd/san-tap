@@ -61,6 +61,10 @@ Bạn viết code như thể đang đứng chờ, còn runtime không để thre
 
 Node.js đi đường khác: code JavaScript của bạn chạy trên **một** luồng chính, với một **event loop** (vòng lặp sự kiện). Chờ IO thì đăng ký hàm chạy sau, và viết `await`. Một phép tính dài trên luồng chính chặn mọi request.
 
+:::scene process-threads {"cores":2,"mode":"block"}
+Chạy khi thread đứng chờ, rồi đổi sang Nhả thread và so số nhịp.
+:::
+
 ## File descriptor và cổng
 
 Mở file hay mở kết nối, process nhận một số nhỏ gọi là **file descriptor** (Windows gọi là handle). Mọi lần đọc ghi sau đó dùng số này. **Socket** là đầu nối mạng, và cũng dùng số như vậy. Quên đóng thì số cứ tăng tới giới hạn, rồi lỗi `too many open files`.

@@ -30,6 +30,10 @@ Trong sim, ba lần gọi model gửi 840, 1.200 rồi 1.360 token, tổng 3.400
 
 Với coding agent, thứ chiếm bàn gồm lời dặn, file ngữ cảnh, mỗi file đã đọc và output của mỗi lệnh. Khi bàn gần đầy, Claude Code tự **compact**: tóm tắt cuộc trò chuyện cũ để lấy chỗ. Chi tiết có thể rơi mất. Vì vậy quy tắc cần giữ lâu thì ghi vào file, đừng chỉ nói trong chat. Xong một việc, sang việc khác không liên quan thì mở phiên mới hoặc dùng `/clear`.
 
+:::scene llm-agent {"mode": "code"}
+Ở "Thử thay đổi", chạy tới hết và đếm số khối trong ngữ cảnh, rồi bật subagent và so lại.
+:::
+
 ## CLAUDE.md và AGENTS.md
 
 Mỗi phiên bắt đầu với bàn trống. File ngữ cảnh là tờ giấy được đặt lên bàn đầu tiên.

@@ -81,6 +81,10 @@ Ba điều dễ sai. Một: lỗi có thể đến **sau** status 200, dưới d
 
 Còn vài giá trị nữa, và danh sách có thể dài thêm. Viết nhánh `default` là **không dùng**, đừng viết nhánh `default` là thành công.
 
+:::scene llm-agent {"mode": "call"}
+Ở "Thử thay đổi", gửi một lượt khi câu trả lời bị cắt, rồi bật "Kiểm stop_reason" và xem đơn đặt khác đi thế nào.
+:::
+
 ## Đầu ra có cấu trúc
 
 Xin "hãy trả JSON" trong prompt thì đôi khi nhận thêm lời chào hoặc thiếu trường. Nhiều API cho gửi kèm **JSON Schema**. Với Claude, đó là `output_config.format`, loại `json_schema`, và model được ép sinh đúng hình dạng đó.

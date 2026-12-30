@@ -31,6 +31,10 @@ Phạm vi của khóa là `(customer_id, key)`. Nhờ vậy khách này không �
 
 Header này đang được IETF soạn thành chuẩn, bản hiện tại còn là draft. Stripe và nhiều cổng thanh toán đã dùng cách này.
 
+:::scene api-contract {"mode": "idem", "case": "none"}
+So khi không có khoá và khi có idempotency key: tiền bị trừ mấy lần.
+:::
+
 ## Bốn trường hợp
 
 | Server thấy | Trả lời | Vì sao |

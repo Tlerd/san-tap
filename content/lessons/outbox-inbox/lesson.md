@@ -34,6 +34,10 @@ Bạn cần hai thay đổi ở hai hệ thống, ví dụ database và dịch v
 
 Retry trong bộ nhớ không cứu được: process chết thì vòng retry chết theo. Ý định "phải gửi tin" cần được ghi ở nơi sống sót qua crash.
 
+:::scene message-queue {"mode": "outbox", "outbox": false}
+Bấm Một nhịp tới đơn thứ hai để thấy tin mất, rồi bật outbox và inbox.
+:::
+
 ## Outbox: ghi ý định cùng dữ liệu
 
 Nơi đó là chính database. Thêm bảng `outbox`, và ghi nó **trong cùng transaction** với đơn:

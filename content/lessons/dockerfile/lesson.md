@@ -66,6 +66,10 @@ Với Go, đặt `CGO_ENABLED=0` để binary không cần thư viện C của h
 
 **Distroless** là image nền chỉ có thứ cần để chạy app, không có shell hay trình cài gói. Bản `static-debian13` chỉ cỡ 2 MiB. Ít thứ bên trong thì ít lỗ hổng phải vá. Đổi lại bạn không `docker exec` vào gõ lệnh được.
 
+:::scene delivery-pipeline {"mode": "dockerfile", "change": "code", "orderOptimized": false, "multiStage": false}
+Bấm Chạy khi sửa một dòng `.go` để xem bao nhiêu tầng layer bị trượt cache, rồi tách `COPY go.mod` lên trước và bật multi-stage.
+:::
+
 ## Ai chạy process: USER
 
 Không khai báo gì thì nhiều image chạy process bằng root. Kẻ chiếm được app sẽ có root trong container, và dễ tìm đường ra hơn. Thêm `USER` với một tài khoản thường. Ghi id dạng số, ví dụ `65532`, để Kubernetes kiểm tra được.

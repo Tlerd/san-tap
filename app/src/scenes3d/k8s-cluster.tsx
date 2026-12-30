@@ -1,49 +1,61 @@
 import React from 'react';
-import { Btn, Row, Slider } from '../ui';
+import { Btn, Row, Slider, Txt } from '../ui';
 import { Keyed, V, type Paint, type THREE } from './engine';
+import { signals } from './logic/k8s-signals';
 import { initCluster, killPod, readyPods, reconcile, setNode, setReplicas, settled, type Cluster, type Pod } from './logic/k8s';
 import { defineScene } from './types';
 
 const NX = [-3.5, 0, 3.5];
+
+function meshesOf(o: THREE.Object3D): THREE.Mesh[] {
+  const out: THREE.Mesh[] = [];
+  o.traverse((c) => {
+    if ((c as THREE.Mesh).isMesh) out.push(c as THREE.Mesh);
+  });
+  return out;
+}
+/** Đổi màu cả cụm mesh, `null` thì trả về vật liệu gốc của mô hình. */
+function painter(o: THREE.Object3D) {
+  const list = meshesOf(o).map((m) => ({ m, own: m.material }));
+  return (mat: THREE.Material | null) => list.forEach((x) => (x.m.material = mat ?? x.own));
+}
 const SLOTS = 6;
 
 export const scene = defineScene<Cluster>({
+  model: 'k8s-cluster',
   init: (p) => initCluster(typeof p.replicas === 'number' ? Math.max(1, Math.min(9, p.replicas)) : 3),
   build(e) {
     e.sheet(12.5, 10.5);
-    e.box(10.2, 0.2, 2.1, 'base', { z: -3.5, r: 0.06 });
-    const etcd = e.group({ x: -3.9, y: 0.2, z: -3.5, part: 'etcd' });
-    e.db(0.6, 1, 'court', { parent: etcd });
-    const api = e.group({ x: -1.3, y: 0.2, z: -3.5, part: 'api' });
-    e.box(2, 0.95, 1.2, 'ink', { parent: api, r: 0.12 });
-    const controller = e.group({ x: 1.35, y: 0.2, z: -3.5, part: 'controller' });
-    e.box(1.3, 0.75, 1.1, 'violet', { parent: controller, r: 0.1 });
-    // Bánh xe quay: vòng lặp so sánh.
-    const wheel = e.group({ parent: controller, y: 0.95 });
-    e.cyl(0.42, 0.14, 'mark', { parent: wheel, seg: 8 });
-    e.cyl(0.16, 0.18, 'chip', { parent: wheel });
-    const scheduler = e.group({ x: 3.75, y: 0.2, z: -3.5, part: 'scheduler' });
-    e.box(1.3, 0.75, 1.1, 'violet', { parent: scheduler, r: 0.1 });
-    e.box(0.9, 0.06, 0.66, 'white', { parent: scheduler, y: 0.78, r: 0.02 });
-    for (const [x, z] of [[-0.22, -0.14], [0.22, -0.14], [-0.22, 0.14]]) e.box(0.26, 0.05, 0.18, 'court', { parent: scheduler, x, z, y: 0.84, r: 0.01 });
+    const must = (name: string) => {
+      const o = e.node(name);
+      if (!o) throw new Error(`Thiếu node ${name} trong mô hình`);
+      return o;
+    };
+    const api = must('part:api');
+    const etcd = must('part:etcd');
+    const controller = must('part:controller');
+    const scheduler = must('part:scheduler');
+    const service = must('part:service');
+    const wheel = must('node:wheel');
+    const podModel = must('node:pod');
+    podModel.removeFromParent();
 
-    const nodes = NX.map((x, i) => {
-      const g = e.group({ x, z: 0.2, part: `node-${i}` });
-      const slab = e.box(3.1, 0.26, 3, 'base2', { parent: g, r: 0.08 });
-      e.box(2.7, 0.3, 0.42, 'base3', { parent: g, y: 0.26, z: -1.15, r: 0.05 });
-      e.decal('kubelet', 0.26, e.dark ? 'chip' : 'white', { parent: g, y: 0.42, z: -0.93 });
-      const lamp = e.ball(0.13, 'court', { parent: g, x: 1.15, y: 0.68, z: -1.15 });
-      return { g, slab, lamp };
+    e.decal('API', 0.34, 'white', { parent: api, y: 1.0, flat: true });
+    const nodes = NX.map((_, i) => {
+      const g = must(`part:node-${i}`);
+      e.decal('kubelet', 0.24, 'white', { parent: g, x: -0.35, y: 0.565, z: -1.04, flat: true });
+      return { g, deck: painter(must(`node:deck-${i}`)), lamp: painter(must(`node:lamp-${i}`)) };
     });
-    const service = e.group({ z: 3.7, part: 'service' });
-    e.box(10, 0.42, 0.95, 'court', { parent: service, r: 0.12 });
+    const traffic = e.flows('net').map((pts) => e.flow(pts, { color: 'mark', width: 0.075, speed: 1.6, on: false }));
+    const beats = e.flows('hb').map((pts) => e.flow(pts, { color: 'court', width: 0.055, speed: 0.9, on: false }));
 
     // Mỗi pod giữ một ô cố định trên node cho tới khi mất.
     const slot = new Map<number, { node: number; i: number }>();
     const place = (p: Pod, pods: Pod[]) => {
       if (p.node === null) {
         const k = pods.filter((x) => x.node === null).indexOf(p);
-        return { x: 4.6 - k * 0.62, y: 1.55, z: -2.1, s: 0.8 };
+        const n = pods.filter((x) => x.node === null).length;
+        return { x: 4.7 - k * Math.min(0.62, 2.9 / Math.max(1, n - 1)), y: 0.52, z: -1.9, s: 0.75 };
       }
       let sl = slot.get(p.id);
       if (!sl || sl.node !== p.node) {
@@ -55,11 +67,16 @@ export const scene = defineScene<Cluster>({
       return { x: NX[p.node] + ((sl.i % 3) - 1) * 0.92, y: 0.26, z: -0.12 + Math.floor(sl.i / 3) * 0.92 };
     };
     const layer = e.group();
+    const bodies = new WeakMap<THREE.Object3D, THREE.Mesh[]>();
     const pods = new Keyed<Pod>(e, (_, parent) => {
       const g = e.group({ parent });
-      const m = e.box(0.72, 0.62, 0.72, 'court', { parent: g, r: 0.14 });
-      e.box(0.4, 0.1, 0.4, 'white', { parent: g, y: 0.6, r: 0.03 });
-      g.userData.body = m;
+      const model = podModel.clone(true);
+      g.add(model);
+      let body: THREE.Object3D = model;
+      model.traverse((o) => {
+        if (o.userData.name === 'node:pod-body' || o.name === 'node:pod-body') body = o;
+      });
+      bodies.set(g, meshesOf(body));
       return g;
     }, layer);
     let t = -1;
@@ -77,14 +94,19 @@ export const scene = defineScene<Cluster>({
           paint: (p, o) => {
             const dead = p.node !== null && !s.nodes[p.node].alive;
             const paint: Paint = dead ? 'red' : p.phase === 'Running' ? 'court' : p.phase === 'Terminating' ? 'base3' : p.phase === 'Creating' ? 'mark' : 'white';
-            (o.userData.body as THREE.Mesh).material = e.mat(paint);
+            for (const m of bodies.get(o) ?? []) m.material = e.mat(paint);
             o.userData.part = `pod-${p.id}`;
           },
         });
         s.nodes.forEach((n, i) => {
-          nodes[i].slab.material = e.mat(n.alive ? 'base2' : 'redSoft');
-          nodes[i].lamp.material = e.mat(!n.alive && n.ready ? 'mark' : n.ready ? 'court' : 'red');
+          nodes[i].deck(n.alive ? null : e.mat('red', 0.45));
+          nodes[i].lamp(e.mat(!n.alive && n.ready ? 'mark' : n.ready ? 'court' : 'red'));
           e.flag(`node-${i}`, n.alive ? (n.ready ? `Node ${i + 1}` : `Node ${i + 1} chờ báo cáo`) : n.ready ? `Node ${i + 1} đã chết, chưa ai biết` : `Node ${i + 1} NotReady`, n.alive ? null : 'red');
+        });
+        signals(s).forEach((x, i) => {
+          traffic[i]?.setOn(x.traffic !== 'off');
+          traffic[i]?.setColor(x.traffic === 'lost' ? 'red' : 'mark');
+          beats[i]?.setOn(x.heartbeat);
         });
         if (s.t !== t && t >= 0 && s.t > t) {
           e.to(wheel, { ry: wheel.rotation.y + Math.PI / 4 }, 400);
@@ -99,7 +121,7 @@ export const scene = defineScene<Cluster>({
         }
         t = s.t;
         const wait = s.pods.filter((p) => p.phase === 'Pending').length;
-        e.label('pending', wait ? `${wait} pod chờ chỗ` : null, V(4.2, 2.2, -2.1), { prio: 9, tone: 'mark' });
+        e.label('pending', wait ? `${wait} pod chờ chỗ` : null, V(4.2, 1.3, -1.9), { prio: 9, tone: 'mark' });
       },
     };
   },
@@ -130,6 +152,7 @@ export const scene = defineScene<Cluster>({
             <Btn key={n.id} small tone={n.alive ? 'red' : 'court'} label={n.alive ? `Tắt node ${n.id + 1}` : `Bật node ${n.id + 1}`} onPress={() => set((v) => setNode(v, n.id, !n.alive))} />
           ))}
         </Row>
+        <Txt v="small" tone="muted">Dòng vàng: Service gửi request tới node có pod sẵn sàng, đỏ là gửi vào node đã chết. Dòng xanh: kubelet báo cáo về API server.</Txt>
       </>
     );
   },

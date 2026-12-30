@@ -47,6 +47,10 @@ Với số mặc định của mô phỏng, SPA cho thấy nội dung chính ở
 
 HTML từ server chỉ là chữ và hộp. **Hydration** là lúc React ở trình duyệt chạy lại component và gắn sự kiện vào HTML có sẵn. Giống sân đã kẻ vạch nhưng chưa bật đèn. Ví dụ này hỏng ở chỗ: khách vẫn chơi được khi tối, còn nút chưa hydrate thì bấm không ăn.
 
+:::scene render-pipeline {"mode": "load", "ssr": true}
+Đổi giữa CSR và SSR, kéo “Gói JavaScript” và so hai mốc thấy nội dung và bấm được.
+:::
+
 Hydration cần HTML lần vẽ đầu ở client **giống** HTML server đã gửi. Khác nhau gọi là **mismatch**. React coi đó là bug: tốt nhất thì chậm đi, xấu nhất thì sự kiện gắn nhầm phần tử.
 
 Nguồn mismatch thường gặp:

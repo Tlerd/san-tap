@@ -87,6 +87,10 @@ Sau đó chạy test, rồi `git add` và `git merge --continue`. Lỡ rối th�
 
 Có đội làm ngược lại: sửa trên `main` trước, rồi `git cherry-pick -x` commit đó sang nhánh phát hành. Sách SRE của Google mô tả cách này. `-x` ghi lại commit gốc. Conflict vẫn có thể xảy ra, chỉ đổi phía.
 
+:::scene git-graph {"mode":"hotfix"}
+Tách hotfix, sửa, phát hành, rồi thử phát hành từ main trước và sau khi gộp.
+:::
+
 ## Chậm: đo trước khi tối ưu
 
 **Bottleneck** (nút cổ chai) là chỗ chiếm phần lớn thời gian. Ví dụ một request mất 900 ms: database 780, mã hóa JSON 40, còn lại 80.

@@ -51,6 +51,10 @@ Sửa hay xóa một dòng ở giữa thì chuỗi đứt. Có hai chỗ hở. A
 
 Chuỗi băm chỉ **phát hiện**, không ngăn được, và không khôi phục được dòng đã mất.
 
+:::scene observability {"mode": "log"}
+Ở "Thử thay đổi", xóa một dòng log khi chưa bật gì, rồi bật chuỗi băm, rồi đẩy log ra ngoài, và so ba kết quả.
+:::
+
 ## Luật phát hiện
 
 Log không ai đọc thì chỉ tốn đĩa. **Detection rule** là câu hỏi máy chạy liên tục trên log. Ví dụ, mọi con số là số ví dụ:

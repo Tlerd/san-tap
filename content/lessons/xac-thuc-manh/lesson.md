@@ -72,6 +72,10 @@ Cái làm nó chống lừa đảo: khóa gắn với một **RP ID** (tên mi�
 
 Giống chìa chỉ vừa đúng một ổ. Chỗ ví von gãy: chìa thật có thể đánh thêm, còn passkey đồng bộ qua tài khoản đám mây thì bảo mật của tài khoản đó trở thành một phần của bạn.
 
+:::scene auth-flow {"mode":"mfa","attack":"phish","factor":"totp"}
+Chạy với mã TOTP, rồi đổi sang Passkey và xem trang giả bị chặn ở đâu.
+:::
+
 ## Đừng để lộ ai có tài khoản
 
 **Enumeration** (liệt kê tài khoản) là dò ra số nào đã đăng ký. Đăng nhập, đăng ký và quên mật khẩu đều có thể rò. Trả **cùng một câu**, cùng mã HTTP, và thời gian gần như nhau.

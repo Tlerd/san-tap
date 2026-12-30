@@ -101,6 +101,10 @@ Pattern là lời giải đã được đặt tên cho một áp lực hay gặp
 
 Với hàm thu tiền, câu trả lời là "luật phí đổi, và ba nhánh trả tiền đang chứa nó". Lời giải là **một hàm**, không cần interface hay class nào. Giữ nguyên một `switch` vẫn đủ dùng cũng là một quyết định thiết kế thật.
 
+:::scene object-blocks {"mode":"smell"}
+Đổi yêu cầu đang chờ rồi bật tách theo lý do đổi: so số chỗ phải sửa.
+:::
+
 ## Sửa mà không đổi hành vi
 
 **Refactor** là đổi cấu trúc mà hành vi giữ nguyên. Đi theo bước nhỏ:

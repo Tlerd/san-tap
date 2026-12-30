@@ -56,6 +56,10 @@ Vì vậy hãy lập hai danh sách trước khi sửa. **Phải sửa** gồm n
 
 Sự cố ở trên đúng là dạng này. `QuoteHandler` không cần sửa để biên dịch, nhưng đầu ra của nó đã đổi. Sửa bên trong một hàm mà kết quả y hệt thì không cần lần. Đổi kết quả thì phải lần, dù chữ ký giữ nguyên.
 
+:::scene object-blocks {"mode":"coupling"}
+Chọn ba kiểu sửa: nhìn danh sách phải sửa khác danh sách phải chạy lại.
+:::
+
 ## Coupling: một thay đổi kéo theo bao nhiêu chỗ
 
 **Coupling** (độ dính nhau) là việc một chỗ phải biết nhiều tới đâu về chỗ khác. Biết càng nhiều, càng dễ bị kéo theo.

@@ -81,6 +81,10 @@ Sau lệnh `good`, git đưa bạn tới commit giữa. Lặp `good` / `bad` t�
 
 Cùng ý chia đôi dùng được cho dữ liệu: một file 1.000 dòng làm hỏng việc nhập, thử từng nửa.
 
+:::scene git-graph {"mode":"bisect"}
+Bấm Một nhịp và đếm số lần thử để tìm ra commit gây lỗi.
+:::
+
 ## Sửa gốc và test chống tái phát
 
 Triệu chứng: "tổng các phần thiếu 1 đồng". Che triệu chứng: cộng 1 đồng vào người đầu. Sửa gốc: hiểu rằng phép chia nguyên bỏ phần dư, rồi chia **toàn bộ** phần dư theo một luật rõ ràng.

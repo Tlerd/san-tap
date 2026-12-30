@@ -117,6 +117,10 @@ Hàm tính giá và câu SQL không bị mở ra, nên không thể bị hỏng 
 
 Nếu yêu cầu là "đổi chữ ký `Notify` để nhận thêm mã sân", interface không cứu được. Mọi bản cài đặt đều phải sửa. Interface che **cách làm**, không che **hợp đồng**.
 
+:::scene object-blocks {"mode":"solid"}
+Chọn một yêu cầu, rồi tắt công tắc tách: so chỗ phải mở ra sửa.
+:::
+
 ## Cái giá
 
 Mỗi interface là một bước nhảy khi đọc code. "Hàm này thật ra chạy gì?" phải đi tìm chỗ lắp ráp trong `main`. Tách quá tay cho bạn 12 file để làm một việc 40 dòng.

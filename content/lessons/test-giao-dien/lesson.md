@@ -71,6 +71,10 @@ Playwright **tự chờ** trước khi thao tác: phần tử phải hiện, đ�
 
 Với hẹn giờ trong code, dùng **đồng hồ giả**. `vi.useFakeTimers()` thay `setTimeout`, và `vi.advanceTimersByTime(3400)` tua 3,4 giây ngay lập tức. Nhớ trả đồng hồ thật bằng `vi.useRealTimers()`.
 
+:::scene render-pipeline {"mode": "test"}
+Để server trả sau 700ms và bấm “Chạy”, rồi bật chờ theo trạng thái.
+:::
+
 ## Test chập chờn
 
 **Flaky** là cùng một code mà lúc xanh lúc đỏ. Luôn có một thứ test không kiểm soát:

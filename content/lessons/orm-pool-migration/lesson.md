@@ -89,6 +89,10 @@ Cho phần giữ khóa, tránh việc phải quét hay viết lại cả bảng:
 
 Đổi tên hay đổi kiểu cột thì dùng **expand/contract** như bài chuyển dữ liệu: thêm mới, ghi cả hai, backfill theo lô, chuyển đọc, rồi mới xóa cũ. Lý do: lúc deploy, code cũ và code mới cùng chạy trên một schema.
 
+:::scene mvcc-rows {"scenario":"alter"}
+Đi từng nhịp và đếm hàng chờ, rồi bật lock_timeout và so lại.
+:::
+
 ## Dọn dữ liệu trước khi thêm luật
 
 `CREATE UNIQUE INDEX` sẽ thất bại nếu dữ liệu đã trùng. Trước đó phải quyết định **giữ dòng nào**, xóa hoặc gộp phần còn lại, rồi mới tạo index. Trong lúc đó app vẫn ghi trùng được, nên sửa code chặn trước, dọn sau.

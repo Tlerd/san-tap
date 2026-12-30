@@ -189,8 +189,14 @@ function Stage<S extends object>({ def, id, props, height, onFail }: StageProps 
   }, [show, ready]);
 
   // Bước nào cần trạng thái riêng thì đặt trước khi soi.
+  // Lần đầu mở cảnh, props của bài thắng: không đè bằng trạng thái của bước 1.
   const setKey = JSON.stringify(text.steps[stepNo]?.set ?? null);
+  const firstSet = useRef(props != null && Object.keys(props).length > 0);
   useEffect(() => {
+    if (firstSet.current) {
+      firstSet.current = false;
+      return;
+    }
     if (tab === 'steps' && setKey !== 'null') {
       setPlaying(false);
       setS((v) => ({ ...v, ...(JSON.parse(setKey) as Partial<S>) }));

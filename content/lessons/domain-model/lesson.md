@@ -58,6 +58,10 @@ Chỉ một điều kiện bị lặp thì một hàm kiểm tra chung là đủ
 
 Cái bẫy ở giữa là **anemic domain model** (model thiếu máu): có class `Booking` nhưng chỉ toàn getter và setter, luật vẫn ở service. Bạn trả giá của model mà vẫn giữ các bản luật chép.
 
+:::scene object-blocks {"mode":"domain"}
+Giảm giá từ màn admin, rồi bật "Luật nằm trong Booking": nhìn đơn đã trả tiền.
+:::
+
 ## Ai lưu object: Active Record hay Data Mapper
 
 **Active Record**: object trùng với một dòng bảng và tự có `Save()`. Gọn khi object và bảng giống nhau. **Data Mapper**: `Booking` không biết database. Một mapper đọc dòng, đổi thành object, và ngược lại.

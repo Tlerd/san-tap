@@ -56,6 +56,10 @@ Thời gian giữ khóa tính từ câu `UPDATE` tới khi commit xong. Nó gồ
 
 Khách tới 300 lượt mỗi giây, nên mỗi giây dư ra 280 lượt phải chờ. Mỗi lượt chờ giữ một kết nối trong **pool** (nhóm kết nối database mà app dùng chung). Giả sử pool có 40 kết nối: chưa đầy một giây là hết. Từ đó trang xem sân cũng phải chờ, dù nó không đụng dòng `promo`.
 
+:::scene replication-log {"mode": "hot"}
+Ở "Thử thay đổi", rút thời gian giữ khóa rồi mới chia 4 ngăn, và xem lúc nào hết người phải chờ.
+:::
+
 ## Lượt xem không được ở chung dòng với dữ liệu
 
 Trang cụm sân hiện "đã xem 1,2 triệu lượt". Cách viết đầu tiên là `UPDATE venue SET views = views + 1` mỗi lần mở trang. Cụm sân nổi tiếng có 2000 lượt xem mỗi giây, số ví dụ. Chủ sân sửa giá hay giờ mở cửa giờ phải xếp hàng chung với người xem.

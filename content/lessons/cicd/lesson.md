@@ -88,6 +88,10 @@ Chậm hơn, nhưng mỗi bước đều rollback được. Migration chạy **t
 
 Bảng lớn thì chép theo từng lô nhỏ, để không giữ khóa lâu.
 
+:::scene delivery-pipeline {"mode": "cicd", "strategy": "rollback", "expandContract": false}
+Bấm Chạy để xem rollback về v1 gãy khi cột cũ đã bị đổi tên, rồi bật `expand-contract` và thử chuyển sang canary 5%.
+:::
+
 ## Kiểm tra sau khi deploy
 
 Pipeline chưa xong khi lệnh deploy trả về. Bước tiếp theo là gọi một đường dẫn sức khỏe của bản mới, rồi xem tỉ lệ lỗi vài phút. Trượt thì tự chuyển traffic về revision trước.

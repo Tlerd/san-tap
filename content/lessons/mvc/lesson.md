@@ -116,6 +116,10 @@ Controller gọi Model và View. View đọc dữ liệu của Model. Model khô
 
 Nhờ vậy bạn thay View hoặc Controller mà Model không đổi một dòng. Muốn kiểm tra, xem phần `import` của Model: không được có `net/http` hay `html/template`.
 
+:::scene mvc-request {"mode":"mvc"}
+Đi từng nhịp ba tình huống: nhìn việc nào ở Controller, Model, View.
+:::
+
 ## MVC đến từ đâu, và bản web khác gì
 
 Trygve Reenskaug nghĩ ra MVC cuối thập niên 1970 tại Xerox PARC, cho giao diện đồ họa viết bằng Smalltalk. Ở đó, View theo dõi Model. Model đổi thì màn hình tự vẽ lại. Controller nhận chuột và bàn phím.

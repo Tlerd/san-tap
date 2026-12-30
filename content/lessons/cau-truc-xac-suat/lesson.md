@@ -30,6 +30,10 @@ Cấu trúc gồm một mảng `m` bit, ban đầu toàn 0, và `k` hàm hash.
 
 Không xóa được. Tắt bit của một tên có thể tắt luôn bit dùng chung với tên khác, và sinh ra câu trả lời "chưa có" sai. Cần xóa thì dùng **cuckoo filter**, hoặc dựng lại định kỳ.
 
+:::scene data-structures {"kind":"bloom","query":"false"}
+Hỏi lần lượt An, Dũng, Hà: nhìn từng bit được xem và câu trả lời nào bị nhầm.
+:::
+
 ## Chọn kích thước
 
 Sau khi thêm `n` khóa, tỉ lệ false positive xấp xỉ:

@@ -83,6 +83,10 @@ Ba nguyên nhân, hai chiều. Bốn việc sửa tận gốc:
 
 Rồi **đối soát** (reconciliation): mỗi ngày so hai số theo từng chủ sân, và báo khi lệch.
 
+:::scene message-queue {"mode": "dedupe"}
+Bấm Chạy và so số đếm với số thật, trước và sau khi lọc trùng theo ID.
+:::
+
 :::key
 Chia theo giờ xảy ra, chốt theo watermark, muộn thì ghi điều chỉnh. Số thành tiền phải đếm chính xác, cùng một luật, và đối soát theo từng khách.
 :::

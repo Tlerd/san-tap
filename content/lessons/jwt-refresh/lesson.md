@@ -70,6 +70,10 @@ RFC 9700 yêu cầu client công khai dùng refresh token xoay vòng hoặc **g�
 
 Một chi tiết: mạng rớt ngay khi đang xoay làm client thật gửi lại token cũ. Nhiều hệ cho một khoảng ân hạn rất ngắn. Khoảng đó đổi độ an toàn lấy sự dễ chịu.
 
+:::scene auth-flow {"mode":"refresh","attack":"stolen"}
+Chạy khi chưa xoay vòng, rồi bật xoay vòng và xem server phát hiện R1 quay lại.
+:::
+
 ## Cất token ở đâu trong trình duyệt
 
 `localStorage` đọc được bởi **mọi** script trên trang. Một lỗi XSS là mất token. OWASP khuyên không lưu mã phiên ở đó, cũng không ở IndexedDB.

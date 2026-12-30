@@ -76,6 +76,10 @@ Lọc chuỗi `..` thì sót đường dẫn tuyệt đối và symlink, lại c
 
 `filepath.IsLocal(name)` kiểm tra trên **chữ**: không rỗng, không tuyệt đối, không đi ra ngoài. Nó không biết gì về symlink trên đĩa. Từ Go 1.24, `os.Root` và `os.OpenInRoot` mở file **bên trong** một thư mục, và từ chối `..` hay symlink dẫn ra ngoài. Nó không chặn mount point (ổ gắn vào một thư mục) nằm bên trong.
 
+:::scene attack-paths {"mode": "injection", "vector": "path", "separate": false}
+Bấm Chạy để theo đường `../13/thang-12.csv` tới hệ thống file, rồi bật lớp tách dữ liệu khỏi lệnh để xem nó dừng ở đâu.
+:::
+
 ## Template, log, và giải mã dữ liệu
 
 **Template injection.** Gói `text/template` giả định người viết template đáng tin, và không tự mã hóa đầu ra. Đừng `Parse` một chuỗi do chủ sân nhập. Cho họ chọn mẫu có sẵn, rồi truyền tên sân vào như dữ liệu. Sinh HTML thì dùng `html/template`.

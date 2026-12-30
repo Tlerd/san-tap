@@ -96,6 +96,10 @@ Trong Go, cái lưới là `map[Status]map[Action]Status`. Đọc từ map trong
 
 Bản theo sách của State pattern là mỗi trạng thái một struct, cài đặt mọi hành động. Nó đáng khi mỗi bước chuyển có **hành vi** riêng, ví dụ tính tiền hoàn. Nếu chỉ cần biết trạng thái kế tiếp, bảng ngắn hơn nhiều.
 
+:::scene object-blocks {"mode":"state"}
+Thử confirm, cancel, expire ở cả PENDING và CONFIRMED: nhìn ô nào bị cấm.
+:::
+
 ## Guard: điều kiện không phải trạng thái
 
 "Khách tự hủy đơn đã xác nhận khi còn từ 6 giờ" không phải một trạng thái mới. Nó là **guard**: một điều kiện gắn với một ô. Bảng trả lời "đi đâu", guard trả lời "lúc này có được đi không". Đừng tạo trạng thái `CONFIRMED_LOCKED` chỉ vì đồng hồ chạy.

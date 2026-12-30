@@ -65,6 +65,10 @@ Ba luật:
 
 Mutex chỉ có tác dụng **trong một process**. Chạy hai bản app thì phải khóa ở database, như bài Transaction.
 
+:::scene process-threads {"cores":4,"mutex":false}
+Bấm Chạy và xem joined đếm thiếu, rồi bật mutex và chạy lại.
+:::
+
 ## WaitGroup: chờ cho xong
 
 `main` thoát thì mọi goroutine bị cắt ngang. `sync.WaitGroup` giúp chờ:

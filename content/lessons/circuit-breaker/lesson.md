@@ -67,6 +67,10 @@ Chọn tham số từ số liệu:
 
 Dùng tỉ lệ thay vì "5 lỗi liên tiếp": một lần may mắn thành công sẽ xóa bộ đếm liên tiếp.
 
+:::scene traffic-guard {"mode": "breaker", "partner": "slow"}
+Bấm Chạy, rồi bật timeout và cầu dao, so số lượt xem lịch bị kẹt.
+:::
+
 ## Bulkhead: chia khoang
 
 **Bulkhead** (vách ngăn trong thân tàu) giới hạn tài nguyên cho từng dependency. Ví dụ thanh toán được tối đa 10 trên 20 worker. Cổng treo thì chỉ nửa đó ngập, xem lịch vẫn chạy.

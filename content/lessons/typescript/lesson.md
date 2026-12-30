@@ -38,6 +38,10 @@ Node chạy thẳng file `.ts` bằng cách xóa type. Nó không đọc `tsconf
 
 Từ TypeScript 6.0, `strict` bật mặc định. Trong đó `strictNullChecks` buộc bạn xử lý `null` trước khi dùng.
 
+:::scene event-loop {"scenario": "await"}
+Bấm “Chạy”: xóa type không đổi thứ tự nào ở đây, vì stack và hàng đợi chỉ thấy JavaScript.
+:::
+
 ## Structural typing: giống hình là được
 
 Java hỏi tên: class có khai báo `implements` không. TypeScript hỏi **hình dạng**: đủ field đúng type thì khớp.

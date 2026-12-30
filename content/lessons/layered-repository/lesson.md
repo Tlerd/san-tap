@@ -39,6 +39,10 @@ Bật "Fat controller" rồi đọc khung "Muốn test, cần gì". Tắt đi v�
 
 Đây là **layered architecture** (kiến trúc phân tầng). Lời gọi đi từ trên xuống. Lý do tách không phải cho đẹp: mỗi tầng đổi vì một lý do khác nhau, và bạn test được luật mà không dựng HTTP.
 
+:::scene mvc-request {"mode":"layers"}
+So "Đơn không có" với "Database mất kết nối": nhìn mã status khác nhau.
+:::
+
 ## Repository nói bằng ngôn ngữ nghiệp vụ
 
 **Repository** là interface trông như một kho các đối tượng: lấy đơn, lưu đơn, tìm đơn trùng giờ. Nó giấu **cách** lưu, không được giấu **ý nghĩa**.

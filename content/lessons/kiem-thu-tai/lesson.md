@@ -44,6 +44,10 @@ Little's Law cho thấy trần của mô hình đóng: số xong mỗi giây b�
 
 Mô hình đóng vẫn đúng khi thật sự có số client cố định, ví dụ 20 worker đọc hàng đợi.
 
+:::scene traffic-guard {"mode": "overload", "rate": 6, "limit": false}
+Chạy với mô hình mở rồi mô hình đóng ở cùng số request, so thời gian chờ.
+:::
+
 ## Coordinated omission: đo thiếu đúng lúc tệ nhất
 
 Công cụ gửi 100 request mỗi giây qua một kết nối, trong 100 giây. Giữa chừng server đứng 1 giây.

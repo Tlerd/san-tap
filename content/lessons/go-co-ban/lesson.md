@@ -125,6 +125,10 @@ func (b *Booking) Pay() { b.Paid = true }
 
 Khác Java và TypeScript ở chỗ này. Gán một struct cho biến khác, hoặc truyền vào hàm, sẽ **chép cả struct**. Muốn hai nơi cùng sửa một bản, bạn phải truyền con trỏ.
 
+:::scene process-threads {"cores":1}
+Chạy và xem mọi goroutine ghi vào cùng một biến, rồi thử cho process khác đọc trộm.
+:::
+
 ## Slice: một cửa sổ nhìn vào mảng
 
 **Slice** `[]int` không chứa phần tử. Nó chỉ chứa ba thứ:

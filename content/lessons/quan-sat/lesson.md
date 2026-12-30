@@ -31,6 +31,10 @@ Log nên có **cấu trúc** (JSON), để lọc theo trường. Gắn cho mỗi
 
 Trace gồm nhiều **span**, mỗi span là một đoạn việc có giờ bắt đầu và kết thúc. Mọi span chung một **trace id**, được chuyền theo request từ dịch vụ này sang dịch vụ khác.
 
+:::scene observability {"mode": "trace", "slow": "pool"}
+Ở "Thử thay đổi", đổi "Chỗ chậm" và "Tỉ lệ lỗi đặt sân", rồi xem thanh span nào dài ra và khi nào chuông kêu.
+:::
+
 ## Trung bình và phân vị
 
 Trung bình giấu người chậm. 98 request mất 100 ms và 2 request mất 5.000 ms cho trung bình 198 ms. Nghe ổn, nhưng hai người kia chờ 5 giây.

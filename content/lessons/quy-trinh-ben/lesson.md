@@ -55,6 +55,10 @@ Replay chỉ đúng khi phần điều phối là **tất định**: chạy lạ
 
 Key gửi đối tác cũng phải tất định, ví dụ `run-88:charge`. Một UUID mới ở mỗi lần chạy lại sẽ thu tiền lần nữa.
 
+:::scene api-contract {"mode": "durable", "case": "none"}
+So job không ghi bước với job ghi từng bước khi deploy cắt ngang.
+:::
+
 ## Khe hở cuối: hỏi trước khi gửi lại
 
 Ghi `started` **trước** khi gọi, ghi `done` **sau** khi có trả lời. Process mới thấy `started` thì biết: lời gọi có thể đã tới đối tác.

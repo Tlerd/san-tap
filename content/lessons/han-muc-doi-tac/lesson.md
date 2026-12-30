@@ -33,6 +33,10 @@ Coi bucket là hạn mức chung. Để "Tốc độ nạp (ví dụ)" 5 và "Bu
 
 Biết trước con số này cho bạn một mốc cảnh báo. Sau 60 phút còn dòng chưa gửi là có chuyện.
 
+:::scene traffic-guard {"mode": "bucket", "rate": 4}
+Coi thùng token là hạn mức chung: kéo số request rồi xem phần nào bị trả 429.
+:::
+
 ## Ngân sách cho từng khách hàng
 
 Một trần chung chưa đủ. Chủ cụm A có 40.000 khách. Chủ cụm B chỉ cần gửi 500 email. Nếu xếp chung một hàng FIFO, B đợi sau A tới 42 phút.

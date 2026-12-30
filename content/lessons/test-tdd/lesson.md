@@ -102,6 +102,10 @@ type Service struct {
 
 Code thật viết `&Service{now: time.Now}`. Không có dấu ngoặc: bạn truyền **hàm**, không truyền kết quả. Test viết `now: func() time.Time { return fixed }`.
 
+:::scene object-blocks {"mode":"tdd"}
+Chạy lúc 19 giờ, rồi bật đồng hồ giả: nhìn test đỏ thành xanh.
+:::
+
 ## Red, green, refactor
 
 **TDD** (viết test trước) đi theo vòng ba bước:

@@ -37,6 +37,10 @@ Dùng code được thì dùng code. Grader bằng model cần **rubric** hẹp:
 
 Với agent, chấm **kết quả** (trạng thái cuối, ví dụ số đơn đã hoàn) chứ đừng chỉ chấm lời nói hay đòi đúng thứ tự từng bước.
 
+:::scene llm-agent {"mode": "eval"}
+Ở "Thử thay đổi", bấm "Chạy" với hai cách chấm và xem cách nào thấy được hai task bị hỏng.
+:::
+
 ## Sai số mẫu: 90% có thật là 90%?
 
 Bộ 50 task đạt 45, tức 90%. Sai số chuẩn xấp xỉ `√(0,9 × 0,1 / 50) = 0,042`. Khoảng tin cậy 95% khoảng ±8 điểm. Vậy bản mới đạt 86% **chưa** chứng tỏ là tệ hơn.

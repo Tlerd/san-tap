@@ -68,6 +68,10 @@ Keyset còn nhanh hơn. Với `OFFSET`, database vẫn phải đi qua mọi dòn
 
 Cái giá: không nhảy được tới "trang 7", và mỗi kiểu sắp xếp cần một index. Keyset cũng không phải ảnh chụp: đơn quay lại `PENDING` phía sau mốc phải chờ lần chạy sau.
 
+:::scene api-contract {"mode": "page", "case": "offset"}
+Đi hết tình huống OFFSET để thấy đơn D bị sót, rồi so với Keyset.
+:::
+
 ## Cursor: mốc đóng gói cho client
 
 API trả mốc dưới dạng **cursor**, một chuỗi mà client chỉ việc gửi lại:

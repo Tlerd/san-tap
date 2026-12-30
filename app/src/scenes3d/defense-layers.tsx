@@ -1,16 +1,12 @@
 import React from 'react';
 import { Btn, Row, Toggle, Txt } from '../ui';
-import { THREE, V, type Paint } from './engine';
+import { THREE, V, type FlowHandle } from './engine';
 import { EVENTS, LAYERS, send, type Attack, type Guard } from './logic/defense';
+import { ROAD, segmentsTravelled, timeAt } from './logic/defense-route';
 import { textOf } from './content';
 import { defineScene } from './types';
 
 type S = { off: Guard[]; event: Attack | null; tick: number };
-
-const radius = (i: number) => 3.7 - i * 0.33;
-/** Màn hẹp giãn các lớp ra, để mỗi nhãn có chỗ. */
-const heights = (narrow: boolean) => (i: number) => 1 + (LAYERS.length - 1 - i) * (narrow ? 0.95 : 0.64);
-const COLORS: Paint[] = ['base3', 'violet', 'ink', 'court', 'violet', 'ink', 'court', 'mark'];
 
 const ASK: Record<Attack, string> = {
   flood: 'Bot gửi dồn dập',
@@ -44,75 +40,164 @@ const nameOf = (g: string) => textOf('defense-layers')!.parts.find((p) => p.id =
 const on = (s: S) => new Set<Guard>(LAYERS.filter((l) => !s.off.includes(l)));
 const flip = (s: S, g: Guard): S => ({ off: s.off.includes(g) ? s.off.filter((x) => x !== g) : [...s.off, g], event: null, tick: s.tick });
 
+/** Chiều cao nhãn trên mỗi trạm, khớp hình trong blender/scenes/defense-layers.py. */
+const TOP: Record<Guard | 'data', number> = { edge: 2.2, tls: 1.4, authn: 1.55, authz: 1.65, input: 1.65, params: 1.2, rights: 1.75, backup: 1.65, data: 1.6 };
+const GUARDS: Guard[] = ['edge', 'authn', 'authz', 'input'];
+const PACKET_Y = 0.42;
+
 export const scene = defineScene<S>({
+  model: 'defense-layers',
   init: () => ({ off: [], event: null, tick: 0 }),
   build(e) {
-    const height = heights(e.narrow);
-    e.sheet(8.4, 8.4);
+    const must = (name: string) => {
+      const o = e.node(name);
+      if (!o) throw new Error(`Thiếu ${name} trong mô hình`);
+      return o;
+    };
+    // Màn hẹp: xoay cả khu 90 độ, đường vào chạy từ trên xuống bên trái rồi vòng lên bên phải.
+    if (e.narrow) e.gltf!.rotation.y = -Math.PI / 2;
+
     const parts: Record<string, THREE.Object3D> = {};
     const labelAt: Record<string, THREE.Vector3> = {};
-    const solid = {} as Record<Guard, THREE.Mesh>;
-    const dashed = {} as Record<Guard, THREE.Group>;
-    const stop = {} as Record<Guard, THREE.Mesh>;
+    for (const id of [...LAYERS, 'data'] as const) {
+      parts[id] = must(`part:${id}`);
+      parts[id].updateWorldMatrix(true, false);
+      labelAt[id] = parts[id].getWorldPosition(V()).add(V(0, TOP[id], 0));
+    }
+    // Màn hẹp: nhãn cửa ngoài hạ xuống phía trong, để không che kẻ tấn công đang đi vào.
+    if (e.narrow) labelAt.edge.add(V(0, -1.6, 1));
 
-    LAYERS.forEach((id, i) => {
-      const r = radius(i);
-      const y = height(i);
-      const g = e.group({ y, part: id });
-      parts[id] = g;
-      labelAt[id] = V(r, y, 0);
-      const ring = new THREE.Mesh(e.geo(`ring${i}`, () => new THREE.TorusGeometry(r, 0.09, 10, 72)), e.mat(COLORS[i]));
-      ring.rotation.x = Math.PI / 2;
-      ring.castShadow = true;
-      g.add(ring);
-      solid[id] = ring;
-      // Lớp đã tắt: chỉ còn các đoạn đứt, không dựa vào màu.
-      const broken = e.group({ parent: g });
-      for (let k = 0; k < 18; k++) {
-        const a = (k / 18) * Math.PI * 2;
-        const d = e.box(0.22, 0.05, 0.05, 'base3', { parent: broken, x: Math.cos(a) * r, z: Math.sin(a) * r, y: -0.025, r: 0.01, shadow: false });
-        d.rotation.y = -a - Math.PI / 2;
-      }
-      dashed[id] = broken;
-      stop[id] = e.cyl(r - 0.1, 0.03, 'court', { parent: g, y: -0.015, alpha: 0.35, seg: 56 });
-    });
-    const data = e.group({ part: 'data' });
-    parts.data = data;
-    const whole = e.db(0.7, 0.8, 'court', { parent: data });
-    const gone = e.db(0.7, 0.8, 'red', { parent: data });
-    labelAt.data = V(0, 0, 0.95);
+    // Các đoạn đường vào (đã tính cả phép xoay).
+    const road = e.flows('road').map((pts) => pts.map((p) => V(p.x, PACKET_Y, p.z)));
+    const lanes: FlowHandle[] = e.flows('road').map((pts) => e.flow(pts, { color: 'court', width: 0.05, speed: 1.2 }));
+    const restore = e.flows('restore')[0];
+    const restoreLane = e.flow(restore, { color: 'court', width: 0.07, speed: 1.4, on: false });
+
+    const gates = Object.fromEntries(ROAD.map((id) => [id, must(`node:gate-${id}`)])) as Record<(typeof ROAD)[number], THREE.Object3D>;
+    const leaves = [must('node:leaf-authz-l'), must('node:leaf-authz-r')];
+    /** 0 là đóng (đang canh), 1 là mở. */
+    const pose: Partial<Record<Guard, (k: number) => void>> = {
+      edge: (k) => (gates.edge.rotation.x = -1.3 * k),
+      authn: (k) => (gates.authn.position.y = 0.5 - 0.42 * k),
+      authz: (k) => leaves.forEach((o, i) => (o.position.z = (i ? 1 : -1) * (0.31 + 0.58 * k))),
+      rights: (k) => (gates.rights.rotation.y = 1.7 * k),
+    };
+    const opened: Partial<Record<Guard, number>> = {};
+    const setGate = (id: Guard, to: number, dur: number) => {
+      const from = opened[id] ?? 0;
+      e.animate(gates[id as (typeof ROAD)[number]], 'gate', dur, (k) => {
+        opened[id] = from + (to - from) * k;
+        pose[id]?.(opened[id]!);
+      });
+    };
+
+    const beacons = {} as Record<Guard, THREE.Mesh[]>;
+    const stop = {} as Record<Guard, THREE.Mesh>;
+    for (const id of LAYERS) {
+      if (id === 'backup') continue;
+      beacons[id] = [];
+      must(`node:beacon-${id}`).traverse((o) => (o as THREE.Mesh).isMesh && beacons[id].push(o as THREE.Mesh));
+      // Ô sáng trên mặt đường, ngay chỗ sự cố bị chặn.
+      stop[id] = e.cyl(0.62, 0.02, 'court', { parent: parts[id], x: -0.75, y: 0.05, alpha: 0.5, seg: 40 });
+    }
+    stop.backup = e.cyl(1.2, 0.02, 'court', { parent: parts.backup, y: 0.13, alpha: 0.35, seg: 40 });
+
+    const tapes = must('node:tapes');
+    const dbOk = must('node:db-ok');
+    const dbBroken = must('node:db-broken');
+    const bots = must('node:bots');
+    const spy = must('node:spy');
+    const intruder = must('node:intruder');
+
+    // Đo khung khi mọi thứ còn hiện, để kẻ tấn công đứng ngoài cửa không bị cắt khỏi hình.
+    const whole = e.boxOf(e.root);
 
     let sent = 0;
+    const clear = () => {
+      for (let i = 0; i < 5; i++) e.clearFly(`act${i}`);
+      for (const id of ROAD) {
+        e.kill(gates[id], 'pass');
+        e.kill(gates[id], 'gate');
+      }
+    };
+
+    /** Gói tin đi vào, cổng còn canh thì mở cho đi qua rồi đóng lại. */
+    const launch = (s: S, out: ReturnType<typeof send>) => {
+      if (s.event === 'lost') {
+        if (out.kind === 'restored') {
+          const path = restore.map((p) => V(p.x, PACKET_Y, p.z));
+          e.fly(path, { key: 'act0', paint: 'court', size: 0.4, ms: 1700, lift: 0, keep: true });
+        }
+        return;
+      }
+      const count = segmentsTravelled(out);
+      const path = road.slice(0, count).flatMap((seg, i) => (i ? seg.slice(1) : seg));
+      const lens = path.slice(1).map((p, i) => p.distanceTo(path[i]));
+      const total = lens.reduce((a, b) => a + b, 0);
+      const ms = 700 + total * 130;
+      const packets = s.event === 'flood' ? 5 : 1;
+      for (let n = 0; n < packets; n++) {
+        const way = path.map((p) => p.clone());
+        // Gói đến sau xếp hàng phía sau gói trước, trên đoạn cuối.
+        const last = way.length - 1;
+        const back = way[last - 1].clone().sub(way[last]).normalize();
+        way[last].addScaledVector(back, n * 0.4);
+        e.fly(way, { key: `act${n}`, paint: 'red', size: s.event === 'flood' ? 0.3 : 0.42, ms, lift: 0, keep: true, ball: true, delay: n * 190 });
+      }
+      let gone = 0;
+      let at = 0;
+      ROAD.slice(0, count - 1).forEach((id, k) => {
+        gone += road[k].slice(1).reduce((a, p, i) => a + p.distanceTo(road[k][i]), 0);
+        // Trạm nằm cách điểm cuối đoạn 0,75 về phía trước.
+        at = timeAt(Math.min(1, (gone + 0.75) / total)) * ms;
+        if (s.off.includes(id) || !pose[id]) return;
+        e.animate(gates[id], 'pass', 700, (x) => pose[id]!(Math.sin(Math.PI * x)), undefined, Math.max(0, at - 350));
+      });
+    };
+
     return {
       parts,
       labelAt,
-      view: { az: 0, el: 24 },
+      view: e.narrow ? { az: 0, el: 54 } : { az: -20, el: 44 },
       minFocus: 6,
+      home: () => whole,
       update(s, first) {
         const out = s.event ? send(s.event, on(s)) : null;
         const harmed = !!s.event && out?.kind === 'through' && (s.event === 'drop' || s.event === 'lost' || s.event === 'hostile');
-        whole.visible = !harmed;
-        gone.visible = harmed;
-        LAYERS.forEach((id) => {
+        dbOk.visible = !harmed;
+        dbBroken.visible = harmed;
+        bots.visible = s.event === 'flood';
+        spy.visible = s.event === 'sniff';
+        intruder.visible = !!s.event && ['stolen', 'others', 'hostile', 'drop'].includes(s.event);
+
+        const fresh = first || s.tick !== sent || !s.event;
+        if (fresh) clear();
+        for (const id of LAYERS) {
           const off = s.off.includes(id);
           const caught = !!out && out.kind !== 'through' && out.at === id;
-          solid[id].visible = !off;
-          dashed[id].visible = off;
           stop[id].visible = caught;
+          for (const m of beacons[id] ?? []) m.material = e.mat(caught ? 'court' : off ? 'base3' : s.event ? 'base' : 'mint');
+          if (id !== 'backup') {
+            // Lớp đã tắt: cổng mở toang, người gác bỏ đi. Không chỉ dựa vào màu.
+            setGate(id, off ? 1 : 0, first ? 0 : 450);
+            if (id === 'tls' || id === 'input' || id === 'params') gates[id].visible = !off;
+          }
+          if (GUARDS.includes(id)) must(`node:guard-${id}`).visible = !off;
           const word = caught ? (out.kind === 'restored' ? 'khôi phục' : 'chặn') : off ? 'tắt' : '';
           e.flag(id, word ? `${nameOf(id)}: ${word}` : nameOf(id), caught ? 'court' : off ? 'muted' : null);
-        });
-        e.flag('data', nameOf('data'), s.event && out?.kind === 'through' ? 'red' : null);
-        if (first || !s.event) e.clearFly('act');
-        else if (s.tick !== sent) {
-          e.clearFly('act');
-          const top = V(0, height(0) + 1.1, 0);
-          const bottom = V(0, 1.1, 0);
-          // Mất database: thứ di chuyển là bản sao lưu đi xuống, không phải request từ ngoài.
-          const from = s.event === 'lost' ? V(0, height(LAYERS.indexOf('backup')), 0) : top;
-          const to = s.event === 'lost' ? bottom : out && out.kind !== 'through' ? V(0, height(LAYERS.indexOf(out.at)) + 0.22, 0) : bottom;
-          if (s.event !== 'lost' || out?.kind === 'restored') e.fly([from, to], { key: 'act', paint: s.event === 'lost' ? 'court' : 'red', size: 0.42, ms: 1600, lift: 0, keep: true, ball: true });
         }
+        tapes.visible = !s.off.includes('backup');
+        e.flag('data', nameOf('data'), s.event && out?.kind === 'through' ? 'red' : null);
+
+        // Chưa có sự cố: người dùng thật đi vào đều đặn. Có sự cố: chỉ sáng đoạn nó đã đi.
+        const travelled = !out ? road.length : s.event === 'lost' ? 0 : segmentsTravelled(out);
+        lanes.forEach((lane, i) => {
+          lane.setOn(i < travelled);
+          lane.setColor(out ? 'red' : 'court');
+        });
+        restoreLane.setOn(s.event === 'lost' && out?.kind === 'restored');
+
+        if (s.event && !first && s.tick !== sent) launch(s, out!);
         sent = s.tick;
         e.invalidate();
       },

@@ -84,6 +84,10 @@ Ba luật của hàm lấy theo lô:
 
 Với quan hệ một-nhiều có giới hạn, ví dụ 5 đơn mới nhất của mỗi sân, `LIMIT 5` chung là sai. Cần cắt theo từng sân, chẳng hạn bằng `row_number()`.
 
+:::scene api-contract {"mode": "graphql", "case": "n1"}
+Đếm số câu SQL ở N+1 rồi ở Loader.
+:::
+
 ## Truy vấn quá đắt
 
 Client viết truy vấn, nên client quyết định server làm bao nhiêu việc.

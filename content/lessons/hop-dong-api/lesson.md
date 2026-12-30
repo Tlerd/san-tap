@@ -71,6 +71,10 @@ Bài phân trang đã hỏi "client cũ có hỏng không". Công cụ trả l�
 
 Server được **nhận rộng hơn**, và được **hứa chặt hơn**. Đi ngược lại là làm hỏng ai đó.
 
+:::scene api-contract {"mode": "version", "case": "rename"}
+Xem app cũ ra sao khi đổi kiểu một field, rồi so với chỉ thêm field.
+:::
+
 ## Cửa vào: đừng đoán giúp client
 
 Bài REST đã dạy trả đủ lỗi từng field. Ở đây ta đóng bốn kẽ hở của `encoding/json` trong Go:

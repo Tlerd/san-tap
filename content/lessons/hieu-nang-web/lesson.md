@@ -55,6 +55,10 @@ LCP bằng tổng bốn đoạn trong bảng đầu bài. Web.dev gợi ý hai �
 - **CSS và script chặn vẽ**: chúng đứng giữa byte đầu và khung hình đầu. Đó là **critical rendering path**. Giữ nó ngắn.
 - **Font**: `font-display: swap` cho chữ hiện ngay bằng font có sẵn, rồi đổi khi font tới. Chỉ tải những độ đậm bạn dùng.
 
+:::scene render-pipeline {"mode": "load", "ssr": false}
+Kéo “Gói JavaScript” và “Server lấy dữ liệu”, xem đoạn nào làm nội dung hiện muộn.
+:::
+
 ## CLS: chỗ trống phải được giữ trước
 
 Trang nhảy khi một thứ tới muộn đẩy thứ khác xuống. Khách định bấm 19:00 lại trúng 20:00. Cách chữa: ghi `width` và `height` cho ảnh, chừa chỗ cho khung chờ, không chèn banner lên trên nội dung đang đọc.

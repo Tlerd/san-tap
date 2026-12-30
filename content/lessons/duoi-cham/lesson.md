@@ -61,6 +61,10 @@ Trung bình ở đây không ai trải qua: người ta gặp 50ms hoặc 10 gi�
 
 Khi chẩn đoán, hãy xem một endpoint **không liên quan**. Nếu nó cũng chậm và thời gian nằm ở chỗ chờ kết nối, thủ phạm là thứ đang giữ pool.
 
+:::scene traffic-guard {"mode": "breaker", "partner": "slow"}
+Bấm Chạy, xem lời gọi chậm giữ hết worker làm việc khác cũng đứng.
+:::
+
 ## Ba cách xử lý lời gọi chậm
 
 ### Bỏ nó khỏi đường chính

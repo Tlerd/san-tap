@@ -1,16 +1,18 @@
 import React from 'react';
 import { Segmented } from '../ui';
-import { V, type Engine, type Paint, type THREE } from './engine';
+import { V, type Engine, type FlowHandle, type Paint, type THREE } from './engine';
 import { redo, type Change, type Stage } from './logic/browser';
+import { STAGES as IDS, liveSegments } from './logic/pipeline';
 import { defineScene } from './types';
 
 type S = { change: Change };
-const IDS: Stage[] = ['html', 'dom', 'style', 'layout', 'paint', 'composite'];
 const NAMES: Record<Stage, string> = { html: 'HTML', dom: 'Cây DOM', style: 'Style', layout: 'Bố cục', paint: 'Vẽ', composite: 'Ghép lớp' };
-const W = 4.2;
+// Khớp với blender/scenes/browser-layers.py.
 const H = 3;
-const GAP = 2.7;
-const RISE = 1.3;
+const GAP = 2.2;
+const RISE = 1.5;
+const SLANT = 1.9;
+const LIFT = H / 2 + 0.25;
 
 /** Vẽ trong mặt phẳng của một tấm: u sang phải, v lên trên, z nhô ra. */
 function pen(e: Engine, g: THREE.Object3D) {
@@ -29,11 +31,17 @@ function pen(e: Engine, g: THREE.Object3D) {
 }
 
 export const scene = defineScene<S>({
+  model: 'browser-layers',
   init: (props) => ({ change: (['text', 'width', 'color', 'transform'] as Change[]).find((c) => c === props.change) ?? 'none' }),
   build(e) {
-    const flat = e.narrow; // Màn hẹp: các tấm nằm ngang, xếp chồng từ dưới lên.
+    const flat = e.narrow; // Màn hẹp: các tấm nằm ngang, xếp chồng, HTML ở trên cùng, điện thoại ở dưới.
+    const must = (name: string) => {
+      const o = e.node(name);
+      if (!o) throw new Error(`Thiếu ${name} trong mô hình`);
+      return o;
+    };
     const parts: Record<string, THREE.Object3D> = {};
-    const inner = {} as Record<Stage, THREE.Group>;
+    const inner = {} as Record<Stage, THREE.Object3D>;
     const frames = {} as Record<Stage, THREE.Object3D>;
     const labelAt: Record<string, THREE.Vector3> = {};
     /** Mỗi mục: chọn hình theo thay đổi đang thử. */
@@ -44,17 +52,38 @@ export const scene = defineScene<S>({
         b.visible = on(c);
       });
 
+    // Tấm kính: trong suốt thì không đổ bóng. Chế độ tối cần đục hơn để chữ đậm còn đọc được.
+    const clones = new Map<THREE.Material, THREE.Material>();
+    e.gltf!.traverse((o) => {
+      const m = o as THREE.Mesh;
+      const src = m.isMesh ? (m.material as THREE.Material) : null;
+      if (!src?.transparent) return;
+      let glass = clones.get(src);
+      if (!glass) {
+        glass = e.keep(src.clone());
+        glass.opacity = e.dark ? 0.82 : 0.6;
+        glass.depthWrite = false;
+        clones.set(src, glass);
+      }
+      m.material = glass;
+      m.castShadow = false;
+      m.userData.glass = true;
+    });
+
     IDS.forEach((id, i) => {
-      const at = flat ? V(0, i * RISE + 0.1, 0) : V(0, H / 2 + 0.1, (i - 2.5) * GAP);
-      const g = e.group({ x: at.x, y: at.y, z: at.z, part: id });
-      if (flat) g.rotation.x = -Math.PI / 2;
-      const body = e.group({ parent: g });
+      const g = must(`part:${id}`);
+      const y = (5 - i) * RISE + 1.5;
+      if (flat) {
+        g.position.set(0, y, 0);
+        g.rotation.x = -Math.PI / 2;
+        must(`node:feet-${id}`).visible = false;
+      }
+      const body = must(`node:body-${id}`);
       parts[id] = g;
       inner[id] = body;
-      labelAt[id] = flat ? V(-1.3, at.y + 0.1, H / 2) : V(0, H + 0.3, at.z);
+      frames[id] = must(`node:frame-${id}`);
+      labelAt[id] = flat ? V(-2, y + 0.1, H / 2) : V((i - 2.5) * SLANT, LIFT + H / 2 + 0.3, (i - 2.5) * GAP);
       const { rect, text, outline } = pen(e, body);
-      rect(0, 0, W, H, 'white', -0.03, 0.06);
-      frames[id] = outline(0, 0, W, H, 'base3', 0.01);
 
       if (id === 'html') {
         text('<h1>Sân 1</h1>', -0.5, 1, 0.34);
@@ -103,11 +132,11 @@ export const scene = defineScene<S>({
           rect(-0.95, 1, 1.7, 0.36, 'chip');
           rect(-1.2, 0.3, 1.2, 0.46, 'court');
           rect(0, -1.2, 3.6, 0.18, 'base');
-          rect(0, -1.45, 2.6, 0.12, 'base');
+          rect(0, -1.4, 2.6, 0.1, 'base');
         } else {
           outline(-0.95, 1, 1.7, 0.36, 'ink');
           outline(-1.2, 0.3, 1.2, 0.46, 'ink');
-          outline(0, -1.25, 3.6, 0.3, 'ink');
+          outline(0, -1.2, 3.6, 0.3, 'ink');
           text('1,7 x 0,4', 0.7, 1, 0.24);
         }
         const box = (w: number, p: Paint, label: string) => {
@@ -147,18 +176,58 @@ export const scene = defineScene<S>({
       }
     });
 
+    // Kính và chữ đều trong suốt: vẽ từng tấm từ xa tới gần, kính trước rồi tới chữ của chính nó, để kính không làm mờ chữ.
+    IDS.forEach((id, i) => {
+      const k = flat ? 5 - i : i;
+      parts[id].traverse((o) => {
+        const m = o as THREE.Mesh;
+        if (m.isMesh) m.renderOrder = m.userData.glass ? 2 * k : 2 * k + 1;
+      });
+    });
+
+    // Cuối ống là màn hình thật: laptop khi khung rộng, điện thoại khi khung hẹp.
+    must(flat ? 'node:laptop' : 'node:phone').visible = false;
+    must(flat ? 'node:rail-wide' : 'node:rail-narrow').visible = false;
+    const screen = must(flat ? 'node:screen-phone' : 'node:screen-laptop');
+    const page = pen(e, screen);
+    page.text('Sân 1', -1.45, 0.62, 0.4);
+    page.rect(-1.45, 0.08, 1.35, 0.46, 'court');
+    page.text('Đặt sân', -1.45, 0.08, 0.27, e.paint.white);
+    page.rect(0, -1.12, 4.1, 0.16, 'base');
+    page.rect(-0.55, -1.34, 3, 0.1, 'base');
+    const popups: [Change, number, Paint, string, number][] = [
+      ['none', 2, 'mark', 'Xác nhận?', 0],
+      ['text', 2.4, 'mark', 'Đặt 19:00 nhé?', 0],
+      ['width', 3, 'mark', 'Xác nhận?', 0],
+      ['color', 2, 'courtSoft', 'Xác nhận?', 0],
+      ['transform', 2, 'mark', 'Xác nhận?', 0.5],
+    ];
+    for (const [when, w, p, label, shift] of popups) {
+      const g = e.group({ parent: screen, x: shift, y: shift ? 0.3 : 0 });
+      e.box(w, 0.9, 0.08, p, { parent: g, x: 0.45, y: -0.85, z: 0.14, r: 0.03, shadow: false });
+      e.decal(label, 0.3, 'chip', { parent: g, x: 0.45, y: -0.4, z: 0.2 });
+      looks.push((c) => (g.visible = c === when));
+    }
+    e.label('screen', 'Màn hình', flat ? V(-1.3, 0.35, 4.9) : V(5.4, 4.1, 9.3), { tone: 'ink' });
+
+    const pipe: FlowHandle[] = e.flows(flat ? 'narrow' : 'wide').map((pts) => e.flow(pts, { color: 'court', width: 0.055, speed: 1.6 }));
+
     let framed = '';
     return {
       parts,
       labelAt,
-      view: flat ? { az: 0, el: 42 } : { az: -54, el: 17 },
+      view: flat ? { az: 0, el: 40 } : { az: -50, el: 19 },
       minFocus: 4,
-      views: flat ? undefined : Object.fromEntries(IDS.map((id) => [id, { az: -18, el: 12 }])),
+      views: flat ? undefined : Object.fromEntries(IDS.map((id) => [id, { az: -46, el: 14 }])),
       update(s) {
         for (const look of looks) look(s.change);
         const dirty = redo(s.change);
         const moved = framed !== s.change;
         framed = s.change;
+        liveSegments(s.change).forEach((on, i) => {
+          pipe[i]?.setOn(on);
+          pipe[i]?.setColor(s.change === 'none' ? 'court' : 'mark');
+        });
         for (const id of IDS) {
           const on = dirty.includes(id);
           frames[id].traverse((o) => {

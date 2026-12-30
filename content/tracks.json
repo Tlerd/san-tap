@@ -55,7 +55,9 @@
      "id": "tien-trinh",
      "title": "Process, thread, goroutine: một máy làm nhiều việc cùng lúc",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "process-threads"
+     ],
      "sims": [
       "goroutine-scheduler"
      ],
@@ -69,7 +71,9 @@
      "id": "dia-va-file",
      "title": "Đĩa, file, fsync: vì sao database không mất dữ liệu khi mất điện",
      "minutes": 30,
-     "scenes": [],
+     "scenes": [
+      "disk-storage"
+     ],
      "sims": [
       "latency-ladder"
      ],
@@ -122,7 +126,9 @@
      "id": "git-nen",
      "title": "Git bên trong: commit, branch, merge, rebase và cứu lại",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "git-graph"
+     ],
      "sims": [
       "git-graph"
      ],
@@ -137,7 +143,9 @@
      "id": "git-nhom",
      "title": "Làm việc nhóm: pull request, review và commit dễ đọc",
      "minutes": 30,
-     "scenes": [],
+     "scenes": [
+      "git-graph"
+     ],
      "sims": [
       "git-graph"
      ],
@@ -151,7 +159,9 @@
      "id": "linux-lenh",
      "title": "Linux hằng ngày: file, quyền, process, ống lệnh",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "disk-storage"
+     ],
      "sims": [
       "permission-bits"
      ],
@@ -181,7 +191,9 @@
      "id": "big-o",
      "title": "Độ phức tạp: vì sao code chạy nhanh với 100 dòng, treo với 1 triệu",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "data-structures"
+     ],
      "sims": [
       "big-o-race"
      ],
@@ -196,7 +208,9 @@
      "id": "cay-do-thi",
      "title": "Cây, heap, đồ thị: cấu trúc phía sau tính năng quen thuộc",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "data-structures"
+     ],
      "sims": [
       "big-o-race"
      ],
@@ -211,7 +225,9 @@
      "id": "tim-loi",
      "title": "Tìm lỗi có phương pháp: từ triệu chứng tới nguyên nhân",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "git-graph"
+     ],
      "sims": [
       "git-graph"
      ],
@@ -226,7 +242,9 @@
      "id": "hotfix-hoi-quy",
      "title": "Sự cố trên production: edge case, hotfix, regression và memory leak",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "git-graph"
+     ],
      "sims": [
       "git-graph"
      ],
@@ -249,7 +267,9 @@
      "id": "go-co-ban",
      "title": "Go đủ dùng: struct, slice, map, error",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "process-threads"
+     ],
      "sims": [
       "stack-heap"
      ],
@@ -264,7 +284,9 @@
      "id": "dong-goi",
      "title": "Object và đóng gói: giữ cho Booking không bao giờ sai",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "booking-state-machine"
      ],
@@ -279,7 +301,9 @@
      "id": "da-hinh",
      "title": "Interface và đa hình: tính giá nhiều kiểu mà không if/else",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -293,7 +317,9 @@
      "id": "ke-thua-composition",
      "title": "Kế thừa và composition: vì sao Go bỏ kế thừa",
      "minutes": 30,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -309,7 +335,9 @@
      "id": "solid",
      "title": "SOLID bằng ví dụ đặt sân",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -323,7 +351,9 @@
      "id": "test-tdd",
      "title": "Test trong Go: table test và viết test trước",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -338,7 +368,9 @@
      "id": "dong-thoi",
      "title": "Goroutine, channel, mutex và race condition",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "process-threads"
+     ],
      "sims": [
       "goroutine-scheduler"
      ],
@@ -355,7 +387,9 @@
      "id": "go-nang-cao",
      "title": "Go nâng cao: generics, context, bọc lỗi, package",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "process-threads"
+     ],
      "sims": [
       "goroutine-scheduler"
      ],
@@ -395,7 +429,9 @@
      "id": "http-server",
      "title": "HTTP server đầu tiên: handler, method, status code",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "mvc-request"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -410,7 +446,9 @@
      "id": "mvc",
      "title": "MVC: Model, View, Controller tách việc thế nào",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "mvc-request"
+     ],
      "sims": [
       "mvc-flow"
      ],
@@ -425,7 +463,9 @@
      "id": "database-quan-he",
      "title": "Database quan hệ: bảng, khóa, JOIN",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -441,7 +481,9 @@
      "id": "index",
      "title": "Index: tìm một dòng trong triệu dòng",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -456,7 +498,9 @@
      "id": "transaction",
      "title": "Transaction và lỗi đặt trùng sân",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "mvcc-rows"
+     ],
      "sims": [
       "double-booking"
      ],
@@ -473,7 +517,9 @@
      "id": "dang-nhap",
      "title": "Đăng nhập an toàn: mật khẩu, session, cookie, JWT",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "auth-flow"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -490,7 +536,9 @@
      "id": "react-native",
      "title": "Giao diện React Native: component, state và gọi API",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "mvc-request"
+     ],
      "sims": [
       "mvc-flow"
      ],
@@ -545,7 +593,9 @@
      "id": "js-nen",
      "title": "JavaScript cốt lõi: scope, closure, this, module, bất biến",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "event-loop"
+     ],
      "sims": [
       "event-loop"
      ],
@@ -560,7 +610,9 @@
      "id": "bat-dong-bo-js",
      "title": "Event loop, Promise và async/await không bị kẹt",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "event-loop"
+     ],
      "sims": [
       "event-loop"
      ],
@@ -590,7 +642,9 @@
      "id": "typescript",
      "title": "TypeScript: để compiler bắt lỗi trước người dùng",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "event-loop"
+     ],
      "sims": [
       "event-loop"
      ],
@@ -605,7 +659,9 @@
      "id": "react-sau",
      "title": "React sâu: render, key, memo, custom hook",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "flex-grid"
      ],
@@ -620,7 +676,9 @@
      "id": "du-lieu-server",
      "title": "Dữ liệu từ server trong giao diện: cache, form, đua nhau",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "event-loop"
      ],
@@ -635,7 +693,9 @@
      "id": "npm-bundler",
      "title": "npm, lockfile, bundler: từ src tới file trình duyệt tải",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "image-layers"
      ],
@@ -650,7 +710,9 @@
      "id": "ssr-nextjs",
      "title": "SPA, SSR, SSG, streaming: HTML được tạo ở đâu",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "ssr-timeline"
      ],
@@ -665,7 +727,9 @@
      "id": "hieu-nang-web",
      "title": "Trang nhanh: Core Web Vitals, ảnh, font, đo trước khi sửa",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "ssr-timeline"
      ],
@@ -680,7 +744,9 @@
      "id": "tiep-can-da-ngu",
      "title": "Ai cũng dùng được: tiếp cận, đa ngôn ngữ, giờ giấc, Unicode",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "flex-grid"
      ],
@@ -695,7 +761,9 @@
      "id": "test-giao-dien",
      "title": "Test giao diện: unit, component, end-to-end",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "event-loop"
      ],
@@ -710,7 +778,9 @@
      "id": "thoi-gian-thuc",
      "title": "Thời gian thực: polling, SSE, WebSocket và kết nối lại",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "event-loop"
+     ],
      "sims": [
       "realtime-compare"
      ],
@@ -725,7 +795,9 @@
      "id": "offline-pwa",
      "title": "App vẫn dùng được khi mất mạng: service worker và hàng đợi",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "render-pipeline"
+     ],
      "sims": [
       "realtime-compare"
      ],
@@ -748,7 +820,9 @@
      "id": "code-smell",
      "title": "Code smell và áp lực thay đổi: đọc code trước khi chọn pattern",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -767,7 +841,9 @@
      "id": "coupling",
      "title": "Coupling, cohesion và hướng phụ thuộc",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -784,7 +860,9 @@
      "id": "strategy-state",
      "title": "Strategy và State: gỡ if/else đúng lúc",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "booking-state-machine"
      ],
@@ -802,7 +880,9 @@
      "id": "adapter-decorator",
      "title": "Adapter, Decorator, Factory: bọc thư viện ngoài, thêm log và retry",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "retry-storm"
      ],
@@ -820,7 +900,9 @@
      "id": "factory-di",
      "title": "Factory, Builder, Singleton và dependency injection",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -840,7 +922,9 @@
      "id": "observer-command",
      "title": "Observer và Command: báo tin và hoàn tác",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "outbox-crash"
      ],
@@ -854,7 +938,9 @@
      "id": "composite-chain",
      "title": "Composite, chuỗi xử lý và pattern có sẵn trong ngôn ngữ",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "mvc-flow"
      ],
@@ -874,7 +960,9 @@
      "id": "domain-model",
      "title": "Transaction Script, Domain Model và nơi đặt luật",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "object-blocks"
+     ],
      "sims": [
       "booking-state-machine"
      ],
@@ -896,7 +984,9 @@
      "id": "layered-repository",
      "title": "Layered, Repository, Unit of Work, dependency injection",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "mvc-request"
+     ],
      "sims": [
       "mvc-flow"
      ],
@@ -974,7 +1064,9 @@
      "id": "test-tich-hop",
      "title": "Test tích hợp: database thật, API thật, không chập chờn",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "mvc-request"
+     ],
      "sims": [
       "mvc-flow"
      ],
@@ -997,7 +1089,9 @@
      "id": "sql-nang-cao",
      "title": "SQL nâng cao: GROUP BY, window function, CTE",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -1012,7 +1106,9 @@
      "id": "chuan-hoa",
      "title": "Thiết kế bảng: chuẩn hóa, ràng buộc và khi nào lặp dữ liệu",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -1027,7 +1123,9 @@
      "id": "mvcc-isolation",
      "title": "Isolation level, MVCC, khóa và deadlock",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "mvcc-rows"
+     ],
      "sims": [
       "isolation-levels"
      ],
@@ -1042,7 +1140,9 @@
      "id": "toi-uu-truy-van",
      "title": "Đọc EXPLAIN và sửa truy vấn chậm",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -1057,7 +1157,9 @@
      "id": "orm-pool-migration",
      "title": "ORM, connection pool và migration không làm sập app",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "mvcc-rows"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -1087,7 +1189,9 @@
      "id": "redis",
      "title": "Redis ngoài cache: cấu trúc dữ liệu, hết hạn, đuổi khóa",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "cache-layers"
+     ],
      "sims": [
       "lru-eviction"
      ],
@@ -1102,7 +1206,9 @@
      "id": "tim-kiem-toan-van",
      "title": "Tìm kiếm toàn văn: inverted index, xếp hạng, tiếng Việt",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "inverted-index"
      ],
@@ -1117,7 +1223,9 @@
      "id": "sao-luu",
      "title": "Sao lưu và khôi phục: backup chưa thử là chưa có",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "disk-storage"
+     ],
      "sims": [
       "replication-lag"
      ],
@@ -1132,7 +1240,9 @@
      "id": "du-lieu-phan-tich",
      "title": "Báo cáo không làm chậm app: OLTP, OLAP, CDC, ETL",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "btree-index"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -1155,7 +1265,9 @@
      "id": "rest-api",
      "title": "Thiết kế REST API: status code, error model, kiểm tra payload",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -1173,7 +1285,9 @@
      "id": "api-theo-man-hinh",
      "title": "API theo việc người dùng làm, không theo bảng",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -1192,7 +1306,9 @@
      "id": "viec-dai-202",
      "title": "Việc chạy lâu: trả 202, theo dõi tiến độ, nhập file lớn",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "lease-fencing"
      ],
@@ -1210,7 +1326,9 @@
      "id": "phien-ban-phan-trang",
      "title": "Phân trang cursor, đổi API không làm hỏng app cũ",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "btree-lookup"
      ],
@@ -1228,7 +1346,9 @@
      "id": "hop-dong-api",
      "title": "Hợp đồng API: một file, kiểm tra ở cửa vào, contract test",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "dependency-ripple"
      ],
@@ -1247,7 +1367,9 @@
      "id": "doi-va-tat-phien-ban",
      "title": "Đổi kiểu field, tắt API cũ, đồng bộ cho đối tác",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "rolling-update"
      ],
@@ -1266,7 +1388,9 @@
      "id": "grpc-graphql-webhook",
      "title": "gRPC, GraphQL, webhook: chọn cái nào cho ai",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -1303,7 +1427,9 @@
      "id": "graphql-van-hanh",
      "title": "GraphQL khi chạy thật: null lan lên và N+1",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "tcp-http-timeline"
      ],
@@ -1321,7 +1447,9 @@
      "id": "timeout-retry",
      "title": "Timeout, retry, backoff và jitter",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "retry-storm"
      ],
@@ -1339,7 +1467,9 @@
      "id": "idempotency",
      "title": "Idempotency key: retry mà không trừ tiền hai lần",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "idempotency-key"
      ],
@@ -1357,7 +1487,9 @@
      "id": "so-cai-tien",
      "title": "Sổ cái và lệnh có điều kiện: tiền không tự mất",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "double-booking"
      ],
@@ -1375,7 +1507,9 @@
      "id": "outbox-inbox",
      "title": "Outbox và inbox: ghi database và gửi tin không lệch nhau",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "outbox-crash"
      ],
@@ -1393,7 +1527,9 @@
      "id": "lease-reconcile",
      "title": "Lease, fencing token, reconciliation và compensation",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "lease-fencing"
      ],
@@ -1411,7 +1547,9 @@
      "id": "quy-trinh-ben",
      "title": "Quy trình nhiều bước: chạy tiếp sau khi sập",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "outbox-crash"
      ],
@@ -1435,7 +1573,9 @@
      "id": "hen-gio-ben",
      "title": "Hẹn giờ bền: đơn chờ thanh toán không bị quên",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "api-contract"
+     ],
      "sims": [
       "booking-state-machine"
      ],
@@ -1497,7 +1637,9 @@
      "id": "mat-ma",
      "title": "Mật mã cho lập trình viên: hash, MAC, mã hóa, chữ ký, khóa",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "crypto-keys"
+     ],
      "sims": [
       "envelope-keys"
      ],
@@ -1529,7 +1671,9 @@
      "id": "xac-thuc-manh",
      "title": "Xác thực mạnh: MFA, passkey, quên mật khẩu, dò mật khẩu",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "auth-flow"
+     ],
      "sims": [
       "token-bucket"
      ],
@@ -1544,7 +1688,9 @@
      "id": "oauth-oidc",
      "title": "OAuth 2, PKCE và OpenID Connect: đăng nhập bằng Google",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "auth-flow"
+     ],
      "sims": [
       "oauth-flow"
      ],
@@ -1559,7 +1705,9 @@
      "id": "jwt-refresh",
      "title": "JWT, refresh token và thu hồi phiên",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "auth-flow"
+     ],
      "sims": [
       "oauth-flow"
      ],
@@ -1574,7 +1722,9 @@
      "id": "phan-quyen",
      "title": "Phân quyền: RBAC, ABAC, theo quan hệ, nhiều chủ sân",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "auth-flow"
+     ],
      "sims": [
       "access-matrix"
      ],
@@ -1589,7 +1739,9 @@
      "id": "injection-sau",
      "title": "Injection đủ kiểu: SQL, lệnh hệ điều hành, đường dẫn, regex",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "attack-paths"
+     ],
      "sims": [
       "threat-dfd"
      ],
@@ -1604,7 +1756,9 @@
      "id": "xss-csp",
      "title": "XSS và CSP: không để dữ liệu biến thành script",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "attack-paths"
+     ],
      "sims": [
       "xss-csp"
      ],
@@ -1619,7 +1773,9 @@
      "id": "cors-csrf",
      "title": "Same-origin, CORS, CSRF và header bảo vệ",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "attack-paths"
+     ],
      "sims": [
       "cors-check"
      ],
@@ -1634,7 +1790,9 @@
      "id": "bao-mat-api",
      "title": "OWASP API Top 10: mười lỗi API hay gặp nhất",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "attack-paths"
+     ],
      "sims": [
       "access-matrix"
      ],
@@ -1649,7 +1807,9 @@
      "id": "tai-len-file",
      "title": "Tải file lên an toàn: kiểu file, dung lượng, presigned URL",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "crypto-keys"
+     ],
      "sims": [
       "threat-dfd"
      ],
@@ -1664,7 +1824,9 @@
      "id": "cau-hinh-bi-mat",
      "title": "Cấu hình sai và bí mật bị lộ",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "crypto-keys"
+     ],
      "sims": [
       "envelope-keys"
      ],
@@ -1679,7 +1841,9 @@
      "id": "chuoi-cung-ung",
      "title": "Chuỗi cung ứng: thư viện, build, CI đều có thể bị chèn mã",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "delivery-pipeline"
+     ],
      "sims": [
       "image-layers"
      ],
@@ -1728,7 +1892,9 @@
      "id": "log-canh-bao",
      "title": "Log bảo mật, phát hiện và xử lý ngoại lệ an toàn",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "observability"
+     ],
      "sims": [
       "incident-timeline"
      ],
@@ -1743,7 +1909,9 @@
      "id": "ung-pho-su-co",
      "title": "Ứng phó sự cố: chặn, sửa, khôi phục và rút kinh nghiệm",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "observability"
+     ],
      "sims": [
       "incident-timeline"
      ],
@@ -1758,7 +1926,9 @@
      "id": "du-lieu-ca-nhan",
      "title": "Dữ liệu cá nhân: thu ít, giữ ngắn, xóa được",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "crypto-keys"
+     ],
      "sims": [
       "threat-dfd"
      ],
@@ -1812,7 +1982,9 @@
      "id": "dockerfile",
      "title": "Dockerfile, image layer và build nhanh",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "delivery-pipeline"
+     ],
      "sims": [
       "image-layers"
      ],
@@ -1887,7 +2059,9 @@
      "id": "cicd",
      "title": "CI/CD, hạ tầng bằng code và giữ bí mật",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "delivery-pipeline"
+     ],
      "sims": [
       "rolling-update"
      ],
@@ -1902,7 +2076,9 @@
      "id": "quan-sat",
      "title": "Log, metric, trace, p99 và SLO",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "observability"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -1937,7 +2113,9 @@
      "id": "terraform-iac",
      "title": "Terraform: state, plan, drift và module",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "delivery-pipeline"
+     ],
      "sims": [
       "rolling-update"
      ],
@@ -1969,7 +2147,9 @@
      "id": "otel-canh-bao",
      "title": "OpenTelemetry, Prometheus và trực sự cố",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "observability"
+     ],
      "sims": [
       "incident-timeline"
      ],
@@ -2050,7 +2230,9 @@
      "id": "cache",
      "title": "Cache: hit ratio, TTL, xóa cache và cache stampede",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "cache-layers"
+     ],
      "sims": [
       "cache-stampede"
      ],
@@ -2068,7 +2250,9 @@
      "id": "khoa-cache-cdn",
      "title": "Khóa cache và CDN: nhanh mà không lộ dữ liệu người khác",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "cache-layers"
+     ],
      "sims": [
       "cache-stampede"
      ],
@@ -2108,7 +2292,9 @@
      "id": "qua-tai",
      "title": "Khi quá tải: p99, giới hạn đồng thời, load shedding",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -2126,7 +2312,9 @@
      "id": "duoi-cham",
      "title": "Đuôi chậm: một dịch vụ hơi chậm kéo chậm cả API",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -2146,7 +2334,9 @@
      "id": "phong-cho",
      "title": "Mở bán lúc đông người: phòng chờ và chọn việc để từ chối",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "token-bucket"
      ],
@@ -2167,7 +2357,9 @@
      "id": "rate-limit",
      "title": "Rate limiting: token bucket và 429",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "token-bucket"
      ],
@@ -2184,7 +2376,9 @@
      "id": "han-muc-doi-tac",
      "title": "Gửi hàng loạt trong hạn mức của đối tác",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "token-bucket"
      ],
@@ -2202,7 +2396,9 @@
      "id": "circuit-breaker",
      "title": "Circuit breaker, bulkhead và chia deadline",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "circuit-breaker"
      ],
@@ -2220,7 +2416,9 @@
      "id": "queue-event",
      "title": "Queue, pub/sub, event log: partition key, lag, DLQ",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "partition-log"
      ],
@@ -2238,7 +2436,9 @@
      "id": "su-kien-hay-lenh",
      "title": "Sự kiện hay lệnh: khi nào nên tách bằng tin nhắn",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "outbox-crash"
      ],
@@ -2258,7 +2458,9 @@
      "id": "thu-tu-su-kien",
      "title": "Tin đến muộn, đến ngược: chốt version ở bên nhận",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "partition-log"
      ],
@@ -2279,7 +2481,9 @@
      "id": "partition-luu-tru",
      "title": "Bao nhiêu partition, giữ tin bao lâu, chọn broker nào",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -2299,7 +2503,9 @@
      "id": "phat-lai-su-kien",
      "title": "Đổi cấu trúc sự kiện, phát lại và xóa dữ liệu một người",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "partition-log"
      ],
@@ -2319,7 +2525,9 @@
      "id": "dem-su-kien",
      "title": "Đếm sự kiện: đúng giờ xảy ra, đếm người, và số tính tiền",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "partition-log"
      ],
@@ -2354,7 +2562,9 @@
      "id": "saga-cqrs",
      "title": "Saga, CQRS và event sourcing: khi nào đáng dùng",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "saga-flow"
      ],
@@ -2372,7 +2582,9 @@
      "id": "event-store",
      "title": "Event store: expected version, snapshot, sự kiện cũ",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "message-queue"
+     ],
      "sims": [
       "double-booking"
      ],
@@ -2391,7 +2603,9 @@
      "id": "kiem-thu-tai",
      "title": "Kiểm thử tải: tìm điểm gãy trước khách hàng",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "traffic-guard"
+     ],
      "sims": [
       "queue-latency"
      ],
@@ -2414,7 +2628,9 @@
      "id": "replication",
      "title": "Replication và lag: đọc lại thứ mình vừa ghi",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "replication-log"
+     ],
      "sims": [
       "replication-lag"
      ],
@@ -2452,7 +2668,9 @@
      "id": "dong-ho-thu-tu",
      "title": "Đồng hồ và thứ tự: việc nào xảy ra trước",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "replication-log"
+     ],
      "sims": [
       "quorum-rw"
      ],
@@ -2471,7 +2689,9 @@
      "id": "sau-failover",
      "title": "Sau failover: chọn bản sao, đón máy cũ về, sửa dữ liệu sai",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "replication-log"
+     ],
      "sims": [
       "lease-fencing"
      ],
@@ -2492,7 +2712,9 @@
      "id": "nhieu-noi-ghi",
      "title": "Nhiều nơi cùng ghi: xung đột, version vector và CRDT",
      "minutes": 50,
-     "scenes": [],
+     "scenes": [
+      "replication-log"
+     ],
      "sims": [
       "double-booking"
      ],
@@ -2513,7 +2735,9 @@
      "id": "dong-nong",
      "title": "Dòng nóng: cả nghìn người cùng sửa một dòng",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "replication-log"
+     ],
      "sims": [
       "double-booking"
      ],
@@ -2680,7 +2904,9 @@
      "id": "cau-truc-xac-suat",
      "title": "Bloom filter, HyperLogLog, count-min: sai một chút, nhẹ nghìn lần",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "data-structures"
+     ],
      "sims": [
       "bloom-filter"
      ],
@@ -2841,7 +3067,9 @@
      "id": "llm-goi-api",
      "title": "Gọi LLM từ backend: token, streaming, đầu ra có cấu trúc",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "llm-agent"
+     ],
      "sims": [
       "llm-agent-loop"
      ],
@@ -2856,7 +3084,9 @@
      "id": "llm-agent-mcp",
      "title": "Function calling, agent và MCP",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "llm-agent"
+     ],
      "sims": [
       "llm-agent-loop"
      ],
@@ -2871,7 +3101,9 @@
      "id": "llm-danh-gia",
      "title": "Đánh giá và vận hành tính năng AI",
      "minutes": 40,
-     "scenes": [],
+     "scenes": [
+      "llm-agent"
+     ],
      "sims": [
       "llm-agent-loop"
      ],
@@ -2903,7 +3135,9 @@
      "id": "code-cung-ai",
      "title": "Viết code cùng AI mà vẫn hiểu code của mình",
      "minutes": 35,
-     "scenes": [],
+     "scenes": [
+      "llm-agent"
+     ],
      "sims": [
       "git-graph"
      ],
@@ -2918,7 +3152,9 @@
      "id": "lam-viec-voi-agent",
      "title": "Làm việc với coding agent: context, plan, spec và kiểm báo cáo 'đã xong'",
      "minutes": 45,
-     "scenes": [],
+     "scenes": [
+      "llm-agent"
+     ],
      "sims": [
       "llm-agent-loop"
      ],

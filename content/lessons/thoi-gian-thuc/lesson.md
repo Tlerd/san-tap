@@ -50,6 +50,10 @@ data: {"id":"m7"}
 
 `data:` là nội dung, `id:` là vị trí, `retry:` là số mili giây chờ trước khi nối lại. Dòng bắt đầu bằng `:` là chú thích, client bỏ qua. Trình duyệt có sẵn `EventSource`: nó tự nối lại và gửi header `Last-Event-ID`. Server trả `204` thì nó ngừng. Trả status khác 200 hoặc sai kiểu nội dung thì nó cũng không thử lại.
 
+:::scene event-loop {"scenario": "push"}
+Bấm “Chạy” rồi bật xử lý nặng: mỗi tin là một task, và nhìn tin dồn lại trong hàng.
+:::
+
 ## WebSocket bắt tay thế nào
 
 **WebSocket** (RFC 6455) bắt đầu bằng một `GET` có `Upgrade: websocket`. Server đồng ý bằng `101 Switching Protocols`. Từ đó hai bên gửi **frame** qua cùng kết nối TCP. Giao thức có ping và pong. Nó không có nối lại, id hay phát bù.

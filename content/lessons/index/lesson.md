@@ -63,6 +63,10 @@ Quy tắc: các cột so **bằng** đứng trước, cột so **khoảng** đ�
 
 PostgreSQL 18 có **skip scan**, đôi khi dùng được cột sau khi cột trước có ít giá trị. Đừng dựa vào nó khi thiết kế.
 
+:::scene btree-index {"index":"court","query":"courtTime"}
+Đổi "Index đang có" giữa "sân rồi giờ" và "giờ rồi sân", xem số trang phải đọc đổi theo.
+:::
+
 ## Đừng bọc cột trong phép tính
 
 Index sắp theo giá trị `start_at`, không theo `date(start_at)`. Viết `WHERE date(start_at) = '2026-11-20'` thì database phải tính `date` cho từng dòng.

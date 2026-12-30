@@ -103,6 +103,10 @@ Khi có dòng này, plan nào cần xóa resource sẽ báo lỗi, kể cả `-/
 
 Thêm lớp thứ hai ở phía cloud. Database Cloud SQL trong provider `google` có `deletion_protection`, mặc định bật.
 
+:::scene delivery-pipeline {"mode": "terraform", "tfChange": "region-replace", "preventDestroy": false}
+Bấm Chạy với thay đổi vùng (`-/+`) khi tắt và bật `prevent_destroy`, rồi thử đổi sang sửa `tier` (`~`) và chỉnh tay trên console.
+:::
+
 ## Module: gói lại để dùng nhiều lần
 
 **Module** là một thư mục file `.tf` được gọi như một hàm, có biến vào và `output` ra. Một module "service đặt sân" dùng cho cả môi trường thử lẫn thật, chỉ khác biến. Ghim phiên bản module và provider, để hôm nay và tháng sau cho cùng kết quả. Đừng gói một resource thành module: thêm một tầng mà không được gì.

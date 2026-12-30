@@ -40,6 +40,10 @@ Một thay đổi đi qua bốn chặng:
 
 Người đọc trên replica chỉ thấy những gì đã replay. View `pg_stat_replication` cho ba con số `write_lag`, `flush_lag`, `replay_lag`, ứng với ba chặng sau.
 
+:::scene replication-log {"mode": "lag"}
+Ở "Thử thay đổi", bấm "Ghi một đơn" rồi "Đọc lịch của tôi" ngay, sau đó bật "Read-your-writes" và thử lại.
+:::
+
 ## Đọc ba con số để tìm chỗ tắc
 
 | Thấy gì | Nghi phạm |

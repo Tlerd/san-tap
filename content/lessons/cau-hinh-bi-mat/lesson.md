@@ -96,6 +96,10 @@ Cách làm là cho hai khóa **sống chung** một thời gian:
 
 Mỗi token mang **key id** (tên của khóa đã ký), để server biết dùng khóa nào. Với mật khẩu database cũng theo ý đó: tạo tài khoản hoặc mật khẩu thứ hai, chuyển app sang, rồi mới hủy cái cũ.
 
+:::scene crypto-keys {"mode": "vault", "vaultAction": "rotate", "overlap": true}
+Bấm Chạy để xem xoay khóa KEK với giai đoạn sống chung, rồi thử tắt sống chung hoặc đổi sang tình huống lộ bản sao DB.
+:::
+
 ## Quét bí mật
 
 **Secret scanning** tìm chuỗi trông giống khóa trong code. Đặt nó ở ba chỗ: trước khi commit, lúc push (GitHub gọi là **push protection**), và trong CI. Công cụ nhận ra mẫu đã biết, ví dụ khóa của một nhà cung cấp. Mật khẩu tự đặt như `san123` có thể lọt. Push protection cũng có thể bị người có quyền ghi bỏ qua kèm lý do, nên vẫn cần xem lại.

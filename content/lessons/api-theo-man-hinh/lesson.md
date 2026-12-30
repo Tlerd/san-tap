@@ -77,6 +77,10 @@ Gom ở server cũng phải gom cho đúng. Lấy bốn người chơi thì dùn
 
 Và đừng đổ nguyên dòng database ra JSON. Số điện thoại người chơi khác, tiền hoa hồng, ghi chú nội bộ không thuộc về màn hình này. Chọn từng field một, và kiểm tra người gọi có quyền xem đơn.
 
+:::scene api-contract {"mode": "screen", "case": "many"}
+So Gọi nhiều lần với Một endpoint, rồi xem GET làm đổi dữ liệu gây hại ra sao.
+:::
+
 ## Safe và idempotent: ai được tự gửi
 
 RFC 9110 định nghĩa hai tính chất. **Safe** nghĩa là client không yêu cầu đổi gì, chỉ đọc. `GET` và `HEAD` là safe. **Idempotent** nghĩa là gửi nhiều lần có tác dụng như một lần. `PUT`, `DELETE` và mọi method safe là idempotent. `POST` thì không bảo đảm.

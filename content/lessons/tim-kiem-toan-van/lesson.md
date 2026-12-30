@@ -35,6 +35,10 @@ B-tree xếp cả chuỗi theo thứ tự, nên `%long%` ở giữa chuỗi làm
 
 Tìm "cầu đức" là **giao** hai danh sách: `{1,3} ∩ {2,3} = {3}`. Không cần đọc lại mô tả nào. Trong PostgreSQL, index loại **GIN** làm đúng việc này cho kiểu `tsvector`.
 
+:::scene btree-index {"query":"middle"}
+Bấm Chạy với điều kiện tìm chữ ở giữa chuỗi, rồi thử đổi index: B-tree không giúp được.
+:::
+
 ## Tách từ và chuẩn hóa
 
 Trước khi vào index, chữ đi qua các bước:

@@ -29,6 +29,10 @@ PostgreSQL lưu theo **dòng** (row store): các cột của một đơn nằm c
 
 **Column store** lưu mỗi cột riêng. Giả sử dòng rộng 200 byte và báo cáo cần 2 cột, tổng 12 byte. Row store đọc 8 GB. Column store đọc 480 MB trước khi nén. Cột chứa giá trị giống nhau nên còn nén tốt. ClickHouse là một ví dụ. Đổi lại, sửa từng dòng lẻ là việc nó làm kém.
 
+:::scene btree-index {"query":"report"}
+Chạy câu báo cáo, rồi bật "Lưu bảng theo cột" và so số trang phải đọc.
+:::
+
 ## Star schema: fact và dimension
 
 - **Fact**: mỗi dòng là một sự việc đo được, như một lượt đặt. Chứa khóa tới các dimension và **measure** (số để cộng).

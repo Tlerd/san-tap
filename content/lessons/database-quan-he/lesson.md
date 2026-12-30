@@ -68,6 +68,10 @@ Các dòng `NOT NULL`, `UNIQUE`, `CHECK`, `REFERENCES` là **ràng buộc**. Dat
 
 Quan hệ ở đây là **một-nhiều**: một đơn vị có nhiều sân, một sân có nhiều booking. Khóa ngoại luôn nằm ở phía "nhiều". Quan hệ nhiều-nhiều, như người chơi và trận, cần thêm một bảng nối.
 
+:::scene btree-index {"index":"id","query":"id"}
+Bấm Chạy để đếm số trang khi tìm theo khóa chính, rồi chọn "Quét cả bảng" để so.
+:::
+
 ## Chuẩn hóa: mỗi sự thật một chỗ
 
 **Chuẩn hóa** (normalization) là tách bảng để mỗi sự thật chỉ ghi một lần. Ba câu hỏi đủ cho phần lớn trường hợp:

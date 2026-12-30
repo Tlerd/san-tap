@@ -41,6 +41,10 @@ Quy tắc để chọn: đi qua **từng field trong response** và hỏi tham s
 
 Thiếu một thứ thì người này thấy dữ liệu người kia. Đó là lộ dữ liệu, không phải lỗi hiệu năng. Thừa một thứ thì mỗi bản chỉ phục vụ vài người.
 
+:::scene cache-layers {"mode": "key"}
+Chọn từng khóa rồi bấm “Chạy”: xem khách thường thấy giá nào và có bao nhiêu khóa.
+:::
+
 ## Khóa quá rộng giết hit ratio
 
 **Hit ratio** là tỉ lệ request trúng cache. Hãy đếm số bản phải giữ (số ví dụ):

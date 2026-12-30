@@ -91,6 +91,10 @@ Khi conflict lúc rebase, chữ "ours" và "theirs" đảo vai: "ours" là phía
 
 Luật: **đừng rebase commit người khác đã dựa vào**. Họ còn giữ E và F, còn bạn đẩy lên E' và F'.
 
+:::scene git-graph {"mode":"graph"}
+Bấm merge, làm lại, rồi bấm rebase: so số thẻ mới, mũi tên và thẻ mồ côi.
+:::
+
 ## Hoàn tác: chọn đúng công cụ
 
 | Lệnh | Làm gì | Mất gì |

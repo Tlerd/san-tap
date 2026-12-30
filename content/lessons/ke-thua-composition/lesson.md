@@ -70,6 +70,10 @@ Test của lớp cha chạy `run()` của lớp cha. Test đó xanh vì lớp ch
 
 Khi trình tự chỉ nằm ở một hàm, một test cho hàm đó bảo vệ mọi kênh.
 
+:::scene object-blocks {"mode":"composition"}
+Chọn "Con ghi đè run()": nhìn đường đi vòng qua bước lọc.
+:::
+
 ## Embedding: chuyển tiếp, không phải kế thừa
 
 Nhúng `Reminder` vào `VIPReminder` cho bạn hai thứ:

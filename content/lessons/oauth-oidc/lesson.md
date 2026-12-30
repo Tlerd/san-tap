@@ -83,6 +83,10 @@ Kiểm ID token theo OIDC Core:
 
 Resource server cũng phải từ chối access token không cấp cho nó.
 
+:::scene auth-flow {"mode":"oauth","attack":"aud"}
+Chạy khi chốt chặn tắt, rồi bật lên. Sau đó thử tình huống "Chép code".
+:::
+
 ## Liên kết tài khoản: chỗ dễ mất tài khoản nhất
 
 OIDC Core nói: chỉ cặp **`iss` + `sub`** là định danh ổn định. `sub` không bao giờ cấp lại trong một issuer. Email thì **đổi được**, có thể được cấp lại cho người khác, và có thể chưa được xác minh.

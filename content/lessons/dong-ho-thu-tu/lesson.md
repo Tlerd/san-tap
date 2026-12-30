@@ -74,6 +74,10 @@ Mỗi service giữ một số cho **mỗi đơn**. Trước một bước, lấ
 
 Hoàn tiền (3) đứng sau khách hủy (2), đúng nhân quả, dù đồng hồ máy thanh toán chậm.
 
+:::scene replication-log {"mode": "clock"}
+Ở "Thử thay đổi", đổi "Xếp lịch sử theo" giữa giờ máy và số Lamport, và xem việc nào đứng đầu.
+:::
+
 Số đó phải **nằm trong database**, cạnh đơn, và được sửa **trong cùng transaction** với bước nghiệp vụ. Bộ đếm trong bộ nhớ về 0 khi restart. Khi đó một lần hoàn tiền mang số 1 sẽ đứng trước cả lần khách hủy. Hai bản chạy song song của một service cũng sẽ có hai bộ đếm lệch nhau.
 
 ## Lamport không nói được gì

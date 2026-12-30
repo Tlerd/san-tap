@@ -43,6 +43,10 @@ Chiều request thì ngược lại: app cũ vẫn **gửi** chuỗi. Server nh�
 
 Khi nhiều field đổi cùng lúc, hãy mở `/v2`. Cùng một logic nghiệp vụ, `/v1` chỉ thêm một hàm chuyển kết quả sang hình cũ. Đừng chép logic ra hai bản, và đừng redirect `/v1` sang `/v2`.
 
+:::scene api-contract {"mode": "version", "case": "expand"}
+Đi từng bước: app cũ và app mới cùng đọc một response.
+:::
+
 ## Đo ai còn dùng, rồi mới hẹn ngày
 
 "Đã báo trước sáu tháng" không nói gì về ai còn gọi. Trước khi tắt, hãy ghi lại cho mỗi request: **id của API key** (không bao giờ ghi key bí mật), phiên bản, và phiên bản app.
