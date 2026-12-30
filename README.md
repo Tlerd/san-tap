@@ -28,6 +28,28 @@ Không cần cài gì. Vào trang [**Releases**](https://github.com/Tlerd/san-ta
 
 Tiến độ học lưu riêng trên máy từng người. Có bản mới thì tải về, giải nén thay thư mục cũ: tiến độ vẫn còn.
 
+## Học trên điện thoại
+
+Sân Tập chạy trên máy tính. Điện thoại mở nó qua [Tailscale](https://tailscale.com), một mạng riêng chỉ gồm các thiết bị của bạn, nên dùng được cả khi ra ngoài bằng 4G.
+
+Không mở Sân Tập thẳng ra Internet (ngrok, mở cổng router…): bộ chấm bài chạy code được gửi tới, nên ai vào được web là chạy được code trên máy bạn. Với Tailscale, Sân Tập vẫn chỉ nghe trên chính máy tính, và chỉ thiết bị đăng nhập tài khoản Tailscale của bạn mới vào được.
+
+Làm một lần:
+
+1. Cài Tailscale trên máy tính và điện thoại, đăng nhập **cùng một tài khoản**.
+2. Trên máy tính, chạy `tailscale serve --bg 8088`. Lần đầu lệnh này đưa một link để bật Serve cho mạng của bạn; mở link, bật, rồi chạy lại lệnh. Lệnh in ra địa chỉ dạng `https://ten-may.ten-mang.ts.net`.
+3. Cho Sân Tập nhận địa chỉ đó (thay bằng tên máy của bạn), rồi mở lại Sân Tập:
+
+   ```
+   setx ALLOWED_HOSTS ten-may.ten-mang.ts.net
+   ```
+
+   Trên macOS hoặc Linux, đặt `ALLOWED_HOSTS=ten-may.ten-mang.ts.net` trước lệnh chạy.
+
+Sau đó: mở Sân Tập trên máy tính, bật Tailscale trên điện thoại, mở địa chỉ `.ts.net`. Máy tính phải bật và đang chạy Sân Tập. Tiến độ học là một, dù học trên máy nào.
+
+Tắt chia sẻ: `tailscale serve --https=443 off`.
+
 ## Mỗi bài có sáu chặng
 
 1. **Đoán**: gặp một sự cố, chọn câu trả lời trước khi đọc, rồi thử trên mô phỏng hoặc mô hình 3D.
