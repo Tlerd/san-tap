@@ -78,8 +78,9 @@ func TestSearch(t *testing.T) {
 		if got := first(s, "giá", 9); got != "bang-gia" {
 			t.Errorf("Khách của sân 9 hỏi giá với k=1: muốn bang-gia, nhận %q", got)
 		}
-		if got := s.Search("giá", 5, 2); !slices.Contains(got, "noi-bo") {
-			t.Errorf("Người của sân 5 phải thấy tài liệu nội bộ, nhận %v", got)
+		// Ba tài liệu cùng điểm, nên lấy k=3 để kết quả không phụ thuộc thứ tự duyệt map.
+		if got := s.Search("giá", 5, 3); !slices.Contains(got, "noi-bo") || !slices.Contains(got, "noi-bo-2") {
+			t.Errorf("Người của sân 5 hỏi giá với k=3: phải thấy cả noi-bo và noi-bo-2, nhận %v", got)
 		}
 	})
 	t.Run("đang dựng index mới vẫn tìm bằng model cũ", func(t *testing.T) {
